@@ -1,0 +1,268 @@
+include:
+  - local: .gitlab/ci/ai.yml
+
+# 제출 브랜치(master)의 통합 CI. backend와 frontend는 각 브랜치의 설정으로 배포한다.
+# 각 브랜치의 동작을 유지하도록 두 규칙을 함께 보존하며, 아래 대상에 없는 master에서는
+# 파이프라인을 실행하지 않는다. 백엔드·AI 작업: backend·dev. 프론트 작업: frontend.
+workflow:
+  rules:
+    - if: '$CI_PIPELINE_SOURCE == "merge_request_event" && $CI_MERGE_REQUEST_TARGET_BRANCH_NAME == "backend"'
+      changes: &backend_changes
+        - .gitlab-ci.yml
+        - Backend_/sai42/src/**/*.java
+        - Backend_/sai42/src/**/*.kt
+        - Backend_/sai42/src/**/*.groovy
+        - Backend_/sai42/src/**/resources/**/*
+        - Backend_/sai42/build.gradle
+        - Backend_/sai42/build.gradle.kts
+        - Backend_/sai42/settings.gradle
+        - Backend_/sai42/settings.gradle.kts
+        - Backend_/sai42/gradle.properties
+        - Backend_/sai42/gradle.lockfile
+        - Backend_/sai42/gradle/**/*
+        - Backend_/sai42/buildSrc/**/*
+        - Backend_/sai42/gradlew
+        - Backend_/sai42/gradlew.bat
+        - Backend_/sai42/Dockerfile
+        - Backend_/sai42/.dockerignore
+        - infra/prod/**/*.yml
+        - infra/local/**/*.yml
+        - infra/prod/**/*.yaml
+        - infra/local/**/*.yaml
+        - infra/prod/**/*.sh
+        - infra/local/**/*.sh
+        - infra/prod/**/*.conf
+        - infra/local/**/*.conf
+        - infra/prod/**/*.toml
+        - infra/local/**/*.toml
+        - infra/prod/**/*.sql
+        - infra/local/**/*.sql
+        - infra/prod/**/*.java
+        - infra/prod/**/*.py
+        - infra/prod/**/Dockerfile*
+        - infra/prod/ci_known_hosts
+        - infra/server/bootstrap.sh
+        - infra/server/apparmor/usr.local.bin.rootlesskit
+    - if: '$CI_PIPELINE_SOURCE == "push" && $CI_COMMIT_BRANCH == "backend"'
+      changes: *backend_changes
+    - if: '$CI_PIPELINE_SOURCE == "merge_request_event" && $CI_MERGE_REQUEST_TARGET_BRANCH_NAME == "dev"'
+      changes: *backend_changes
+    - if: '$CI_PIPELINE_SOURCE == "push" && $CI_COMMIT_BRANCH == "dev"'
+      changes: *backend_changes
+    - if: '$CI_PIPELINE_SOURCE == "web" && ($CI_COMMIT_BRANCH == "backend" || $CI_COMMIT_BRANCH == "infra" || $CI_COMMIT_BRANCH == "dev")'
+    - if: '$CI_PIPELINE_SOURCE == "merge_request_event" && ($CI_MERGE_REQUEST_TARGET_BRANCH_NAME == "backend" || $CI_MERGE_REQUEST_TARGET_BRANCH_NAME == "dev")'
+      changes: &ai_changes
+        - .gitlab-ci.yml
+        - .gitlab/ci/ai.yml
+        - ai-lab/notice_ai/**/*
+        - ai-lab/requirements/**/*
+        - ai-lab/ci/**/*
+        - infra/ai/**/*
+    - if: '$CI_PIPELINE_SOURCE == "push" && ($CI_COMMIT_BRANCH == "backend" || $CI_COMMIT_BRANCH == "dev")'
+      changes: *ai_changes
+    - if: '$CI_PIPELINE_SOURCE == "merge_request_event" && $CI_MERGE_REQUEST_TARGET_BRANCH_NAME == "frontend"'
+      changes: &frontend_changes
+        - .gitlab-ci.yml
+        - frontend/src/**/*
+        - frontend/public/**/*
+        - frontend/tests/**/*
+        - frontend/index.html
+        - frontend/package.json
+        - frontend/package-lock.json
+        - frontend/tsconfig*.json
+        - frontend/vite.config.*
+        - frontend/vitest.config.*
+        - frontend/.env*
+        - frontend/.npmrc
+        - frontend/.nvmrc
+        - frontend/.node-version
+        - infra/frontend/*.sh
+        - infra/frontend/*.py
+        - infra/frontend/ci_known_hosts
+    - if: '$CI_PIPELINE_SOURCE == "push" && $CI_COMMIT_BRANCH == "frontend"'
+      changes: *frontend_changes
+    - if: '$CI_PIPELINE_SOURCE == "web" && $CI_COMMIT_BRANCH == "frontend"'
+    - when: never
+stages: [test, build, deploy]
+
+.java_backend:
+  rules:
+    # 이 공통 설정이 바뀌어도 프론트 파이프라인에서는 백엔드 작업을 실행하지 않는다.
+    - if: '$CI_COMMIT_BRANCH == "frontend" || $CI_MERGE_REQUEST_TARGET_BRANCH_NAME == "frontend"'
+      when: never
+    - if: '$CI_PIPELINE_SOURCE == "merge_request_event" || $CI_PIPELINE_SOURCE == "push"'
+      changes: *backend_changes
+    - if: '$CI_PIPELINE_SOURCE == "web"'
+  image: eclipse-temurin:21-jdk-jammy@sha256:742daacb9316be4b6fc60258f6e4ac2a11882f6c597373c92290a57bfad0d2e0
+  tags: [sai42-build]
+  interruptible: true
+  timeout: 15m
+  resource_group: sai42-backend-build
+  variables:
+    GRADLE_USER_HOME: "$CI_PROJECT_DIR/.gradle-ci"
+  cache:
+    key:
+      prefix: gradle-java21
+      files:
+        - Backend_/sai42/gradle/wrapper/gradle-wrapper.properties
+        - Backend_/sai42/build.gradle
+    paths:
+      - .gradle-ci/caches/
+      - .gradle-ci/wrapper/
+
+test_backend:
+  rules:
+    - if: '$CI_PIPELINE_SOURCE == "merge_request_event" && $CI_MERGE_REQUEST_TARGET_BRANCH_NAME == "dev"'
+      changes: *backend_changes
+      exists: &backend_test_sources
+        - Backend_/sai42/src/test/**/*.java
+        - Backend_/sai42/src/test/**/*.kt
+        - Backend_/sai42/src/test/**/*.groovy
+    - if: '($CI_PIPELINE_SOURCE == "push" || $CI_PIPELINE_SOURCE == "web") && $CI_COMMIT_BRANCH == "dev"'
+      changes: *backend_changes
+      exists: *backend_test_sources
+    - when: never
+  extends: .java_backend
+  stage: test
+  services:
+    - name: docker:29.9.2-dind-rootless@sha256:ae083cc7de51e7a8e5a597f8fb774ca7914c408a95fc0f1477826a913479518a
+      alias: docker
+      variables:
+        HEALTHCHECK_TCP_PORT: "2376"
+  variables:
+    DOCKER_HOST: tcp://docker:2376
+    DOCKER_TLS_CERTDIR: /certs
+    DOCKER_TLS_VERIFY: "1"
+    DOCKER_CERT_PATH: /certs/client
+    TESTCONTAINERS_HOST_OVERRIDE: docker
+    TESTCONTAINERS_DOCKER_SOCKET_OVERRIDE: /run/user/1000/docker.sock
+  script:
+    - cd Backend_/sai42
+    - sh ./gradlew --no-daemon --max-workers=2 -Dorg.gradle.jvmargs=-Xmx1024m test
+    - find build/test-results/test -name 'TEST-*.xml' -type f -print -quit | grep -q .
+  artifacts:
+    when: always
+    expire_in: 7 days
+    reports:
+      junit: Backend_/sai42/build/test-results/test/TEST-*.xml
+    paths:
+      - Backend_/sai42/build/reports/tests/test/
+
+package_backend:
+  extends: .java_backend
+  stage: build
+  needs:
+    - job: test_backend
+      artifacts: false
+      optional: true
+  script:
+    - cd Backend_/sai42
+    - sh ./gradlew --no-daemon --max-workers=2 -Dorg.gradle.jvmargs=-Xmx1024m bootJar
+  artifacts:
+    name: "sai42-backend-$CI_COMMIT_SHORT_SHA"
+    paths:
+      - Backend_/sai42/build/libs/*.jar
+    expire_in: 7 days
+
+validate_deploy_config:
+  extends: .java_backend
+  stage: test
+  resource_group: sai42-deploy-validation
+  cache: []
+  before_script:
+    - apt-get -o Acquire::Retries=1 -o Acquire::http::Timeout=15 -o Acquire::https::Timeout=15 update -qq
+    - apt-get -o Acquire::Retries=1 -o Acquire::http::Timeout=15 -o Acquire::https::Timeout=15 install -y -qq --no-install-recommends python3
+  script:
+    - sh -n infra/prod/deploy-ci.sh
+    - python3 -m unittest discover -s infra/prod/cd/tests -v
+
+deploy_backend:
+  extends: .java_backend
+  stage: deploy
+  cache: []
+  resource_group: sai42-backend-production
+  interruptible: false
+  needs:
+    - job: ai_required_checks
+      artifacts: false
+      optional: true
+    - job: validate_deploy_config
+      artifacts: false
+    - job: package_backend
+      artifacts: true
+  rules:
+    - if: '$CI_COMMIT_BRANCH == "backend" && $CI_COMMIT_REF_PROTECTED == "true" && $SAI42_CD_ENABLED == "true" && ($CI_PIPELINE_SOURCE == "push" || $CI_PIPELINE_SOURCE == "web")'
+      changes: *backend_changes
+    - when: never
+  environment:
+    name: production
+    url: https://k15a509.p.ssafy.io
+  before_script:
+    - apt-get update -qq
+    - apt-get install -y -qq --no-install-recommends openssh-client
+  script:
+    - sh infra/prod/deploy-ci.sh
+
+# 프론트 CI(frontend 브랜치 기준). 프론트 파이프라인에서만 작업을 실행한다.
+.frontend:
+  image: eclipse-temurin:21-jdk-jammy@sha256:742daacb9316be4b6fc60258f6e4ac2a11882f6c597373c92290a57bfad0d2e0
+  tags: [sai42-build]
+  timeout: 15m
+  rules:
+    - if: '$CI_COMMIT_BRANCH == "frontend" || $CI_MERGE_REQUEST_TARGET_BRANCH_NAME == "frontend"'
+    - when: never
+
+build_frontend:
+  extends: .frontend
+  stage: build
+  interruptible: true
+  cache:
+    key:
+      prefix: frontend-node24
+      files: [frontend/package-lock.json]
+    paths: [.npm/]
+  before_script:
+    - sh infra/frontend/install-node.sh
+  script:
+    - export PATH="$CI_PROJECT_DIR/.node/bin:$PATH"
+    - cd frontend
+    - npm ci --cache ../.npm --no-audit --no-fund
+    - npm test
+    - npm run build
+  artifacts:
+    paths: [frontend/dist/]
+    expire_in: 7 days
+
+validate_frontend_cd:
+  extends: .frontend
+  stage: build
+  interruptible: true
+  variables:
+    UV_CACHE_DIR: "$CI_PROJECT_DIR/.cache/frontend-cd/uv"
+    UV_PYTHON_INSTALL_DIR: "$CI_PROJECT_DIR/.cache/frontend-cd/python"
+    UV_NO_PROGRESS: "1"
+  cache:
+    key: frontend-cd-python312
+    paths: [.cache/frontend-cd/]
+  script:
+    - sh infra/frontend/verify-cd.sh
+
+deploy_frontend:
+  extends: .frontend
+  stage: deploy
+  resource_group: sai42-frontend-production
+  interruptible: false
+  needs:
+    - {job: build_frontend, artifacts: true}
+    - {job: validate_frontend_cd, artifacts: false}
+  rules:
+    - if: '$CI_COMMIT_BRANCH == "frontend" && $CI_COMMIT_REF_PROTECTED == "true" && $SAI42_CD_ENABLED == "true" && ($CI_PIPELINE_SOURCE == "push" || $CI_PIPELINE_SOURCE == "web")'
+    - when: never
+  environment:
+    name: production
+    url: https://sai42.kr
+  before_script:
+    - apt-get -o Acquire::Retries=1 -o Acquire::http::Timeout=15 -o Acquire::https::Timeout=15 update -qq
+    - apt-get -o Acquire::Retries=1 -o Acquire::http::Timeout=15 -o Acquire::https::Timeout=15 install -y -qq --no-install-recommends openssh-client
+  script:
+    - sh infra/frontend/deploy-ci.sh

@@ -1,0 +1,54 @@
+HELP.md
+.gradle
+build/
+!gradle/wrapper/gradle-wrapper.jar
+!**/src/main/**/build/
+!**/src/test/**/build/
+
+### STS ###
+.apt_generated
+.classpath
+.factorypath
+.project
+.settings
+.springBeans
+.sts4-cache
+bin/
+!**/src/main/**/bin/
+!**/src/test/**/bin/
+
+### IntelliJ IDEA ###
+.idea
+*.iws
+*.iml
+*.ipr
+out/
+!**/src/main/**/out/
+!**/src/test/**/out/
+
+### NetBeans ###
+/nbproject/private/
+/nbbuild/
+/dist/
+/nbdist/
+/.nb-gradle/
+
+### VS Code ###
+.vscode/
+
+## .env
+*.env*
+.env*
+*/*.env
+!.env.example
+
+## BE3 local files
+/scripts/
+/src/test/resources/db/be3/
+/src/main/resources/db/be3/
+
+## local 파일 저장소(FILE_STORAGE_LOCAL_ROOT 기본값)
+/storage/
+
+# Local document preview cache (derived private files)
+/data/document-previews/

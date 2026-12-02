@@ -1,0 +1,13 @@
+# Task 101 evidence API (.venv-task101-evidence). Resolved pins: requirements-evidence.lock.txt
+# API: same fastapi/pydantic as .venv-notice-api
+fastapi==0.162.0
+pydantic==2.14.2
+uvicorn
+httpx
+psutil
+# Cross-encoder on CPU: same versions as ai-lab/requirements-lock.txt, CPU wheel of torch
+# pip install torch==2.7.1 --index-url https://download.pytorch.org/whl/cpu
+torch==2.7.1
+transformers==5.19.0
+tokenizers==0.23.3
+sentencepiece==0.2.2

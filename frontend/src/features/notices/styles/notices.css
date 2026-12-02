@@ -1,0 +1,55 @@
+/* 전체 공고 거르기 한 줄(11-02): [분야 ▾] [지역 ▾] 고른 조건 꼬리표 …… 정렬. 목록보다 먼저 눈에 띄지 않게 얇게 */
+.notice-toolbar { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; }
+.notice-sort { margin-left: auto; }
+
+.facet-menu { position: relative; }
+.facet-trigger {
+  display: inline-flex; height: 38px; align-items: center; gap: 6px; padding: 0 12px 0 14px;
+  border: 1px solid var(--color-line-strong); border-radius: 8px; background: white;
+  color: var(--color-ink); font-size: var(--text-label); font-weight: 600; transition: border-color 160ms ease;
+}
+.facet-trigger:hover, .facet-trigger[aria-expanded='true'] { border-color: var(--color-ink); }
+.facet-trigger[data-on] { border-color: var(--color-indigo); color: var(--color-indigo); }
+.facet-trigger b { display: grid; min-width: 20px; height: 20px; place-items: center; padding: 0 6px; border-radius: 999px; background: var(--color-indigo); color: white; font-size: 12px; font-variant-numeric: tabular-nums; }
+.facet-trigger:focus-visible { outline: 2px solid var(--color-indigo); outline-offset: 2px; }
+
+/* 펼친 칩 판: 버튼 바로 아래. 분야는 묶음(AI · 데이터 · 인프라 · 서비스)별로 */
+.facet-panel {
+  position: absolute; z-index: 40; top: calc(100% + 6px); left: 0; width: min(360px, calc(100vw - 32px));
+  padding: 14px 16px 16px; border: 1px solid var(--color-line); border-radius: 8px; background: white;
+  box-shadow: 0 16px 40px -16px rgb(33 33 33 / .28);
+}
+.facet-panel.is-wide { width: min(600px, calc(100vw - 32px)); }
+.facet-panel-head { display: flex; align-items: baseline; justify-content: space-between; gap: 12px; margin-bottom: 10px; font-size: var(--text-label); font-weight: 700; }
+.facet-panel-head small { margin-left: 6px; color: var(--color-faint); font-size: 12px; font-weight: 500; }
+.facet-panel-head button { color: var(--color-muted); font-size: 12px; font-weight: 600; text-decoration: underline; text-underline-offset: 3px; }
+.facet-group + .facet-group { margin-top: 12px; }
+.facet-group > p { margin-bottom: 6px; color: var(--color-faint); font-size: 12px; font-weight: 600; }
+.facet-chips { display: flex; flex-wrap: wrap; gap: 6px; }
+.facet-chip {
+  height: 32px; padding: 0 11px; border: 1px solid var(--color-line); border-radius: 8px; background: white;
+  color: var(--color-muted); font-size: var(--text-caption); font-weight: 500; white-space: nowrap;
+  transition: border-color 160ms ease, color 160ms ease, background-color 160ms ease;
+}
+.facet-chip:hover { border-color: var(--color-line-strong); color: var(--color-ink); }
+.facet-chip[aria-pressed='true'] { border-color: var(--color-indigo); background: var(--color-indigo-soft); color: var(--color-indigo); font-weight: 700; }
+.facet-chip:focus-visible { outline: 2px solid var(--color-indigo); outline-offset: 2px; }
+/* 관심 분야 칩: 앞에 작은 점(풀이는 마우스를 올리면) */
+.facet-chip[data-hint]::before { content: ''; display: inline-block; width: 5px; height: 5px; margin-right: 6px; border-radius: 999px; background: var(--color-indigo); vertical-align: 2px; }
+
+/* 고른 조건 꼬리표: 누르면 그 조건만 빠진다 */
+.facet-tags { display: flex; flex-wrap: wrap; align-items: center; gap: 6px; }
+.facet-tags button:not(.facet-reset) {
+  display: inline-flex; height: 30px; align-items: center; gap: 4px; padding: 0 8px 0 10px; border-radius: 999px;
+  background: var(--color-indigo-soft); color: var(--color-indigo); font-size: var(--text-caption); font-weight: 600;
+}
+.facet-tags button:not(.facet-reset):hover { background: color-mix(in srgb, var(--color-indigo-soft) 70%, var(--color-indigo) 12%); }
+.facet-reset { padding: 0 4px; color: var(--color-muted); font-size: var(--text-caption); font-weight: 600; text-decoration: underline; text-underline-offset: 3px; }
+.facet-reset:hover { color: var(--color-ink); }
+
+
+/* B안: 관심 분야 바로가기 칩(줄 맨 앞) · 분야와 지역 사이 가는 세로줄 */
+.facet-quick { display: flex; flex-wrap: wrap; gap: 6px; }
+.facet-quick .facet-chip { height: 38px; padding: 0 13px; font-size: var(--text-label); }
+.facet-divider { width: 1px; height: 22px; margin: 0 4px; background: var(--color-line); }
+.notice-toolbar > .facet-reset { margin-left: 2px; }

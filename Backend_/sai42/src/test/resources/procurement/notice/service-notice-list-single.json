@@ -1,0 +1,9 @@
+{"response": { "header": { "resultCode": "00", "resultMsg": "정상" }, "body": { "items": [ {
+  "bidNtceNo": "R26BK01789810",
+  "bidNtceOrd": "000",
+  "ntceKindNm": "등록공고",
+  "bidNtceDt": "2026-10-26 07:47:22",
+  "bidNtceNm": "2026년도 수산물 외식업 경영실태 조사사업 ",
+  "bidClseDt": "",
+  "opengDt": "2026-11-06 15:00:00"
+} ], "numOfRows": 1, "pageNo": 1, "totalCount": 188 } }}

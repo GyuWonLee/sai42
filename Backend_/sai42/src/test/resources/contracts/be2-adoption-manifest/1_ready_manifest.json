@@ -1,0 +1,314 @@
+{
+  "labels" : {
+    "A" : "01a1bb36-4aa4-7684-b960-8b14473d1744",
+    "C" : "01a1bb36-4aa4-7c77-8abd-8d10fc0d12fa",
+    "B" : "01a1bb36-4aa4-7685-a64e-34b19955e0e1"
+  },
+  "manifest" : {
+    "noticeVersionId" : "01a1bb36-4a6e-7e65-83b0-45d7730baebf",
+    "pointer" : [ {
+      "opportunity_revision_id" : "01a1bb36-4a6e-7e65-83b0-45d7730baebf",
+      "adoption_bundle_id" : "01a1bb36-4b3c-78a7-bc97-e87e1ca63890",
+      "pointer_seq" : 1
+    } ],
+    "bundle_B" : [ {
+      "id" : "01a1bb36-4b3c-78a7-bc97-e87e1ca63890",
+      "review_snapshot_id" : "01a1bb36-4af4-7828-8f2c-607decfc5a71",
+      "task_selection_id" : "01a1bb36-4b12-77c3-8d39-26a77681405c",
+      "weight_package_id" : "01a1bb36-4b29-71e6-8bc4-57dbcbdf3a70",
+      "task_readiness" : "READY",
+      "schema_version" : "notice-adoption/v1",
+      "content_hash" : "258a7b0a15ece6a4f440b2ff26723ad7a6bee2152c2bd1837c329e909caeb1b0",
+      "normalized_content" : {
+        "schemaVersion" : "notice-adoption/v1",
+        "taskReadiness" : "READY",
+        "taskSelection" : {
+          "id" : "01a1bb36-4b12-77c3-8d39-26a77681405c",
+          "contentHash" : "9683527463041a97eee64fa664e4359c8676830a35e1dcd57bcf0c91a6170385"
+        },
+        "weightPackage" : {
+          "id" : "01a1bb36-4b29-71e6-8bc4-57dbcbdf3a70",
+          "contentHash" : "eadf686e7718844c6e3ee9e9aaa25e1399314ace3f81928e4cafdab2c8edad02"
+        },
+        "reviewSnapshot" : {
+          "id" : "01a1bb36-4af4-7828-8f2c-607decfc5a71",
+          "contentHash" : "4e318b08069fa2ac3778caf0e90fda0124e9a14cfebc3d927aa929e8526a2a1f"
+        },
+        "opportunityRevisionId" : "01a1bb36-4a6e-7e65-83b0-45d7730baebf"
+      }
+    } ],
+    "resultSets_R" : [ {
+      "id" : "01a1bb36-4a85-72f1-91ea-9c25e74742cd",
+      "processor_kind" : "BE2_NORMALIZER",
+      "processor_version" : "be2-1",
+      "result_schema_version" : "structuring-result/v1",
+      "set_status" : "SEALED",
+      "result_content_sha256" : null,
+      "input_key" : "BODY",
+      "area" : "ELIGIBILITY"
+    }, {
+      "id" : "01a1bb36-4a85-72f1-91ea-9c25e74742cd",
+      "processor_kind" : "BE2_NORMALIZER",
+      "processor_version" : "be2-1",
+      "result_schema_version" : "structuring-result/v1",
+      "set_status" : "SEALED",
+      "result_content_sha256" : null,
+      "input_key" : "BODY",
+      "area" : "EVALUATION"
+    }, {
+      "id" : "01a1bb36-4a85-72f1-91ea-9c25e74742cd",
+      "processor_kind" : "BE2_NORMALIZER",
+      "processor_version" : "be2-1",
+      "result_schema_version" : "structuring-result/v1",
+      "set_status" : "SEALED",
+      "result_content_sha256" : null,
+      "input_key" : "BODY",
+      "area" : "TASK"
+    } ],
+    "inputSelection_S1" : [ {
+      "id" : "01a1bb36-4ada-7fdd-9306-699bc30432ba",
+      "created_at" : "2026-11-08T21:50:59.90016+09:00",
+      "opportunity_revision_id" : "01a1bb36-4a6e-7e65-83b0-45d7730baebf",
+      "selection_no" : 1,
+      "selection_policy_version" : "select/v1",
+      "required_document_count" : 1,
+      "undetermined_count" : 0,
+      "schema_version" : "notice-adoption/v1",
+      "content_hash" : "5146ff2d0ba37a857a806cb24f73fd4f1ee899c161f6969652089ed6a2822177",
+      "normalized_content" : {
+        "items" : [ {
+          "reason" : null,
+          "inputKey" : "BODY",
+          "inputKind" : "BODY",
+          "evidenceRefs" : null,
+          "requiredness" : "REQUIRED",
+          "expectedAreas" : [ "TASK", "ELIGIBILITY", "EVALUATION" ],
+          "contentFingerprint" : "fp-body"
+        } ],
+        "policyVersion" : "select/v1",
+        "schemaVersion" : "notice-adoption/v1",
+        "opportunityRevisionId" : "01a1bb36-4a6e-7e65-83b0-45d7730baebf",
+        "requiredDocumentCount" : 1
+      }
+    } ],
+    "reviewSnapshot_S2" : [ {
+      "id" : "01a1bb36-4af4-7828-8f2c-607decfc5a71",
+      "created_at" : "2026-11-08T21:50:59.942056+09:00",
+      "opportunity_revision_id" : "01a1bb36-4a6e-7e65-83b0-45d7730baebf",
+      "review_no" : 1,
+      "input_selection_id" : "01a1bb36-4ada-7fdd-9306-699bc30432ba",
+      "aggregation_policy_version" : "agg/v1",
+      "eligibility_area_complete" : true,
+      "mandatory_root_rule_count" : 0,
+      "schema_version" : "notice-adoption/v1",
+      "content_hash" : "4e318b08069fa2ac3778caf0e90fda0124e9a14cfebc3d927aa929e8526a2a1f",
+      "normalized_content" : {
+        "inputs" : [ {
+          "areas" : [ "TASK", "ELIGIBILITY", "EVALUATION" ],
+          "inputKey" : "BODY",
+          "resultSetId" : "01a1bb36-4a85-72f1-91ea-9c25e74742cd"
+        } ],
+        "proofs" : [ {
+          "kind" : "REQUIRED_INPUTS_COMPLETE",
+          "detail" : {
+            "inputs" : 1
+          },
+          "status" : "PROVEN"
+        } ],
+        "unresolved" : { },
+        "schemaVersion" : "notice-adoption/v1",
+        "inputSelection" : {
+          "id" : "01a1bb36-4ada-7fdd-9306-699bc30432ba",
+          "contentHash" : "5146ff2d0ba37a857a806cb24f73fd4f1ee899c161f6969652089ed6a2822177"
+        },
+        "opportunityRevisionId" : "01a1bb36-4a6e-7e65-83b0-45d7730baebf",
+        "mandatoryRootRuleCount" : 0,
+        "eligibilityAreaComplete" : true,
+        "aggregationPolicyVersion" : "agg/v1"
+      }
+    } ],
+    "coreTaskSelection_S3" : [ {
+      "id" : "01a1bb36-4b12-77c3-8d39-26a77681405c",
+      "created_at" : "2026-11-08T21:50:59.97176+09:00",
+      "opportunity_revision_id" : "01a1bb36-4a6e-7e65-83b0-45d7730baebf",
+      "selection_no" : 1,
+      "review_snapshot_id" : "01a1bb36-4af4-7828-8f2c-607decfc5a71",
+      "task_selection_policy_version" : "task/v1",
+      "core_task_count" : 2,
+      "unresolved_count" : 0,
+      "completion_proof_json" : null,
+      "schema_version" : "notice-adoption/v1",
+      "content_hash" : "9683527463041a97eee64fa664e4359c8676830a35e1dcd57bcf0c91a6170385",
+      "normalized_content" : {
+        "items" : [ {
+          "reason" : null,
+          "coreTaskKey" : "core-1",
+          "disposition" : "ADOPTED",
+          "resultSetId" : "01a1bb36-4a85-72f1-91ea-9c25e74742cd",
+          "evidenceRefs" : [ ],
+          "mergedIntoKey" : null,
+          "requirementId" : "01a1bb36-4aa4-7684-b960-8b14473d1744"
+        }, {
+          "reason" : "같은 과업",
+          "coreTaskKey" : null,
+          "disposition" : "MERGED",
+          "resultSetId" : "01a1bb36-4a85-72f1-91ea-9c25e74742cd",
+          "evidenceRefs" : [ ],
+          "mergedIntoKey" : "core-1",
+          "requirementId" : "01a1bb36-4aa4-7685-a64e-34b19955e0e1"
+        }, {
+          "reason" : null,
+          "coreTaskKey" : "core-2",
+          "disposition" : "ADOPTED",
+          "resultSetId" : "01a1bb36-4a85-72f1-91ea-9c25e74742cd",
+          "evidenceRefs" : [ ],
+          "mergedIntoKey" : null,
+          "requirementId" : "01a1bb36-4aa4-7c77-8abd-8d10fc0d12fa"
+        } ],
+        "policyVersion" : "task/v1",
+        "schemaVersion" : "notice-adoption/v1",
+        "reviewSnapshot" : {
+          "id" : "01a1bb36-4af4-7828-8f2c-607decfc5a71",
+          "contentHash" : "4e318b08069fa2ac3778caf0e90fda0124e9a14cfebc3d927aa929e8526a2a1f"
+        },
+        "completionProof" : null,
+        "unresolvedCount" : 0,
+        "opportunityRevisionId" : "01a1bb36-4a6e-7e65-83b0-45d7730baebf"
+      }
+    } ],
+    "coreTaskSelectionItems_S3" : [ {
+      "task_selection_id" : "01a1bb36-4b12-77c3-8d39-26a77681405c",
+      "requirement_id" : "01a1bb36-4aa4-7684-b960-8b14473d1744",
+      "result_set_id" : "01a1bb36-4a85-72f1-91ea-9c25e74742cd",
+      "disposition" : "ADOPTED",
+      "core_task_key" : "core-1",
+      "merged_into_key" : null,
+      "reason" : null,
+      "evidence_refs_json" : [ ]
+    }, {
+      "task_selection_id" : "01a1bb36-4b12-77c3-8d39-26a77681405c",
+      "requirement_id" : "01a1bb36-4aa4-7c77-8abd-8d10fc0d12fa",
+      "result_set_id" : "01a1bb36-4a85-72f1-91ea-9c25e74742cd",
+      "disposition" : "ADOPTED",
+      "core_task_key" : "core-2",
+      "merged_into_key" : null,
+      "reason" : null,
+      "evidence_refs_json" : [ ]
+    }, {
+      "task_selection_id" : "01a1bb36-4b12-77c3-8d39-26a77681405c",
+      "requirement_id" : "01a1bb36-4aa4-7685-a64e-34b19955e0e1",
+      "result_set_id" : "01a1bb36-4a85-72f1-91ea-9c25e74742cd",
+      "disposition" : "MERGED",
+      "core_task_key" : null,
+      "merged_into_key" : "core-1",
+      "reason" : "같은 과업",
+      "evidence_refs_json" : [ ]
+    } ],
+    "weightPackage_S4" : [ {
+      "id" : "01a1bb36-4b29-71e6-8bc4-57dbcbdf3a70",
+      "created_at" : "2026-11-08T21:50:59.99626+09:00",
+      "opportunity_revision_id" : "01a1bb36-4a6e-7e65-83b0-45d7730baebf",
+      "package_no" : 1,
+      "task_selection_id" : "01a1bb36-4b12-77c3-8d39-26a77681405c",
+      "weight_mode" : "EQUAL",
+      "weight_policy_version" : "equal-weight/v1",
+      "schema_version" : "notice-adoption/v1",
+      "content_hash" : "eadf686e7718844c6e3ee9e9aaa25e1399314ace3f81928e4cafdab2c8edad02",
+      "normalized_content" : {
+        "items" : [ {
+          "sourceRefs" : [ ],
+          "sourceUnit" : null,
+          "weightText" : "1",
+          "coreTaskKey" : "core-1",
+          "sourceValue" : null
+        }, {
+          "sourceRefs" : [ ],
+          "sourceUnit" : null,
+          "weightText" : "1",
+          "coreTaskKey" : "core-2",
+          "sourceValue" : null
+        } ],
+        "weightMode" : "EQUAL",
+        "policyVersion" : "equal-weight/v1",
+        "schemaVersion" : "notice-adoption/v1",
+        "taskSelection" : {
+          "id" : "01a1bb36-4b12-77c3-8d39-26a77681405c",
+          "contentHash" : "9683527463041a97eee64fa664e4359c8676830a35e1dcd57bcf0c91a6170385"
+        },
+        "opportunityRevisionId" : "01a1bb36-4a6e-7e65-83b0-45d7730baebf"
+      }
+    } ],
+    "weightPackageItems_S4" : [ {
+      "weight_package_id" : "01a1bb36-4b29-71e6-8bc4-57dbcbdf3a70",
+      "task_selection_id" : "01a1bb36-4b12-77c3-8d39-26a77681405c",
+      "core_task_key" : "core-1",
+      "weight_text" : "1",
+      "weight" : 1.0,
+      "source_value" : null,
+      "source_unit" : null,
+      "source_refs_json" : [ ]
+    }, {
+      "weight_package_id" : "01a1bb36-4b29-71e6-8bc4-57dbcbdf3a70",
+      "task_selection_id" : "01a1bb36-4b12-77c3-8d39-26a77681405c",
+      "core_task_key" : "core-2",
+      "weight_text" : "1",
+      "weight" : 1.0,
+      "source_value" : null,
+      "source_unit" : null,
+      "source_refs_json" : [ ]
+    } ],
+    "evidenceExpected_009" : [ ]
+  },
+  "be3Port" : {
+    "noticeVersionId" : "01a1bb36-4a6e-7e65-83b0-45d7730baebf",
+    "revisionNo" : 1,
+    "bundleId" : "01a1bb36-4b3c-78a7-bc97-e87e1ca63890",
+    "pointerSeq" : 1,
+    "contentHash" : "258a7b0a15ece6a4f440b2ff26723ad7a6bee2152c2bd1837c329e909caeb1b0",
+    "eligibilityArea" : {
+      "status" : "EMPTY_CONFIRMED",
+      "proofRef" : "01a1bb36-4af4-7828-8f2c-607decfc5a71",
+      "reason" : null,
+      "taskSelectionId" : null
+    },
+    "eligibilityRules" : [ ],
+    "criteriaArea" : {
+      "status" : "EMPTY_CONFIRMED",
+      "proofRef" : "01a1bb36-4af4-7828-8f2c-607decfc5a71",
+      "reason" : null,
+      "taskSelectionId" : null
+    },
+    "criteria" : [ ],
+    "stages" : [ ],
+    "tasksArea" : {
+      "status" : "READY_DATA",
+      "proofRef" : null,
+      "reason" : null,
+      "taskSelectionId" : null
+    },
+    "tasks" : [ {
+      "taskId" : "01a1bb36-4aa4-7684-b960-8b14473d1744",
+      "purpose" : "플랫폼 구축",
+      "technology" : null,
+      "deliverables" : null,
+      "scope" : "통합 플랫폼 구축·운영"
+    }, {
+      "taskId" : "01a1bb36-4aa4-7c77-8abd-8d10fc0d12fa",
+      "purpose" : "데이터 이관",
+      "technology" : null,
+      "deliverables" : null,
+      "scope" : "기존 시스템 데이터 이관"
+    } ],
+    "weights" : [ {
+      "taskId" : "01a1bb36-4aa4-7684-b960-8b14473d1744",
+      "weight" : 1.0000,
+      "weightVersion" : "equal-weight/v1",
+      "basis" : "EQUAL"
+    }, {
+      "taskId" : "01a1bb36-4aa4-7c77-8abd-8d10fc0d12fa",
+      "weight" : 1.0000,
+      "weightVersion" : "equal-weight/v1",
+      "basis" : "EQUAL"
+    } ]
+  }
+}

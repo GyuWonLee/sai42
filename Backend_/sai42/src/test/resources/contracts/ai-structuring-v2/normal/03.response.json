@@ -1,0 +1,1996 @@
+{
+  "postprocessSchemaVersion": "postprocess/v2",
+  "requestId": "pp-syn-1",
+  "noticeVersionId": "11111111-1111-4111-8111-111111111111",
+  "structuringAttemptId": "22222222-2222-4222-8222-222222222222",
+  "inputSha256": "5359213c7918d6f7252ece8c27b5ac25b6332fa92ae29e75d8524bcbce7926f2",
+  "versions": {
+    "evidenceApiVersion": "evidence-api-0.1.1",
+    "noticeAiPipelineVersion": "notice-ai-0.4.0",
+    "schemaVersion": "notice-structure-0.1",
+    "profile": "v4.2",
+    "model": "gpt-6.1-sol",
+    "segmentationVersion": "seg-v2",
+    "stage1PromptVersion": "v4.2-s1-b8f2f9bc2ff7",
+    "stage2PromptVersion": "v4.2-s2-337526b1707d",
+    "contextVersion": "context-0.3",
+    "treeChecksVersion": "tree-checks-0.3",
+    "evidenceEligibilityVersion": "be2-009-btrim-1",
+    "evaluationStageVersion": "evaluation-stage-label-1",
+    "evaluationEvidenceVersion": "evaluation-evidence-labels-1",
+    "transmissionPolicyVersion": "transmission-ko-1.0"
+  },
+  "source": {
+    "scope": "FULL",
+    "inputManifestSha256": "992d922d852815397ec7aad24d33e845aea7540a6c95a9789729eac0451c005e",
+    "documents": [
+      {
+        "documentId": "SYNA",
+        "contentVersion": 1,
+        "parseResultId": "prs-SYNA-1",
+        "documentStatus": "PARSED",
+        "blocksSha256": "e8e1e3287a734d791855ed729bad5489a537b1559db10c183f2821339b98a1e3",
+        "blockCount": 32
+      },
+      {
+        "documentId": "SYNB",
+        "contentVersion": 1,
+        "parseResultId": "prs-SYNB-1",
+        "documentStatus": "PARSED",
+        "blocksSha256": "27816ec7a9d807b8c690801131a246651fedac2929c20007bf36b9f94632b0a8",
+        "blockCount": 6
+      }
+    ],
+    "blocksReceived": 38,
+    "trustBoundary": "BE_SOURCE_MANIFEST_NOT_REVERIFIED_AGAINST_DB",
+    "checks": {
+      "blockTextHash": "VERIFIED",
+      "documentBlocksHash": "VERIFIED",
+      "promptUnits": "REBUILT_FROM_SOURCE",
+      "blockAliases": "REBUILT_FROM_SOURCE"
+    }
+  },
+  "stages": {
+    "stage1": {
+      "inputStatus": "RESPONDED",
+      "inputReason": null,
+      "requestIdentity": "VERIFIED",
+      "requestSha256": "81b19847e8adc18c5d0e29ab5ff70b3bf1534f197a176ddb5ee348eab7a2dd49",
+      "responseId": "resp_synthetic",
+      "responseModel": "gpt-6.1-sol",
+      "responseStatus": "completed",
+      "status": "COMPLETED",
+      "source": "BE_STORED_RESPONSE",
+      "providerUsage": {
+        "input_tokens": 0,
+        "output_tokens": 0
+      }
+    },
+    "stage2": {
+      "inputStatus": "RESPONDED",
+      "inputReason": null,
+      "requestIdentity": "VERIFIED",
+      "requestSha256": "6383bab21bc4fb76ccd2070eb35a13a4be5065854cdb73fd5f7ed2daca9fa2aa",
+      "responseId": "resp_synthetic",
+      "responseModel": "gpt-6.1-sol",
+      "responseStatus": "completed",
+      "status": "COMPLETED",
+      "source": "BE_STORED_RESPONSE",
+      "providerUsage": {
+        "input_tokens": 0,
+        "output_tokens": 0
+      }
+    }
+  },
+  "overallStatus": "COMPLETE",
+  "overallReason": null,
+  "areas": {
+    "OVERVIEW": {
+      "status": "SUCCEEDED",
+      "reason": null,
+      "itemCount": 1,
+      "reviewRequired": false,
+      "possibleOmissions": [],
+      "completeness": {
+        "localSectionCheck": "EXECUTED",
+        "omissionHintCheck": "EXECUTED",
+        "noOmissionConfirmed": false
+      },
+      "inputReadiness": {
+        "status": "READY",
+        "proof": "REQUIRED_INPUTS_COMPLETE",
+        "requiredInputKeys": [
+          "PARSE:prs-SYNA-1",
+          "PARSE:prs-SYNB-1"
+        ]
+      }
+    },
+    "ELIGIBILITY": {
+      "status": "SUCCEEDED",
+      "reason": null,
+      "itemCount": 1,
+      "reviewRequired": true,
+      "possibleOmissions": [],
+      "completeness": {
+        "localSectionCheck": "EXECUTED",
+        "omissionHintCheck": "EXECUTED",
+        "noOmissionConfirmed": false
+      },
+      "inputReadiness": {
+        "status": "READY",
+        "proof": "REQUIRED_INPUTS_COMPLETE",
+        "requiredInputKeys": [
+          "PARSE:prs-SYNA-1",
+          "PARSE:prs-SYNB-1"
+        ]
+      }
+    },
+    "TASK": {
+      "status": "SUCCEEDED",
+      "reason": null,
+      "itemCount": 1,
+      "reviewRequired": false,
+      "possibleOmissions": [],
+      "completeness": {
+        "localSectionCheck": "EXECUTED",
+        "omissionHintCheck": "EXECUTED",
+        "noOmissionConfirmed": false
+      },
+      "inputReadiness": {
+        "status": "READY",
+        "proof": "REQUIRED_INPUTS_COMPLETE",
+        "requiredInputKeys": [
+          "PARSE:prs-SYNA-1",
+          "PARSE:prs-SYNB-1"
+        ]
+      }
+    },
+    "EVALUATION": {
+      "status": "SUCCEEDED",
+      "reason": null,
+      "itemCount": 1,
+      "reviewRequired": false,
+      "possibleOmissions": [],
+      "completeness": {
+        "localSectionCheck": "EXECUTED",
+        "omissionHintCheck": "EXECUTED",
+        "noOmissionConfirmed": false
+      },
+      "inputReadiness": {
+        "status": "READY",
+        "proof": "REQUIRED_INPUTS_COMPLETE",
+        "requiredInputKeys": [
+          "PARSE:prs-SYNA-1",
+          "PARSE:prs-SYNB-1"
+        ]
+      }
+    },
+    "BID_SUBMISSION": {
+      "status": "SUCCEEDED",
+      "reason": null,
+      "itemCount": 1,
+      "reviewRequired": true,
+      "possibleOmissions": [],
+      "localCorrections": [
+        "S-3",
+        "D-4"
+      ],
+      "completeness": {
+        "localSectionCheck": "EXECUTED",
+        "omissionHintCheck": "EXECUTED",
+        "noOmissionConfirmed": false
+      },
+      "inputReadiness": {
+        "status": "READY",
+        "proof": "REQUIRED_INPUTS_COMPLETE",
+        "requiredInputKeys": [
+          "PARSE:prs-SYNA-1",
+          "PARSE:prs-SYNB-1"
+        ]
+      }
+    },
+    "DELIVERABLE": {
+      "status": "SUCCEEDED",
+      "reason": null,
+      "itemCount": 2,
+      "reviewRequired": true,
+      "possibleOmissions": [],
+      "localCorrections": [
+        "S-3",
+        "D-4"
+      ],
+      "completeness": {
+        "localSectionCheck": "EXECUTED",
+        "omissionHintCheck": "EXECUTED",
+        "noOmissionConfirmed": false
+      },
+      "inputReadiness": {
+        "status": "READY",
+        "proof": "REQUIRED_INPUTS_COMPLETE",
+        "requiredInputKeys": [
+          "PARSE:prs-SYNA-1",
+          "PARSE:prs-SYNB-1"
+        ]
+      }
+    }
+  },
+  "items": [
+    {
+      "itemKey": "O-0",
+      "area": "OVERVIEW",
+      "modelArea": "OVERVIEW",
+      "areaSource": "MODEL",
+      "derivedFrom": null,
+      "selectionIndex": 0,
+      "unitRange": [
+        0,
+        0
+      ],
+      "unitKeys": [
+        "seg-v2:992d922d8528:0"
+      ],
+      "documentId": "SYNA",
+      "evidenceKind": "RANGE",
+      "evidenceKeys": [
+        "SYNA-p1-b1@e8e1e3287a73",
+        "SYNA-p1-b2@e8e1e3287a73",
+        "SYNA-p1-b3@e8e1e3287a73"
+      ],
+      "text": "1. 사업개요\n가. 사업명: 합성 데이터 플랫폼 구축 전화: [PII:PHONE] 이메일: [PII:EMAIL] 주민번호: [PII:IDENTITY]\n나. 사업기간: 계약일로부터 6개월",
+      "textSource": "SOURCE_BLOCKS",
+      "status": "AI_CANDIDATE",
+      "reviewRequired": true,
+      "reviewReasons": [
+        "REQUIREDNESS_UNKNOWN"
+      ],
+      "overlaps": [],
+      "requiredness": "UNKNOWN",
+      "requiredCondition": null
+    },
+    {
+      "itemKey": "E-1",
+      "area": "ELIGIBILITY",
+      "modelArea": "ELIGIBILITY",
+      "areaSource": "MODEL",
+      "derivedFrom": null,
+      "selectionIndex": 1,
+      "unitRange": [
+        1,
+        1
+      ],
+      "unitKeys": [
+        "seg-v2:992d922d8528:1"
+      ],
+      "documentId": "SYNA",
+      "evidenceKind": "RANGE",
+      "evidenceKeys": [
+        "SYNA-p2-b1@e8e1e3287a73",
+        "SYNA-p2-b2@e8e1e3287a73",
+        "SYNA-p2-b3@e8e1e3287a73",
+        "SYNA-p2-b4@e8e1e3287a73",
+        "SYNA-p2-b5@e8e1e3287a73"
+      ],
+      "text": "2. 입찰 참가자격\n가. 「소프트웨어 진흥법」에 따른 소프트웨어사업자로 등록한 자\n나. 공고일 기준 최근 3년 이내 유사 사업 실적이 1건 이상 있거나, 정보보호 관리체계 인증을 보유한 자 전화: [PII:PHONE] 이메일: [PII:EMAIL] 주민번호: [PII:IDENTITY]\n다. 공동수급 시 구성원 모두 위 가목 자격을 갖추어야 함(공동이행방식, 2개사 이내 허용)\n라. 부정당업자 제재 기간 중인 자는 참가할 수 없음",
+      "textSource": "SOURCE_BLOCKS",
+      "status": "AI_CANDIDATE",
+      "reviewRequired": true,
+      "reviewReasons": [
+        "MODEL_FLAGGED_SCOPE_UNCLEAR",
+        "REQUIREDNESS_UNKNOWN"
+      ],
+      "overlaps": [],
+      "requiredness": "UNKNOWN",
+      "requiredCondition": null
+    },
+    {
+      "itemKey": "V-2",
+      "area": "EVALUATION",
+      "modelArea": "EVALUATION",
+      "areaSource": "MODEL",
+      "derivedFrom": null,
+      "selectionIndex": 2,
+      "unitRange": [
+        2,
+        2
+      ],
+      "unitKeys": [
+        "seg-v2:992d922d8528:2"
+      ],
+      "documentId": "SYNA",
+      "evidenceKind": "RANGE",
+      "evidenceKeys": [
+        "SYNA-p3-b1@e8e1e3287a73",
+        "SYNA-p3-b2@e8e1e3287a73",
+        "SYNA-p3-b3@e8e1e3287a73",
+        "SYNA-p3-b4@e8e1e3287a73",
+        "SYNA-p3-b5@e8e1e3287a73",
+        "SYNA-p3-b6@e8e1e3287a73",
+        "SYNA-p3-b7@e8e1e3287a73",
+        "SYNA-p3-b8@e8e1e3287a73",
+        "SYNA-p3-b9@e8e1e3287a73",
+        "SYNA-p3-b10@e8e1e3287a73",
+        "SYNA-p3-b11@e8e1e3287a73",
+        "SYNA-p3-b12@e8e1e3287a73",
+        "SYNA-p3-b13@e8e1e3287a73",
+        "SYNA-p3-b14@e8e1e3287a73"
+      ],
+      "text": "3. 평가 방법\n배점\n기술평가\n(70)\n사업 이해도 전화: [PII:PHONE] 이메일: [PII:EMAIL] 주민번호: [PII:IDENTITY]\n수행 방법론\n40\n가격평가\n(30)\n입찰가격\n30\n합계\n100",
+      "textSource": "SOURCE_BLOCKS",
+      "status": "AI_CANDIDATE",
+      "reviewRequired": true,
+      "reviewReasons": [
+        "REQUIREDNESS_UNKNOWN"
+      ],
+      "overlaps": [],
+      "requiredness": "UNKNOWN",
+      "requiredCondition": null
+    },
+    {
+      "itemKey": "S-3",
+      "area": "BID_SUBMISSION",
+      "modelArea": "BID_SUBMISSION",
+      "areaSource": "LOCAL_CONTEXT_RULE_TRIMMED",
+      "derivedFrom": null,
+      "selectionIndex": 3,
+      "unitRange": [
+        3,
+        3
+      ],
+      "unitKeys": [
+        "seg-v2:992d922d8528:3"
+      ],
+      "documentId": "SYNA",
+      "evidenceKind": "RANGE",
+      "evidenceKeys": [
+        "SYNA-p4-b1@e8e1e3287a73",
+        "SYNA-p4-b2@e8e1e3287a73",
+        "SYNA-p4-b3@e8e1e3287a73"
+      ],
+      "text": "4. 제출서류\n1) 입찰참가신청서 1부 전화: [PII:PHONE] 이메일: [PII:EMAIL] 주민번호: [PII:IDENTITY]) 공동수급협정서 1부(공동수급 시)",
+      "textSource": "SOURCE_BLOCKS",
+      "status": "AI_CANDIDATE",
+      "reviewRequired": true,
+      "reviewReasons": [
+        "LOCAL_CONTEXT_CORRECTION",
+        "REQUIREDNESS_UNKNOWN"
+      ],
+      "overlaps": [],
+      "requiredness": "UNKNOWN",
+      "requiredCondition": null
+    },
+    {
+      "itemKey": "D-4",
+      "area": "DELIVERABLE",
+      "modelArea": "DELIVERABLE",
+      "areaSource": "LOCAL_CONTEXT_RULE_TRIMMED",
+      "derivedFrom": null,
+      "selectionIndex": 4,
+      "unitRange": [
+        3,
+        3
+      ],
+      "unitKeys": [
+        "seg-v2:992d922d8528:3"
+      ],
+      "documentId": "SYNA",
+      "evidenceKind": "RANGE",
+      "evidenceKeys": [
+        "SYNA-p4-b4@e8e1e3287a73",
+        "SYNA-p4-b5@e8e1e3287a73",
+        "SYNA-p4-b6@e8e1e3287a73"
+      ],
+      "text": "5. 계약조건\n가. 계약 체결 후 7일 이내 착수계를 제출하여야 함\n나. 과업 완료 시 결과보고서를 제출하여야 함",
+      "textSource": "SOURCE_BLOCKS",
+      "status": "AI_CANDIDATE",
+      "reviewRequired": true,
+      "reviewReasons": [
+        "LOCAL_CONTEXT_CORRECTION",
+        "REQUIREDNESS_UNKNOWN"
+      ],
+      "overlaps": [],
+      "requiredness": "UNKNOWN",
+      "requiredCondition": null
+    },
+    {
+      "itemKey": "T-5",
+      "area": "TASK",
+      "modelArea": "TASK",
+      "areaSource": "MODEL",
+      "derivedFrom": null,
+      "selectionIndex": 5,
+      "unitRange": [
+        4,
+        4
+      ],
+      "unitKeys": [
+        "seg-v2:992d922d8528:4"
+      ],
+      "documentId": "SYNB",
+      "evidenceKind": "RANGE",
+      "evidenceKeys": [
+        "SYNB-section0-P0001@27816ec7a9d8",
+        "SYNB-section0-P0002@27816ec7a9d8",
+        "SYNB-section0-P0003@27816ec7a9d8",
+        "SYNB-section0-P0004@27816ec7a9d8",
+        "SYNB-section0-P0005@27816ec7a9d8",
+        "SYNB-section0-P0006@27816ec7a9d8"
+      ],
+      "text": "1. 과업 내용\n가. 공공 데이터 수집 기능 구축 전화: [PII:PHONE] 이메일: [PII:EMAIL] 주민번호: [PII:IDENTITY]\n나. 의미 기반 검색 기능 구축\n2. 산출물\n가. 착수보고서\n나. 완료보고서",
+      "textSource": "SOURCE_BLOCKS",
+      "status": "AI_CANDIDATE",
+      "reviewRequired": true,
+      "reviewReasons": [
+        "REQUIREDNESS_UNKNOWN"
+      ],
+      "overlaps": [],
+      "requiredness": "UNKNOWN",
+      "requiredCondition": null
+    },
+    {
+      "itemKey": "D-6",
+      "area": "DELIVERABLE",
+      "modelArea": "DELIVERABLE",
+      "areaSource": "MODEL",
+      "derivedFrom": null,
+      "selectionIndex": 6,
+      "unitRange": [
+        4,
+        4
+      ],
+      "unitKeys": [
+        "seg-v2:992d922d8528:4"
+      ],
+      "documentId": "SYNB",
+      "evidenceKind": "RANGE",
+      "evidenceKeys": [
+        "SYNB-section0-P0001@27816ec7a9d8",
+        "SYNB-section0-P0002@27816ec7a9d8",
+        "SYNB-section0-P0003@27816ec7a9d8",
+        "SYNB-section0-P0004@27816ec7a9d8",
+        "SYNB-section0-P0005@27816ec7a9d8",
+        "SYNB-section0-P0006@27816ec7a9d8"
+      ],
+      "text": "1. 과업 내용\n가. 공공 데이터 수집 기능 구축 전화: [PII:PHONE] 이메일: [PII:EMAIL] 주민번호: [PII:IDENTITY]\n나. 의미 기반 검색 기능 구축\n2. 산출물\n가. 착수보고서\n나. 완료보고서",
+      "textSource": "SOURCE_BLOCKS",
+      "status": "AI_CANDIDATE",
+      "reviewRequired": true,
+      "reviewReasons": [
+        "REQUIREDNESS_UNKNOWN"
+      ],
+      "overlaps": [],
+      "requiredness": "UNKNOWN",
+      "requiredCondition": null
+    }
+  ],
+  "rejectedSelections": [],
+  "unassignedValidationErrors": [],
+  "duplicateSelections": [],
+  "areaCorrections": [
+    {
+      "itemKey": "S-3",
+      "modelArea": "S",
+      "conflicts": [
+        {
+          "context": "PERFORMANCE",
+          "blockIds": [
+            "SYNA-p4-b4",
+            "SYNA-p4-b5",
+            "SYNA-p4-b6"
+          ],
+          "heading": [
+            "5. 계약조건"
+          ]
+        }
+      ],
+      "action": "SPLIT",
+      "kept": [
+        "SYNA-p4-b1",
+        "SYNA-p4-b2",
+        "SYNA-p4-b3"
+      ],
+      "moved": [
+        {
+          "toArea": "D",
+          "blockIds": [
+            "SYNA-p4-b4",
+            "SYNA-p4-b5",
+            "SYNA-p4-b6"
+          ],
+          "coveredByExisting": true
+        }
+      ]
+    },
+    {
+      "itemKey": "D-4",
+      "modelArea": "D",
+      "conflicts": [
+        {
+          "context": "BID_SUBMISSION",
+          "blockIds": [
+            "SYNA-p4-b1",
+            "SYNA-p4-b2",
+            "SYNA-p4-b3"
+          ],
+          "heading": [
+            "4. 제출서류"
+          ]
+        }
+      ],
+      "action": "SPLIT",
+      "kept": [
+        "SYNA-p4-b4",
+        "SYNA-p4-b5",
+        "SYNA-p4-b6"
+      ],
+      "moved": [
+        {
+          "toArea": "S",
+          "blockIds": [
+            "SYNA-p4-b1",
+            "SYNA-p4-b2",
+            "SYNA-p4-b3"
+          ],
+          "coveredByExisting": true
+        }
+      ]
+    }
+  ],
+  "eligibilityTree": {
+    "status": "REVIEW_REQUIRED",
+    "validationErrors": [],
+    "issues": [],
+    "nodeCount": 9,
+    "humanReview": "PENDING",
+    "adoptionStatus": "REVIEW_REQUIRED",
+    "automaticEligibilityDecisionAllowed": false,
+    "basedOn": {
+      "inputManifestSha256": "992d922d852815397ec7aad24d33e845aea7540a6c95a9789729eac0451c005e",
+      "stage1RestoredSha256": "b698c5369236ff7f5ce3418f39b1f7b91acb4873bea722b487ab646a74d927bf",
+      "overviewUnitKeys": [
+        "seg-v2:992d922d8528:0"
+      ]
+    },
+    "submissionLinks": [],
+    "localIssues": [],
+    "issueCheck": {
+      "checksRun": [
+        "RULE_TYPE",
+        "NON_ATOMIC_CONDITION",
+        "APPLICATION_SUBJECT",
+        "SUBJECT_ROLE_CONTRACT",
+        "SOURCE_DIFFERENCE",
+        "SOURCE_CONFLICT",
+        "SUBMISSION_LINK"
+      ],
+      "version": "tree-checks-0.3",
+      "modelIssues": 0,
+      "localOpenIssues": 0,
+      "noIssueConfirmed": false,
+      "note": "모델·로컬 점검이 이슈를 내지 않아도 확인 완료가 아니다. 사람 검수 전까지 OPEN 상태를 유지한다."
+    },
+    "tree": {
+      "rootId": "n1",
+      "nodes": [
+        {
+          "id": "n1",
+          "kind": "LOGICAL",
+          "op": "AND",
+          "children": [
+            "n2",
+            "n3",
+            "n6",
+            "n7"
+          ],
+          "condition": null,
+          "subjectRole": "ANY",
+          "subjectRoleSource": "MODEL",
+          "appliesWhen": null,
+          "appliesWhenSource": null,
+          "referenceTime": null,
+          "rejectedReferenceTime": null,
+          "basisDate": null,
+          "sourceBlockIds": [],
+          "modelReviewRequired": false,
+          "modelRuleType": null,
+          "issues": [],
+          "effectiveAppliesWhen": null,
+          "applicationScope": "ALL",
+          "reviewRequired": false,
+          "ruleType": "MIXED",
+          "ruleTypeSource": "DERIVED_FROM_CHILDREN",
+          "conditionSource": null,
+          "evidenceKeys": [],
+          "equivalentEvidenceKeys": []
+        },
+        {
+          "id": "n2",
+          "kind": "CONDITION",
+          "op": null,
+          "children": [],
+          "condition": "소프트웨어사업자 등록",
+          "subjectRole": "ANY",
+          "subjectRoleSource": "MODEL",
+          "appliesWhen": null,
+          "appliesWhenSource": null,
+          "referenceTime": null,
+          "rejectedReferenceTime": null,
+          "basisDate": null,
+          "sourceBlockIds": [
+            "SYNA-p2-b2"
+          ],
+          "modelReviewRequired": false,
+          "modelRuleType": "PARTICIPATION_ELIGIBILITY",
+          "issues": [],
+          "effectiveAppliesWhen": null,
+          "applicationScope": "ALL",
+          "reviewRequired": true,
+          "ruleType": "PARTICIPATION_ELIGIBILITY",
+          "ruleTypeSource": "MODEL",
+          "conditionSource": "MODEL_PARAPHRASE",
+          "evidenceKeys": [
+            "SYNA-p2-b2@e8e1e3287a73"
+          ],
+          "equivalentEvidenceKeys": [],
+          "comparison": null,
+          "requiredValue": null,
+          "reviewReasons": [
+            "COMPARISON_MISSING"
+          ]
+        },
+        {
+          "id": "n3",
+          "kind": "LOGICAL",
+          "op": "OR",
+          "children": [
+            "n4",
+            "n5"
+          ],
+          "condition": null,
+          "subjectRole": "ANY",
+          "subjectRoleSource": "MODEL",
+          "appliesWhen": null,
+          "appliesWhenSource": null,
+          "referenceTime": null,
+          "rejectedReferenceTime": null,
+          "basisDate": null,
+          "sourceBlockIds": [
+            "SYNA-p2-b3"
+          ],
+          "modelReviewRequired": false,
+          "modelRuleType": null,
+          "issues": [],
+          "effectiveAppliesWhen": null,
+          "applicationScope": "ALL",
+          "reviewRequired": false,
+          "ruleType": "PARTICIPATION_ELIGIBILITY",
+          "ruleTypeSource": "DERIVED_FROM_CHILDREN",
+          "conditionSource": null,
+          "evidenceKeys": [
+            "SYNA-p2-b3@e8e1e3287a73"
+          ],
+          "equivalentEvidenceKeys": []
+        },
+        {
+          "id": "n4",
+          "kind": "CONDITION",
+          "op": null,
+          "children": [],
+          "condition": "최근 3년 이내 유사 사업 실적 1건 이상",
+          "subjectRole": "ANY",
+          "subjectRoleSource": "MODEL",
+          "appliesWhen": null,
+          "appliesWhenSource": null,
+          "referenceTime": "공고일 기준 최근 3년",
+          "rejectedReferenceTime": null,
+          "basisDate": null,
+          "sourceBlockIds": [
+            "SYNA-p2-b3"
+          ],
+          "modelReviewRequired": false,
+          "modelRuleType": "PARTICIPATION_ELIGIBILITY",
+          "issues": [],
+          "effectiveAppliesWhen": null,
+          "applicationScope": "ALL",
+          "reviewRequired": true,
+          "ruleType": "PARTICIPATION_ELIGIBILITY",
+          "ruleTypeSource": "MODEL",
+          "conditionSource": "MODEL_PARAPHRASE",
+          "evidenceKeys": [
+            "SYNA-p2-b3@e8e1e3287a73"
+          ],
+          "equivalentEvidenceKeys": [],
+          "comparison": null,
+          "requiredValue": null,
+          "reviewReasons": [
+            "COMPARISON_MISSING"
+          ]
+        },
+        {
+          "id": "n5",
+          "kind": "CONDITION",
+          "op": null,
+          "children": [],
+          "condition": "정보보호 관리체계 인증 보유",
+          "subjectRole": "ANY",
+          "subjectRoleSource": "MODEL",
+          "appliesWhen": null,
+          "appliesWhenSource": null,
+          "referenceTime": null,
+          "rejectedReferenceTime": null,
+          "basisDate": null,
+          "sourceBlockIds": [
+            "SYNA-p2-b3"
+          ],
+          "modelReviewRequired": false,
+          "modelRuleType": "PARTICIPATION_ELIGIBILITY",
+          "issues": [],
+          "effectiveAppliesWhen": null,
+          "applicationScope": "ALL",
+          "reviewRequired": true,
+          "ruleType": "PARTICIPATION_ELIGIBILITY",
+          "ruleTypeSource": "MODEL",
+          "conditionSource": "MODEL_PARAPHRASE",
+          "evidenceKeys": [
+            "SYNA-p2-b3@e8e1e3287a73"
+          ],
+          "equivalentEvidenceKeys": [],
+          "comparison": null,
+          "requiredValue": null,
+          "reviewReasons": [
+            "COMPARISON_MISSING"
+          ]
+        },
+        {
+          "id": "n6",
+          "kind": "LOGICAL",
+          "op": "AND",
+          "children": [
+            "n8"
+          ],
+          "condition": null,
+          "subjectRole": "CONSORTIUM",
+          "subjectRoleSource": "MODEL",
+          "appliesWhen": "공동수급 시",
+          "appliesWhenSource": "MODEL",
+          "referenceTime": null,
+          "rejectedReferenceTime": null,
+          "basisDate": null,
+          "sourceBlockIds": [
+            "SYNA-p2-b4"
+          ],
+          "modelReviewRequired": false,
+          "modelRuleType": null,
+          "issues": [],
+          "effectiveAppliesWhen": "공동수급 시",
+          "applicationScope": "CONSORTIUM",
+          "reviewRequired": false,
+          "ruleType": "CONSORTIUM_CONDITION",
+          "ruleTypeSource": "DERIVED_FROM_CHILDREN",
+          "conditionSource": null,
+          "evidenceKeys": [
+            "SYNA-p2-b4@e8e1e3287a73"
+          ],
+          "equivalentEvidenceKeys": []
+        },
+        {
+          "id": "n8",
+          "kind": "CONDITION",
+          "op": null,
+          "children": [],
+          "condition": "구성원 모두 소프트웨어사업자 자격 보유",
+          "subjectRole": "PARTICIPANT_ORGANIZATION",
+          "subjectRoleSource": "MODEL",
+          "appliesWhen": null,
+          "appliesWhenSource": null,
+          "referenceTime": null,
+          "rejectedReferenceTime": null,
+          "basisDate": null,
+          "sourceBlockIds": [
+            "SYNA-p2-b4"
+          ],
+          "modelReviewRequired": false,
+          "modelRuleType": "CONSORTIUM_CONDITION",
+          "issues": [],
+          "effectiveAppliesWhen": "공동수급 시",
+          "applicationScope": "CONSORTIUM",
+          "reviewRequired": true,
+          "ruleType": "CONSORTIUM_CONDITION",
+          "ruleTypeSource": "MODEL",
+          "conditionSource": "MODEL_PARAPHRASE",
+          "evidenceKeys": [
+            "SYNA-p2-b4@e8e1e3287a73"
+          ],
+          "equivalentEvidenceKeys": [],
+          "comparison": null,
+          "requiredValue": null,
+          "reviewReasons": [
+            "COMPARISON_MISSING"
+          ]
+        },
+        {
+          "id": "n7",
+          "kind": "LOGICAL",
+          "op": "NOT",
+          "children": [
+            "n9"
+          ],
+          "condition": null,
+          "subjectRole": "ANY",
+          "subjectRoleSource": "MODEL",
+          "appliesWhen": null,
+          "appliesWhenSource": null,
+          "referenceTime": null,
+          "rejectedReferenceTime": null,
+          "basisDate": null,
+          "sourceBlockIds": [
+            "SYNA-p2-b5"
+          ],
+          "modelReviewRequired": false,
+          "modelRuleType": null,
+          "issues": [],
+          "effectiveAppliesWhen": null,
+          "applicationScope": "ALL",
+          "reviewRequired": false,
+          "ruleType": "PARTICIPATION_ELIGIBILITY",
+          "ruleTypeSource": "DERIVED_FROM_CHILDREN",
+          "conditionSource": null,
+          "evidenceKeys": [
+            "SYNA-p2-b5@e8e1e3287a73"
+          ],
+          "equivalentEvidenceKeys": []
+        },
+        {
+          "id": "n9",
+          "kind": "CONDITION",
+          "op": null,
+          "children": [],
+          "condition": "부정당업자 제재 기간 중",
+          "subjectRole": "ANY",
+          "subjectRoleSource": "MODEL",
+          "appliesWhen": null,
+          "appliesWhenSource": null,
+          "referenceTime": null,
+          "rejectedReferenceTime": null,
+          "basisDate": null,
+          "sourceBlockIds": [
+            "SYNA-p2-b5"
+          ],
+          "modelReviewRequired": false,
+          "modelRuleType": "PARTICIPATION_ELIGIBILITY",
+          "issues": [],
+          "effectiveAppliesWhen": null,
+          "applicationScope": "ALL",
+          "reviewRequired": true,
+          "ruleType": "PARTICIPATION_ELIGIBILITY",
+          "ruleTypeSource": "MODEL",
+          "conditionSource": "MODEL_PARAPHRASE",
+          "evidenceKeys": [
+            "SYNA-p2-b5@e8e1e3287a73"
+          ],
+          "equivalentEvidenceKeys": [],
+          "comparison": null,
+          "requiredValue": null,
+          "reviewReasons": [
+            "COMPARISON_MISSING"
+          ]
+        }
+      ]
+    },
+    "rejectedTree": null
+  },
+  "summary": {
+    "status": "AI_DRAFT",
+    "reason": null,
+    "text": "합성 데이터 플랫폼 구축 사업 공고",
+    "rejectedText": null,
+    "sourceUnitIds": [
+      0
+    ],
+    "sourceUnitKeys": [
+      "seg-v2:992d922d8528:0"
+    ],
+    "humanReview": "PENDING",
+    "basedOn": {
+      "inputManifestSha256": "992d922d852815397ec7aad24d33e845aea7540a6c95a9789729eac0451c005e",
+      "stage1RestoredSha256": "b698c5369236ff7f5ce3418f39b1f7b91acb4873bea722b487ab646a74d927bf",
+      "overviewUnitKeys": [
+        "seg-v2:992d922d8528:0"
+      ]
+    }
+  },
+  "evaluationPoints": [
+    {
+      "itemKey": "V-2",
+      "declaredPoints": [],
+      "candidates": [
+        {
+          "key": "G0",
+          "role": "GROUP",
+          "label": "기술평가",
+          "officialPoints": 70,
+          "parent": null,
+          "countInSum": false,
+          "spanKeys": [
+            "SYNA-p3-b3@e8e1e3287a73",
+            "SYNA-p3-b4@e8e1e3287a73"
+          ],
+          "evaluationStage": "TECHNICAL"
+        },
+        {
+          "key": "I1",
+          "role": "ITEM",
+          "label": "사업 이해도 전화: [PII:PHONE] 이메일: [PII:EMAIL] 주민번호: [PII:IDENTITY]",
+          "officialPoints": 30,
+          "description": [],
+          "parent": "G0",
+          "countInSum": true,
+          "spanKeys": [
+            "SYNA-p3-b5@e8e1e3287a73",
+            "SYNA-p3-b6@e8e1e3287a73"
+          ],
+          "evaluationStage": null
+        },
+        {
+          "key": "I2",
+          "role": "ITEM",
+          "label": "수행 방법론",
+          "officialPoints": 40,
+          "description": [],
+          "parent": "G0",
+          "countInSum": true,
+          "spanKeys": [
+            "SYNA-p3-b7@e8e1e3287a73",
+            "SYNA-p3-b8@e8e1e3287a73"
+          ],
+          "evaluationStage": null
+        },
+        {
+          "key": "G3",
+          "role": "GROUP",
+          "label": "가격평가",
+          "officialPoints": 30,
+          "parent": null,
+          "countInSum": false,
+          "spanKeys": [
+            "SYNA-p3-b9@e8e1e3287a73",
+            "SYNA-p3-b10@e8e1e3287a73"
+          ],
+          "evaluationStage": "PRICE"
+        },
+        {
+          "key": "I4",
+          "role": "ITEM",
+          "label": "입찰가격",
+          "officialPoints": 30,
+          "description": [],
+          "parent": "G3",
+          "countInSum": true,
+          "spanKeys": [
+            "SYNA-p3-b11@e8e1e3287a73",
+            "SYNA-p3-b12@e8e1e3287a73"
+          ],
+          "evaluationStage": "PRICE"
+        },
+        {
+          "key": "I5",
+          "role": "TOTAL",
+          "label": "합계",
+          "officialPoints": 100,
+          "description": [],
+          "parent": null,
+          "countInSum": false,
+          "spanKeys": [
+            "SYNA-p3-b13@e8e1e3287a73",
+            "SYNA-p3-b14@e8e1e3287a73"
+          ],
+          "evaluationStage": null
+        }
+      ],
+      "checks": [
+        {
+          "group": "G0",
+          "label": "기술평가",
+          "groupPoints": 70,
+          "sumOfItems": 70,
+          "itemCount": 2,
+          "result": "MATCH"
+        },
+        {
+          "group": "G3",
+          "label": "가격평가",
+          "groupPoints": 30,
+          "sumOfItems": 30,
+          "itemCount": 1,
+          "result": "MATCH"
+        },
+        {
+          "total": "I5",
+          "totalPoints": 100,
+          "sumOf": "GROUPS",
+          "sum": 100,
+          "result": "MATCH"
+        }
+      ],
+      "reviewRequired": true,
+      "status": "PARSED"
+    }
+  ],
+  "submissionDocuments": {
+    "version": "context-0.3",
+    "lists": [
+      {
+        "documentId": "SYNA",
+        "headingBlockId": "SYNA-p4-b1",
+        "heading": "4. 제출서류",
+        "context": "BID_SUBMISSION",
+        "items": [
+          {
+            "no": 1,
+            "text": "입찰참가신청서 1부 전화: [PII:PHONE] 이메일: [PII:EMAIL] 주민번호: [PII:IDENTITY]",
+            "copies": "1부",
+            "appliesWhen": null,
+            "formRef": null,
+            "key": "입찰참가신청서1부전",
+            "blockIds": [
+              "SYNA-p4-b2"
+            ],
+            "requiredness": "UNKNOWN",
+            "requiredCondition": null,
+            "reviewRequired": true,
+            "reviewReasons": [
+              "REQUIREDNESS_UNKNOWN"
+            ]
+          },
+          {
+            "no": 2,
+            "text": "공동수급협정서 1부(공동수급 시)",
+            "copies": "1부",
+            "appliesWhen": "공동수급 시",
+            "formRef": null,
+            "key": "공동수급협정서1부",
+            "blockIds": [
+              "SYNA-p4-b3"
+            ],
+            "requiredness": "UNKNOWN",
+            "requiredCondition": null,
+            "reviewRequired": true,
+            "reviewReasons": [
+              "REQUIREDNESS_UNKNOWN"
+            ]
+          }
+        ],
+        "notes": [],
+        "blockIds": [
+          "SYNA-p4-b2",
+          "SYNA-p4-b3"
+        ]
+      }
+    ],
+    "issues": []
+  },
+  "sectionCoverage": {
+    "version": "context-0.3",
+    "sections": [
+      {
+        "headingBlockId": "SYNA-p2-b1",
+        "heading": "2. 입찰 참가자격",
+        "documentId": "SYNA",
+        "context": "ELIGIBILITY",
+        "area": "E",
+        "blocks": 4,
+        "uncoveredBlocks": 0,
+        "status": "COVERED"
+      },
+      {
+        "headingBlockId": "SYNA-p3-b1",
+        "heading": "3. 평가 방법",
+        "documentId": "SYNA",
+        "context": "EVALUATION",
+        "area": "V",
+        "blocks": 13,
+        "uncoveredBlocks": 0,
+        "status": "COVERED"
+      },
+      {
+        "headingBlockId": "SYNA-p4-b1",
+        "heading": "4. 제출서류",
+        "documentId": "SYNA",
+        "context": "BID_SUBMISSION",
+        "area": "S",
+        "blocks": 2,
+        "uncoveredBlocks": 0,
+        "status": "COVERED"
+      }
+    ],
+    "hints": []
+  },
+  "derivedStatuses": {
+    "ELIGIBILITY_TREE": {
+      "status": "REVIEW_REQUIRED",
+      "nodeCount": 9,
+      "reviewRequired": true,
+      "validationErrors": []
+    },
+    "SUMMARY": {
+      "status": "AI_DRAFT",
+      "reason": null
+    },
+    "EVALUATION_POINTS": {
+      "status": "PARSED",
+      "parsedRanges": [
+        "V-2"
+      ],
+      "unparsedRanges": [],
+      "reviewRequired": true
+    }
+  },
+  "validity": {
+    "status": "NO_INVALID_PARTS",
+    "basis": "derivedStatuses",
+    "invalidParts": [],
+    "notValidatedParts": []
+  },
+  "pendingParts": [],
+  "evidence": {
+    "SYNA-p1-b1@e8e1e3287a73": {
+      "evidenceKey": "SYNA-p1-b1@e8e1e3287a73",
+      "spanKey": "SYNA-p1-b1@e8e1e3287a73",
+      "documentId": "SYNA",
+      "contentVersion": 1,
+      "parseResultId": "prs-SYNA-1",
+      "blockId": "SYNA-p1-b1",
+      "location": {
+        "page": 1,
+        "block": 1,
+        "bbox": [
+          0,
+          0,
+          1,
+          1
+        ]
+      },
+      "displayQuote": "1. 사업개요",
+      "displayQuoteSha256": "74d7182c7dc549713cf9204b7f24ab65534b50c22d2c524877efa41950b2f2b0",
+      "quoteSource": "SOURCE_BLOCK_HASH_ONLY",
+      "quoteSha256": "74d7182c7dc549713cf9204b7f24ab65534b50c22d2c524877efa41950b2f2b0",
+      "alsoAppearsAt": []
+    },
+    "SYNA-p1-b2@e8e1e3287a73": {
+      "evidenceKey": "SYNA-p1-b2@e8e1e3287a73",
+      "spanKey": "SYNA-p1-b2@e8e1e3287a73",
+      "documentId": "SYNA",
+      "contentVersion": 1,
+      "parseResultId": "prs-SYNA-1",
+      "blockId": "SYNA-p1-b2",
+      "location": {
+        "page": 1,
+        "block": 2,
+        "bbox": [
+          0,
+          0,
+          1,
+          1
+        ]
+      },
+      "displayQuote": "가. 사업명: 합성 데이터 플랫폼 구축 전화: [PII:PHONE] 이메일: [PII:EMAIL] 주민번호: [PII:IDENTITY]",
+      "displayQuoteSha256": "0fc6430fa729c9930c5aa43c06aed2a84c380c8fbf3082517f6d2e9dc9cdeb31",
+      "quoteSource": "SOURCE_BLOCK_HASH_ONLY",
+      "quoteSha256": "529dee8f08d1c3c4407960f3440e00dfa076578509d0f6864bf692a46781a9f4",
+      "alsoAppearsAt": []
+    },
+    "SYNA-p1-b3@e8e1e3287a73": {
+      "evidenceKey": "SYNA-p1-b3@e8e1e3287a73",
+      "spanKey": "SYNA-p1-b3@e8e1e3287a73",
+      "documentId": "SYNA",
+      "contentVersion": 1,
+      "parseResultId": "prs-SYNA-1",
+      "blockId": "SYNA-p1-b3",
+      "location": {
+        "page": 1,
+        "block": 3,
+        "bbox": [
+          0,
+          0,
+          1,
+          1
+        ]
+      },
+      "displayQuote": "나. 사업기간: 계약일로부터 6개월",
+      "displayQuoteSha256": "b706db4e128572a63d9bfd12629b37da400200d0e41afe42753fdf45db89895f",
+      "quoteSource": "SOURCE_BLOCK_HASH_ONLY",
+      "quoteSha256": "b706db4e128572a63d9bfd12629b37da400200d0e41afe42753fdf45db89895f",
+      "alsoAppearsAt": []
+    },
+    "SYNA-p2-b1@e8e1e3287a73": {
+      "evidenceKey": "SYNA-p2-b1@e8e1e3287a73",
+      "spanKey": "SYNA-p2-b1@e8e1e3287a73",
+      "documentId": "SYNA",
+      "contentVersion": 1,
+      "parseResultId": "prs-SYNA-1",
+      "blockId": "SYNA-p2-b1",
+      "location": {
+        "page": 2,
+        "block": 1,
+        "bbox": [
+          0,
+          0,
+          1,
+          1
+        ]
+      },
+      "displayQuote": "2. 입찰 참가자격",
+      "displayQuoteSha256": "9a3f931f852221a40f020089f90cac8ca5120d0952112b2236ef3fd116479ebf",
+      "quoteSource": "SOURCE_BLOCK_HASH_ONLY",
+      "quoteSha256": "9a3f931f852221a40f020089f90cac8ca5120d0952112b2236ef3fd116479ebf",
+      "alsoAppearsAt": []
+    },
+    "SYNA-p2-b2@e8e1e3287a73": {
+      "evidenceKey": "SYNA-p2-b2@e8e1e3287a73",
+      "spanKey": "SYNA-p2-b2@e8e1e3287a73",
+      "documentId": "SYNA",
+      "contentVersion": 1,
+      "parseResultId": "prs-SYNA-1",
+      "blockId": "SYNA-p2-b2",
+      "location": {
+        "page": 2,
+        "block": 2,
+        "bbox": [
+          0,
+          0,
+          1,
+          1
+        ]
+      },
+      "displayQuote": "가. 「소프트웨어 진흥법」에 따른 소프트웨어사업자로 등록한 자",
+      "displayQuoteSha256": "453df003bc084745fd6fd0638f8b4ad64c7e28bb94c7fec2cdf2a5b02b3dcc88",
+      "quoteSource": "SOURCE_BLOCK_HASH_ONLY",
+      "quoteSha256": "453df003bc084745fd6fd0638f8b4ad64c7e28bb94c7fec2cdf2a5b02b3dcc88",
+      "alsoAppearsAt": []
+    },
+    "SYNA-p2-b3@e8e1e3287a73": {
+      "evidenceKey": "SYNA-p2-b3@e8e1e3287a73",
+      "spanKey": "SYNA-p2-b3@e8e1e3287a73",
+      "documentId": "SYNA",
+      "contentVersion": 1,
+      "parseResultId": "prs-SYNA-1",
+      "blockId": "SYNA-p2-b3",
+      "location": {
+        "page": 2,
+        "block": 3,
+        "bbox": [
+          0,
+          0,
+          1,
+          1
+        ]
+      },
+      "displayQuote": "나. 공고일 기준 최근 3년 이내 유사 사업 실적이 1건 이상 있거나, 정보보호 관리체계 인증을 보유한 자 전화: [PII:PHONE] 이메일: [PII:EMAIL] 주민번호: [PII:IDENTITY]",
+      "displayQuoteSha256": "b82533425c04d2b5a6cba6a8128cfa18fbb1605a930730ae9ad06342ba068700",
+      "quoteSource": "SOURCE_BLOCK_HASH_ONLY",
+      "quoteSha256": "4767ac5b6690a014c853f5d6d37524826fde1d779577825158edc1659e6e5fdf",
+      "alsoAppearsAt": []
+    },
+    "SYNA-p2-b4@e8e1e3287a73": {
+      "evidenceKey": "SYNA-p2-b4@e8e1e3287a73",
+      "spanKey": "SYNA-p2-b4@e8e1e3287a73",
+      "documentId": "SYNA",
+      "contentVersion": 1,
+      "parseResultId": "prs-SYNA-1",
+      "blockId": "SYNA-p2-b4",
+      "location": {
+        "page": 2,
+        "block": 4,
+        "bbox": [
+          0,
+          0,
+          1,
+          1
+        ]
+      },
+      "displayQuote": "다. 공동수급 시 구성원 모두 위 가목 자격을 갖추어야 함(공동이행방식, 2개사 이내 허용)",
+      "displayQuoteSha256": "591d3a7221f73f34b5f044241b76c3128cd7a0cae4fb0a3b10abef87f1d74227",
+      "quoteSource": "SOURCE_BLOCK_HASH_ONLY",
+      "quoteSha256": "591d3a7221f73f34b5f044241b76c3128cd7a0cae4fb0a3b10abef87f1d74227",
+      "alsoAppearsAt": []
+    },
+    "SYNA-p2-b5@e8e1e3287a73": {
+      "evidenceKey": "SYNA-p2-b5@e8e1e3287a73",
+      "spanKey": "SYNA-p2-b5@e8e1e3287a73",
+      "documentId": "SYNA",
+      "contentVersion": 1,
+      "parseResultId": "prs-SYNA-1",
+      "blockId": "SYNA-p2-b5",
+      "location": {
+        "page": 2,
+        "block": 5,
+        "bbox": [
+          0,
+          0,
+          1,
+          1
+        ]
+      },
+      "displayQuote": "라. 부정당업자 제재 기간 중인 자는 참가할 수 없음",
+      "displayQuoteSha256": "28433957224e7b44835da8ef217e964bce540556395710b5bc9a4b0bf956d4a0",
+      "quoteSource": "SOURCE_BLOCK_HASH_ONLY",
+      "quoteSha256": "28433957224e7b44835da8ef217e964bce540556395710b5bc9a4b0bf956d4a0",
+      "alsoAppearsAt": []
+    },
+    "SYNA-p3-b1@e8e1e3287a73": {
+      "evidenceKey": "SYNA-p3-b1@e8e1e3287a73",
+      "spanKey": "SYNA-p3-b1@e8e1e3287a73",
+      "documentId": "SYNA",
+      "contentVersion": 1,
+      "parseResultId": "prs-SYNA-1",
+      "blockId": "SYNA-p3-b1",
+      "location": {
+        "page": 3,
+        "block": 1,
+        "bbox": [
+          0,
+          0,
+          1,
+          1
+        ]
+      },
+      "displayQuote": "3. 평가 방법",
+      "displayQuoteSha256": "287035c9bd14fcb83b3278337c371f9fb60841a4ce2b7b9f8e83fe763906830d",
+      "quoteSource": "SOURCE_BLOCK_HASH_ONLY",
+      "quoteSha256": "287035c9bd14fcb83b3278337c371f9fb60841a4ce2b7b9f8e83fe763906830d",
+      "alsoAppearsAt": []
+    },
+    "SYNA-p3-b2@e8e1e3287a73": {
+      "evidenceKey": "SYNA-p3-b2@e8e1e3287a73",
+      "spanKey": "SYNA-p3-b2@e8e1e3287a73",
+      "documentId": "SYNA",
+      "contentVersion": 1,
+      "parseResultId": "prs-SYNA-1",
+      "blockId": "SYNA-p3-b2",
+      "location": {
+        "page": 3,
+        "block": 2,
+        "bbox": [
+          0,
+          0,
+          1,
+          1
+        ]
+      },
+      "displayQuote": "배점",
+      "displayQuoteSha256": "ef728cf4934ffe66cae56a71a09e21f64cdadbcf086ff39de7bc1bfb2b48cab4",
+      "quoteSource": "SOURCE_BLOCK_HASH_ONLY",
+      "quoteSha256": "ef728cf4934ffe66cae56a71a09e21f64cdadbcf086ff39de7bc1bfb2b48cab4",
+      "alsoAppearsAt": []
+    },
+    "SYNA-p3-b3@e8e1e3287a73": {
+      "evidenceKey": "SYNA-p3-b3@e8e1e3287a73",
+      "spanKey": "SYNA-p3-b3@e8e1e3287a73",
+      "documentId": "SYNA",
+      "contentVersion": 1,
+      "parseResultId": "prs-SYNA-1",
+      "blockId": "SYNA-p3-b3",
+      "location": {
+        "page": 3,
+        "block": 3,
+        "bbox": [
+          0,
+          0,
+          1,
+          1
+        ]
+      },
+      "displayQuote": "기술평가",
+      "displayQuoteSha256": "d142b9492e054f0d5f70f9545124d402ca2283fb84582051c32d7071264fb7a7",
+      "quoteSource": "SOURCE_BLOCK_HASH_ONLY",
+      "quoteSha256": "d142b9492e054f0d5f70f9545124d402ca2283fb84582051c32d7071264fb7a7",
+      "alsoAppearsAt": []
+    },
+    "SYNA-p3-b4@e8e1e3287a73": {
+      "evidenceKey": "SYNA-p3-b4@e8e1e3287a73",
+      "spanKey": "SYNA-p3-b4@e8e1e3287a73",
+      "documentId": "SYNA",
+      "contentVersion": 1,
+      "parseResultId": "prs-SYNA-1",
+      "blockId": "SYNA-p3-b4",
+      "location": {
+        "page": 3,
+        "block": 4,
+        "bbox": [
+          0,
+          0,
+          1,
+          1
+        ]
+      },
+      "displayQuote": "(70)",
+      "displayQuoteSha256": "f5bf081ac79551605398aa9a0190bd6aa20da8933fe1759c2365c63a9e72789a",
+      "quoteSource": "SOURCE_BLOCK_HASH_ONLY",
+      "quoteSha256": "f5bf081ac79551605398aa9a0190bd6aa20da8933fe1759c2365c63a9e72789a",
+      "alsoAppearsAt": []
+    },
+    "SYNA-p3-b5@e8e1e3287a73": {
+      "evidenceKey": "SYNA-p3-b5@e8e1e3287a73",
+      "spanKey": "SYNA-p3-b5@e8e1e3287a73",
+      "documentId": "SYNA",
+      "contentVersion": 1,
+      "parseResultId": "prs-SYNA-1",
+      "blockId": "SYNA-p3-b5",
+      "location": {
+        "page": 3,
+        "block": 5,
+        "bbox": [
+          0,
+          0,
+          1,
+          1
+        ]
+      },
+      "displayQuote": "사업 이해도 전화: [PII:PHONE] 이메일: [PII:EMAIL] 주민번호: [PII:IDENTITY]",
+      "displayQuoteSha256": "25809e8a1409445ed42479f4217561809075bd9b5379729f096c4c370d88dd07",
+      "quoteSource": "SOURCE_BLOCK_HASH_ONLY",
+      "quoteSha256": "133241fa725a84b5f2f3c67784812c97cb2ceef8376c6748d86318902a186c9b",
+      "alsoAppearsAt": []
+    },
+    "SYNA-p3-b6@e8e1e3287a73": {
+      "evidenceKey": "SYNA-p3-b6@e8e1e3287a73",
+      "spanKey": "SYNA-p3-b6@e8e1e3287a73",
+      "documentId": "SYNA",
+      "contentVersion": 1,
+      "parseResultId": "prs-SYNA-1",
+      "blockId": "SYNA-p3-b6",
+      "location": {
+        "page": 3,
+        "block": 6,
+        "bbox": [
+          0,
+          0,
+          1,
+          1
+        ]
+      },
+      "displayQuote": "30",
+      "displayQuoteSha256": "624b60c58c9d8bfb6ff1886c2fd605d2adeb6ea4da576068201b6c6958ce93f4",
+      "quoteSource": "SOURCE_BLOCK_HASH_ONLY",
+      "quoteSha256": "624b60c58c9d8bfb6ff1886c2fd605d2adeb6ea4da576068201b6c6958ce93f4",
+      "alsoAppearsAt": []
+    },
+    "SYNA-p3-b7@e8e1e3287a73": {
+      "evidenceKey": "SYNA-p3-b7@e8e1e3287a73",
+      "spanKey": "SYNA-p3-b7@e8e1e3287a73",
+      "documentId": "SYNA",
+      "contentVersion": 1,
+      "parseResultId": "prs-SYNA-1",
+      "blockId": "SYNA-p3-b7",
+      "location": {
+        "page": 3,
+        "block": 7,
+        "bbox": [
+          0,
+          0,
+          1,
+          1
+        ]
+      },
+      "displayQuote": "수행 방법론",
+      "displayQuoteSha256": "08a03d3e11c0696ebb3866c2187387969be83bb266634b5cacba8dc5ad2df752",
+      "quoteSource": "SOURCE_BLOCK_HASH_ONLY",
+      "quoteSha256": "08a03d3e11c0696ebb3866c2187387969be83bb266634b5cacba8dc5ad2df752",
+      "alsoAppearsAt": []
+    },
+    "SYNA-p3-b8@e8e1e3287a73": {
+      "evidenceKey": "SYNA-p3-b8@e8e1e3287a73",
+      "spanKey": "SYNA-p3-b8@e8e1e3287a73",
+      "documentId": "SYNA",
+      "contentVersion": 1,
+      "parseResultId": "prs-SYNA-1",
+      "blockId": "SYNA-p3-b8",
+      "location": {
+        "page": 3,
+        "block": 8,
+        "bbox": [
+          0,
+          0,
+          1,
+          1
+        ]
+      },
+      "displayQuote": "40",
+      "displayQuoteSha256": "d59eced1ded07f84c145592f65bdf854358e009c5cd705f5215bf18697fed103",
+      "quoteSource": "SOURCE_BLOCK_HASH_ONLY",
+      "quoteSha256": "d59eced1ded07f84c145592f65bdf854358e009c5cd705f5215bf18697fed103",
+      "alsoAppearsAt": []
+    },
+    "SYNA-p3-b9@e8e1e3287a73": {
+      "evidenceKey": "SYNA-p3-b9@e8e1e3287a73",
+      "spanKey": "SYNA-p3-b9@e8e1e3287a73",
+      "documentId": "SYNA",
+      "contentVersion": 1,
+      "parseResultId": "prs-SYNA-1",
+      "blockId": "SYNA-p3-b9",
+      "location": {
+        "page": 3,
+        "block": 9,
+        "bbox": [
+          0,
+          0,
+          1,
+          1
+        ]
+      },
+      "displayQuote": "가격평가",
+      "displayQuoteSha256": "cd4703218ae0dbf87cbf633d88e7f93494a7eb4980d27800faa99d73c9fbe35c",
+      "quoteSource": "SOURCE_BLOCK_HASH_ONLY",
+      "quoteSha256": "cd4703218ae0dbf87cbf633d88e7f93494a7eb4980d27800faa99d73c9fbe35c",
+      "alsoAppearsAt": []
+    },
+    "SYNA-p3-b10@e8e1e3287a73": {
+      "evidenceKey": "SYNA-p3-b10@e8e1e3287a73",
+      "spanKey": "SYNA-p3-b10@e8e1e3287a73",
+      "documentId": "SYNA",
+      "contentVersion": 1,
+      "parseResultId": "prs-SYNA-1",
+      "blockId": "SYNA-p3-b10",
+      "location": {
+        "page": 3,
+        "block": 10,
+        "bbox": [
+          0,
+          0,
+          1,
+          1
+        ]
+      },
+      "displayQuote": "(30)",
+      "displayQuoteSha256": "84c1aca6e1ff2b5b5fec9f509733c047e532d68e7ba357305692a66ff3556e09",
+      "quoteSource": "SOURCE_BLOCK_HASH_ONLY",
+      "quoteSha256": "84c1aca6e1ff2b5b5fec9f509733c047e532d68e7ba357305692a66ff3556e09",
+      "alsoAppearsAt": []
+    },
+    "SYNA-p3-b11@e8e1e3287a73": {
+      "evidenceKey": "SYNA-p3-b11@e8e1e3287a73",
+      "spanKey": "SYNA-p3-b11@e8e1e3287a73",
+      "documentId": "SYNA",
+      "contentVersion": 1,
+      "parseResultId": "prs-SYNA-1",
+      "blockId": "SYNA-p3-b11",
+      "location": {
+        "page": 3,
+        "block": 11,
+        "bbox": [
+          0,
+          0,
+          1,
+          1
+        ]
+      },
+      "displayQuote": "입찰가격",
+      "displayQuoteSha256": "d99f6c281fc908a9a9fbf2355b8844e2a914d6618244b5992895a52df384b5c6",
+      "quoteSource": "SOURCE_BLOCK_HASH_ONLY",
+      "quoteSha256": "d99f6c281fc908a9a9fbf2355b8844e2a914d6618244b5992895a52df384b5c6",
+      "alsoAppearsAt": []
+    },
+    "SYNA-p3-b12@e8e1e3287a73": {
+      "evidenceKey": "SYNA-p3-b12@e8e1e3287a73",
+      "spanKey": "SYNA-p3-b12@e8e1e3287a73",
+      "documentId": "SYNA",
+      "contentVersion": 1,
+      "parseResultId": "prs-SYNA-1",
+      "blockId": "SYNA-p3-b12",
+      "location": {
+        "page": 3,
+        "block": 12,
+        "bbox": [
+          0,
+          0,
+          1,
+          1
+        ]
+      },
+      "displayQuote": "30",
+      "displayQuoteSha256": "624b60c58c9d8bfb6ff1886c2fd605d2adeb6ea4da576068201b6c6958ce93f4",
+      "quoteSource": "SOURCE_BLOCK_HASH_ONLY",
+      "quoteSha256": "624b60c58c9d8bfb6ff1886c2fd605d2adeb6ea4da576068201b6c6958ce93f4",
+      "alsoAppearsAt": []
+    },
+    "SYNA-p3-b13@e8e1e3287a73": {
+      "evidenceKey": "SYNA-p3-b13@e8e1e3287a73",
+      "spanKey": "SYNA-p3-b13@e8e1e3287a73",
+      "documentId": "SYNA",
+      "contentVersion": 1,
+      "parseResultId": "prs-SYNA-1",
+      "blockId": "SYNA-p3-b13",
+      "location": {
+        "page": 3,
+        "block": 13,
+        "bbox": [
+          0,
+          0,
+          1,
+          1
+        ]
+      },
+      "displayQuote": "합계",
+      "displayQuoteSha256": "149df7a8bd3e6659b07cf3d93118f27be2585ec4639af3aecfcfe90303b3ccf7",
+      "quoteSource": "SOURCE_BLOCK_HASH_ONLY",
+      "quoteSha256": "149df7a8bd3e6659b07cf3d93118f27be2585ec4639af3aecfcfe90303b3ccf7",
+      "alsoAppearsAt": []
+    },
+    "SYNA-p3-b14@e8e1e3287a73": {
+      "evidenceKey": "SYNA-p3-b14@e8e1e3287a73",
+      "spanKey": "SYNA-p3-b14@e8e1e3287a73",
+      "documentId": "SYNA",
+      "contentVersion": 1,
+      "parseResultId": "prs-SYNA-1",
+      "blockId": "SYNA-p3-b14",
+      "location": {
+        "page": 3,
+        "block": 14,
+        "bbox": [
+          0,
+          0,
+          1,
+          1
+        ]
+      },
+      "displayQuote": "100",
+      "displayQuoteSha256": "ad57366865126e55649ecb23ae1d48887544976efea46a48eb5d85a6eeb4d306",
+      "quoteSource": "SOURCE_BLOCK_HASH_ONLY",
+      "quoteSha256": "ad57366865126e55649ecb23ae1d48887544976efea46a48eb5d85a6eeb4d306",
+      "alsoAppearsAt": []
+    },
+    "SYNA-p4-b1@e8e1e3287a73": {
+      "evidenceKey": "SYNA-p4-b1@e8e1e3287a73",
+      "spanKey": "SYNA-p4-b1@e8e1e3287a73",
+      "documentId": "SYNA",
+      "contentVersion": 1,
+      "parseResultId": "prs-SYNA-1",
+      "blockId": "SYNA-p4-b1",
+      "location": {
+        "page": 4,
+        "block": 1,
+        "bbox": [
+          0,
+          0,
+          1,
+          1
+        ]
+      },
+      "displayQuote": "4. 제출서류",
+      "displayQuoteSha256": "ba6fe1a6888d9066d406d8f8d5dfb5528e48039f9a4d19a4700599783618af1f",
+      "quoteSource": "SOURCE_BLOCK_HASH_ONLY",
+      "quoteSha256": "ba6fe1a6888d9066d406d8f8d5dfb5528e48039f9a4d19a4700599783618af1f",
+      "alsoAppearsAt": []
+    },
+    "SYNA-p4-b2@e8e1e3287a73": {
+      "evidenceKey": "SYNA-p4-b2@e8e1e3287a73",
+      "spanKey": "SYNA-p4-b2@e8e1e3287a73",
+      "documentId": "SYNA",
+      "contentVersion": 1,
+      "parseResultId": "prs-SYNA-1",
+      "blockId": "SYNA-p4-b2",
+      "location": {
+        "page": 4,
+        "block": 2,
+        "bbox": [
+          0,
+          0,
+          1,
+          1
+        ]
+      },
+      "displayQuote": "1) 입찰참가신청서 1부 전화: [PII:PHONE] 이메일: [PII:EMAIL] 주민번호: [PII:IDENTITY]",
+      "displayQuoteSha256": "3400f2725aae2da7e3c319c324fe413beef5db9dd4b768e058f43fbbba90e214",
+      "quoteSource": "SOURCE_BLOCK_HASH_ONLY",
+      "quoteSha256": "cb8a97c265aff81341783cbe29d7594631f66594adb53977c3a4428a09b373e4",
+      "alsoAppearsAt": []
+    },
+    "SYNA-p4-b3@e8e1e3287a73": {
+      "evidenceKey": "SYNA-p4-b3@e8e1e3287a73",
+      "spanKey": "SYNA-p4-b3@e8e1e3287a73",
+      "documentId": "SYNA",
+      "contentVersion": 1,
+      "parseResultId": "prs-SYNA-1",
+      "blockId": "SYNA-p4-b3",
+      "location": {
+        "page": 4,
+        "block": 3,
+        "bbox": [
+          0,
+          0,
+          1,
+          1
+        ]
+      },
+      "displayQuote": "2) 공동수급협정서 1부(공동수급 시)",
+      "displayQuoteSha256": "d73fc3bcfd17f0a90e672dc903b19966137e2a85eb5741077071c3b2c4622696",
+      "quoteSource": "SOURCE_BLOCK_HASH_ONLY",
+      "quoteSha256": "d73fc3bcfd17f0a90e672dc903b19966137e2a85eb5741077071c3b2c4622696",
+      "alsoAppearsAt": []
+    },
+    "SYNA-p4-b4@e8e1e3287a73": {
+      "evidenceKey": "SYNA-p4-b4@e8e1e3287a73",
+      "spanKey": "SYNA-p4-b4@e8e1e3287a73",
+      "documentId": "SYNA",
+      "contentVersion": 1,
+      "parseResultId": "prs-SYNA-1",
+      "blockId": "SYNA-p4-b4",
+      "location": {
+        "page": 4,
+        "block": 4,
+        "bbox": [
+          0,
+          0,
+          1,
+          1
+        ]
+      },
+      "displayQuote": "5. 계약조건",
+      "displayQuoteSha256": "fbb7492b1cf6c78649754c4e793bf56febb0f56f59266bd6ae8fa35d88b4648b",
+      "quoteSource": "SOURCE_BLOCK_HASH_ONLY",
+      "quoteSha256": "fbb7492b1cf6c78649754c4e793bf56febb0f56f59266bd6ae8fa35d88b4648b",
+      "alsoAppearsAt": []
+    },
+    "SYNA-p4-b5@e8e1e3287a73": {
+      "evidenceKey": "SYNA-p4-b5@e8e1e3287a73",
+      "spanKey": "SYNA-p4-b5@e8e1e3287a73",
+      "documentId": "SYNA",
+      "contentVersion": 1,
+      "parseResultId": "prs-SYNA-1",
+      "blockId": "SYNA-p4-b5",
+      "location": {
+        "page": 4,
+        "block": 5,
+        "bbox": [
+          0,
+          0,
+          1,
+          1
+        ]
+      },
+      "displayQuote": "가. 계약 체결 후 7일 이내 착수계를 제출하여야 함",
+      "displayQuoteSha256": "08fc0a768862f812cae22c2e3a27918ae2e8f72d706b14fab9661a1c99f22c10",
+      "quoteSource": "SOURCE_BLOCK_HASH_ONLY",
+      "quoteSha256": "08fc0a768862f812cae22c2e3a27918ae2e8f72d706b14fab9661a1c99f22c10",
+      "alsoAppearsAt": []
+    },
+    "SYNA-p4-b6@e8e1e3287a73": {
+      "evidenceKey": "SYNA-p4-b6@e8e1e3287a73",
+      "spanKey": "SYNA-p4-b6@e8e1e3287a73",
+      "documentId": "SYNA",
+      "contentVersion": 1,
+      "parseResultId": "prs-SYNA-1",
+      "blockId": "SYNA-p4-b6",
+      "location": {
+        "page": 4,
+        "block": 6,
+        "bbox": [
+          0,
+          0,
+          1,
+          1
+        ]
+      },
+      "displayQuote": "나. 과업 완료 시 결과보고서를 제출하여야 함",
+      "displayQuoteSha256": "f1cd561499843bab9171e5d808b90e440782442965391409022ab2088e3d2221",
+      "quoteSource": "SOURCE_BLOCK_HASH_ONLY",
+      "quoteSha256": "f1cd561499843bab9171e5d808b90e440782442965391409022ab2088e3d2221",
+      "alsoAppearsAt": []
+    },
+    "SYNB-section0-P0001@27816ec7a9d8": {
+      "evidenceKey": "SYNB-section0-P0001@27816ec7a9d8",
+      "spanKey": "SYNB-section0-P0001@27816ec7a9d8",
+      "documentId": "SYNB",
+      "contentVersion": 1,
+      "parseResultId": "prs-SYNB-1",
+      "blockId": "SYNB-section0-P0001",
+      "location": {
+        "section": "Contents/section0.xml",
+        "paragraph": 1,
+        "table": null,
+        "page": null
+      },
+      "displayQuote": "1. 과업 내용",
+      "displayQuoteSha256": "8259b2f1f743973392bf54cbc14c4ce7572272b5e0f04ffc0ec9a28efb936fc2",
+      "quoteSource": "SOURCE_BLOCK_HASH_ONLY",
+      "quoteSha256": "8259b2f1f743973392bf54cbc14c4ce7572272b5e0f04ffc0ec9a28efb936fc2",
+      "alsoAppearsAt": []
+    },
+    "SYNB-section0-P0002@27816ec7a9d8": {
+      "evidenceKey": "SYNB-section0-P0002@27816ec7a9d8",
+      "spanKey": "SYNB-section0-P0002@27816ec7a9d8",
+      "documentId": "SYNB",
+      "contentVersion": 1,
+      "parseResultId": "prs-SYNB-1",
+      "blockId": "SYNB-section0-P0002",
+      "location": {
+        "section": "Contents/section0.xml",
+        "paragraph": 2,
+        "table": null,
+        "page": null
+      },
+      "displayQuote": "가. 공공 데이터 수집 기능 구축 전화: [PII:PHONE] 이메일: [PII:EMAIL] 주민번호: [PII:IDENTITY]",
+      "displayQuoteSha256": "2d4e6d3639464152485e8667ffea6317547fc1a1eb11f3f4f3c25291612abfd9",
+      "quoteSource": "SOURCE_BLOCK_HASH_ONLY",
+      "quoteSha256": "d6f6727b3a8c49b0eb9460f1f5eb094a6a4fb6b7f2a085516726180ca0cfce99",
+      "alsoAppearsAt": []
+    },
+    "SYNB-section0-P0003@27816ec7a9d8": {
+      "evidenceKey": "SYNB-section0-P0003@27816ec7a9d8",
+      "spanKey": "SYNB-section0-P0003@27816ec7a9d8",
+      "documentId": "SYNB",
+      "contentVersion": 1,
+      "parseResultId": "prs-SYNB-1",
+      "blockId": "SYNB-section0-P0003",
+      "location": {
+        "section": "Contents/section0.xml",
+        "paragraph": 3,
+        "table": null,
+        "page": null
+      },
+      "displayQuote": "나. 의미 기반 검색 기능 구축",
+      "displayQuoteSha256": "de436dd5c89481c7387cd331e0d65b3fc839d7ec6076172332e2c0c9e68bec1c",
+      "quoteSource": "SOURCE_BLOCK_HASH_ONLY",
+      "quoteSha256": "de436dd5c89481c7387cd331e0d65b3fc839d7ec6076172332e2c0c9e68bec1c",
+      "alsoAppearsAt": []
+    },
+    "SYNB-section0-P0004@27816ec7a9d8": {
+      "evidenceKey": "SYNB-section0-P0004@27816ec7a9d8",
+      "spanKey": "SYNB-section0-P0004@27816ec7a9d8",
+      "documentId": "SYNB",
+      "contentVersion": 1,
+      "parseResultId": "prs-SYNB-1",
+      "blockId": "SYNB-section0-P0004",
+      "location": {
+        "section": "Contents/section0.xml",
+        "paragraph": 4,
+        "table": null,
+        "page": null
+      },
+      "displayQuote": "2. 산출물",
+      "displayQuoteSha256": "3a0058f3a297fa960f0c33a8a2cc16a48e48c9e2135d06e6511e730f2b907b4f",
+      "quoteSource": "SOURCE_BLOCK_HASH_ONLY",
+      "quoteSha256": "3a0058f3a297fa960f0c33a8a2cc16a48e48c9e2135d06e6511e730f2b907b4f",
+      "alsoAppearsAt": []
+    },
+    "SYNB-section0-P0005@27816ec7a9d8": {
+      "evidenceKey": "SYNB-section0-P0005@27816ec7a9d8",
+      "spanKey": "SYNB-section0-P0005@27816ec7a9d8",
+      "documentId": "SYNB",
+      "contentVersion": 1,
+      "parseResultId": "prs-SYNB-1",
+      "blockId": "SYNB-section0-P0005",
+      "location": {
+        "section": "Contents/section0.xml",
+        "paragraph": 5,
+        "table": null,
+        "page": null
+      },
+      "displayQuote": "가. 착수보고서",
+      "displayQuoteSha256": "e1f6cbbd27006fea4265a30ef7834bc47a3b6341b200572b3d79dfa6c665fb2f",
+      "quoteSource": "SOURCE_BLOCK_HASH_ONLY",
+      "quoteSha256": "e1f6cbbd27006fea4265a30ef7834bc47a3b6341b200572b3d79dfa6c665fb2f",
+      "alsoAppearsAt": []
+    },
+    "SYNB-section0-P0006@27816ec7a9d8": {
+      "evidenceKey": "SYNB-section0-P0006@27816ec7a9d8",
+      "spanKey": "SYNB-section0-P0006@27816ec7a9d8",
+      "documentId": "SYNB",
+      "contentVersion": 1,
+      "parseResultId": "prs-SYNB-1",
+      "blockId": "SYNB-section0-P0006",
+      "location": {
+        "section": "Contents/section0.xml",
+        "paragraph": 6,
+        "table": null,
+        "page": null
+      },
+      "displayQuote": "나. 완료보고서",
+      "displayQuoteSha256": "e389d4ecdfb0a18fc741b32253dbfbf2a84cac82b35b90f35a816fd101b5e4bc",
+      "quoteSource": "SOURCE_BLOCK_HASH_ONLY",
+      "quoteSha256": "e389d4ecdfb0a18fc741b32253dbfbf2a84cac82b35b90f35a816fd101b5e4bc",
+      "alsoAppearsAt": []
+    }
+  },
+  "nextModelRequest": null,
+  "humanReview": "PENDING",
+  "automaticEligibilityDecisionAllowed": false,
+  "notes": [
+    "인용문(quote)은 요청의 원문 블록에서 복원했고 모델 출력 문장을 근거로 쓰지 않았다.",
+    "자격 트리 condition은 모델이 줄여 쓴 문장이며 근거는 evidenceKeys의 원문이다.",
+    "source manifest는 BE 신뢰 경계다. AI는 DB로 원본을 재검증하지 않았다.",
+    "itemCount 0은 처리한 입력에서 모델이 고르지 않았다는 뜻이며 누락 없음의 증거가 아니다.",
+    "overallStatus는 처리 완전성이다. 구조 유효성은 validity(derivedStatuses 요약)로 따로 본다. NO_INVALID_PARTS는 검증 완료나 사용 허가가 아니다."
+  ],
+  "timing": {
+    "totalMs": 39.9
+  },
+  "responsePhase": "FINAL",
+  "inputOutcomes": [
+    {
+      "inputKey": "PARSE:prs-SYNA-1",
+      "outcomeStatus": "PROCESSED",
+      "outcomeComplete": true,
+      "processedScope": {
+        "scopeVersion": "ALL_PARSED_BLOCKS/v1",
+        "documentId": "SYNA",
+        "contentVersion": 1,
+        "parseResultId": "prs-SYNA-1",
+        "contentFingerprint": "c7e6eff2e027a886912e2f5e4a1b601100de58bce4ab63ff304aafb399aba2af",
+        "blockIds": [
+          "SYNA-p1-b1",
+          "SYNA-p1-b2",
+          "SYNA-p1-b3",
+          "SYNA-p1-b4",
+          "SYNA-p2-b1",
+          "SYNA-p2-b2",
+          "SYNA-p2-b3",
+          "SYNA-p2-b4",
+          "SYNA-p2-b5",
+          "SYNA-p2-b6",
+          "SYNA-p3-b1",
+          "SYNA-p3-b2",
+          "SYNA-p3-b3",
+          "SYNA-p3-b4",
+          "SYNA-p3-b5",
+          "SYNA-p3-b6",
+          "SYNA-p3-b7",
+          "SYNA-p3-b8",
+          "SYNA-p3-b9",
+          "SYNA-p3-b10",
+          "SYNA-p3-b11",
+          "SYNA-p3-b12",
+          "SYNA-p3-b13",
+          "SYNA-p3-b14",
+          "SYNA-p3-b15",
+          "SYNA-p4-b1",
+          "SYNA-p4-b2",
+          "SYNA-p4-b3",
+          "SYNA-p4-b4",
+          "SYNA-p4-b5",
+          "SYNA-p4-b6",
+          "SYNA-p4-b7"
+        ],
+        "requiredAreas": [
+          "O",
+          "E",
+          "T",
+          "V",
+          "S",
+          "D"
+        ],
+        "reason": null
+      }
+    },
+    {
+      "inputKey": "PARSE:prs-SYNB-1",
+      "outcomeStatus": "PROCESSED",
+      "outcomeComplete": true,
+      "processedScope": {
+        "scopeVersion": "ALL_PARSED_BLOCKS/v1",
+        "documentId": "SYNB",
+        "contentVersion": 1,
+        "parseResultId": "prs-SYNB-1",
+        "contentFingerprint": "6b29238219575a2c8f9f5b706cae056d49b73d977926bd69d852b3f9a5d854da",
+        "blockIds": [
+          "SYNB-section0-P0001",
+          "SYNB-section0-P0002",
+          "SYNB-section0-P0003",
+          "SYNB-section0-P0004",
+          "SYNB-section0-P0005",
+          "SYNB-section0-P0006"
+        ],
+        "requiredAreas": [
+          "O",
+          "E",
+          "T",
+          "V",
+          "S",
+          "D"
+        ],
+        "reason": null
+      }
+    }
+  ],
+  "resultId": "a64b0ee1-246d-57c4-ba1f-9465fe77cb77",
+  "resultContentSha256": "d450473b81dd75a0675a79166c90bc32b3b3bd29d620e2af2c2a8d5c9cac53de"
+}

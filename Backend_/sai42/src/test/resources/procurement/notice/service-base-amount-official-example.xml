@@ -1,0 +1,42 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<response>
+    <header>
+        <resultCode>00</resultCode>
+        <resultMsg>정상</resultMsg>
+    </header>
+    <body>
+        <items>
+            <item>
+                <bidNtceNo>R25BK01057292</bidNtceNo>
+                <bidNtceOrd>000</bidNtceOrd>
+                <bidClsfcNo>0</bidClsfcNo>
+                <bidNtceNm>2025년 교직원 인플루엔자 예방접종 지원사업 위탁 용역</bidNtceNm>
+                <bssamt>109352720</bssamt>
+                <bssamtOpenDt>2025-09-23 09:41:50</bssamtOpenDt>
+                <rsrvtnPrceRngBgnRate>-3</rsrvtnPrceRngBgnRate>
+                <rsrvtnPrceRngEndRate>+3</rsrvtnPrceRngEndRate>
+                <evlBssAmt>0</evlBssAmt>
+                <dfcltydgrCfcnt></dfcltydgrCfcnt>
+                <etcGnrlexpnsBssRate></etcGnrlexpnsBssRate>
+                <gnrlMngcstBssRate></gnrlMngcstBssRate>
+                <prftBssRate></prftBssRate>
+                <lbrcstBssRate></lbrcstBssRate>
+                <sftyMngcst>0</sftyMngcst>
+                <sftyChckMngcst>0</sftyChckMngcst>
+                <rtrfundNon>0</rtrfundNon>
+                <envCnsrvcst>0</envCnsrvcst>
+                <scontrctPayprcePayGrntyFee>0</scontrctPayprcePayGrntyFee>
+                <mrfnHealthInsrprm>0</mrfnHealthInsrprm>
+                <npnInsrprm>0</npnInsrprm>
+                <rmrk1></rmrk1>
+                <rmrk2></rmrk2>
+                <odsnLngtrmrcprInsrprm>0</odsnLngtrmrcprInsrprm>
+                <usefulAmt>0</usefulAmt>
+                <inptDt>2025-09-23 09:41:50</inptDt>
+            </item>
+        </items>
+        <numOfRows>999</numOfRows>
+        <pageNo>1</pageNo>
+        <totalCount>1</totalCount>
+    </body>
+</response>

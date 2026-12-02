@@ -1,0 +1,25 @@
+{
+  "name": "19_push_feature_branch_with_open_mr",
+  "description": "Push to a branch with an open MR: no branch pipeline (MR pipeline only, no duplicate)",
+  "variables": {
+    "CI_PIPELINE_SOURCE": "push",
+    "CI_COMMIT_BRANCH": "feature/ai-ci",
+    "CI_COMMIT_REF_PROTECTED": "false",
+    "CI_OPEN_MERGE_REQUESTS": "s15-final/S15P31A509!1"
+  },
+  "changedFilesFrom": [
+    "ai_runtime_only.txt",
+    "be_es_89aaad3.txt"
+  ],
+  "expected": {
+    "current": {
+      "pipeline": false,
+      "jobs": []
+    },
+    "baseline": {
+      "pipeline": false,
+      "jobs": []
+    }
+  },
+  "source": "real git diff"
+}

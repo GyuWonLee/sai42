@@ -1,0 +1,13 @@
+# 공유 개발 서버용. .env를 읽지 않고 인프라가 주입한 환경 변수를 쓴다.
+spring:
+  # 마이그레이션은 DDL 소유 계정, 앱은 DB_USERNAME(DML 계정)으로 접속한다.
+  flyway:
+    out-of-order: true
+    user: ${FLYWAY_USERNAME}
+    password: ${FLYWAY_PASSWORD}
+
+springdoc:
+  api-docs:
+    enabled: true
+  swagger-ui:
+    enabled: true

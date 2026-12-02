@@ -1,0 +1,73 @@
+{
+  "extractionSchemaVersion": "company-extraction/v1",
+  "requestId": "ce-syn-c1",
+  "inputSha256": "6f8fcbb28d97429b7b6f5fb94e1ce018c06639eeecde1a7adcfe566e0cbada12",
+  "target": {
+    "companyId": "company-synthetic-001",
+    "documentId": "doc-secure-synthetic",
+    "contentVersion": 1,
+    "parseResultId": "prs-307efe5ae3180e30cad792d4c83646ab",
+    "fileSha256": "9b2211129cb84037690fd1a764215cd85a019c3542a270c58a567264cdda636f",
+    "documentType": "PROJECT_EVIDENCE",
+    "blocksSha256": "f7675e2ab812ac97f2b0c67fd946674ad2db6324defe3c4f608a85bf8578b35e"
+  },
+  "versions": {
+    "companyExtractionApiVersion": "company-extraction-api-0.1.0",
+    "extractionSchemaVersion": "company-extraction/v1",
+    "fieldSetVersion": "company-fields-local-0.1",
+    "promptVersion": "company-extract-ko-0.3-secure-structured1",
+    "checksVersion": "company-checks-structured1",
+    "profileFieldsVersion": "2026-11-05.v6",
+    "model": "gpt-6.1-sol",
+    "instructionsSha256": "85709ddc694da4fca0341212bc77ad20deab8e01dee8c14ee021b316c8b1b8a0",
+    "be1Mapping": "LOCAL_DRAFT_NOT_TEAM_AGREED",
+    "transmissionPolicyVersion": "company-structured-ko-1.0",
+    "modelContractVersion": "company-model-request-v1"
+  },
+  "requestedCandidateTypes": [
+    "PROJECT"
+  ],
+  "input": {
+    "documentStatus": "PARSED",
+    "parseCoverageState": "COMPLETE",
+    "parseMissingUnits": [],
+    "blocksSkippedEmpty": 0,
+    "blocksTotal": 14,
+    "blocksSent": 14,
+    "inputChars": 377,
+    "maxInputChars": 30000,
+    "onOverflow": "REJECT",
+    "truncated": false,
+    "truncatedBlockIds": [],
+    "truncatedBlockCount": 0,
+    "inputCoverage": "COMPLETE",
+    "coverageReasons": []
+  },
+  "status": "READY",
+  "reason": null,
+  "modelRequest": {
+    "request": {
+      "model": "gpt-6.1-sol",
+      "instructions": "너는 기업 증빙 문서(계약서·실적증명서·인증서)에서 사업 실적과 인증 후보를 찾는 추출기다. 판정·계산·추정은 하지 않는다.\n\n입력: 첫 줄들은 BE가 신고한 문서 유형과 요청 후보 유형이다. 이어서 문서 블록이 \"[n] 텍스트\" 형식으로 문서 순서대로 온다. 표 셀은 \"[n] (표 t r행 c열) 텍스트\"다.\n\n출력: 아래 JSON 객체 하나만 출력한다.\n{\"documentKind\": {\"value\": \"CONTRACT|PERFORMANCE_CERTIFICATE|CERTIFICATE|OTHER|UNKNOWN\", \"text\": \"근거 원문\", \"src\": n} 또는 null,\n \"candidates\": [{\"type\": \"PROJECT|CERTIFICATION\", \"fields\": {필드명: 필드값 또는 null}, \"review\": [\"사유 코드\"]}],\n \"notFound\": [\"요청 유형 중 문서에서 찾지 못한 유형\"],\n \"review\": [\"문서 전체에 대한 사유 코드\"]}\n\n필드값: {\"text\": \"원문 그대로의 부분 문자열\", \"src\": n}. 열거형 필드는 {\"value\": \"열거값\", \"text\": \"그 값의 근거가 되는 원문 표현\", \"src\": n}.\nPROJECT 필드: projectName, client, contractorName, contractDate, periodStart, periodEnd, totalAmount, shareAmount, shareRate, partyRole, performanceStatus\n - performanceStatus 값: CONTRACTED|IN_PROGRESS|COMPLETED. partyRole 값: SOLE|JOINT_LEAD|JOINT_MEMBER|SUBCONTRACTOR.\nCERTIFICATION 필드: certificationName, certificationNo, issuer, holderName, issueDate, validFrom, validUntil\n\n규칙:\n1. text는 src 번호 블록 안에 있는 연속된 원문을 글자 그대로 옮긴다. 숫자·단위·기호·날짜 형식을 바꾸거나 계산하거나 한글 숫자를 아라비아 숫자로 바꾸지 않는다. 값이 걸친 블록이 여러 개면 값이 있는 블록 하나만 고른다.\n2. 원문에 없는 값은 null로 둔다. 다른 필드나 다른 사업의 값으로 채우지 않는다.\n3. 계약 체결만 적힌 문서는 performanceStatus를 CONTRACTED로 둔다. 준공·완료·검수 같은 완료 표현이 원문에 있을 때만 COMPLETED다. 기간 종료일이 지났다는 이유로 완료로 추정하지 않는다.\n4. 인증서의 발급일(발행일)은 issueDate다. 유효기간 종료일이 원문에 따로 있을 때만 validUntil을 채운다. 발급일을 유효기간으로 쓰지 않는다.\n5. 공동수급 전체 계약금액은 totalAmount, 이 기업 몫으로 원문에 적힌 금액만 shareAmount다. 지분율로 금액을 계산하지 않는다. 몫이 적혀 있지 않으면 shareAmount는 null이다.\n6. 표에서는 같은 행의 값만 같은 사업으로 묶는다. 다른 행·다른 표의 금액·기간을 가져오지 않는다. 표 머리글·항목 이름은 값이 아니다.\n7. 기간이 \"시작 ~ 종료\"처럼 한 블록에 있으면 periodStart·periodEnd(또는 validFrom·validUntil)의 text에 각 날짜 부분만 넣는다. 날짜가 상대 표현(계약일로부터 6개월 등)이거나 모호하면 null로 두고 review에 DATE_AMBIGUOUS를 넣는다.\n8. 대표자 성명·주민등록번호·전화번호·개인 주소 같은 개인정보는 어떤 필드에도 넣지 않는다.\n9. 요청 후보 유형에 없는 유형은 출력하지 않는다. 찾지 못한 요청 유형은 notFound에 넣는다.\n\n보안 구조화 입력이다. [PII:...] 표식의 실제 내용을 추측하지 않는다. 필드 text에는 제공된 표식을 포함한 정확한 부분 문자열과 src만 사용한다. 출력은 JSON이다.",
+      "input": "출력 형식: JSON\n문서 유형(BE 신고): PROJECT_EVIDENCE\n요청 후보 유형: PROJECT\n[0] 용역 계약서\n[1] 사업명: [PII:TEXT_1]\n[2] 업체명: [PII:ORG_1]\n[3] 발주기관: [PII:ORG_1]\n[4] 대표자: [PII:PERSON_1]\n[5] 담당자: [PII:PERSON_2]\n[6] 주소: [PII:ADDRESS_1]\n[7] 연락처: [PII:CONTACT_1]\n[8] 이메일: [PII:CONTACT_2]\n[9] 계좌번호: [PII:CONTACT_3]\n[10] 계약금액: 300,000,000원\n[11] 계약기간: 2025. 1. 2. ~ 2025. 8. 31.\n[12] 인증번호: ISMS-SYN-2024-017\n[13] 수행상태: 준공",
+      "max_output_tokens": 4000,
+      "reasoning": {
+        "effort": "low"
+      },
+      "text": {
+        "format": {
+          "type": "json_object"
+        }
+      },
+      "store": false
+    },
+    "requestSha256": "e8ebdfe67f2d7035703ee519c9f3ef3af5b80c7a6a4ccac8951f1cddddbac2c4",
+    "callPolicy": "AI가 호출하지 않았다. BE가 사전 예산 확인 후 1회 호출하며 자동 유료 재시도는 하지 않는다. 요청 본문을 바꾸면 requestSha256이 달라져 후처리에서 거절된다.",
+    "wireRequestBase64": "eyJpbnB1dCI6Iuy2nOugpSDtmJXsi506IEpTT05cbuusuOyEnCDsnKDtmJUoQkUg7Iug6rOgKTogUFJPSkVDVF9FVklERU5DRVxu7JqU7LKtIO2bhOuztCDsnKDtmJU6IFBST0pFQ1RcblswXSDsmqnsl60g6rOE7JW97IScXG5bMV0g7IKs7JeF66qFOiBbUElJOlRFWFRfMV1cblsyXSDsl4XssrTrqoU6IFtQSUk6T1JHXzFdXG5bM10g67Cc7KO86riw6rSAOiBbUElJOk9SR18xXVxuWzRdIOuMgO2RnOyekDogW1BJSTpQRVJTT05fMV1cbls1XSDri7Tri7nsnpA6IFtQSUk6UEVSU09OXzJdXG5bNl0g7KO87IaMOiBbUElJOkFERFJFU1NfMV1cbls3XSDsl7Drnb3sspg6IFtQSUk6Q09OVEFDVF8xXVxuWzhdIOydtOuplOydvDogW1BJSTpDT05UQUNUXzJdXG5bOV0g6rOE7KKM67KI7Zi4OiBbUElJOkNPTlRBQ1RfM11cblsxMF0g6rOE7JW96riI7JWhOiAzMDAsMDAwLDAwMOybkFxuWzExXSDqs4Tslb3quLDqsIQ6IDIwMjUuIDEuIDIuIH4gMjAyNS4gOC4gMzEuXG5bMTJdIOyduOymneuyiO2YuDogSVNNUy1TWU4tMjAyNC0wMTdcblsxM10g7IiY7ZaJ7IOB7YOcOiDspIDqs7UiLCJpbnN0cnVjdGlvbnMiOiLrhIjripQg6riw7JeFIOymneu5mSDrrLjshJwo6rOE7JW97IScwrfsi6TsoIHspp3rqoXshJzCt+yduOymneyEnCnsl5DshJwg7IKs7JeFIOyLpOyggeqzvCDsnbjspp0g7ZuE67O066W8IOywvuuKlCDstpTstpzquLDri6QuIO2MkOyglcK36rOE7IKwwrfstpTsoJXsnYAg7ZWY7KeAIOyViuuKlOuLpC5cblxu7J6F66ClOiDssqsg7KSE65Ok7J2AIEJF6rCAIOyLoOqzoO2VnCDrrLjshJwg7Jyg7ZiV6rO8IOyalOyyrSDtm4Trs7Qg7Jyg7ZiV7J2064ukLiDsnbTslrTshJwg66y47IScIOu4lOuhneydtCBcIltuXSDthY3siqTtirhcIiDtmJXsi53snLzroZwg66y47IScIOyInOyEnOuMgOuhnCDsmKjri6QuIO2RnCDshYDsnYAgXCJbbl0gKO2RnCB0IHLtlokgY+yXtCkg7YWN7Iqk7Yq4XCLri6QuXG5cbuy2nOugpTog7JWE656YIEpTT04g6rCd7LK0IO2VmOuCmOunjCDstpzroKXtlZzri6QuXG57XCJkb2N1bWVudEtpbmRcIjoge1widmFsdWVcIjogXCJDT05UUkFDVHxQRVJGT1JNQU5DRV9DRVJUSUZJQ0FURXxDRVJUSUZJQ0FURXxPVEhFUnxVTktOT1dOXCIsIFwidGV4dFwiOiBcIuq3vOqxsCDsm5DrrLhcIiwgXCJzcmNcIjogbn0g65iQ64qUIG51bGwsXG4gXCJjYW5kaWRhdGVzXCI6IFt7XCJ0eXBlXCI6IFwiUFJPSkVDVHxDRVJUSUZJQ0FUSU9OXCIsIFwiZmllbGRzXCI6IHvtlYTrk5zrqoU6IO2VhOuTnOqwkiDrmJDripQgbnVsbH0sIFwicmV2aWV3XCI6IFtcIuyCrOycoCDsvZTrk5xcIl19XSxcbiBcIm5vdEZvdW5kXCI6IFtcIuyalOyyrSDsnKDtmJUg7KSRIOusuOyEnOyXkOyEnCDssL7sp4Ag66q77ZWcIOycoO2YlVwiXSxcbiBcInJldmlld1wiOiBbXCLrrLjshJwg7KCE7LK07JeQIOuMgO2VnCDsgqzsnKAg7L2U65OcXCJdfVxuXG7tlYTrk5zqsJI6IHtcInRleHRcIjogXCLsm5DrrLgg6re464yA66Gc7J2YIOu2gOu2hCDrrLjsnpDsl7RcIiwgXCJzcmNcIjogbn0uIOyXtOqxsO2YlSDtlYTrk5zripQge1widmFsdWVcIjogXCLsl7TqsbDqsJJcIiwgXCJ0ZXh0XCI6IFwi6re4IOqwkuydmCDqt7zqsbDqsIAg65CY64qUIOybkOusuCDtkZztmIRcIiwgXCJzcmNcIjogbn0uXG5QUk9KRUNUIO2VhOuTnDogcHJvamVjdE5hbWUsIGNsaWVudCwgY29udHJhY3Rvck5hbWUsIGNvbnRyYWN0RGF0ZSwgcGVyaW9kU3RhcnQsIHBlcmlvZEVuZCwgdG90YWxBbW91bnQsIHNoYXJlQW1vdW50LCBzaGFyZVJhdGUsIHBhcnR5Um9sZSwgcGVyZm9ybWFuY2VTdGF0dXNcbiAtIHBlcmZvcm1hbmNlU3RhdHVzIOqwkjogQ09OVFJBQ1RFRHxJTl9QUk9HUkVTU3xDT01QTEVURUQuIHBhcnR5Um9sZSDqsJI6IFNPTEV8Sk9JTlRfTEVBRHxKT0lOVF9NRU1CRVJ8U1VCQ09OVFJBQ1RPUi5cbkNFUlRJRklDQVRJT04g7ZWE65OcOiBjZXJ0aWZpY2F0aW9uTmFtZSwgY2VydGlmaWNhdGlvbk5vLCBpc3N1ZXIsIGhvbGRlck5hbWUsIGlzc3VlRGF0ZSwgdmFsaWRGcm9tLCB2YWxpZFVudGlsXG5cbuq3nOy5mTpcbjEuIHRleHTripQgc3JjIOuyiO2YuCDruJTroZ0g7JWI7JeQIOyeiOuKlCDsl7Dsho3rkJwg7JuQ66y47J2EIOq4gOyekCDqt7jrjIDroZwg7Jiu6ri064ukLiDsiKvsnpDCt+uLqOychMK36riw7Zi4wrfrgqDsp5wg7ZiV7Iud7J2EIOuwlOq+uOqxsOuCmCDqs4TsgrDtlZjqsbDrgpgg7ZWc6riAIOyIq+yekOulvCDslYTrnbzruYTslYQg7Iir7J6Q66GcIOuwlOq+uOyngCDslYrripTri6QuIOqwkuydtCDqsbjsuZwg67iU66Gd7J20IOyXrOufrCDqsJzrqbQg6rCS7J20IOyeiOuKlCDruJTroZ0g7ZWY64KY66eMIOqzoOuluOuLpC5cbjIuIOybkOusuOyXkCDsl4bripQg6rCS7J2AIG51bGzroZwg65GU64ukLiDri6Trpbgg7ZWE65Oc64KYIOuLpOuluCDsgqzsl4XsnZgg6rCS7Jy866GcIOyxhOyasOyngCDslYrripTri6QuXG4zLiDqs4Tslb0g7LK06rKw66eMIOygge2ejCDrrLjshJzripQgcGVyZm9ybWFuY2VTdGF0dXPrpbwgQ09OVFJBQ1RFROuhnCDrkZTri6QuIOykgOqztcK37JmE66OMwrfqsoDsiJgg6rCZ7J2AIOyZhOujjCDtkZztmITsnbQg7JuQ66y47JeQIOyeiOydhCDrlYzrp4wgQ09NUExFVEVE64ukLiDquLDqsIQg7KKF66OM7J287J20IOyngOuCrOuLpOuKlCDsnbTsnKDroZwg7JmE66OM66GcIOy2lOygle2VmOyngCDslYrripTri6QuXG40LiDsnbjspp3shJzsnZgg67Cc6riJ7J28KOuwnO2WieydvCnsnYAgaXNzdWVEYXRl64ukLiDsnKDtmqjquLDqsIQg7KKF66OM7J287J20IOybkOusuOyXkCDrlLDroZwg7J6I7J2EIOuVjOunjCB2YWxpZFVudGls7J2EIOyxhOyatOuLpC4g67Cc6riJ7J287J2EIOycoO2aqOq4sOqwhOycvOuhnCDsk7Dsp4Ag7JWK64qU64ukLlxuNS4g6rO164+Z7IiY6riJIOyghOyytCDqs4Tslb3quIjslaHsnYAgdG90YWxBbW91bnQsIOydtCDquLDsl4Ug66qr7Jy866GcIOybkOusuOyXkCDsoIHtnowg6riI7JWh66eMIHNoYXJlQW1vdW5064ukLiDsp4DrtoTsnKjroZwg6riI7JWh7J2EIOqzhOyCsO2VmOyngCDslYrripTri6QuIOuqq+ydtCDsoIHtmIAg7J6I7KeAIOyViuycvOuptCBzaGFyZUFtb3VudOuKlCBudWxs7J2064ukLlxuNi4g7ZGc7JeQ7ISc64qUIOqwmeydgCDtlonsnZgg6rCS66eMIOqwmeydgCDsgqzsl4XsnLzroZwg66y264qU64ukLiDri6Trpbgg7ZaJwrfri6Trpbgg7ZGc7J2YIOq4iOyVocK36riw6rCE7J2EIOqwgOyguOyYpOyngCDslYrripTri6QuIO2RnCDrqLjrpqzquIDCt+2VreuqqSDsnbTrpoTsnYAg6rCS7J20IOyVhOuLiOuLpC5cbjcuIOq4sOqwhOydtCBcIuyLnOyekSB+IOyiheujjFwi7LKY65+8IO2VnCDruJTroZ3sl5Ag7J6I7Jy866m0IHBlcmlvZFN0YXJ0wrdwZXJpb2RFbmQo65iQ64qUIHZhbGlkRnJvbcK3dmFsaWRVbnRpbCnsnZggdGV4dOyXkCDqsIEg64Kg7KecIOu2gOu2hOunjCDrhKPripTri6QuIOuCoOynnOqwgCDsg4HrjIAg7ZGc7ZiEKOqzhOyVveydvOuhnOu2gO2EsCA26rCc7JuUIOuTsSnsnbTqsbDrgpgg66qo7Zi47ZWY66m0IG51bGzroZwg65GQ6rOgIHJldmlld+yXkCBEQVRFX0FNQklHVU9VU+ulvCDrhKPripTri6QuXG44LiDrjIDtkZzsnpAg7ISx66qFwrfso7zrr7zrk7HroZ3rsojtmLjCt+yghO2ZlOuyiO2YuMK36rCc7J24IOyjvOyGjCDqsJnsnYAg6rCc7J247KCV67O064qUIOyWtOuWpCDtlYTrk5zsl5Drj4Qg64Sj7KeAIOyViuuKlOuLpC5cbjkuIOyalOyyrSDtm4Trs7Qg7Jyg7ZiV7JeQIOyXhuuKlCDsnKDtmJXsnYAg7Lac66Cl7ZWY7KeAIOyViuuKlOuLpC4g7LC+7KeAIOuqu+2VnCDsmpTssq0g7Jyg7ZiV7J2AIG5vdEZvdW5k7JeQIOuEo+uKlOuLpC5cblxu67O07JWIIOq1rOyhsO2ZlCDsnoXroKXsnbTri6QuIFtQSUk6Li4uXSDtkZzsi53snZgg7Iuk7KCcIOuCtOyaqeydhCDstpTsuKHtlZjsp4Ag7JWK64qU64ukLiDtlYTrk5wgdGV4dOyXkOuKlCDsoJzqs7XrkJwg7ZGc7Iud7J2EIO2PrO2VqO2VnCDsoJXtmZXtlZwg67aA67aEIOusuOyekOyXtOqzvCBzcmPrp4wg7IKs7Jqp7ZWc64ukLiDstpzroKXsnYAgSlNPTuydtOuLpC4iLCJtYXhfb3V0cHV0X3Rva2VucyI6NDAwMCwibW9kZWwiOiJncHQtNi4xLXNvbCIsInJlYXNvbmluZyI6eyJlZmZvcnQiOiJsb3cifSwic3RvcmUiOmZhbHNlLCJ0ZXh0Ijp7ImZvcm1hdCI6eyJ0eXBlIjoianNvbl9vYmplY3QifX19",
+    "wireRequestSha256": "e8ebdfe67f2d7035703ee519c9f3ef3af5b80c7a6a4ccac8951f1cddddbac2c4",
+    "transmissionPolicyVersion": "company-structured-ko-1.0",
+    "modelContractVersion": "company-model-request-v1"
+  },
+  "timing": {},
+  "resultContentSha256": "3fdfa64ab2f99253d8b4aecb64f8933bd03d86d7c9ac463af737525978f4ab6a"
+}

@@ -1,0 +1,18 @@
+{
+  "mixed-sources": {
+    "status": 422,
+    "code": "VALIDATION_ERROR"
+  },
+  "empty-task-evidence": {
+    "status": 422,
+    "code": "VALIDATION_ERROR"
+  },
+  "missing-source": {
+    "status": 422,
+    "code": "VALIDATION_ERROR"
+  },
+  "other-task-evidence": {
+    "status": 422,
+    "code": "EVIDENCE_NOT_ALLOWED"
+  }
+}

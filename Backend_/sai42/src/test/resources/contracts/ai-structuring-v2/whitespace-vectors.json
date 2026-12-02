@@ -1,0 +1,78 @@
+{
+  "policyVersion": "be2-009-btrim-1",
+  "cases": [
+    {
+      "id": "none",
+      "text": null,
+      "expectedStorable": false,
+      "sha256": null
+    },
+    {
+      "id": "empty",
+      "text": "",
+      "expectedStorable": false,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "id": "u0020",
+      "text": " ",
+      "expectedStorable": false,
+      "sha256": "36a9e7f1c95b82ffb99743e0c5c4ce95d83c9a430aac59f84ef3cbfab6145068"
+    },
+    {
+      "id": "spaces",
+      "text": "   ",
+      "expectedStorable": false,
+      "sha256": "0aad7da77d2ed59c396c99a74e49f3a4524dcdbcb5163251b1433d640247aeb4"
+    },
+    {
+      "id": "tab",
+      "text": "\t",
+      "expectedStorable": true,
+      "sha256": "2b4c342f5433ebe591a1da77e013d1b72475562d48578dca8b84bac6651c3cb9"
+    },
+    {
+      "id": "lf",
+      "text": "\n",
+      "expectedStorable": true,
+      "sha256": "01ba4719c80b6fe911b091a7c05124b64eeece964e09c058ef8f9805daca546b"
+    },
+    {
+      "id": "crlf",
+      "text": "\r\n",
+      "expectedStorable": true,
+      "sha256": "7eb70257593da06f682a3ddda54a9d260d4fc514f645237f5ca74b08f8da61a6"
+    },
+    {
+      "id": "ideographic",
+      "text": "　",
+      "expectedStorable": true,
+      "sha256": "4d76d53623bce61648f75eea1d3190e13bad4be01ffe064659b445e443fb1db4"
+    },
+    {
+      "id": "nbsp",
+      "text": " ",
+      "expectedStorable": true,
+      "sha256": "abfbd10daf8965c8860b3582af942d7a7cac972b31d1c50f382b67d9b6c07365"
+    },
+    {
+      "id": "space-tab-space",
+      "text": " \t ",
+      "expectedStorable": true,
+      "sha256": "da7f1c8ac9f025a27f301d632197839ebd621d380372f5eb3ef8b4d2074daef9"
+    },
+    {
+      "id": "space-nbsp-space",
+      "text": "   ",
+      "expectedStorable": true,
+      "sha256": "4d8ba52ad8ca116dc46a0e5f78b69cfec16d6a6f93981446aab74deb72d7d80d"
+    },
+    {
+      "id": "normal-with-space",
+      "text": "  정상 원문  ",
+      "expectedStorable": true,
+      "sha256": "bf521687400b75e69b7a50797e9467a32cae93cc4cac67b2fcca5d4a15cb98b1"
+    }
+  ],
+  "postgresqlExecuted": false
+}

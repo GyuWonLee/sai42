@@ -1,0 +1,375 @@
+{
+  "requestId": "ce-syn-c1",
+  "extractionSchemaMajor": 1,
+  "target": {
+    "companyId": "company-synthetic-001",
+    "documentId": "doc-secure-synthetic",
+    "contentVersion": 1,
+    "parseResultId": "prs-307efe5ae3180e30cad792d4c83646ab",
+    "fileSha256": "9b2211129cb84037690fd1a764215cd85a019c3542a270c58a567264cdda636f",
+    "documentType": "PROJECT_EVIDENCE"
+  },
+  "requestedCandidateTypes": [
+    "PROJECT"
+  ],
+  "versions": {
+    "fieldSetVersion": "company-fields-local-0.1",
+    "promptVersion": "company-extract-ko-0.3-secure-structured1",
+    "profileFieldsVersion": "2026-11-05.v6"
+  },
+  "parsedDocument": {
+    "parseSchemaVersion": "parse-local-0.1",
+    "parseResultId": "prs-307efe5ae3180e30cad792d4c83646ab",
+    "documentId": "doc-secure-synthetic",
+    "contentVersion": 1,
+    "documentDomain": "COMPANY",
+    "fileSha256": "9b2211129cb84037690fd1a764215cd85a019c3542a270c58a567264cdda636f",
+    "documentStatus": "PARSED",
+    "versions": {
+      "pipelineVersion": "synthetic",
+      "parserVersion": "synthetic",
+      "segmentationVersion": "seg-v2",
+      "ocrEngineVersion": null
+    },
+    "coverage": {
+      "state": "COMPLETE",
+      "processedUnits": [
+        "page:1"
+      ],
+      "missingUnits": [],
+      "reasons": []
+    },
+    "blocks": [
+      {
+        "blockId": "SYN-b0",
+        "documentId": "doc-secure-synthetic",
+        "order": 1,
+        "kind": "TEXT",
+        "locationKind": "PDF_BLOCK",
+        "location": {
+          "page": 1,
+          "block": 0,
+          "bbox": [
+            0.0,
+            0.0,
+            1.0,
+            1.0
+          ]
+        },
+        "text": "용역 계약서",
+        "textSha256": "1a50ef139356008885f7ea56ebe338f34068be00b6ea2567c0977eb15325e186",
+        "spanKey": "SYN-b0@f7675e2ab812",
+        "normalizedText": "용역 계약서"
+      },
+      {
+        "blockId": "SYN-b1",
+        "documentId": "doc-secure-synthetic",
+        "order": 2,
+        "kind": "TEXT",
+        "locationKind": "PDF_BLOCK",
+        "location": {
+          "page": 1,
+          "block": 1,
+          "bbox": [
+            0.0,
+            0.0,
+            1.0,
+            1.0
+          ]
+        },
+        "text": "사업명: 가상기업 문서관리 구축",
+        "textSha256": "fb06492647367711a95c5319994df607e3ef970fdab532fc9a3370a4d85e609b",
+        "spanKey": "SYN-b1@f7675e2ab812",
+        "normalizedText": "사업명: 가상기업 문서관리 구축"
+      },
+      {
+        "blockId": "SYN-b2",
+        "documentId": "doc-secure-synthetic",
+        "order": 3,
+        "kind": "TEXT",
+        "locationKind": "PDF_BLOCK",
+        "location": {
+          "page": 1,
+          "block": 2,
+          "bbox": [
+            0.0,
+            0.0,
+            1.0,
+            1.0
+          ]
+        },
+        "text": "업체명: 가상기업 주식회사",
+        "textSha256": "ca0f267ae39bc5dd736a54147d193ab1d4a252501621ad37f829a3ef0d865077",
+        "spanKey": "SYN-b2@f7675e2ab812",
+        "normalizedText": "업체명: 가상기업 주식회사"
+      },
+      {
+        "blockId": "SYN-b3",
+        "documentId": "doc-secure-synthetic",
+        "order": 4,
+        "kind": "TEXT",
+        "locationKind": "PDF_BLOCK",
+        "location": {
+          "page": 1,
+          "block": 3,
+          "bbox": [
+            0.0,
+            0.0,
+            1.0,
+            1.0
+          ]
+        },
+        "text": "발주기관: 가상기업 주식회사",
+        "textSha256": "d81f2be028785aa76363cdc0cd53041caf7ce2b274e34ff247282bbd1cdcffe8",
+        "spanKey": "SYN-b3@f7675e2ab812",
+        "normalizedText": "발주기관: 가상기업 주식회사"
+      },
+      {
+        "blockId": "SYN-b4",
+        "documentId": "doc-secure-synthetic",
+        "order": 5,
+        "kind": "TEXT",
+        "locationKind": "PDF_BLOCK",
+        "location": {
+          "page": 1,
+          "block": 4,
+          "bbox": [
+            0.0,
+            0.0,
+            1.0,
+            1.0
+          ]
+        },
+        "text": "대표자: 홍가상",
+        "textSha256": "4e128b429e4c54fcb91f6d9bd3b5530fcc8334726e192d86e90d4e12fcc43cba",
+        "spanKey": "SYN-b4@f7675e2ab812",
+        "normalizedText": "대표자: 홍가상"
+      },
+      {
+        "blockId": "SYN-b5",
+        "documentId": "doc-secure-synthetic",
+        "order": 6,
+        "kind": "TEXT",
+        "locationKind": "PDF_BLOCK",
+        "location": {
+          "page": 1,
+          "block": 5,
+          "bbox": [
+            0.0,
+            0.0,
+            1.0,
+            1.0
+          ]
+        },
+        "text": "담당자: 김가상",
+        "textSha256": "4542ff20331d935553b4d4285982414ea4a0f3e02fbd970b84aefd0777597f16",
+        "spanKey": "SYN-b5@f7675e2ab812",
+        "normalizedText": "담당자: 김가상"
+      },
+      {
+        "blockId": "SYN-b6",
+        "documentId": "doc-secure-synthetic",
+        "order": 7,
+        "kind": "TEXT",
+        "locationKind": "PDF_BLOCK",
+        "location": {
+          "page": 1,
+          "block": 6,
+          "bbox": [
+            0.0,
+            0.0,
+            1.0,
+            1.0
+          ]
+        },
+        "text": "주소: 서울특별시 가상구 가상로 123 405호",
+        "textSha256": "da59aa0526f5b542c8735f4ec5a1cf90bf67470a44d9009f1e13bd2c10b119c4",
+        "spanKey": "SYN-b6@f7675e2ab812",
+        "normalizedText": "주소: 서울특별시 가상구 가상로 123 405호"
+      },
+      {
+        "blockId": "SYN-b7",
+        "documentId": "doc-secure-synthetic",
+        "order": 8,
+        "kind": "TEXT",
+        "locationKind": "PDF_BLOCK",
+        "location": {
+          "page": 1,
+          "block": 7,
+          "bbox": [
+            0.0,
+            0.0,
+            1.0,
+            1.0
+          ]
+        },
+        "text": "연락처: 010-0000-0000",
+        "textSha256": "b2284f9820e7c63da428c57ac6231262f5629d24dc3dcb680056adea5714d0a2",
+        "spanKey": "SYN-b7@f7675e2ab812",
+        "normalizedText": "연락처: 010-0000-0000"
+      },
+      {
+        "blockId": "SYN-b8",
+        "documentId": "doc-secure-synthetic",
+        "order": 9,
+        "kind": "TEXT",
+        "locationKind": "PDF_BLOCK",
+        "location": {
+          "page": 1,
+          "block": 8,
+          "bbox": [
+            0.0,
+            0.0,
+            1.0,
+            1.0
+          ]
+        },
+        "text": "이메일: synthetic@example.test",
+        "textSha256": "fc74642f2f4d23e2a6b8926db971aa661947a3bdddd482029455b40692f2946a",
+        "spanKey": "SYN-b8@f7675e2ab812",
+        "normalizedText": "이메일: synthetic@example.test"
+      },
+      {
+        "blockId": "SYN-b9",
+        "documentId": "doc-secure-synthetic",
+        "order": 10,
+        "kind": "TEXT",
+        "locationKind": "PDF_BLOCK",
+        "location": {
+          "page": 1,
+          "block": 9,
+          "bbox": [
+            0.0,
+            0.0,
+            1.0,
+            1.0
+          ]
+        },
+        "text": "계좌번호: 123-456789-01234",
+        "textSha256": "5059b97daf857dcce04bb74212ced2a7ad6326379be3087e1606c4b56fc8ccdd",
+        "spanKey": "SYN-b9@f7675e2ab812",
+        "normalizedText": "계좌번호: 123-456789-01234"
+      },
+      {
+        "blockId": "SYN-b10",
+        "documentId": "doc-secure-synthetic",
+        "order": 11,
+        "kind": "TEXT",
+        "locationKind": "PDF_BLOCK",
+        "location": {
+          "page": 1,
+          "block": 10,
+          "bbox": [
+            0.0,
+            0.0,
+            1.0,
+            1.0
+          ]
+        },
+        "text": "계약금액: 300,000,000원",
+        "textSha256": "06ab2b47221920430267b260eccb46670faabe9a0f7c0e54dea0d32189a72160",
+        "spanKey": "SYN-b10@f7675e2ab812",
+        "normalizedText": "계약금액: 300,000,000원"
+      },
+      {
+        "blockId": "SYN-b11",
+        "documentId": "doc-secure-synthetic",
+        "order": 12,
+        "kind": "TEXT",
+        "locationKind": "PDF_BLOCK",
+        "location": {
+          "page": 1,
+          "block": 11,
+          "bbox": [
+            0.0,
+            0.0,
+            1.0,
+            1.0
+          ]
+        },
+        "text": "계약기간: 2025. 1. 2. ~ 2025. 8. 31.",
+        "textSha256": "8f304821b19582ab060bc026402ac0ac31e6e6e22e13b2d9981802eccb24d039",
+        "spanKey": "SYN-b11@f7675e2ab812",
+        "normalizedText": "계약기간: 2025. 1. 2. ~ 2025. 8. 31."
+      },
+      {
+        "blockId": "SYN-b12",
+        "documentId": "doc-secure-synthetic",
+        "order": 13,
+        "kind": "TEXT",
+        "locationKind": "PDF_BLOCK",
+        "location": {
+          "page": 1,
+          "block": 12,
+          "bbox": [
+            0.0,
+            0.0,
+            1.0,
+            1.0
+          ]
+        },
+        "text": "인증번호: ISMS-SYN-2024-017",
+        "textSha256": "ef477a6a92a8b7a21c7bca58c46b61a8327109b0554e7599725b48b6c5bd2b54",
+        "spanKey": "SYN-b12@f7675e2ab812",
+        "normalizedText": "인증번호: ISMS-SYN-2024-017"
+      },
+      {
+        "blockId": "SYN-b13",
+        "documentId": "doc-secure-synthetic",
+        "order": 14,
+        "kind": "TEXT",
+        "locationKind": "PDF_BLOCK",
+        "location": {
+          "page": 1,
+          "block": 13,
+          "bbox": [
+            0.0,
+            0.0,
+            1.0,
+            1.0
+          ]
+        },
+        "text": "수행상태: 준공",
+        "textSha256": "fa8110684a4139671ab97ae9849694e9b8ad4aaebcfbf8bbadb2dcaf6e99e793",
+        "spanKey": "SYN-b13@f7675e2ab812",
+        "normalizedText": "수행상태: 준공"
+      }
+    ],
+    "units": [
+      {
+        "unitId": "doc-secure-synthetic-u0",
+        "n": 0,
+        "page": 1,
+        "blockIds": [
+          "SYN-b0",
+          "SYN-b1",
+          "SYN-b2",
+          "SYN-b3",
+          "SYN-b4",
+          "SYN-b5",
+          "SYN-b6",
+          "SYN-b7",
+          "SYN-b8",
+          "SYN-b9",
+          "SYN-b10",
+          "SYN-b11",
+          "SYN-b12",
+          "SYN-b13"
+        ],
+        "charCount": 255,
+        "text": "용역 계약서\n사업명: 가상기업 문서관리 구축\n업체명: 가상기업 주식회사\n발주기관: 가상기업 주식회사\n대표자: 홍가상\n담당자: 김가상\n주소: 서울특별시 가상구 가상로 123 405호\n연락처: 010-0000-0000\n이메일: synthetic@example.test\n계좌번호: 123-456789-01234\n계약금액: 300,000,000원\n계약기간: 2025. 1. 2. ~ 2025. 8. 31.\n인증번호: ISMS-SYN-2024-017\n수행상태: 준공"
+      }
+    ],
+    "blocksSha256": "f7675e2ab812ac97f2b0c67fd946674ad2db6324defe3c4f608a85bf8578b35e",
+    "warnings": [],
+    "extensions": {
+      "parseApi": {
+        "format": {
+          "detected": "PDF"
+        }
+      },
+      "synthetic": true
+    }
+  },
+  "options": {}
+}

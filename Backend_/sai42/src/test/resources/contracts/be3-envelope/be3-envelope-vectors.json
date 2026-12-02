@@ -1,0 +1,926 @@
+{
+  "vectorsSchema": "be3-envelope-vectors/v1",
+  "envelopeSchemaVersion": "be3-fixed-input/v1",
+  "rules": [
+    "RFC 8785(JCS): 키는 UTF-16 코드 단위 순서, 공백 없음, 문자열은 ECMAScript JSON.stringify 이스케이프(제어문자는 소문자 \\u00xx).",
+    "sha256 = SHA-256(UTF-8 canonical) 소문자 hex.",
+    "JSON 숫자는 정수만, |n| <= 2^53-1. 실수·지수 표기는 거절. 봉투 안 정수는 0 이상(버전·차수는 1 이상).",
+    "소수는 문자열 ^-?(0|[1-9][0-9]*)(\\.[0-9]*[1-9])?$, \"-0\" 금지.",
+    "집합 배열은 정렬 키 오름차순·중복 금지, 순서 배열은 ordinal 0부터 연속.",
+    "필수 키 누락·추가 키 거절, 선택 값은 키를 두고 null."
+  ],
+  "source": "contracts/be2-adoption-manifest/3_ready_with_evidence.json (BE2 v2 표본)",
+  "canonicalization": [
+    {
+      "id": "C1-numbers",
+      "note": "정수 범위 끝값·불리언·null·소수 문자열",
+      "input": {
+        "b": 9007199254740991,
+        "a": -9007199254740991,
+        "c": 0,
+        "d": [
+          3,
+          1,
+          2
+        ],
+        "e": true,
+        "f": false,
+        "g": null,
+        "h": "0.333333333333333333"
+      },
+      "canonical": "{\"a\":-9007199254740991,\"b\":9007199254740991,\"c\":0,\"d\":[3,1,2],\"e\":true,\"f\":false,\"g\":null,\"h\":\"0.333333333333333333\"}",
+      "sha256": "a56981e6763cc6bd0864be49408dc2cfd7e108279a0e3b02d55906ac1a24b9eb"
+    },
+    {
+      "id": "C2-strings",
+      "note": "한글·이모지·제어문자 소문자 \\u 이스케이프·U+2028/2029 미이스케이프·/ 미이스케이프·DEL 원문",
+      "input": {
+        "ko": "한글 과업",
+        "emoji": "😀",
+        "ctl": "\u0001\u001f",
+        "ws": "a\nb\tc\r\b\f",
+        "ls": "  ",
+        "bs": "\\",
+        "q": "\"",
+        "slash": "/",
+        "del": ""
+      },
+      "canonical": "{\"bs\":\"\\\\\",\"ctl\":\"\\u0001\\u001f\",\"del\":\"\",\"emoji\":\"😀\",\"ko\":\"한글 과업\",\"ls\":\"  \",\"q\":\"\\\"\",\"slash\":\"/\",\"ws\":\"a\\nb\\tc\\r\\b\\f\"}",
+      "sha256": "6e68799c5fb1b76a87c5f93022e7ed4b4540395fa5bad0b8c9f6676793059b9a"
+    },
+    {
+      "id": "C3-utf16-key-order",
+      "note": "보조 평면 키(😀, D83D)가 U+FF61보다 앞(코드포인트 순서와 다름)",
+      "input": {
+        "｡": 1,
+        "😀": 2,
+        "a": 3,
+        "A": 4,
+        "é": 5,
+        "": 6
+      },
+      "canonical": "{\"\":6,\"A\":4,\"a\":3,\"é\":5,\"😀\":2,\"｡\":1}",
+      "sha256": "70cf691183cc24dfa6df2da4cd3b0f74643159d43d2297eb14730dc44eff5ece"
+    },
+    {
+      "id": "C4-nested-empty",
+      "note": "빈 객체·빈 배열·중첩 정렬",
+      "input": {
+        "x": {},
+        "y": [],
+        "z": [
+          {}
+        ],
+        "w": {
+          "b": {
+            "d": 1,
+            "c": 2
+          },
+          "a": []
+        }
+      },
+      "canonical": "{\"w\":{\"a\":[],\"b\":{\"c\":2,\"d\":1}},\"x\":{},\"y\":[],\"z\":[{}]}",
+      "sha256": "c264cce8347d34a93e2f553ee1f0312f8bf19a65096dbd9e3cf3aabaabb4a719"
+    }
+  ],
+  "canonicalizationRejected": [
+    {
+      "id": "float",
+      "note": "JSON 실수",
+      "inputText": "{\"a\":1.5}"
+    },
+    {
+      "id": "exponent",
+      "note": "지수 표기 숫자(AI canonicalizer 1e21 거절과 정렬)",
+      "inputText": "{\"a\":1e21}"
+    },
+    {
+      "id": "float-integer-form",
+      "note": "1.0도 실수",
+      "inputText": "{\"a\":1.0}"
+    },
+    {
+      "id": "over-range",
+      "note": "2^53",
+      "inputText": "{\"a\":9007199254740992}"
+    },
+    {
+      "id": "under-range",
+      "note": "-2^53",
+      "inputText": "{\"a\":-9007199254740992}"
+    },
+    {
+      "id": "duplicate-key",
+      "note": "중복 키",
+      "inputText": "{\"a\":1,\"a\":2}"
+    },
+    {
+      "id": "lone-surrogate",
+      "note": "짝 없는 서로게이트",
+      "inputText": "{\"a\":\"\\ud800\"}"
+    },
+    {
+      "id": "trailing-tokens",
+      "note": "뒤따르는 토큰",
+      "inputText": "{} {}"
+    }
+  ],
+  "envelope": [
+    {
+      "id": "E1-normal",
+      "note": "BE2 v2 표본 기반. 과업 근거 = 대표 011 + MERGED 구성원 011의 013 DIRECT·EQUIVALENT 009, 009 id 정렬",
+      "input": {
+        "envelopeSchemaVersion": "be3-fixed-input/v1",
+        "subject": {
+          "companyId": "01a1beb6-0000-7000-8000-00000000c001",
+          "opportunityId": "01a1beb6-0000-7000-8000-00000000a002",
+          "dataBasis": "COMPANY_SHARED"
+        },
+        "notice": {
+          "noticeVersionId": "01a1beb6-5525-79e7-8e69-65bead73d083",
+          "versionNo": 1
+        },
+        "adoption": {
+          "bundleId": "01a1beb6-57ea-7e08-8cf5-f663a9ee75c3",
+          "pointerSeq": 1,
+          "bundleContentHash": "a7d8337db0d414344e92f637af7a4f2d9032c1e51b651d5bc49c4efe67600b8e",
+          "resultSets": [
+            {
+              "resultSetId": "01a1beb6-5731-787f-8cca-9d1d5424fb0c",
+              "sealSchemaVersion": "notice-result-set-seal/v2",
+              "sealHash": "1c2cf690d0fca9ef497afc7cd7e891627f1975bb9c2dfbf49d16d3c81a29dcec"
+            }
+          ]
+        },
+        "tasks": [
+          {
+            "taskId": "01a1beb6-5720-732e-990c-1d76a6b25bb3",
+            "noticeEvidenceIds": [
+              "01a1beb6-560f-7548-a8bc-9e0b308b2265",
+              "01a1beb6-560f-7904-9edc-1d7fe883c294",
+              "01a1beb6-560f-7905-ae70-4359217fc2df",
+              "01a1beb6-5641-7aa6-ac6c-2575a0728fc0",
+              "01a1beb6-5641-7aa7-b1b7-e989af4bc313",
+              "01a1beb6-5641-7aa8-a8b5-422cfd47e023",
+              "01a1beb6-5641-7aa9-abc9-b24be5c7b1e8",
+              "01a1beb6-5641-7aaa-8103-1e08c1c3fa0b",
+              "01a1beb6-5641-7aab-b0c5-555d54dda4ee"
+            ]
+          },
+          {
+            "taskId": "01a1beb6-5720-7cf7-a49b-a567aa6027ed",
+            "noticeEvidenceIds": [
+              "01a1beb6-5641-7aa6-ac6c-2575a0728fc0",
+              "01a1beb6-5641-7aa7-b1b7-e989af4bc313",
+              "01a1beb6-5641-7aa8-a8b5-422cfd47e023",
+              "01a1beb6-5641-7aa9-abc9-b24be5c7b1e8",
+              "01a1beb6-5641-7aaa-8103-1e08c1c3fa0b",
+              "01a1beb6-5641-7aab-b0c5-555d54dda4ee"
+            ]
+          }
+        ],
+        "weights": {
+          "mode": "EQUAL",
+          "policy": "equal-weight/v1",
+          "values": {
+            "01a1beb6-5720-732e-990c-1d76a6b25bb3": "1",
+            "01a1beb6-5720-7cf7-a49b-a567aa6027ed": "1"
+          }
+        },
+        "eligibilityRules": [
+          {
+            "ruleId": "01a1beb6-5720-7cf9-a74c-a9d3b827464d",
+            "parentRuleId": null,
+            "ordinal": 0,
+            "kind": "LOGICAL",
+            "logicalOperator": "AND",
+            "mandatory": true,
+            "noticeEvidenceIds": []
+          },
+          {
+            "ruleId": "01a1beb6-5720-7cfa-b5b9-5f155f491c31",
+            "parentRuleId": "01a1beb6-5720-7cf9-a74c-a9d3b827464d",
+            "ordinal": 1,
+            "kind": "CONDITION",
+            "logicalOperator": null,
+            "mandatory": true,
+            "noticeEvidenceIds": []
+          },
+          {
+            "ruleId": "01a1beb6-5720-7dd1-9893-6e3b89f9b217",
+            "parentRuleId": "01a1beb6-5720-7dd0-9c81-a2044e1bf675",
+            "ordinal": 2,
+            "kind": "CONDITION",
+            "logicalOperator": null,
+            "mandatory": true,
+            "noticeEvidenceIds": []
+          },
+          {
+            "ruleId": "01a1beb6-5720-7dd4-9a70-0a7e77a61d6b",
+            "parentRuleId": "01a1beb6-5720-7dd3-8f3d-a0662fe074ed",
+            "ordinal": 3,
+            "kind": "CONDITION",
+            "logicalOperator": null,
+            "mandatory": true,
+            "noticeEvidenceIds": []
+          },
+          {
+            "ruleId": "01a1beb6-5720-7dd6-b49b-6fe83d150a32",
+            "parentRuleId": "01a1beb6-5720-7dd5-9ba2-b0b0f1848ff8",
+            "ordinal": 4,
+            "kind": "CONDITION",
+            "logicalOperator": null,
+            "mandatory": true,
+            "noticeEvidenceIds": []
+          },
+          {
+            "ruleId": "01a1beb6-5720-7dd0-9c81-a2044e1bf675",
+            "parentRuleId": "01a1beb6-5720-7cf9-a74c-a9d3b827464d",
+            "ordinal": 5,
+            "kind": "LOGICAL",
+            "logicalOperator": "OR",
+            "mandatory": true,
+            "noticeEvidenceIds": []
+          },
+          {
+            "ruleId": "01a1beb6-5720-7dd2-9f3c-eced10208782",
+            "parentRuleId": "01a1beb6-5720-7dd0-9c81-a2044e1bf675",
+            "ordinal": 6,
+            "kind": "CONDITION",
+            "logicalOperator": null,
+            "mandatory": true,
+            "noticeEvidenceIds": []
+          },
+          {
+            "ruleId": "01a1beb6-5720-7dd3-8f3d-a0662fe074ed",
+            "parentRuleId": "01a1beb6-5720-7cf9-a74c-a9d3b827464d",
+            "ordinal": 7,
+            "kind": "LOGICAL",
+            "logicalOperator": "AND",
+            "mandatory": true,
+            "noticeEvidenceIds": []
+          },
+          {
+            "ruleId": "01a1beb6-5720-7dd5-9ba2-b0b0f1848ff8",
+            "parentRuleId": "01a1beb6-5720-7cf9-a74c-a9d3b827464d",
+            "ordinal": 8,
+            "kind": "LOGICAL",
+            "logicalOperator": "NOT",
+            "mandatory": true,
+            "noticeEvidenceIds": []
+          }
+        ],
+        "evaluationCriteria": [
+          {
+            "criterionId": "01a1beb6-5720-7dd7-af76-237ea7470bc3",
+            "parentId": null,
+            "ordinal": 0,
+            "maxScore": "70",
+            "method": null
+          },
+          {
+            "criterionId": "01a1beb6-5720-7f61-b957-2e29f972223a",
+            "parentId": "01a1beb6-5720-7dd7-af76-237ea7470bc3",
+            "ordinal": 1,
+            "maxScore": "30",
+            "method": null
+          },
+          {
+            "criterionId": "01a1beb6-5720-7f64-8212-a040b791b14d",
+            "parentId": "01a1beb6-5720-7f63-a095-0c13b58e422d",
+            "ordinal": 2,
+            "maxScore": "30",
+            "method": null
+          },
+          {
+            "criterionId": "01a1beb6-5720-7f63-a095-0c13b58e422d",
+            "parentId": null,
+            "ordinal": 3,
+            "maxScore": "30",
+            "method": null
+          },
+          {
+            "criterionId": "01a1beb6-5720-7f62-971d-4825fcde2db8",
+            "parentId": "01a1beb6-5720-7dd7-af76-237ea7470bc3",
+            "ordinal": 4,
+            "maxScore": "40",
+            "method": null
+          }
+        ],
+        "structuredLimits": [],
+        "profile": {
+          "profileVersion": 3,
+          "companyEvidence": [
+            {
+              "evidenceId": "01a1beb6-0000-7000-8000-0000000e0001",
+              "contentHash": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa"
+            },
+            {
+              "evidenceId": "01a1beb6-0000-7000-8000-0000000e0002",
+              "contentHash": "bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb"
+            }
+          ]
+        },
+        "catalog": {
+          "criteriaCatalogVersion": "be3-criteria-catalog/v0-draft",
+          "reasonCodeVersion": "be3-reason-codes/v1"
+        }
+      },
+      "canonical": "{\"adoption\":{\"bundleContentHash\":\"a7d8337db0d414344e92f637af7a4f2d9032c1e51b651d5bc49c4efe67600b8e\",\"bundleId\":\"01a1beb6-57ea-7e08-8cf5-f663a9ee75c3\",\"pointerSeq\":1,\"resultSets\":[{\"resultSetId\":\"01a1beb6-5731-787f-8cca-9d1d5424fb0c\",\"sealHash\":\"1c2cf690d0fca9ef497afc7cd7e891627f1975bb9c2dfbf49d16d3c81a29dcec\",\"sealSchemaVersion\":\"notice-result-set-seal/v2\"}]},\"catalog\":{\"criteriaCatalogVersion\":\"be3-criteria-catalog/v0-draft\",\"reasonCodeVersion\":\"be3-reason-codes/v1\"},\"eligibilityRules\":[{\"kind\":\"LOGICAL\",\"logicalOperator\":\"AND\",\"mandatory\":true,\"noticeEvidenceIds\":[],\"ordinal\":0,\"parentRuleId\":null,\"ruleId\":\"01a1beb6-5720-7cf9-a74c-a9d3b827464d\"},{\"kind\":\"CONDITION\",\"logicalOperator\":null,\"mandatory\":true,\"noticeEvidenceIds\":[],\"ordinal\":1,\"parentRuleId\":\"01a1beb6-5720-7cf9-a74c-a9d3b827464d\",\"ruleId\":\"01a1beb6-5720-7cfa-b5b9-5f155f491c31\"},{\"kind\":\"CONDITION\",\"logicalOperator\":null,\"mandatory\":true,\"noticeEvidenceIds\":[],\"ordinal\":2,\"parentRuleId\":\"01a1beb6-5720-7dd0-9c81-a2044e1bf675\",\"ruleId\":\"01a1beb6-5720-7dd1-9893-6e3b89f9b217\"},{\"kind\":\"CONDITION\",\"logicalOperator\":null,\"mandatory\":true,\"noticeEvidenceIds\":[],\"ordinal\":3,\"parentRuleId\":\"01a1beb6-5720-7dd3-8f3d-a0662fe074ed\",\"ruleId\":\"01a1beb6-5720-7dd4-9a70-0a7e77a61d6b\"},{\"kind\":\"CONDITION\",\"logicalOperator\":null,\"mandatory\":true,\"noticeEvidenceIds\":[],\"ordinal\":4,\"parentRuleId\":\"01a1beb6-5720-7dd5-9ba2-b0b0f1848ff8\",\"ruleId\":\"01a1beb6-5720-7dd6-b49b-6fe83d150a32\"},{\"kind\":\"LOGICAL\",\"logicalOperator\":\"OR\",\"mandatory\":true,\"noticeEvidenceIds\":[],\"ordinal\":5,\"parentRuleId\":\"01a1beb6-5720-7cf9-a74c-a9d3b827464d\",\"ruleId\":\"01a1beb6-5720-7dd0-9c81-a2044e1bf675\"},{\"kind\":\"CONDITION\",\"logicalOperator\":null,\"mandatory\":true,\"noticeEvidenceIds\":[],\"ordinal\":6,\"parentRuleId\":\"01a1beb6-5720-7dd0-9c81-a2044e1bf675\",\"ruleId\":\"01a1beb6-5720-7dd2-9f3c-eced10208782\"},{\"kind\":\"LOGICAL\",\"logicalOperator\":\"AND\",\"mandatory\":true,\"noticeEvidenceIds\":[],\"ordinal\":7,\"parentRuleId\":\"01a1beb6-5720-7cf9-a74c-a9d3b827464d\",\"ruleId\":\"01a1beb6-5720-7dd3-8f3d-a0662fe074ed\"},{\"kind\":\"LOGICAL\",\"logicalOperator\":\"NOT\",\"mandatory\":true,\"noticeEvidenceIds\":[],\"ordinal\":8,\"parentRuleId\":\"01a1beb6-5720-7cf9-a74c-a9d3b827464d\",\"ruleId\":\"01a1beb6-5720-7dd5-9ba2-b0b0f1848ff8\"}],\"envelopeSchemaVersion\":\"be3-fixed-input/v1\",\"evaluationCriteria\":[{\"criterionId\":\"01a1beb6-5720-7dd7-af76-237ea7470bc3\",\"maxScore\":\"70\",\"method\":null,\"ordinal\":0,\"parentId\":null},{\"criterionId\":\"01a1beb6-5720-7f61-b957-2e29f972223a\",\"maxScore\":\"30\",\"method\":null,\"ordinal\":1,\"parentId\":\"01a1beb6-5720-7dd7-af76-237ea7470bc3\"},{\"criterionId\":\"01a1beb6-5720-7f64-8212-a040b791b14d\",\"maxScore\":\"30\",\"method\":null,\"ordinal\":2,\"parentId\":\"01a1beb6-5720-7f63-a095-0c13b58e422d\"},{\"criterionId\":\"01a1beb6-5720-7f63-a095-0c13b58e422d\",\"maxScore\":\"30\",\"method\":null,\"ordinal\":3,\"parentId\":null},{\"criterionId\":\"01a1beb6-5720-7f62-971d-4825fcde2db8\",\"maxScore\":\"40\",\"method\":null,\"ordinal\":4,\"parentId\":\"01a1beb6-5720-7dd7-af76-237ea7470bc3\"}],\"notice\":{\"noticeVersionId\":\"01a1beb6-5525-79e7-8e69-65bead73d083\",\"versionNo\":1},\"profile\":{\"companyEvidence\":[{\"contentHash\":\"aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa\",\"evidenceId\":\"01a1beb6-0000-7000-8000-0000000e0001\"},{\"contentHash\":\"bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb\",\"evidenceId\":\"01a1beb6-0000-7000-8000-0000000e0002\"}],\"profileVersion\":3},\"structuredLimits\":[],\"subject\":{\"companyId\":\"01a1beb6-0000-7000-8000-00000000c001\",\"dataBasis\":\"COMPANY_SHARED\",\"opportunityId\":\"01a1beb6-0000-7000-8000-00000000a002\"},\"tasks\":[{\"noticeEvidenceIds\":[\"01a1beb6-560f-7548-a8bc-9e0b308b2265\",\"01a1beb6-560f-7904-9edc-1d7fe883c294\",\"01a1beb6-560f-7905-ae70-4359217fc2df\",\"01a1beb6-5641-7aa6-ac6c-2575a0728fc0\",\"01a1beb6-5641-7aa7-b1b7-e989af4bc313\",\"01a1beb6-5641-7aa8-a8b5-422cfd47e023\",\"01a1beb6-5641-7aa9-abc9-b24be5c7b1e8\",\"01a1beb6-5641-7aaa-8103-1e08c1c3fa0b\",\"01a1beb6-5641-7aab-b0c5-555d54dda4ee\"],\"taskId\":\"01a1beb6-5720-732e-990c-1d76a6b25bb3\"},{\"noticeEvidenceIds\":[\"01a1beb6-5641-7aa6-ac6c-2575a0728fc0\",\"01a1beb6-5641-7aa7-b1b7-e989af4bc313\",\"01a1beb6-5641-7aa8-a8b5-422cfd47e023\",\"01a1beb6-5641-7aa9-abc9-b24be5c7b1e8\",\"01a1beb6-5641-7aaa-8103-1e08c1c3fa0b\",\"01a1beb6-5641-7aab-b0c5-555d54dda4ee\"],\"taskId\":\"01a1beb6-5720-7cf7-a49b-a567aa6027ed\"}],\"weights\":{\"mode\":\"EQUAL\",\"policy\":\"equal-weight/v1\",\"values\":{\"01a1beb6-5720-732e-990c-1d76a6b25bb3\":\"1\",\"01a1beb6-5720-7cf7-a49b-a567aa6027ed\":\"1\"}}}",
+      "sha256": "08c1d9c101dade180f5c1c942c9b42dffbfbc08f4b913501882e381b5f7e4f59"
+    },
+    {
+      "id": "E2-decimals",
+      "note": "소수 문자열 가중치·한도, 정수 최대값 2^53-1",
+      "input": {
+        "envelopeSchemaVersion": "be3-fixed-input/v1",
+        "subject": {
+          "companyId": "01a1beb6-0000-7000-8000-00000000c001",
+          "opportunityId": "01a1beb6-0000-7000-8000-00000000a002",
+          "dataBasis": "COMPANY_SHARED"
+        },
+        "notice": {
+          "noticeVersionId": "01a1beb6-5525-79e7-8e69-65bead73d083",
+          "versionNo": 1
+        },
+        "adoption": {
+          "bundleId": "01a1beb6-57ea-7e08-8cf5-f663a9ee75c3",
+          "pointerSeq": 9007199254740991,
+          "bundleContentHash": "a7d8337db0d414344e92f637af7a4f2d9032c1e51b651d5bc49c4efe67600b8e",
+          "resultSets": [
+            {
+              "resultSetId": "01a1beb6-5731-787f-8cca-9d1d5424fb0c",
+              "sealSchemaVersion": "notice-result-set-seal/v2",
+              "sealHash": "1c2cf690d0fca9ef497afc7cd7e891627f1975bb9c2dfbf49d16d3c81a29dcec"
+            }
+          ]
+        },
+        "tasks": [
+          {
+            "taskId": "01a1beb6-5720-732e-990c-1d76a6b25bb3",
+            "noticeEvidenceIds": [
+              "01a1beb6-560f-7548-a8bc-9e0b308b2265",
+              "01a1beb6-560f-7904-9edc-1d7fe883c294",
+              "01a1beb6-560f-7905-ae70-4359217fc2df",
+              "01a1beb6-5641-7aa6-ac6c-2575a0728fc0",
+              "01a1beb6-5641-7aa7-b1b7-e989af4bc313",
+              "01a1beb6-5641-7aa8-a8b5-422cfd47e023",
+              "01a1beb6-5641-7aa9-abc9-b24be5c7b1e8",
+              "01a1beb6-5641-7aaa-8103-1e08c1c3fa0b",
+              "01a1beb6-5641-7aab-b0c5-555d54dda4ee"
+            ]
+          },
+          {
+            "taskId": "01a1beb6-5720-7cf7-a49b-a567aa6027ed",
+            "noticeEvidenceIds": [
+              "01a1beb6-5641-7aa6-ac6c-2575a0728fc0",
+              "01a1beb6-5641-7aa7-b1b7-e989af4bc313",
+              "01a1beb6-5641-7aa8-a8b5-422cfd47e023",
+              "01a1beb6-5641-7aa9-abc9-b24be5c7b1e8",
+              "01a1beb6-5641-7aaa-8103-1e08c1c3fa0b",
+              "01a1beb6-5641-7aab-b0c5-555d54dda4ee"
+            ]
+          }
+        ],
+        "weights": {
+          "mode": "MANUAL",
+          "policy": "manual-weight/v1",
+          "values": {
+            "01a1beb6-5720-732e-990c-1d76a6b25bb3": "0.333333333333333333",
+            "01a1beb6-5720-7cf7-a49b-a567aa6027ed": "0.666666666666666667"
+          }
+        },
+        "eligibilityRules": [
+          {
+            "ruleId": "01a1beb6-5720-7cf9-a74c-a9d3b827464d",
+            "parentRuleId": null,
+            "ordinal": 0,
+            "kind": "LOGICAL",
+            "logicalOperator": "AND",
+            "mandatory": true,
+            "noticeEvidenceIds": []
+          },
+          {
+            "ruleId": "01a1beb6-5720-7cfa-b5b9-5f155f491c31",
+            "parentRuleId": "01a1beb6-5720-7cf9-a74c-a9d3b827464d",
+            "ordinal": 1,
+            "kind": "CONDITION",
+            "logicalOperator": null,
+            "mandatory": true,
+            "noticeEvidenceIds": []
+          },
+          {
+            "ruleId": "01a1beb6-5720-7dd1-9893-6e3b89f9b217",
+            "parentRuleId": "01a1beb6-5720-7dd0-9c81-a2044e1bf675",
+            "ordinal": 2,
+            "kind": "CONDITION",
+            "logicalOperator": null,
+            "mandatory": true,
+            "noticeEvidenceIds": []
+          },
+          {
+            "ruleId": "01a1beb6-5720-7dd4-9a70-0a7e77a61d6b",
+            "parentRuleId": "01a1beb6-5720-7dd3-8f3d-a0662fe074ed",
+            "ordinal": 3,
+            "kind": "CONDITION",
+            "logicalOperator": null,
+            "mandatory": true,
+            "noticeEvidenceIds": []
+          },
+          {
+            "ruleId": "01a1beb6-5720-7dd6-b49b-6fe83d150a32",
+            "parentRuleId": "01a1beb6-5720-7dd5-9ba2-b0b0f1848ff8",
+            "ordinal": 4,
+            "kind": "CONDITION",
+            "logicalOperator": null,
+            "mandatory": true,
+            "noticeEvidenceIds": []
+          },
+          {
+            "ruleId": "01a1beb6-5720-7dd0-9c81-a2044e1bf675",
+            "parentRuleId": "01a1beb6-5720-7cf9-a74c-a9d3b827464d",
+            "ordinal": 5,
+            "kind": "LOGICAL",
+            "logicalOperator": "OR",
+            "mandatory": true,
+            "noticeEvidenceIds": []
+          },
+          {
+            "ruleId": "01a1beb6-5720-7dd2-9f3c-eced10208782",
+            "parentRuleId": "01a1beb6-5720-7dd0-9c81-a2044e1bf675",
+            "ordinal": 6,
+            "kind": "CONDITION",
+            "logicalOperator": null,
+            "mandatory": true,
+            "noticeEvidenceIds": []
+          },
+          {
+            "ruleId": "01a1beb6-5720-7dd3-8f3d-a0662fe074ed",
+            "parentRuleId": "01a1beb6-5720-7cf9-a74c-a9d3b827464d",
+            "ordinal": 7,
+            "kind": "LOGICAL",
+            "logicalOperator": "AND",
+            "mandatory": true,
+            "noticeEvidenceIds": []
+          },
+          {
+            "ruleId": "01a1beb6-5720-7dd5-9ba2-b0b0f1848ff8",
+            "parentRuleId": "01a1beb6-5720-7cf9-a74c-a9d3b827464d",
+            "ordinal": 8,
+            "kind": "LOGICAL",
+            "logicalOperator": "NOT",
+            "mandatory": true,
+            "noticeEvidenceIds": []
+          }
+        ],
+        "evaluationCriteria": [
+          {
+            "criterionId": "01a1beb6-5720-7dd7-af76-237ea7470bc3",
+            "parentId": null,
+            "ordinal": 0,
+            "maxScore": "12.5",
+            "method": null
+          },
+          {
+            "criterionId": "01a1beb6-5720-7f61-b957-2e29f972223a",
+            "parentId": "01a1beb6-5720-7dd7-af76-237ea7470bc3",
+            "ordinal": 1,
+            "maxScore": "30",
+            "method": null
+          },
+          {
+            "criterionId": "01a1beb6-5720-7f64-8212-a040b791b14d",
+            "parentId": "01a1beb6-5720-7f63-a095-0c13b58e422d",
+            "ordinal": 2,
+            "maxScore": "30",
+            "method": null
+          },
+          {
+            "criterionId": "01a1beb6-5720-7f63-a095-0c13b58e422d",
+            "parentId": null,
+            "ordinal": 3,
+            "maxScore": "30",
+            "method": null
+          },
+          {
+            "criterionId": "01a1beb6-5720-7f62-971d-4825fcde2db8",
+            "parentId": "01a1beb6-5720-7dd7-af76-237ea7470bc3",
+            "ordinal": 4,
+            "maxScore": "40",
+            "method": null
+          }
+        ],
+        "structuredLimits": [
+          {
+            "limitId": "01a1beb6-0000-7000-8000-0000000f0001",
+            "source": "BE2_010",
+            "kind": "BUDGET",
+            "operator": "LTE",
+            "unit": "KRW",
+            "value": "300000000"
+          },
+          {
+            "limitId": "01a1beb6-0000-7000-8000-0000000f0002",
+            "source": "BE3_EXTRACTION",
+            "kind": "PERFORMANCE",
+            "operator": "GTE",
+            "unit": "COUNT",
+            "value": "2"
+          }
+        ],
+        "profile": {
+          "profileVersion": 3,
+          "companyEvidence": [
+            {
+              "evidenceId": "01a1beb6-0000-7000-8000-0000000e0001",
+              "contentHash": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa"
+            },
+            {
+              "evidenceId": "01a1beb6-0000-7000-8000-0000000e0002",
+              "contentHash": "bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb"
+            }
+          ]
+        },
+        "catalog": {
+          "criteriaCatalogVersion": "be3-criteria-catalog/v0-draft",
+          "reasonCodeVersion": "be3-reason-codes/v1"
+        }
+      },
+      "canonical": "{\"adoption\":{\"bundleContentHash\":\"a7d8337db0d414344e92f637af7a4f2d9032c1e51b651d5bc49c4efe67600b8e\",\"bundleId\":\"01a1beb6-57ea-7e08-8cf5-f663a9ee75c3\",\"pointerSeq\":9007199254740991,\"resultSets\":[{\"resultSetId\":\"01a1beb6-5731-787f-8cca-9d1d5424fb0c\",\"sealHash\":\"1c2cf690d0fca9ef497afc7cd7e891627f1975bb9c2dfbf49d16d3c81a29dcec\",\"sealSchemaVersion\":\"notice-result-set-seal/v2\"}]},\"catalog\":{\"criteriaCatalogVersion\":\"be3-criteria-catalog/v0-draft\",\"reasonCodeVersion\":\"be3-reason-codes/v1\"},\"eligibilityRules\":[{\"kind\":\"LOGICAL\",\"logicalOperator\":\"AND\",\"mandatory\":true,\"noticeEvidenceIds\":[],\"ordinal\":0,\"parentRuleId\":null,\"ruleId\":\"01a1beb6-5720-7cf9-a74c-a9d3b827464d\"},{\"kind\":\"CONDITION\",\"logicalOperator\":null,\"mandatory\":true,\"noticeEvidenceIds\":[],\"ordinal\":1,\"parentRuleId\":\"01a1beb6-5720-7cf9-a74c-a9d3b827464d\",\"ruleId\":\"01a1beb6-5720-7cfa-b5b9-5f155f491c31\"},{\"kind\":\"CONDITION\",\"logicalOperator\":null,\"mandatory\":true,\"noticeEvidenceIds\":[],\"ordinal\":2,\"parentRuleId\":\"01a1beb6-5720-7dd0-9c81-a2044e1bf675\",\"ruleId\":\"01a1beb6-5720-7dd1-9893-6e3b89f9b217\"},{\"kind\":\"CONDITION\",\"logicalOperator\":null,\"mandatory\":true,\"noticeEvidenceIds\":[],\"ordinal\":3,\"parentRuleId\":\"01a1beb6-5720-7dd3-8f3d-a0662fe074ed\",\"ruleId\":\"01a1beb6-5720-7dd4-9a70-0a7e77a61d6b\"},{\"kind\":\"CONDITION\",\"logicalOperator\":null,\"mandatory\":true,\"noticeEvidenceIds\":[],\"ordinal\":4,\"parentRuleId\":\"01a1beb6-5720-7dd5-9ba2-b0b0f1848ff8\",\"ruleId\":\"01a1beb6-5720-7dd6-b49b-6fe83d150a32\"},{\"kind\":\"LOGICAL\",\"logicalOperator\":\"OR\",\"mandatory\":true,\"noticeEvidenceIds\":[],\"ordinal\":5,\"parentRuleId\":\"01a1beb6-5720-7cf9-a74c-a9d3b827464d\",\"ruleId\":\"01a1beb6-5720-7dd0-9c81-a2044e1bf675\"},{\"kind\":\"CONDITION\",\"logicalOperator\":null,\"mandatory\":true,\"noticeEvidenceIds\":[],\"ordinal\":6,\"parentRuleId\":\"01a1beb6-5720-7dd0-9c81-a2044e1bf675\",\"ruleId\":\"01a1beb6-5720-7dd2-9f3c-eced10208782\"},{\"kind\":\"LOGICAL\",\"logicalOperator\":\"AND\",\"mandatory\":true,\"noticeEvidenceIds\":[],\"ordinal\":7,\"parentRuleId\":\"01a1beb6-5720-7cf9-a74c-a9d3b827464d\",\"ruleId\":\"01a1beb6-5720-7dd3-8f3d-a0662fe074ed\"},{\"kind\":\"LOGICAL\",\"logicalOperator\":\"NOT\",\"mandatory\":true,\"noticeEvidenceIds\":[],\"ordinal\":8,\"parentRuleId\":\"01a1beb6-5720-7cf9-a74c-a9d3b827464d\",\"ruleId\":\"01a1beb6-5720-7dd5-9ba2-b0b0f1848ff8\"}],\"envelopeSchemaVersion\":\"be3-fixed-input/v1\",\"evaluationCriteria\":[{\"criterionId\":\"01a1beb6-5720-7dd7-af76-237ea7470bc3\",\"maxScore\":\"12.5\",\"method\":null,\"ordinal\":0,\"parentId\":null},{\"criterionId\":\"01a1beb6-5720-7f61-b957-2e29f972223a\",\"maxScore\":\"30\",\"method\":null,\"ordinal\":1,\"parentId\":\"01a1beb6-5720-7dd7-af76-237ea7470bc3\"},{\"criterionId\":\"01a1beb6-5720-7f64-8212-a040b791b14d\",\"maxScore\":\"30\",\"method\":null,\"ordinal\":2,\"parentId\":\"01a1beb6-5720-7f63-a095-0c13b58e422d\"},{\"criterionId\":\"01a1beb6-5720-7f63-a095-0c13b58e422d\",\"maxScore\":\"30\",\"method\":null,\"ordinal\":3,\"parentId\":null},{\"criterionId\":\"01a1beb6-5720-7f62-971d-4825fcde2db8\",\"maxScore\":\"40\",\"method\":null,\"ordinal\":4,\"parentId\":\"01a1beb6-5720-7dd7-af76-237ea7470bc3\"}],\"notice\":{\"noticeVersionId\":\"01a1beb6-5525-79e7-8e69-65bead73d083\",\"versionNo\":1},\"profile\":{\"companyEvidence\":[{\"contentHash\":\"aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa\",\"evidenceId\":\"01a1beb6-0000-7000-8000-0000000e0001\"},{\"contentHash\":\"bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb\",\"evidenceId\":\"01a1beb6-0000-7000-8000-0000000e0002\"}],\"profileVersion\":3},\"structuredLimits\":[{\"kind\":\"BUDGET\",\"limitId\":\"01a1beb6-0000-7000-8000-0000000f0001\",\"operator\":\"LTE\",\"source\":\"BE2_010\",\"unit\":\"KRW\",\"value\":\"300000000\"},{\"kind\":\"PERFORMANCE\",\"limitId\":\"01a1beb6-0000-7000-8000-0000000f0002\",\"operator\":\"GTE\",\"source\":\"BE3_EXTRACTION\",\"unit\":\"COUNT\",\"value\":\"2\"}],\"subject\":{\"companyId\":\"01a1beb6-0000-7000-8000-00000000c001\",\"dataBasis\":\"COMPANY_SHARED\",\"opportunityId\":\"01a1beb6-0000-7000-8000-00000000a002\"},\"tasks\":[{\"noticeEvidenceIds\":[\"01a1beb6-560f-7548-a8bc-9e0b308b2265\",\"01a1beb6-560f-7904-9edc-1d7fe883c294\",\"01a1beb6-560f-7905-ae70-4359217fc2df\",\"01a1beb6-5641-7aa6-ac6c-2575a0728fc0\",\"01a1beb6-5641-7aa7-b1b7-e989af4bc313\",\"01a1beb6-5641-7aa8-a8b5-422cfd47e023\",\"01a1beb6-5641-7aa9-abc9-b24be5c7b1e8\",\"01a1beb6-5641-7aaa-8103-1e08c1c3fa0b\",\"01a1beb6-5641-7aab-b0c5-555d54dda4ee\"],\"taskId\":\"01a1beb6-5720-732e-990c-1d76a6b25bb3\"},{\"noticeEvidenceIds\":[\"01a1beb6-5641-7aa6-ac6c-2575a0728fc0\",\"01a1beb6-5641-7aa7-b1b7-e989af4bc313\",\"01a1beb6-5641-7aa8-a8b5-422cfd47e023\",\"01a1beb6-5641-7aa9-abc9-b24be5c7b1e8\",\"01a1beb6-5641-7aaa-8103-1e08c1c3fa0b\",\"01a1beb6-5641-7aab-b0c5-555d54dda4ee\"],\"taskId\":\"01a1beb6-5720-7cf7-a49b-a567aa6027ed\"}],\"weights\":{\"mode\":\"MANUAL\",\"policy\":\"manual-weight/v1\",\"values\":{\"01a1beb6-5720-732e-990c-1d76a6b25bb3\":\"0.333333333333333333\",\"01a1beb6-5720-7cf7-a49b-a567aa6027ed\":\"0.666666666666666667\"}}}",
+      "sha256": "97170dd079b8ae82ed618343e85eb1a58d8dfa7f3a30ce730fadb4f81af0a6aa"
+    },
+    {
+      "id": "E4-empty",
+      "note": "빈 집합·null 선택값(증명된 빈 과업)",
+      "input": {
+        "envelopeSchemaVersion": "be3-fixed-input/v1",
+        "subject": {
+          "companyId": "01a1beb6-0000-7000-8000-00000000c001",
+          "opportunityId": "01a1beb6-0000-7000-8000-00000000a002",
+          "dataBasis": "PUBLIC_ONLY"
+        },
+        "notice": {
+          "noticeVersionId": "01a1beb6-5525-79e7-8e69-65bead73d083",
+          "versionNo": 1
+        },
+        "adoption": {
+          "bundleId": "01a1beb6-57ea-7e08-8cf5-f663a9ee75c3",
+          "pointerSeq": 1,
+          "bundleContentHash": "a7d8337db0d414344e92f637af7a4f2d9032c1e51b651d5bc49c4efe67600b8e",
+          "resultSets": [
+            {
+              "resultSetId": "01a1beb6-5731-787f-8cca-9d1d5424fb0c",
+              "sealSchemaVersion": "notice-result-set-seal/v2",
+              "sealHash": "1c2cf690d0fca9ef497afc7cd7e891627f1975bb9c2dfbf49d16d3c81a29dcec"
+            }
+          ]
+        },
+        "tasks": [],
+        "weights": {
+          "mode": "EQUAL",
+          "policy": "equal-weight/v1",
+          "values": {}
+        },
+        "eligibilityRules": [
+          {
+            "ruleId": "01a1beb6-5720-7cf9-a74c-a9d3b827464d",
+            "parentRuleId": null,
+            "ordinal": 0,
+            "kind": "LOGICAL",
+            "logicalOperator": null,
+            "mandatory": false,
+            "noticeEvidenceIds": []
+          }
+        ],
+        "evaluationCriteria": [
+          {
+            "criterionId": "01a1beb6-5720-7dd7-af76-237ea7470bc3",
+            "parentId": null,
+            "ordinal": 0,
+            "maxScore": null,
+            "method": null
+          }
+        ],
+        "structuredLimits": [],
+        "profile": {
+          "profileVersion": 3,
+          "companyEvidence": []
+        },
+        "catalog": {
+          "criteriaCatalogVersion": "be3-criteria-catalog/v0-draft",
+          "reasonCodeVersion": "be3-reason-codes/v1"
+        }
+      },
+      "canonical": "{\"adoption\":{\"bundleContentHash\":\"a7d8337db0d414344e92f637af7a4f2d9032c1e51b651d5bc49c4efe67600b8e\",\"bundleId\":\"01a1beb6-57ea-7e08-8cf5-f663a9ee75c3\",\"pointerSeq\":1,\"resultSets\":[{\"resultSetId\":\"01a1beb6-5731-787f-8cca-9d1d5424fb0c\",\"sealHash\":\"1c2cf690d0fca9ef497afc7cd7e891627f1975bb9c2dfbf49d16d3c81a29dcec\",\"sealSchemaVersion\":\"notice-result-set-seal/v2\"}]},\"catalog\":{\"criteriaCatalogVersion\":\"be3-criteria-catalog/v0-draft\",\"reasonCodeVersion\":\"be3-reason-codes/v1\"},\"eligibilityRules\":[{\"kind\":\"LOGICAL\",\"logicalOperator\":null,\"mandatory\":false,\"noticeEvidenceIds\":[],\"ordinal\":0,\"parentRuleId\":null,\"ruleId\":\"01a1beb6-5720-7cf9-a74c-a9d3b827464d\"}],\"envelopeSchemaVersion\":\"be3-fixed-input/v1\",\"evaluationCriteria\":[{\"criterionId\":\"01a1beb6-5720-7dd7-af76-237ea7470bc3\",\"maxScore\":null,\"method\":null,\"ordinal\":0,\"parentId\":null}],\"notice\":{\"noticeVersionId\":\"01a1beb6-5525-79e7-8e69-65bead73d083\",\"versionNo\":1},\"profile\":{\"companyEvidence\":[],\"profileVersion\":3},\"structuredLimits\":[],\"subject\":{\"companyId\":\"01a1beb6-0000-7000-8000-00000000c001\",\"dataBasis\":\"PUBLIC_ONLY\",\"opportunityId\":\"01a1beb6-0000-7000-8000-00000000a002\"},\"tasks\":[],\"weights\":{\"mode\":\"EQUAL\",\"policy\":\"equal-weight/v1\",\"values\":{}}}",
+      "sha256": "aec3533aab63e97e9a24c6f7cfe4a0437040560a4780317737ea4359b893c3b9"
+    },
+    {
+      "id": "E5-rule-evidence",
+      "note": "자격 규칙 근거(010 규칙 DIRECT·EQUIVALENT 009, 정렬·중복 없음). 2026-11-12 추가",
+      "input": {
+        "envelopeSchemaVersion": "be3-fixed-input/v1",
+        "subject": {
+          "companyId": "01a1beb6-0000-7000-8000-00000000c001",
+          "opportunityId": "01a1beb6-0000-7000-8000-00000000a002",
+          "dataBasis": "COMPANY_SHARED"
+        },
+        "notice": {
+          "noticeVersionId": "01a1beb6-5525-79e7-8e69-65bead73d083",
+          "versionNo": 1
+        },
+        "adoption": {
+          "bundleId": "01a1beb6-57ea-7e08-8cf5-f663a9ee75c3",
+          "pointerSeq": 1,
+          "bundleContentHash": "a7d8337db0d414344e92f637af7a4f2d9032c1e51b651d5bc49c4efe67600b8e",
+          "resultSets": [
+            {
+              "resultSetId": "01a1beb6-5731-787f-8cca-9d1d5424fb0c",
+              "sealSchemaVersion": "notice-result-set-seal/v2",
+              "sealHash": "1c2cf690d0fca9ef497afc7cd7e891627f1975bb9c2dfbf49d16d3c81a29dcec"
+            }
+          ]
+        },
+        "tasks": [
+          {
+            "taskId": "01a1beb6-5720-732e-990c-1d76a6b25bb3",
+            "noticeEvidenceIds": [
+              "01a1beb6-560f-7548-a8bc-9e0b308b2265",
+              "01a1beb6-560f-7904-9edc-1d7fe883c294",
+              "01a1beb6-560f-7905-ae70-4359217fc2df",
+              "01a1beb6-5641-7aa6-ac6c-2575a0728fc0",
+              "01a1beb6-5641-7aa7-b1b7-e989af4bc313",
+              "01a1beb6-5641-7aa8-a8b5-422cfd47e023",
+              "01a1beb6-5641-7aa9-abc9-b24be5c7b1e8",
+              "01a1beb6-5641-7aaa-8103-1e08c1c3fa0b",
+              "01a1beb6-5641-7aab-b0c5-555d54dda4ee"
+            ]
+          },
+          {
+            "taskId": "01a1beb6-5720-7cf7-a49b-a567aa6027ed",
+            "noticeEvidenceIds": [
+              "01a1beb6-5641-7aa6-ac6c-2575a0728fc0",
+              "01a1beb6-5641-7aa7-b1b7-e989af4bc313",
+              "01a1beb6-5641-7aa8-a8b5-422cfd47e023",
+              "01a1beb6-5641-7aa9-abc9-b24be5c7b1e8",
+              "01a1beb6-5641-7aaa-8103-1e08c1c3fa0b",
+              "01a1beb6-5641-7aab-b0c5-555d54dda4ee"
+            ]
+          }
+        ],
+        "weights": {
+          "mode": "EQUAL",
+          "policy": "equal-weight/v1",
+          "values": {
+            "01a1beb6-5720-732e-990c-1d76a6b25bb3": "1",
+            "01a1beb6-5720-7cf7-a49b-a567aa6027ed": "1"
+          }
+        },
+        "eligibilityRules": [
+          {
+            "ruleId": "01a1beb6-5720-7cf9-a74c-a9d3b827464d",
+            "parentRuleId": null,
+            "ordinal": 0,
+            "kind": "LOGICAL",
+            "logicalOperator": "AND",
+            "mandatory": true,
+            "noticeEvidenceIds": [
+              "01a1beb6-0000-7000-8000-0000000d0001",
+              "01a1beb6-560f-7548-a8bc-9e0b308b2265"
+            ]
+          },
+          {
+            "ruleId": "01a1beb6-5720-7cfa-b5b9-5f155f491c31",
+            "parentRuleId": "01a1beb6-5720-7cf9-a74c-a9d3b827464d",
+            "ordinal": 1,
+            "kind": "CONDITION",
+            "logicalOperator": null,
+            "mandatory": true,
+            "noticeEvidenceIds": []
+          },
+          {
+            "ruleId": "01a1beb6-5720-7dd1-9893-6e3b89f9b217",
+            "parentRuleId": "01a1beb6-5720-7dd0-9c81-a2044e1bf675",
+            "ordinal": 2,
+            "kind": "CONDITION",
+            "logicalOperator": null,
+            "mandatory": true,
+            "noticeEvidenceIds": []
+          },
+          {
+            "ruleId": "01a1beb6-5720-7dd4-9a70-0a7e77a61d6b",
+            "parentRuleId": "01a1beb6-5720-7dd3-8f3d-a0662fe074ed",
+            "ordinal": 3,
+            "kind": "CONDITION",
+            "logicalOperator": null,
+            "mandatory": true,
+            "noticeEvidenceIds": []
+          },
+          {
+            "ruleId": "01a1beb6-5720-7dd6-b49b-6fe83d150a32",
+            "parentRuleId": "01a1beb6-5720-7dd5-9ba2-b0b0f1848ff8",
+            "ordinal": 4,
+            "kind": "CONDITION",
+            "logicalOperator": null,
+            "mandatory": true,
+            "noticeEvidenceIds": []
+          },
+          {
+            "ruleId": "01a1beb6-5720-7dd0-9c81-a2044e1bf675",
+            "parentRuleId": "01a1beb6-5720-7cf9-a74c-a9d3b827464d",
+            "ordinal": 5,
+            "kind": "LOGICAL",
+            "logicalOperator": "OR",
+            "mandatory": true,
+            "noticeEvidenceIds": []
+          },
+          {
+            "ruleId": "01a1beb6-5720-7dd2-9f3c-eced10208782",
+            "parentRuleId": "01a1beb6-5720-7dd0-9c81-a2044e1bf675",
+            "ordinal": 6,
+            "kind": "CONDITION",
+            "logicalOperator": null,
+            "mandatory": true,
+            "noticeEvidenceIds": []
+          },
+          {
+            "ruleId": "01a1beb6-5720-7dd3-8f3d-a0662fe074ed",
+            "parentRuleId": "01a1beb6-5720-7cf9-a74c-a9d3b827464d",
+            "ordinal": 7,
+            "kind": "LOGICAL",
+            "logicalOperator": "AND",
+            "mandatory": true,
+            "noticeEvidenceIds": []
+          },
+          {
+            "ruleId": "01a1beb6-5720-7dd5-9ba2-b0b0f1848ff8",
+            "parentRuleId": "01a1beb6-5720-7cf9-a74c-a9d3b827464d",
+            "ordinal": 8,
+            "kind": "LOGICAL",
+            "logicalOperator": "NOT",
+            "mandatory": true,
+            "noticeEvidenceIds": []
+          }
+        ],
+        "evaluationCriteria": [
+          {
+            "criterionId": "01a1beb6-5720-7dd7-af76-237ea7470bc3",
+            "parentId": null,
+            "ordinal": 0,
+            "maxScore": "70",
+            "method": null
+          },
+          {
+            "criterionId": "01a1beb6-5720-7f61-b957-2e29f972223a",
+            "parentId": "01a1beb6-5720-7dd7-af76-237ea7470bc3",
+            "ordinal": 1,
+            "maxScore": "30",
+            "method": null
+          },
+          {
+            "criterionId": "01a1beb6-5720-7f64-8212-a040b791b14d",
+            "parentId": "01a1beb6-5720-7f63-a095-0c13b58e422d",
+            "ordinal": 2,
+            "maxScore": "30",
+            "method": null
+          },
+          {
+            "criterionId": "01a1beb6-5720-7f63-a095-0c13b58e422d",
+            "parentId": null,
+            "ordinal": 3,
+            "maxScore": "30",
+            "method": null
+          },
+          {
+            "criterionId": "01a1beb6-5720-7f62-971d-4825fcde2db8",
+            "parentId": "01a1beb6-5720-7dd7-af76-237ea7470bc3",
+            "ordinal": 4,
+            "maxScore": "40",
+            "method": null
+          }
+        ],
+        "structuredLimits": [],
+        "profile": {
+          "profileVersion": 3,
+          "companyEvidence": [
+            {
+              "evidenceId": "01a1beb6-0000-7000-8000-0000000e0001",
+              "contentHash": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa"
+            },
+            {
+              "evidenceId": "01a1beb6-0000-7000-8000-0000000e0002",
+              "contentHash": "bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb"
+            }
+          ]
+        },
+        "catalog": {
+          "criteriaCatalogVersion": "be3-criteria-catalog/v0-draft",
+          "reasonCodeVersion": "be3-reason-codes/v1"
+        }
+      },
+      "canonical": "{\"adoption\":{\"bundleContentHash\":\"a7d8337db0d414344e92f637af7a4f2d9032c1e51b651d5bc49c4efe67600b8e\",\"bundleId\":\"01a1beb6-57ea-7e08-8cf5-f663a9ee75c3\",\"pointerSeq\":1,\"resultSets\":[{\"resultSetId\":\"01a1beb6-5731-787f-8cca-9d1d5424fb0c\",\"sealHash\":\"1c2cf690d0fca9ef497afc7cd7e891627f1975bb9c2dfbf49d16d3c81a29dcec\",\"sealSchemaVersion\":\"notice-result-set-seal/v2\"}]},\"catalog\":{\"criteriaCatalogVersion\":\"be3-criteria-catalog/v0-draft\",\"reasonCodeVersion\":\"be3-reason-codes/v1\"},\"eligibilityRules\":[{\"kind\":\"LOGICAL\",\"logicalOperator\":\"AND\",\"mandatory\":true,\"noticeEvidenceIds\":[\"01a1beb6-0000-7000-8000-0000000d0001\",\"01a1beb6-560f-7548-a8bc-9e0b308b2265\"],\"ordinal\":0,\"parentRuleId\":null,\"ruleId\":\"01a1beb6-5720-7cf9-a74c-a9d3b827464d\"},{\"kind\":\"CONDITION\",\"logicalOperator\":null,\"mandatory\":true,\"noticeEvidenceIds\":[],\"ordinal\":1,\"parentRuleId\":\"01a1beb6-5720-7cf9-a74c-a9d3b827464d\",\"ruleId\":\"01a1beb6-5720-7cfa-b5b9-5f155f491c31\"},{\"kind\":\"CONDITION\",\"logicalOperator\":null,\"mandatory\":true,\"noticeEvidenceIds\":[],\"ordinal\":2,\"parentRuleId\":\"01a1beb6-5720-7dd0-9c81-a2044e1bf675\",\"ruleId\":\"01a1beb6-5720-7dd1-9893-6e3b89f9b217\"},{\"kind\":\"CONDITION\",\"logicalOperator\":null,\"mandatory\":true,\"noticeEvidenceIds\":[],\"ordinal\":3,\"parentRuleId\":\"01a1beb6-5720-7dd3-8f3d-a0662fe074ed\",\"ruleId\":\"01a1beb6-5720-7dd4-9a70-0a7e77a61d6b\"},{\"kind\":\"CONDITION\",\"logicalOperator\":null,\"mandatory\":true,\"noticeEvidenceIds\":[],\"ordinal\":4,\"parentRuleId\":\"01a1beb6-5720-7dd5-9ba2-b0b0f1848ff8\",\"ruleId\":\"01a1beb6-5720-7dd6-b49b-6fe83d150a32\"},{\"kind\":\"LOGICAL\",\"logicalOperator\":\"OR\",\"mandatory\":true,\"noticeEvidenceIds\":[],\"ordinal\":5,\"parentRuleId\":\"01a1beb6-5720-7cf9-a74c-a9d3b827464d\",\"ruleId\":\"01a1beb6-5720-7dd0-9c81-a2044e1bf675\"},{\"kind\":\"CONDITION\",\"logicalOperator\":null,\"mandatory\":true,\"noticeEvidenceIds\":[],\"ordinal\":6,\"parentRuleId\":\"01a1beb6-5720-7dd0-9c81-a2044e1bf675\",\"ruleId\":\"01a1beb6-5720-7dd2-9f3c-eced10208782\"},{\"kind\":\"LOGICAL\",\"logicalOperator\":\"AND\",\"mandatory\":true,\"noticeEvidenceIds\":[],\"ordinal\":7,\"parentRuleId\":\"01a1beb6-5720-7cf9-a74c-a9d3b827464d\",\"ruleId\":\"01a1beb6-5720-7dd3-8f3d-a0662fe074ed\"},{\"kind\":\"LOGICAL\",\"logicalOperator\":\"NOT\",\"mandatory\":true,\"noticeEvidenceIds\":[],\"ordinal\":8,\"parentRuleId\":\"01a1beb6-5720-7cf9-a74c-a9d3b827464d\",\"ruleId\":\"01a1beb6-5720-7dd5-9ba2-b0b0f1848ff8\"}],\"envelopeSchemaVersion\":\"be3-fixed-input/v1\",\"evaluationCriteria\":[{\"criterionId\":\"01a1beb6-5720-7dd7-af76-237ea7470bc3\",\"maxScore\":\"70\",\"method\":null,\"ordinal\":0,\"parentId\":null},{\"criterionId\":\"01a1beb6-5720-7f61-b957-2e29f972223a\",\"maxScore\":\"30\",\"method\":null,\"ordinal\":1,\"parentId\":\"01a1beb6-5720-7dd7-af76-237ea7470bc3\"},{\"criterionId\":\"01a1beb6-5720-7f64-8212-a040b791b14d\",\"maxScore\":\"30\",\"method\":null,\"ordinal\":2,\"parentId\":\"01a1beb6-5720-7f63-a095-0c13b58e422d\"},{\"criterionId\":\"01a1beb6-5720-7f63-a095-0c13b58e422d\",\"maxScore\":\"30\",\"method\":null,\"ordinal\":3,\"parentId\":null},{\"criterionId\":\"01a1beb6-5720-7f62-971d-4825fcde2db8\",\"maxScore\":\"40\",\"method\":null,\"ordinal\":4,\"parentId\":\"01a1beb6-5720-7dd7-af76-237ea7470bc3\"}],\"notice\":{\"noticeVersionId\":\"01a1beb6-5525-79e7-8e69-65bead73d083\",\"versionNo\":1},\"profile\":{\"companyEvidence\":[{\"contentHash\":\"aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa\",\"evidenceId\":\"01a1beb6-0000-7000-8000-0000000e0001\"},{\"contentHash\":\"bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb\",\"evidenceId\":\"01a1beb6-0000-7000-8000-0000000e0002\"}],\"profileVersion\":3},\"structuredLimits\":[],\"subject\":{\"companyId\":\"01a1beb6-0000-7000-8000-00000000c001\",\"dataBasis\":\"COMPANY_SHARED\",\"opportunityId\":\"01a1beb6-0000-7000-8000-00000000a002\"},\"tasks\":[{\"noticeEvidenceIds\":[\"01a1beb6-560f-7548-a8bc-9e0b308b2265\",\"01a1beb6-560f-7904-9edc-1d7fe883c294\",\"01a1beb6-560f-7905-ae70-4359217fc2df\",\"01a1beb6-5641-7aa6-ac6c-2575a0728fc0\",\"01a1beb6-5641-7aa7-b1b7-e989af4bc313\",\"01a1beb6-5641-7aa8-a8b5-422cfd47e023\",\"01a1beb6-5641-7aa9-abc9-b24be5c7b1e8\",\"01a1beb6-5641-7aaa-8103-1e08c1c3fa0b\",\"01a1beb6-5641-7aab-b0c5-555d54dda4ee\"],\"taskId\":\"01a1beb6-5720-732e-990c-1d76a6b25bb3\"},{\"noticeEvidenceIds\":[\"01a1beb6-5641-7aa6-ac6c-2575a0728fc0\",\"01a1beb6-5641-7aa7-b1b7-e989af4bc313\",\"01a1beb6-5641-7aa8-a8b5-422cfd47e023\",\"01a1beb6-5641-7aa9-abc9-b24be5c7b1e8\",\"01a1beb6-5641-7aaa-8103-1e08c1c3fa0b\",\"01a1beb6-5641-7aab-b0c5-555d54dda4ee\"],\"taskId\":\"01a1beb6-5720-7cf7-a49b-a567aa6027ed\"}],\"weights\":{\"mode\":\"EQUAL\",\"policy\":\"equal-weight/v1\",\"values\":{\"01a1beb6-5720-732e-990c-1d76a6b25bb3\":\"1\",\"01a1beb6-5720-7cf7-a49b-a567aa6027ed\":\"1\"}}}",
+      "sha256": "904779d0341211601f63c19b2c1684b4af7097b9a44437970cd48eff155423b8"
+    }
+  ],
+  "envelopeRejected": [
+    {
+      "id": "missing-key",
+      "note": "필수 키 누락(catalog)",
+      "inputText": "{\"envelopeSchemaVersion\":\"be3-fixed-input/v1\",\"subject\":{\"companyId\":\"01a1beb6-0000-7000-8000-00000000c001\",\"opportunityId\":\"01a1beb6-0000-7000-8000-00000000a002\",\"dataBasis\":\"COMPANY_SHARED\"},\"notice\":{\"noticeVersionId\":\"01a1beb6-5525-79e7-8e69-65bead73d083\",\"versionNo\":1},\"adoption\":{\"bundleId\":\"01a1beb6-57ea-7e08-8cf5-f663a9ee75c3\",\"pointerSeq\":1,\"bundleContentHash\":\"a7d8337db0d414344e92f637af7a4f2d9032c1e51b651d5bc49c4efe67600b8e\",\"resultSets\":[{\"resultSetId\":\"01a1beb6-5731-787f-8cca-9d1d5424fb0c\",\"sealSchemaVersion\":\"notice-result-set-seal/v2\",\"sealHash\":\"1c2cf690d0fca9ef497afc7cd7e891627f1975bb9c2dfbf49d16d3c81a29dcec\"}]},\"tasks\":[{\"taskId\":\"01a1beb6-5720-732e-990c-1d76a6b25bb3\",\"noticeEvidenceIds\":[\"01a1beb6-560f-7548-a8bc-9e0b308b2265\",\"01a1beb6-560f-7904-9edc-1d7fe883c294\",\"01a1beb6-560f-7905-ae70-4359217fc2df\",\"01a1beb6-5641-7aa6-ac6c-2575a0728fc0\",\"01a1beb6-5641-7aa7-b1b7-e989af4bc313\",\"01a1beb6-5641-7aa8-a8b5-422cfd47e023\",\"01a1beb6-5641-7aa9-abc9-b24be5c7b1e8\",\"01a1beb6-5641-7aaa-8103-1e08c1c3fa0b\",\"01a1beb6-5641-7aab-b0c5-555d54dda4ee\"]},{\"taskId\":\"01a1beb6-5720-7cf7-a49b-a567aa6027ed\",\"noticeEvidenceIds\":[\"01a1beb6-5641-7aa6-ac6c-2575a0728fc0\",\"01a1beb6-5641-7aa7-b1b7-e989af4bc313\",\"01a1beb6-5641-7aa8-a8b5-422cfd47e023\",\"01a1beb6-5641-7aa9-abc9-b24be5c7b1e8\",\"01a1beb6-5641-7aaa-8103-1e08c1c3fa0b\",\"01a1beb6-5641-7aab-b0c5-555d54dda4ee\"]}],\"weights\":{\"mode\":\"EQUAL\",\"policy\":\"equal-weight/v1\",\"values\":{\"01a1beb6-5720-732e-990c-1d76a6b25bb3\":\"1\",\"01a1beb6-5720-7cf7-a49b-a567aa6027ed\":\"1\"}},\"eligibilityRules\":[{\"ruleId\":\"01a1beb6-5720-7cf9-a74c-a9d3b827464d\",\"parentRuleId\":null,\"ordinal\":0,\"kind\":\"LOGICAL\",\"logicalOperator\":\"AND\",\"mandatory\":true,\"noticeEvidenceIds\":[]},{\"ruleId\":\"01a1beb6-5720-7cfa-b5b9-5f155f491c31\",\"parentRuleId\":\"01a1beb6-5720-7cf9-a74c-a9d3b827464d\",\"ordinal\":1,\"kind\":\"CONDITION\",\"logicalOperator\":null,\"mandatory\":true,\"noticeEvidenceIds\":[]},{\"ruleId\":\"01a1beb6-5720-7dd1-9893-6e3b89f9b217\",\"parentRuleId\":\"01a1beb6-5720-7dd0-9c81-a2044e1bf675\",\"ordinal\":2,\"kind\":\"CONDITION\",\"logicalOperator\":null,\"mandatory\":true,\"noticeEvidenceIds\":[]},{\"ruleId\":\"01a1beb6-5720-7dd4-9a70-0a7e77a61d6b\",\"parentRuleId\":\"01a1beb6-5720-7dd3-8f3d-a0662fe074ed\",\"ordinal\":3,\"kind\":\"CONDITION\",\"logicalOperator\":null,\"mandatory\":true,\"noticeEvidenceIds\":[]},{\"ruleId\":\"01a1beb6-5720-7dd6-b49b-6fe83d150a32\",\"parentRuleId\":\"01a1beb6-5720-7dd5-9ba2-b0b0f1848ff8\",\"ordinal\":4,\"kind\":\"CONDITION\",\"logicalOperator\":null,\"mandatory\":true,\"noticeEvidenceIds\":[]},{\"ruleId\":\"01a1beb6-5720-7dd0-9c81-a2044e1bf675\",\"parentRuleId\":\"01a1beb6-5720-7cf9-a74c-a9d3b827464d\",\"ordinal\":5,\"kind\":\"LOGICAL\",\"logicalOperator\":\"OR\",\"mandatory\":true,\"noticeEvidenceIds\":[]},{\"ruleId\":\"01a1beb6-5720-7dd2-9f3c-eced10208782\",\"parentRuleId\":\"01a1beb6-5720-7dd0-9c81-a2044e1bf675\",\"ordinal\":6,\"kind\":\"CONDITION\",\"logicalOperator\":null,\"mandatory\":true,\"noticeEvidenceIds\":[]},{\"ruleId\":\"01a1beb6-5720-7dd3-8f3d-a0662fe074ed\",\"parentRuleId\":\"01a1beb6-5720-7cf9-a74c-a9d3b827464d\",\"ordinal\":7,\"kind\":\"LOGICAL\",\"logicalOperator\":\"AND\",\"mandatory\":true,\"noticeEvidenceIds\":[]},{\"ruleId\":\"01a1beb6-5720-7dd5-9ba2-b0b0f1848ff8\",\"parentRuleId\":\"01a1beb6-5720-7cf9-a74c-a9d3b827464d\",\"ordinal\":8,\"kind\":\"LOGICAL\",\"logicalOperator\":\"NOT\",\"mandatory\":true,\"noticeEvidenceIds\":[]}],\"evaluationCriteria\":[{\"criterionId\":\"01a1beb6-5720-7dd7-af76-237ea7470bc3\",\"parentId\":null,\"ordinal\":0,\"maxScore\":\"70\",\"method\":null},{\"criterionId\":\"01a1beb6-5720-7f61-b957-2e29f972223a\",\"parentId\":\"01a1beb6-5720-7dd7-af76-237ea7470bc3\",\"ordinal\":1,\"maxScore\":\"30\",\"method\":null},{\"criterionId\":\"01a1beb6-5720-7f64-8212-a040b791b14d\",\"parentId\":\"01a1beb6-5720-7f63-a095-0c13b58e422d\",\"ordinal\":2,\"maxScore\":\"30\",\"method\":null},{\"criterionId\":\"01a1beb6-5720-7f63-a095-0c13b58e422d\",\"parentId\":null,\"ordinal\":3,\"maxScore\":\"30\",\"method\":null},{\"criterionId\":\"01a1beb6-5720-7f62-971d-4825fcde2db8\",\"parentId\":\"01a1beb6-5720-7dd7-af76-237ea7470bc3\",\"ordinal\":4,\"maxScore\":\"40\",\"method\":null}],\"structuredLimits\":[],\"profile\":{\"profileVersion\":3,\"companyEvidence\":[{\"evidenceId\":\"01a1beb6-0000-7000-8000-0000000e0001\",\"contentHash\":\"aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa\"},{\"evidenceId\":\"01a1beb6-0000-7000-8000-0000000e0002\",\"contentHash\":\"bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb\"}]}}"
+    },
+    {
+      "id": "extra-key",
+      "note": "추가 키(analysisId)",
+      "inputText": "{\"envelopeSchemaVersion\":\"be3-fixed-input/v1\",\"subject\":{\"companyId\":\"01a1beb6-0000-7000-8000-00000000c001\",\"opportunityId\":\"01a1beb6-0000-7000-8000-00000000a002\",\"dataBasis\":\"COMPANY_SHARED\"},\"notice\":{\"noticeVersionId\":\"01a1beb6-5525-79e7-8e69-65bead73d083\",\"versionNo\":1},\"adoption\":{\"bundleId\":\"01a1beb6-57ea-7e08-8cf5-f663a9ee75c3\",\"pointerSeq\":1,\"bundleContentHash\":\"a7d8337db0d414344e92f637af7a4f2d9032c1e51b651d5bc49c4efe67600b8e\",\"resultSets\":[{\"resultSetId\":\"01a1beb6-5731-787f-8cca-9d1d5424fb0c\",\"sealSchemaVersion\":\"notice-result-set-seal/v2\",\"sealHash\":\"1c2cf690d0fca9ef497afc7cd7e891627f1975bb9c2dfbf49d16d3c81a29dcec\"}]},\"tasks\":[{\"taskId\":\"01a1beb6-5720-732e-990c-1d76a6b25bb3\",\"noticeEvidenceIds\":[\"01a1beb6-560f-7548-a8bc-9e0b308b2265\",\"01a1beb6-560f-7904-9edc-1d7fe883c294\",\"01a1beb6-560f-7905-ae70-4359217fc2df\",\"01a1beb6-5641-7aa6-ac6c-2575a0728fc0\",\"01a1beb6-5641-7aa7-b1b7-e989af4bc313\",\"01a1beb6-5641-7aa8-a8b5-422cfd47e023\",\"01a1beb6-5641-7aa9-abc9-b24be5c7b1e8\",\"01a1beb6-5641-7aaa-8103-1e08c1c3fa0b\",\"01a1beb6-5641-7aab-b0c5-555d54dda4ee\"]},{\"taskId\":\"01a1beb6-5720-7cf7-a49b-a567aa6027ed\",\"noticeEvidenceIds\":[\"01a1beb6-5641-7aa6-ac6c-2575a0728fc0\",\"01a1beb6-5641-7aa7-b1b7-e989af4bc313\",\"01a1beb6-5641-7aa8-a8b5-422cfd47e023\",\"01a1beb6-5641-7aa9-abc9-b24be5c7b1e8\",\"01a1beb6-5641-7aaa-8103-1e08c1c3fa0b\",\"01a1beb6-5641-7aab-b0c5-555d54dda4ee\"]}],\"weights\":{\"mode\":\"EQUAL\",\"policy\":\"equal-weight/v1\",\"values\":{\"01a1beb6-5720-732e-990c-1d76a6b25bb3\":\"1\",\"01a1beb6-5720-7cf7-a49b-a567aa6027ed\":\"1\"}},\"eligibilityRules\":[{\"ruleId\":\"01a1beb6-5720-7cf9-a74c-a9d3b827464d\",\"parentRuleId\":null,\"ordinal\":0,\"kind\":\"LOGICAL\",\"logicalOperator\":\"AND\",\"mandatory\":true,\"noticeEvidenceIds\":[]},{\"ruleId\":\"01a1beb6-5720-7cfa-b5b9-5f155f491c31\",\"parentRuleId\":\"01a1beb6-5720-7cf9-a74c-a9d3b827464d\",\"ordinal\":1,\"kind\":\"CONDITION\",\"logicalOperator\":null,\"mandatory\":true,\"noticeEvidenceIds\":[]},{\"ruleId\":\"01a1beb6-5720-7dd1-9893-6e3b89f9b217\",\"parentRuleId\":\"01a1beb6-5720-7dd0-9c81-a2044e1bf675\",\"ordinal\":2,\"kind\":\"CONDITION\",\"logicalOperator\":null,\"mandatory\":true,\"noticeEvidenceIds\":[]},{\"ruleId\":\"01a1beb6-5720-7dd4-9a70-0a7e77a61d6b\",\"parentRuleId\":\"01a1beb6-5720-7dd3-8f3d-a0662fe074ed\",\"ordinal\":3,\"kind\":\"CONDITION\",\"logicalOperator\":null,\"mandatory\":true,\"noticeEvidenceIds\":[]},{\"ruleId\":\"01a1beb6-5720-7dd6-b49b-6fe83d150a32\",\"parentRuleId\":\"01a1beb6-5720-7dd5-9ba2-b0b0f1848ff8\",\"ordinal\":4,\"kind\":\"CONDITION\",\"logicalOperator\":null,\"mandatory\":true,\"noticeEvidenceIds\":[]},{\"ruleId\":\"01a1beb6-5720-7dd0-9c81-a2044e1bf675\",\"parentRuleId\":\"01a1beb6-5720-7cf9-a74c-a9d3b827464d\",\"ordinal\":5,\"kind\":\"LOGICAL\",\"logicalOperator\":\"OR\",\"mandatory\":true,\"noticeEvidenceIds\":[]},{\"ruleId\":\"01a1beb6-5720-7dd2-9f3c-eced10208782\",\"parentRuleId\":\"01a1beb6-5720-7dd0-9c81-a2044e1bf675\",\"ordinal\":6,\"kind\":\"CONDITION\",\"logicalOperator\":null,\"mandatory\":true,\"noticeEvidenceIds\":[]},{\"ruleId\":\"01a1beb6-5720-7dd3-8f3d-a0662fe074ed\",\"parentRuleId\":\"01a1beb6-5720-7cf9-a74c-a9d3b827464d\",\"ordinal\":7,\"kind\":\"LOGICAL\",\"logicalOperator\":\"AND\",\"mandatory\":true,\"noticeEvidenceIds\":[]},{\"ruleId\":\"01a1beb6-5720-7dd5-9ba2-b0b0f1848ff8\",\"parentRuleId\":\"01a1beb6-5720-7cf9-a74c-a9d3b827464d\",\"ordinal\":8,\"kind\":\"LOGICAL\",\"logicalOperator\":\"NOT\",\"mandatory\":true,\"noticeEvidenceIds\":[]}],\"evaluationCriteria\":[{\"criterionId\":\"01a1beb6-5720-7dd7-af76-237ea7470bc3\",\"parentId\":null,\"ordinal\":0,\"maxScore\":\"70\",\"method\":null},{\"criterionId\":\"01a1beb6-5720-7f61-b957-2e29f972223a\",\"parentId\":\"01a1beb6-5720-7dd7-af76-237ea7470bc3\",\"ordinal\":1,\"maxScore\":\"30\",\"method\":null},{\"criterionId\":\"01a1beb6-5720-7f64-8212-a040b791b14d\",\"parentId\":\"01a1beb6-5720-7f63-a095-0c13b58e422d\",\"ordinal\":2,\"maxScore\":\"30\",\"method\":null},{\"criterionId\":\"01a1beb6-5720-7f63-a095-0c13b58e422d\",\"parentId\":null,\"ordinal\":3,\"maxScore\":\"30\",\"method\":null},{\"criterionId\":\"01a1beb6-5720-7f62-971d-4825fcde2db8\",\"parentId\":\"01a1beb6-5720-7dd7-af76-237ea7470bc3\",\"ordinal\":4,\"maxScore\":\"40\",\"method\":null}],\"structuredLimits\":[],\"profile\":{\"profileVersion\":3,\"companyEvidence\":[{\"evidenceId\":\"01a1beb6-0000-7000-8000-0000000e0001\",\"contentHash\":\"aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa\"},{\"evidenceId\":\"01a1beb6-0000-7000-8000-0000000e0002\",\"contentHash\":\"bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb\"}]},\"catalog\":{\"criteriaCatalogVersion\":\"be3-criteria-catalog/v0-draft\",\"reasonCodeVersion\":\"be3-reason-codes/v1\"},\"analysisId\":\"01a1beb6-0000-7000-8000-00000000c001\"}"
+    },
+    {
+      "id": "null-for-absent",
+      "note": "필수 객체를 null로",
+      "inputText": "{\"envelopeSchemaVersion\":\"be3-fixed-input/v1\",\"subject\":{\"companyId\":\"01a1beb6-0000-7000-8000-00000000c001\",\"opportunityId\":\"01a1beb6-0000-7000-8000-00000000a002\",\"dataBasis\":\"COMPANY_SHARED\"},\"notice\":{\"noticeVersionId\":\"01a1beb6-5525-79e7-8e69-65bead73d083\",\"versionNo\":1},\"adoption\":{\"bundleId\":\"01a1beb6-57ea-7e08-8cf5-f663a9ee75c3\",\"pointerSeq\":1,\"bundleContentHash\":\"a7d8337db0d414344e92f637af7a4f2d9032c1e51b651d5bc49c4efe67600b8e\",\"resultSets\":[{\"resultSetId\":\"01a1beb6-5731-787f-8cca-9d1d5424fb0c\",\"sealSchemaVersion\":\"notice-result-set-seal/v2\",\"sealHash\":\"1c2cf690d0fca9ef497afc7cd7e891627f1975bb9c2dfbf49d16d3c81a29dcec\"}]},\"tasks\":[{\"taskId\":\"01a1beb6-5720-732e-990c-1d76a6b25bb3\",\"noticeEvidenceIds\":[\"01a1beb6-560f-7548-a8bc-9e0b308b2265\",\"01a1beb6-560f-7904-9edc-1d7fe883c294\",\"01a1beb6-560f-7905-ae70-4359217fc2df\",\"01a1beb6-5641-7aa6-ac6c-2575a0728fc0\",\"01a1beb6-5641-7aa7-b1b7-e989af4bc313\",\"01a1beb6-5641-7aa8-a8b5-422cfd47e023\",\"01a1beb6-5641-7aa9-abc9-b24be5c7b1e8\",\"01a1beb6-5641-7aaa-8103-1e08c1c3fa0b\",\"01a1beb6-5641-7aab-b0c5-555d54dda4ee\"]},{\"taskId\":\"01a1beb6-5720-7cf7-a49b-a567aa6027ed\",\"noticeEvidenceIds\":[\"01a1beb6-5641-7aa6-ac6c-2575a0728fc0\",\"01a1beb6-5641-7aa7-b1b7-e989af4bc313\",\"01a1beb6-5641-7aa8-a8b5-422cfd47e023\",\"01a1beb6-5641-7aa9-abc9-b24be5c7b1e8\",\"01a1beb6-5641-7aaa-8103-1e08c1c3fa0b\",\"01a1beb6-5641-7aab-b0c5-555d54dda4ee\"]}],\"weights\":{\"mode\":\"EQUAL\",\"policy\":\"equal-weight/v1\",\"values\":{\"01a1beb6-5720-732e-990c-1d76a6b25bb3\":\"1\",\"01a1beb6-5720-7cf7-a49b-a567aa6027ed\":\"1\"}},\"eligibilityRules\":[{\"ruleId\":\"01a1beb6-5720-7cf9-a74c-a9d3b827464d\",\"parentRuleId\":null,\"ordinal\":0,\"kind\":\"LOGICAL\",\"logicalOperator\":\"AND\",\"mandatory\":true,\"noticeEvidenceIds\":[]},{\"ruleId\":\"01a1beb6-5720-7cfa-b5b9-5f155f491c31\",\"parentRuleId\":\"01a1beb6-5720-7cf9-a74c-a9d3b827464d\",\"ordinal\":1,\"kind\":\"CONDITION\",\"logicalOperator\":null,\"mandatory\":true,\"noticeEvidenceIds\":[]},{\"ruleId\":\"01a1beb6-5720-7dd1-9893-6e3b89f9b217\",\"parentRuleId\":\"01a1beb6-5720-7dd0-9c81-a2044e1bf675\",\"ordinal\":2,\"kind\":\"CONDITION\",\"logicalOperator\":null,\"mandatory\":true,\"noticeEvidenceIds\":[]},{\"ruleId\":\"01a1beb6-5720-7dd4-9a70-0a7e77a61d6b\",\"parentRuleId\":\"01a1beb6-5720-7dd3-8f3d-a0662fe074ed\",\"ordinal\":3,\"kind\":\"CONDITION\",\"logicalOperator\":null,\"mandatory\":true,\"noticeEvidenceIds\":[]},{\"ruleId\":\"01a1beb6-5720-7dd6-b49b-6fe83d150a32\",\"parentRuleId\":\"01a1beb6-5720-7dd5-9ba2-b0b0f1848ff8\",\"ordinal\":4,\"kind\":\"CONDITION\",\"logicalOperator\":null,\"mandatory\":true,\"noticeEvidenceIds\":[]},{\"ruleId\":\"01a1beb6-5720-7dd0-9c81-a2044e1bf675\",\"parentRuleId\":\"01a1beb6-5720-7cf9-a74c-a9d3b827464d\",\"ordinal\":5,\"kind\":\"LOGICAL\",\"logicalOperator\":\"OR\",\"mandatory\":true,\"noticeEvidenceIds\":[]},{\"ruleId\":\"01a1beb6-5720-7dd2-9f3c-eced10208782\",\"parentRuleId\":\"01a1beb6-5720-7dd0-9c81-a2044e1bf675\",\"ordinal\":6,\"kind\":\"CONDITION\",\"logicalOperator\":null,\"mandatory\":true,\"noticeEvidenceIds\":[]},{\"ruleId\":\"01a1beb6-5720-7dd3-8f3d-a0662fe074ed\",\"parentRuleId\":\"01a1beb6-5720-7cf9-a74c-a9d3b827464d\",\"ordinal\":7,\"kind\":\"LOGICAL\",\"logicalOperator\":\"AND\",\"mandatory\":true,\"noticeEvidenceIds\":[]},{\"ruleId\":\"01a1beb6-5720-7dd5-9ba2-b0b0f1848ff8\",\"parentRuleId\":\"01a1beb6-5720-7cf9-a74c-a9d3b827464d\",\"ordinal\":8,\"kind\":\"LOGICAL\",\"logicalOperator\":\"NOT\",\"mandatory\":true,\"noticeEvidenceIds\":[]}],\"evaluationCriteria\":[{\"criterionId\":\"01a1beb6-5720-7dd7-af76-237ea7470bc3\",\"parentId\":null,\"ordinal\":0,\"maxScore\":\"70\",\"method\":null},{\"criterionId\":\"01a1beb6-5720-7f61-b957-2e29f972223a\",\"parentId\":\"01a1beb6-5720-7dd7-af76-237ea7470bc3\",\"ordinal\":1,\"maxScore\":\"30\",\"method\":null},{\"criterionId\":\"01a1beb6-5720-7f64-8212-a040b791b14d\",\"parentId\":\"01a1beb6-5720-7f63-a095-0c13b58e422d\",\"ordinal\":2,\"maxScore\":\"30\",\"method\":null},{\"criterionId\":\"01a1beb6-5720-7f63-a095-0c13b58e422d\",\"parentId\":null,\"ordinal\":3,\"maxScore\":\"30\",\"method\":null},{\"criterionId\":\"01a1beb6-5720-7f62-971d-4825fcde2db8\",\"parentId\":\"01a1beb6-5720-7dd7-af76-237ea7470bc3\",\"ordinal\":4,\"maxScore\":\"40\",\"method\":null}],\"structuredLimits\":[],\"profile\":null,\"catalog\":{\"criteriaCatalogVersion\":\"be3-criteria-catalog/v0-draft\",\"reasonCodeVersion\":\"be3-reason-codes/v1\"}}"
+    },
+    {
+      "id": "wrong-version",
+      "note": "봉투 버전 불일치",
+      "inputText": "{\"envelopeSchemaVersion\":\"be3-fixed-input/v2\",\"subject\":{\"companyId\":\"01a1beb6-0000-7000-8000-00000000c001\",\"opportunityId\":\"01a1beb6-0000-7000-8000-00000000a002\",\"dataBasis\":\"COMPANY_SHARED\"},\"notice\":{\"noticeVersionId\":\"01a1beb6-5525-79e7-8e69-65bead73d083\",\"versionNo\":1},\"adoption\":{\"bundleId\":\"01a1beb6-57ea-7e08-8cf5-f663a9ee75c3\",\"pointerSeq\":1,\"bundleContentHash\":\"a7d8337db0d414344e92f637af7a4f2d9032c1e51b651d5bc49c4efe67600b8e\",\"resultSets\":[{\"resultSetId\":\"01a1beb6-5731-787f-8cca-9d1d5424fb0c\",\"sealSchemaVersion\":\"notice-result-set-seal/v2\",\"sealHash\":\"1c2cf690d0fca9ef497afc7cd7e891627f1975bb9c2dfbf49d16d3c81a29dcec\"}]},\"tasks\":[{\"taskId\":\"01a1beb6-5720-732e-990c-1d76a6b25bb3\",\"noticeEvidenceIds\":[\"01a1beb6-560f-7548-a8bc-9e0b308b2265\",\"01a1beb6-560f-7904-9edc-1d7fe883c294\",\"01a1beb6-560f-7905-ae70-4359217fc2df\",\"01a1beb6-5641-7aa6-ac6c-2575a0728fc0\",\"01a1beb6-5641-7aa7-b1b7-e989af4bc313\",\"01a1beb6-5641-7aa8-a8b5-422cfd47e023\",\"01a1beb6-5641-7aa9-abc9-b24be5c7b1e8\",\"01a1beb6-5641-7aaa-8103-1e08c1c3fa0b\",\"01a1beb6-5641-7aab-b0c5-555d54dda4ee\"]},{\"taskId\":\"01a1beb6-5720-7cf7-a49b-a567aa6027ed\",\"noticeEvidenceIds\":[\"01a1beb6-5641-7aa6-ac6c-2575a0728fc0\",\"01a1beb6-5641-7aa7-b1b7-e989af4bc313\",\"01a1beb6-5641-7aa8-a8b5-422cfd47e023\",\"01a1beb6-5641-7aa9-abc9-b24be5c7b1e8\",\"01a1beb6-5641-7aaa-8103-1e08c1c3fa0b\",\"01a1beb6-5641-7aab-b0c5-555d54dda4ee\"]}],\"weights\":{\"mode\":\"EQUAL\",\"policy\":\"equal-weight/v1\",\"values\":{\"01a1beb6-5720-732e-990c-1d76a6b25bb3\":\"1\",\"01a1beb6-5720-7cf7-a49b-a567aa6027ed\":\"1\"}},\"eligibilityRules\":[{\"ruleId\":\"01a1beb6-5720-7cf9-a74c-a9d3b827464d\",\"parentRuleId\":null,\"ordinal\":0,\"kind\":\"LOGICAL\",\"logicalOperator\":\"AND\",\"mandatory\":true,\"noticeEvidenceIds\":[]},{\"ruleId\":\"01a1beb6-5720-7cfa-b5b9-5f155f491c31\",\"parentRuleId\":\"01a1beb6-5720-7cf9-a74c-a9d3b827464d\",\"ordinal\":1,\"kind\":\"CONDITION\",\"logicalOperator\":null,\"mandatory\":true,\"noticeEvidenceIds\":[]},{\"ruleId\":\"01a1beb6-5720-7dd1-9893-6e3b89f9b217\",\"parentRuleId\":\"01a1beb6-5720-7dd0-9c81-a2044e1bf675\",\"ordinal\":2,\"kind\":\"CONDITION\",\"logicalOperator\":null,\"mandatory\":true,\"noticeEvidenceIds\":[]},{\"ruleId\":\"01a1beb6-5720-7dd4-9a70-0a7e77a61d6b\",\"parentRuleId\":\"01a1beb6-5720-7dd3-8f3d-a0662fe074ed\",\"ordinal\":3,\"kind\":\"CONDITION\",\"logicalOperator\":null,\"mandatory\":true,\"noticeEvidenceIds\":[]},{\"ruleId\":\"01a1beb6-5720-7dd6-b49b-6fe83d150a32\",\"parentRuleId\":\"01a1beb6-5720-7dd5-9ba2-b0b0f1848ff8\",\"ordinal\":4,\"kind\":\"CONDITION\",\"logicalOperator\":null,\"mandatory\":true,\"noticeEvidenceIds\":[]},{\"ruleId\":\"01a1beb6-5720-7dd0-9c81-a2044e1bf675\",\"parentRuleId\":\"01a1beb6-5720-7cf9-a74c-a9d3b827464d\",\"ordinal\":5,\"kind\":\"LOGICAL\",\"logicalOperator\":\"OR\",\"mandatory\":true,\"noticeEvidenceIds\":[]},{\"ruleId\":\"01a1beb6-5720-7dd2-9f3c-eced10208782\",\"parentRuleId\":\"01a1beb6-5720-7dd0-9c81-a2044e1bf675\",\"ordinal\":6,\"kind\":\"CONDITION\",\"logicalOperator\":null,\"mandatory\":true,\"noticeEvidenceIds\":[]},{\"ruleId\":\"01a1beb6-5720-7dd3-8f3d-a0662fe074ed\",\"parentRuleId\":\"01a1beb6-5720-7cf9-a74c-a9d3b827464d\",\"ordinal\":7,\"kind\":\"LOGICAL\",\"logicalOperator\":\"AND\",\"mandatory\":true,\"noticeEvidenceIds\":[]},{\"ruleId\":\"01a1beb6-5720-7dd5-9ba2-b0b0f1848ff8\",\"parentRuleId\":\"01a1beb6-5720-7cf9-a74c-a9d3b827464d\",\"ordinal\":8,\"kind\":\"LOGICAL\",\"logicalOperator\":\"NOT\",\"mandatory\":true,\"noticeEvidenceIds\":[]}],\"evaluationCriteria\":[{\"criterionId\":\"01a1beb6-5720-7dd7-af76-237ea7470bc3\",\"parentId\":null,\"ordinal\":0,\"maxScore\":\"70\",\"method\":null},{\"criterionId\":\"01a1beb6-5720-7f61-b957-2e29f972223a\",\"parentId\":\"01a1beb6-5720-7dd7-af76-237ea7470bc3\",\"ordinal\":1,\"maxScore\":\"30\",\"method\":null},{\"criterionId\":\"01a1beb6-5720-7f64-8212-a040b791b14d\",\"parentId\":\"01a1beb6-5720-7f63-a095-0c13b58e422d\",\"ordinal\":2,\"maxScore\":\"30\",\"method\":null},{\"criterionId\":\"01a1beb6-5720-7f63-a095-0c13b58e422d\",\"parentId\":null,\"ordinal\":3,\"maxScore\":\"30\",\"method\":null},{\"criterionId\":\"01a1beb6-5720-7f62-971d-4825fcde2db8\",\"parentId\":\"01a1beb6-5720-7dd7-af76-237ea7470bc3\",\"ordinal\":4,\"maxScore\":\"40\",\"method\":null}],\"structuredLimits\":[],\"profile\":{\"profileVersion\":3,\"companyEvidence\":[{\"evidenceId\":\"01a1beb6-0000-7000-8000-0000000e0001\",\"contentHash\":\"aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa\"},{\"evidenceId\":\"01a1beb6-0000-7000-8000-0000000e0002\",\"contentHash\":\"bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb\"}]},\"catalog\":{\"criteriaCatalogVersion\":\"be3-criteria-catalog/v0-draft\",\"reasonCodeVersion\":\"be3-reason-codes/v1\"}}"
+    },
+    {
+      "id": "unsorted-set",
+      "note": "근거 집합 역순",
+      "inputText": "{\"envelopeSchemaVersion\":\"be3-fixed-input/v1\",\"subject\":{\"companyId\":\"01a1beb6-0000-7000-8000-00000000c001\",\"opportunityId\":\"01a1beb6-0000-7000-8000-00000000a002\",\"dataBasis\":\"COMPANY_SHARED\"},\"notice\":{\"noticeVersionId\":\"01a1beb6-5525-79e7-8e69-65bead73d083\",\"versionNo\":1},\"adoption\":{\"bundleId\":\"01a1beb6-57ea-7e08-8cf5-f663a9ee75c3\",\"pointerSeq\":1,\"bundleContentHash\":\"a7d8337db0d414344e92f637af7a4f2d9032c1e51b651d5bc49c4efe67600b8e\",\"resultSets\":[{\"resultSetId\":\"01a1beb6-5731-787f-8cca-9d1d5424fb0c\",\"sealSchemaVersion\":\"notice-result-set-seal/v2\",\"sealHash\":\"1c2cf690d0fca9ef497afc7cd7e891627f1975bb9c2dfbf49d16d3c81a29dcec\"}]},\"tasks\":[{\"taskId\":\"01a1beb6-5720-732e-990c-1d76a6b25bb3\",\"noticeEvidenceIds\":[\"01a1beb6-560f-7548-a8bc-9e0b308b2265\",\"01a1beb6-560f-7904-9edc-1d7fe883c294\",\"01a1beb6-560f-7905-ae70-4359217fc2df\",\"01a1beb6-5641-7aa6-ac6c-2575a0728fc0\",\"01a1beb6-5641-7aa7-b1b7-e989af4bc313\",\"01a1beb6-5641-7aa8-a8b5-422cfd47e023\",\"01a1beb6-5641-7aa9-abc9-b24be5c7b1e8\",\"01a1beb6-5641-7aaa-8103-1e08c1c3fa0b\",\"01a1beb6-5641-7aab-b0c5-555d54dda4ee\"]},{\"taskId\":\"01a1beb6-5720-7cf7-a49b-a567aa6027ed\",\"noticeEvidenceIds\":[\"01a1beb6-5641-7aab-b0c5-555d54dda4ee\",\"01a1beb6-5641-7aaa-8103-1e08c1c3fa0b\",\"01a1beb6-5641-7aa9-abc9-b24be5c7b1e8\",\"01a1beb6-5641-7aa8-a8b5-422cfd47e023\",\"01a1beb6-5641-7aa7-b1b7-e989af4bc313\",\"01a1beb6-5641-7aa6-ac6c-2575a0728fc0\"]}],\"weights\":{\"mode\":\"EQUAL\",\"policy\":\"equal-weight/v1\",\"values\":{\"01a1beb6-5720-732e-990c-1d76a6b25bb3\":\"1\",\"01a1beb6-5720-7cf7-a49b-a567aa6027ed\":\"1\"}},\"eligibilityRules\":[{\"ruleId\":\"01a1beb6-5720-7cf9-a74c-a9d3b827464d\",\"parentRuleId\":null,\"ordinal\":0,\"kind\":\"LOGICAL\",\"logicalOperator\":\"AND\",\"mandatory\":true,\"noticeEvidenceIds\":[]},{\"ruleId\":\"01a1beb6-5720-7cfa-b5b9-5f155f491c31\",\"parentRuleId\":\"01a1beb6-5720-7cf9-a74c-a9d3b827464d\",\"ordinal\":1,\"kind\":\"CONDITION\",\"logicalOperator\":null,\"mandatory\":true,\"noticeEvidenceIds\":[]},{\"ruleId\":\"01a1beb6-5720-7dd1-9893-6e3b89f9b217\",\"parentRuleId\":\"01a1beb6-5720-7dd0-9c81-a2044e1bf675\",\"ordinal\":2,\"kind\":\"CONDITION\",\"logicalOperator\":null,\"mandatory\":true,\"noticeEvidenceIds\":[]},{\"ruleId\":\"01a1beb6-5720-7dd4-9a70-0a7e77a61d6b\",\"parentRuleId\":\"01a1beb6-5720-7dd3-8f3d-a0662fe074ed\",\"ordinal\":3,\"kind\":\"CONDITION\",\"logicalOperator\":null,\"mandatory\":true,\"noticeEvidenceIds\":[]},{\"ruleId\":\"01a1beb6-5720-7dd6-b49b-6fe83d150a32\",\"parentRuleId\":\"01a1beb6-5720-7dd5-9ba2-b0b0f1848ff8\",\"ordinal\":4,\"kind\":\"CONDITION\",\"logicalOperator\":null,\"mandatory\":true,\"noticeEvidenceIds\":[]},{\"ruleId\":\"01a1beb6-5720-7dd0-9c81-a2044e1bf675\",\"parentRuleId\":\"01a1beb6-5720-7cf9-a74c-a9d3b827464d\",\"ordinal\":5,\"kind\":\"LOGICAL\",\"logicalOperator\":\"OR\",\"mandatory\":true,\"noticeEvidenceIds\":[]},{\"ruleId\":\"01a1beb6-5720-7dd2-9f3c-eced10208782\",\"parentRuleId\":\"01a1beb6-5720-7dd0-9c81-a2044e1bf675\",\"ordinal\":6,\"kind\":\"CONDITION\",\"logicalOperator\":null,\"mandatory\":true,\"noticeEvidenceIds\":[]},{\"ruleId\":\"01a1beb6-5720-7dd3-8f3d-a0662fe074ed\",\"parentRuleId\":\"01a1beb6-5720-7cf9-a74c-a9d3b827464d\",\"ordinal\":7,\"kind\":\"LOGICAL\",\"logicalOperator\":\"AND\",\"mandatory\":true,\"noticeEvidenceIds\":[]},{\"ruleId\":\"01a1beb6-5720-7dd5-9ba2-b0b0f1848ff8\",\"parentRuleId\":\"01a1beb6-5720-7cf9-a74c-a9d3b827464d\",\"ordinal\":8,\"kind\":\"LOGICAL\",\"logicalOperator\":\"NOT\",\"mandatory\":true,\"noticeEvidenceIds\":[]}],\"evaluationCriteria\":[{\"criterionId\":\"01a1beb6-5720-7dd7-af76-237ea7470bc3\",\"parentId\":null,\"ordinal\":0,\"maxScore\":\"70\",\"method\":null},{\"criterionId\":\"01a1beb6-5720-7f61-b957-2e29f972223a\",\"parentId\":\"01a1beb6-5720-7dd7-af76-237ea7470bc3\",\"ordinal\":1,\"maxScore\":\"30\",\"method\":null},{\"criterionId\":\"01a1beb6-5720-7f64-8212-a040b791b14d\",\"parentId\":\"01a1beb6-5720-7f63-a095-0c13b58e422d\",\"ordinal\":2,\"maxScore\":\"30\",\"method\":null},{\"criterionId\":\"01a1beb6-5720-7f63-a095-0c13b58e422d\",\"parentId\":null,\"ordinal\":3,\"maxScore\":\"30\",\"method\":null},{\"criterionId\":\"01a1beb6-5720-7f62-971d-4825fcde2db8\",\"parentId\":\"01a1beb6-5720-7dd7-af76-237ea7470bc3\",\"ordinal\":4,\"maxScore\":\"40\",\"method\":null}],\"structuredLimits\":[],\"profile\":{\"profileVersion\":3,\"companyEvidence\":[{\"evidenceId\":\"01a1beb6-0000-7000-8000-0000000e0001\",\"contentHash\":\"aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa\"},{\"evidenceId\":\"01a1beb6-0000-7000-8000-0000000e0002\",\"contentHash\":\"bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb\"}]},\"catalog\":{\"criteriaCatalogVersion\":\"be3-criteria-catalog/v0-draft\",\"reasonCodeVersion\":\"be3-reason-codes/v1\"}}"
+    },
+    {
+      "id": "duplicate-set",
+      "note": "근거 집합 중복",
+      "inputText": "{\"envelopeSchemaVersion\":\"be3-fixed-input/v1\",\"subject\":{\"companyId\":\"01a1beb6-0000-7000-8000-00000000c001\",\"opportunityId\":\"01a1beb6-0000-7000-8000-00000000a002\",\"dataBasis\":\"COMPANY_SHARED\"},\"notice\":{\"noticeVersionId\":\"01a1beb6-5525-79e7-8e69-65bead73d083\",\"versionNo\":1},\"adoption\":{\"bundleId\":\"01a1beb6-57ea-7e08-8cf5-f663a9ee75c3\",\"pointerSeq\":1,\"bundleContentHash\":\"a7d8337db0d414344e92f637af7a4f2d9032c1e51b651d5bc49c4efe67600b8e\",\"resultSets\":[{\"resultSetId\":\"01a1beb6-5731-787f-8cca-9d1d5424fb0c\",\"sealSchemaVersion\":\"notice-result-set-seal/v2\",\"sealHash\":\"1c2cf690d0fca9ef497afc7cd7e891627f1975bb9c2dfbf49d16d3c81a29dcec\"}]},\"tasks\":[{\"taskId\":\"01a1beb6-5720-732e-990c-1d76a6b25bb3\",\"noticeEvidenceIds\":[\"01a1beb6-560f-7548-a8bc-9e0b308b2265\",\"01a1beb6-560f-7904-9edc-1d7fe883c294\",\"01a1beb6-560f-7905-ae70-4359217fc2df\",\"01a1beb6-5641-7aa6-ac6c-2575a0728fc0\",\"01a1beb6-5641-7aa7-b1b7-e989af4bc313\",\"01a1beb6-5641-7aa8-a8b5-422cfd47e023\",\"01a1beb6-5641-7aa9-abc9-b24be5c7b1e8\",\"01a1beb6-5641-7aaa-8103-1e08c1c3fa0b\",\"01a1beb6-5641-7aab-b0c5-555d54dda4ee\",\"01a1beb6-5641-7aab-b0c5-555d54dda4ee\"]},{\"taskId\":\"01a1beb6-5720-7cf7-a49b-a567aa6027ed\",\"noticeEvidenceIds\":[\"01a1beb6-5641-7aa6-ac6c-2575a0728fc0\",\"01a1beb6-5641-7aa7-b1b7-e989af4bc313\",\"01a1beb6-5641-7aa8-a8b5-422cfd47e023\",\"01a1beb6-5641-7aa9-abc9-b24be5c7b1e8\",\"01a1beb6-5641-7aaa-8103-1e08c1c3fa0b\",\"01a1beb6-5641-7aab-b0c5-555d54dda4ee\"]}],\"weights\":{\"mode\":\"EQUAL\",\"policy\":\"equal-weight/v1\",\"values\":{\"01a1beb6-5720-732e-990c-1d76a6b25bb3\":\"1\",\"01a1beb6-5720-7cf7-a49b-a567aa6027ed\":\"1\"}},\"eligibilityRules\":[{\"ruleId\":\"01a1beb6-5720-7cf9-a74c-a9d3b827464d\",\"parentRuleId\":null,\"ordinal\":0,\"kind\":\"LOGICAL\",\"logicalOperator\":\"AND\",\"mandatory\":true,\"noticeEvidenceIds\":[]},{\"ruleId\":\"01a1beb6-5720-7cfa-b5b9-5f155f491c31\",\"parentRuleId\":\"01a1beb6-5720-7cf9-a74c-a9d3b827464d\",\"ordinal\":1,\"kind\":\"CONDITION\",\"logicalOperator\":null,\"mandatory\":true,\"noticeEvidenceIds\":[]},{\"ruleId\":\"01a1beb6-5720-7dd1-9893-6e3b89f9b217\",\"parentRuleId\":\"01a1beb6-5720-7dd0-9c81-a2044e1bf675\",\"ordinal\":2,\"kind\":\"CONDITION\",\"logicalOperator\":null,\"mandatory\":true,\"noticeEvidenceIds\":[]},{\"ruleId\":\"01a1beb6-5720-7dd4-9a70-0a7e77a61d6b\",\"parentRuleId\":\"01a1beb6-5720-7dd3-8f3d-a0662fe074ed\",\"ordinal\":3,\"kind\":\"CONDITION\",\"logicalOperator\":null,\"mandatory\":true,\"noticeEvidenceIds\":[]},{\"ruleId\":\"01a1beb6-5720-7dd6-b49b-6fe83d150a32\",\"parentRuleId\":\"01a1beb6-5720-7dd5-9ba2-b0b0f1848ff8\",\"ordinal\":4,\"kind\":\"CONDITION\",\"logicalOperator\":null,\"mandatory\":true,\"noticeEvidenceIds\":[]},{\"ruleId\":\"01a1beb6-5720-7dd0-9c81-a2044e1bf675\",\"parentRuleId\":\"01a1beb6-5720-7cf9-a74c-a9d3b827464d\",\"ordinal\":5,\"kind\":\"LOGICAL\",\"logicalOperator\":\"OR\",\"mandatory\":true,\"noticeEvidenceIds\":[]},{\"ruleId\":\"01a1beb6-5720-7dd2-9f3c-eced10208782\",\"parentRuleId\":\"01a1beb6-5720-7dd0-9c81-a2044e1bf675\",\"ordinal\":6,\"kind\":\"CONDITION\",\"logicalOperator\":null,\"mandatory\":true,\"noticeEvidenceIds\":[]},{\"ruleId\":\"01a1beb6-5720-7dd3-8f3d-a0662fe074ed\",\"parentRuleId\":\"01a1beb6-5720-7cf9-a74c-a9d3b827464d\",\"ordinal\":7,\"kind\":\"LOGICAL\",\"logicalOperator\":\"AND\",\"mandatory\":true,\"noticeEvidenceIds\":[]},{\"ruleId\":\"01a1beb6-5720-7dd5-9ba2-b0b0f1848ff8\",\"parentRuleId\":\"01a1beb6-5720-7cf9-a74c-a9d3b827464d\",\"ordinal\":8,\"kind\":\"LOGICAL\",\"logicalOperator\":\"NOT\",\"mandatory\":true,\"noticeEvidenceIds\":[]}],\"evaluationCriteria\":[{\"criterionId\":\"01a1beb6-5720-7dd7-af76-237ea7470bc3\",\"parentId\":null,\"ordinal\":0,\"maxScore\":\"70\",\"method\":null},{\"criterionId\":\"01a1beb6-5720-7f61-b957-2e29f972223a\",\"parentId\":\"01a1beb6-5720-7dd7-af76-237ea7470bc3\",\"ordinal\":1,\"maxScore\":\"30\",\"method\":null},{\"criterionId\":\"01a1beb6-5720-7f64-8212-a040b791b14d\",\"parentId\":\"01a1beb6-5720-7f63-a095-0c13b58e422d\",\"ordinal\":2,\"maxScore\":\"30\",\"method\":null},{\"criterionId\":\"01a1beb6-5720-7f63-a095-0c13b58e422d\",\"parentId\":null,\"ordinal\":3,\"maxScore\":\"30\",\"method\":null},{\"criterionId\":\"01a1beb6-5720-7f62-971d-4825fcde2db8\",\"parentId\":\"01a1beb6-5720-7dd7-af76-237ea7470bc3\",\"ordinal\":4,\"maxScore\":\"40\",\"method\":null}],\"structuredLimits\":[],\"profile\":{\"profileVersion\":3,\"companyEvidence\":[{\"evidenceId\":\"01a1beb6-0000-7000-8000-0000000e0001\",\"contentHash\":\"aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa\"},{\"evidenceId\":\"01a1beb6-0000-7000-8000-0000000e0002\",\"contentHash\":\"bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb\"}]},\"catalog\":{\"criteriaCatalogVersion\":\"be3-criteria-catalog/v0-draft\",\"reasonCodeVersion\":\"be3-reason-codes/v1\"}}"
+    },
+    {
+      "id": "unsorted-tasks",
+      "note": "과업 집합 역순",
+      "inputText": "{\"envelopeSchemaVersion\":\"be3-fixed-input/v1\",\"subject\":{\"companyId\":\"01a1beb6-0000-7000-8000-00000000c001\",\"opportunityId\":\"01a1beb6-0000-7000-8000-00000000a002\",\"dataBasis\":\"COMPANY_SHARED\"},\"notice\":{\"noticeVersionId\":\"01a1beb6-5525-79e7-8e69-65bead73d083\",\"versionNo\":1},\"adoption\":{\"bundleId\":\"01a1beb6-57ea-7e08-8cf5-f663a9ee75c3\",\"pointerSeq\":1,\"bundleContentHash\":\"a7d8337db0d414344e92f637af7a4f2d9032c1e51b651d5bc49c4efe67600b8e\",\"resultSets\":[{\"resultSetId\":\"01a1beb6-5731-787f-8cca-9d1d5424fb0c\",\"sealSchemaVersion\":\"notice-result-set-seal/v2\",\"sealHash\":\"1c2cf690d0fca9ef497afc7cd7e891627f1975bb9c2dfbf49d16d3c81a29dcec\"}]},\"tasks\":[{\"taskId\":\"01a1beb6-5720-7cf7-a49b-a567aa6027ed\",\"noticeEvidenceIds\":[\"01a1beb6-5641-7aa6-ac6c-2575a0728fc0\",\"01a1beb6-5641-7aa7-b1b7-e989af4bc313\",\"01a1beb6-5641-7aa8-a8b5-422cfd47e023\",\"01a1beb6-5641-7aa9-abc9-b24be5c7b1e8\",\"01a1beb6-5641-7aaa-8103-1e08c1c3fa0b\",\"01a1beb6-5641-7aab-b0c5-555d54dda4ee\"]},{\"taskId\":\"01a1beb6-5720-732e-990c-1d76a6b25bb3\",\"noticeEvidenceIds\":[\"01a1beb6-560f-7548-a8bc-9e0b308b2265\",\"01a1beb6-560f-7904-9edc-1d7fe883c294\",\"01a1beb6-560f-7905-ae70-4359217fc2df\",\"01a1beb6-5641-7aa6-ac6c-2575a0728fc0\",\"01a1beb6-5641-7aa7-b1b7-e989af4bc313\",\"01a1beb6-5641-7aa8-a8b5-422cfd47e023\",\"01a1beb6-5641-7aa9-abc9-b24be5c7b1e8\",\"01a1beb6-5641-7aaa-8103-1e08c1c3fa0b\",\"01a1beb6-5641-7aab-b0c5-555d54dda4ee\"]}],\"weights\":{\"mode\":\"EQUAL\",\"policy\":\"equal-weight/v1\",\"values\":{\"01a1beb6-5720-732e-990c-1d76a6b25bb3\":\"1\",\"01a1beb6-5720-7cf7-a49b-a567aa6027ed\":\"1\"}},\"eligibilityRules\":[{\"ruleId\":\"01a1beb6-5720-7cf9-a74c-a9d3b827464d\",\"parentRuleId\":null,\"ordinal\":0,\"kind\":\"LOGICAL\",\"logicalOperator\":\"AND\",\"mandatory\":true,\"noticeEvidenceIds\":[]},{\"ruleId\":\"01a1beb6-5720-7cfa-b5b9-5f155f491c31\",\"parentRuleId\":\"01a1beb6-5720-7cf9-a74c-a9d3b827464d\",\"ordinal\":1,\"kind\":\"CONDITION\",\"logicalOperator\":null,\"mandatory\":true,\"noticeEvidenceIds\":[]},{\"ruleId\":\"01a1beb6-5720-7dd1-9893-6e3b89f9b217\",\"parentRuleId\":\"01a1beb6-5720-7dd0-9c81-a2044e1bf675\",\"ordinal\":2,\"kind\":\"CONDITION\",\"logicalOperator\":null,\"mandatory\":true,\"noticeEvidenceIds\":[]},{\"ruleId\":\"01a1beb6-5720-7dd4-9a70-0a7e77a61d6b\",\"parentRuleId\":\"01a1beb6-5720-7dd3-8f3d-a0662fe074ed\",\"ordinal\":3,\"kind\":\"CONDITION\",\"logicalOperator\":null,\"mandatory\":true,\"noticeEvidenceIds\":[]},{\"ruleId\":\"01a1beb6-5720-7dd6-b49b-6fe83d150a32\",\"parentRuleId\":\"01a1beb6-5720-7dd5-9ba2-b0b0f1848ff8\",\"ordinal\":4,\"kind\":\"CONDITION\",\"logicalOperator\":null,\"mandatory\":true,\"noticeEvidenceIds\":[]},{\"ruleId\":\"01a1beb6-5720-7dd0-9c81-a2044e1bf675\",\"parentRuleId\":\"01a1beb6-5720-7cf9-a74c-a9d3b827464d\",\"ordinal\":5,\"kind\":\"LOGICAL\",\"logicalOperator\":\"OR\",\"mandatory\":true,\"noticeEvidenceIds\":[]},{\"ruleId\":\"01a1beb6-5720-7dd2-9f3c-eced10208782\",\"parentRuleId\":\"01a1beb6-5720-7dd0-9c81-a2044e1bf675\",\"ordinal\":6,\"kind\":\"CONDITION\",\"logicalOperator\":null,\"mandatory\":true,\"noticeEvidenceIds\":[]},{\"ruleId\":\"01a1beb6-5720-7dd3-8f3d-a0662fe074ed\",\"parentRuleId\":\"01a1beb6-5720-7cf9-a74c-a9d3b827464d\",\"ordinal\":7,\"kind\":\"LOGICAL\",\"logicalOperator\":\"AND\",\"mandatory\":true,\"noticeEvidenceIds\":[]},{\"ruleId\":\"01a1beb6-5720-7dd5-9ba2-b0b0f1848ff8\",\"parentRuleId\":\"01a1beb6-5720-7cf9-a74c-a9d3b827464d\",\"ordinal\":8,\"kind\":\"LOGICAL\",\"logicalOperator\":\"NOT\",\"mandatory\":true,\"noticeEvidenceIds\":[]}],\"evaluationCriteria\":[{\"criterionId\":\"01a1beb6-5720-7dd7-af76-237ea7470bc3\",\"parentId\":null,\"ordinal\":0,\"maxScore\":\"70\",\"method\":null},{\"criterionId\":\"01a1beb6-5720-7f61-b957-2e29f972223a\",\"parentId\":\"01a1beb6-5720-7dd7-af76-237ea7470bc3\",\"ordinal\":1,\"maxScore\":\"30\",\"method\":null},{\"criterionId\":\"01a1beb6-5720-7f64-8212-a040b791b14d\",\"parentId\":\"01a1beb6-5720-7f63-a095-0c13b58e422d\",\"ordinal\":2,\"maxScore\":\"30\",\"method\":null},{\"criterionId\":\"01a1beb6-5720-7f63-a095-0c13b58e422d\",\"parentId\":null,\"ordinal\":3,\"maxScore\":\"30\",\"method\":null},{\"criterionId\":\"01a1beb6-5720-7f62-971d-4825fcde2db8\",\"parentId\":\"01a1beb6-5720-7dd7-af76-237ea7470bc3\",\"ordinal\":4,\"maxScore\":\"40\",\"method\":null}],\"structuredLimits\":[],\"profile\":{\"profileVersion\":3,\"companyEvidence\":[{\"evidenceId\":\"01a1beb6-0000-7000-8000-0000000e0001\",\"contentHash\":\"aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa\"},{\"evidenceId\":\"01a1beb6-0000-7000-8000-0000000e0002\",\"contentHash\":\"bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb\"}]},\"catalog\":{\"criteriaCatalogVersion\":\"be3-criteria-catalog/v0-draft\",\"reasonCodeVersion\":\"be3-reason-codes/v1\"}}"
+    },
+    {
+      "id": "uppercase-uuid",
+      "note": "UUID 대문자",
+      "inputText": "{\"envelopeSchemaVersion\":\"be3-fixed-input/v1\",\"subject\":{\"companyId\":\"01A1BEB6-0000-7000-8000-00000000C001\",\"opportunityId\":\"01a1beb6-0000-7000-8000-00000000a002\",\"dataBasis\":\"COMPANY_SHARED\"},\"notice\":{\"noticeVersionId\":\"01a1beb6-5525-79e7-8e69-65bead73d083\",\"versionNo\":1},\"adoption\":{\"bundleId\":\"01a1beb6-57ea-7e08-8cf5-f663a9ee75c3\",\"pointerSeq\":1,\"bundleContentHash\":\"a7d8337db0d414344e92f637af7a4f2d9032c1e51b651d5bc49c4efe67600b8e\",\"resultSets\":[{\"resultSetId\":\"01a1beb6-5731-787f-8cca-9d1d5424fb0c\",\"sealSchemaVersion\":\"notice-result-set-seal/v2\",\"sealHash\":\"1c2cf690d0fca9ef497afc7cd7e891627f1975bb9c2dfbf49d16d3c81a29dcec\"}]},\"tasks\":[{\"taskId\":\"01a1beb6-5720-732e-990c-1d76a6b25bb3\",\"noticeEvidenceIds\":[\"01a1beb6-560f-7548-a8bc-9e0b308b2265\",\"01a1beb6-560f-7904-9edc-1d7fe883c294\",\"01a1beb6-560f-7905-ae70-4359217fc2df\",\"01a1beb6-5641-7aa6-ac6c-2575a0728fc0\",\"01a1beb6-5641-7aa7-b1b7-e989af4bc313\",\"01a1beb6-5641-7aa8-a8b5-422cfd47e023\",\"01a1beb6-5641-7aa9-abc9-b24be5c7b1e8\",\"01a1beb6-5641-7aaa-8103-1e08c1c3fa0b\",\"01a1beb6-5641-7aab-b0c5-555d54dda4ee\"]},{\"taskId\":\"01a1beb6-5720-7cf7-a49b-a567aa6027ed\",\"noticeEvidenceIds\":[\"01a1beb6-5641-7aa6-ac6c-2575a0728fc0\",\"01a1beb6-5641-7aa7-b1b7-e989af4bc313\",\"01a1beb6-5641-7aa8-a8b5-422cfd47e023\",\"01a1beb6-5641-7aa9-abc9-b24be5c7b1e8\",\"01a1beb6-5641-7aaa-8103-1e08c1c3fa0b\",\"01a1beb6-5641-7aab-b0c5-555d54dda4ee\"]}],\"weights\":{\"mode\":\"EQUAL\",\"policy\":\"equal-weight/v1\",\"values\":{\"01a1beb6-5720-732e-990c-1d76a6b25bb3\":\"1\",\"01a1beb6-5720-7cf7-a49b-a567aa6027ed\":\"1\"}},\"eligibilityRules\":[{\"ruleId\":\"01a1beb6-5720-7cf9-a74c-a9d3b827464d\",\"parentRuleId\":null,\"ordinal\":0,\"kind\":\"LOGICAL\",\"logicalOperator\":\"AND\",\"mandatory\":true,\"noticeEvidenceIds\":[]},{\"ruleId\":\"01a1beb6-5720-7cfa-b5b9-5f155f491c31\",\"parentRuleId\":\"01a1beb6-5720-7cf9-a74c-a9d3b827464d\",\"ordinal\":1,\"kind\":\"CONDITION\",\"logicalOperator\":null,\"mandatory\":true,\"noticeEvidenceIds\":[]},{\"ruleId\":\"01a1beb6-5720-7dd1-9893-6e3b89f9b217\",\"parentRuleId\":\"01a1beb6-5720-7dd0-9c81-a2044e1bf675\",\"ordinal\":2,\"kind\":\"CONDITION\",\"logicalOperator\":null,\"mandatory\":true,\"noticeEvidenceIds\":[]},{\"ruleId\":\"01a1beb6-5720-7dd4-9a70-0a7e77a61d6b\",\"parentRuleId\":\"01a1beb6-5720-7dd3-8f3d-a0662fe074ed\",\"ordinal\":3,\"kind\":\"CONDITION\",\"logicalOperator\":null,\"mandatory\":true,\"noticeEvidenceIds\":[]},{\"ruleId\":\"01a1beb6-5720-7dd6-b49b-6fe83d150a32\",\"parentRuleId\":\"01a1beb6-5720-7dd5-9ba2-b0b0f1848ff8\",\"ordinal\":4,\"kind\":\"CONDITION\",\"logicalOperator\":null,\"mandatory\":true,\"noticeEvidenceIds\":[]},{\"ruleId\":\"01a1beb6-5720-7dd0-9c81-a2044e1bf675\",\"parentRuleId\":\"01a1beb6-5720-7cf9-a74c-a9d3b827464d\",\"ordinal\":5,\"kind\":\"LOGICAL\",\"logicalOperator\":\"OR\",\"mandatory\":true,\"noticeEvidenceIds\":[]},{\"ruleId\":\"01a1beb6-5720-7dd2-9f3c-eced10208782\",\"parentRuleId\":\"01a1beb6-5720-7dd0-9c81-a2044e1bf675\",\"ordinal\":6,\"kind\":\"CONDITION\",\"logicalOperator\":null,\"mandatory\":true,\"noticeEvidenceIds\":[]},{\"ruleId\":\"01a1beb6-5720-7dd3-8f3d-a0662fe074ed\",\"parentRuleId\":\"01a1beb6-5720-7cf9-a74c-a9d3b827464d\",\"ordinal\":7,\"kind\":\"LOGICAL\",\"logicalOperator\":\"AND\",\"mandatory\":true,\"noticeEvidenceIds\":[]},{\"ruleId\":\"01a1beb6-5720-7dd5-9ba2-b0b0f1848ff8\",\"parentRuleId\":\"01a1beb6-5720-7cf9-a74c-a9d3b827464d\",\"ordinal\":8,\"kind\":\"LOGICAL\",\"logicalOperator\":\"NOT\",\"mandatory\":true,\"noticeEvidenceIds\":[]}],\"evaluationCriteria\":[{\"criterionId\":\"01a1beb6-5720-7dd7-af76-237ea7470bc3\",\"parentId\":null,\"ordinal\":0,\"maxScore\":\"70\",\"method\":null},{\"criterionId\":\"01a1beb6-5720-7f61-b957-2e29f972223a\",\"parentId\":\"01a1beb6-5720-7dd7-af76-237ea7470bc3\",\"ordinal\":1,\"maxScore\":\"30\",\"method\":null},{\"criterionId\":\"01a1beb6-5720-7f64-8212-a040b791b14d\",\"parentId\":\"01a1beb6-5720-7f63-a095-0c13b58e422d\",\"ordinal\":2,\"maxScore\":\"30\",\"method\":null},{\"criterionId\":\"01a1beb6-5720-7f63-a095-0c13b58e422d\",\"parentId\":null,\"ordinal\":3,\"maxScore\":\"30\",\"method\":null},{\"criterionId\":\"01a1beb6-5720-7f62-971d-4825fcde2db8\",\"parentId\":\"01a1beb6-5720-7dd7-af76-237ea7470bc3\",\"ordinal\":4,\"maxScore\":\"40\",\"method\":null}],\"structuredLimits\":[],\"profile\":{\"profileVersion\":3,\"companyEvidence\":[{\"evidenceId\":\"01a1beb6-0000-7000-8000-0000000e0001\",\"contentHash\":\"aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa\"},{\"evidenceId\":\"01a1beb6-0000-7000-8000-0000000e0002\",\"contentHash\":\"bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb\"}]},\"catalog\":{\"criteriaCatalogVersion\":\"be3-criteria-catalog/v0-draft\",\"reasonCodeVersion\":\"be3-reason-codes/v1\"}}"
+    },
+    {
+      "id": "decimal-trailing-zero",
+      "note": "소수 끝 0",
+      "inputText": "{\"envelopeSchemaVersion\":\"be3-fixed-input/v1\",\"subject\":{\"companyId\":\"01a1beb6-0000-7000-8000-00000000c001\",\"opportunityId\":\"01a1beb6-0000-7000-8000-00000000a002\",\"dataBasis\":\"COMPANY_SHARED\"},\"notice\":{\"noticeVersionId\":\"01a1beb6-5525-79e7-8e69-65bead73d083\",\"versionNo\":1},\"adoption\":{\"bundleId\":\"01a1beb6-57ea-7e08-8cf5-f663a9ee75c3\",\"pointerSeq\":1,\"bundleContentHash\":\"a7d8337db0d414344e92f637af7a4f2d9032c1e51b651d5bc49c4efe67600b8e\",\"resultSets\":[{\"resultSetId\":\"01a1beb6-5731-787f-8cca-9d1d5424fb0c\",\"sealSchemaVersion\":\"notice-result-set-seal/v2\",\"sealHash\":\"1c2cf690d0fca9ef497afc7cd7e891627f1975bb9c2dfbf49d16d3c81a29dcec\"}]},\"tasks\":[{\"taskId\":\"01a1beb6-5720-732e-990c-1d76a6b25bb3\",\"noticeEvidenceIds\":[\"01a1beb6-560f-7548-a8bc-9e0b308b2265\",\"01a1beb6-560f-7904-9edc-1d7fe883c294\",\"01a1beb6-560f-7905-ae70-4359217fc2df\",\"01a1beb6-5641-7aa6-ac6c-2575a0728fc0\",\"01a1beb6-5641-7aa7-b1b7-e989af4bc313\",\"01a1beb6-5641-7aa8-a8b5-422cfd47e023\",\"01a1beb6-5641-7aa9-abc9-b24be5c7b1e8\",\"01a1beb6-5641-7aaa-8103-1e08c1c3fa0b\",\"01a1beb6-5641-7aab-b0c5-555d54dda4ee\"]},{\"taskId\":\"01a1beb6-5720-7cf7-a49b-a567aa6027ed\",\"noticeEvidenceIds\":[\"01a1beb6-5641-7aa6-ac6c-2575a0728fc0\",\"01a1beb6-5641-7aa7-b1b7-e989af4bc313\",\"01a1beb6-5641-7aa8-a8b5-422cfd47e023\",\"01a1beb6-5641-7aa9-abc9-b24be5c7b1e8\",\"01a1beb6-5641-7aaa-8103-1e08c1c3fa0b\",\"01a1beb6-5641-7aab-b0c5-555d54dda4ee\"]}],\"weights\":{\"mode\":\"EQUAL\",\"policy\":\"equal-weight/v1\",\"values\":{\"01a1beb6-5720-732e-990c-1d76a6b25bb3\":\"1.50\",\"01a1beb6-5720-7cf7-a49b-a567aa6027ed\":\"1\"}},\"eligibilityRules\":[{\"ruleId\":\"01a1beb6-5720-7cf9-a74c-a9d3b827464d\",\"parentRuleId\":null,\"ordinal\":0,\"kind\":\"LOGICAL\",\"logicalOperator\":\"AND\",\"mandatory\":true,\"noticeEvidenceIds\":[]},{\"ruleId\":\"01a1beb6-5720-7cfa-b5b9-5f155f491c31\",\"parentRuleId\":\"01a1beb6-5720-7cf9-a74c-a9d3b827464d\",\"ordinal\":1,\"kind\":\"CONDITION\",\"logicalOperator\":null,\"mandatory\":true,\"noticeEvidenceIds\":[]},{\"ruleId\":\"01a1beb6-5720-7dd1-9893-6e3b89f9b217\",\"parentRuleId\":\"01a1beb6-5720-7dd0-9c81-a2044e1bf675\",\"ordinal\":2,\"kind\":\"CONDITION\",\"logicalOperator\":null,\"mandatory\":true,\"noticeEvidenceIds\":[]},{\"ruleId\":\"01a1beb6-5720-7dd4-9a70-0a7e77a61d6b\",\"parentRuleId\":\"01a1beb6-5720-7dd3-8f3d-a0662fe074ed\",\"ordinal\":3,\"kind\":\"CONDITION\",\"logicalOperator\":null,\"mandatory\":true,\"noticeEvidenceIds\":[]},{\"ruleId\":\"01a1beb6-5720-7dd6-b49b-6fe83d150a32\",\"parentRuleId\":\"01a1beb6-5720-7dd5-9ba2-b0b0f1848ff8\",\"ordinal\":4,\"kind\":\"CONDITION\",\"logicalOperator\":null,\"mandatory\":true,\"noticeEvidenceIds\":[]},{\"ruleId\":\"01a1beb6-5720-7dd0-9c81-a2044e1bf675\",\"parentRuleId\":\"01a1beb6-5720-7cf9-a74c-a9d3b827464d\",\"ordinal\":5,\"kind\":\"LOGICAL\",\"logicalOperator\":\"OR\",\"mandatory\":true,\"noticeEvidenceIds\":[]},{\"ruleId\":\"01a1beb6-5720-7dd2-9f3c-eced10208782\",\"parentRuleId\":\"01a1beb6-5720-7dd0-9c81-a2044e1bf675\",\"ordinal\":6,\"kind\":\"CONDITION\",\"logicalOperator\":null,\"mandatory\":true,\"noticeEvidenceIds\":[]},{\"ruleId\":\"01a1beb6-5720-7dd3-8f3d-a0662fe074ed\",\"parentRuleId\":\"01a1beb6-5720-7cf9-a74c-a9d3b827464d\",\"ordinal\":7,\"kind\":\"LOGICAL\",\"logicalOperator\":\"AND\",\"mandatory\":true,\"noticeEvidenceIds\":[]},{\"ruleId\":\"01a1beb6-5720-7dd5-9ba2-b0b0f1848ff8\",\"parentRuleId\":\"01a1beb6-5720-7cf9-a74c-a9d3b827464d\",\"ordinal\":8,\"kind\":\"LOGICAL\",\"logicalOperator\":\"NOT\",\"mandatory\":true,\"noticeEvidenceIds\":[]}],\"evaluationCriteria\":[{\"criterionId\":\"01a1beb6-5720-7dd7-af76-237ea7470bc3\",\"parentId\":null,\"ordinal\":0,\"maxScore\":\"70\",\"method\":null},{\"criterionId\":\"01a1beb6-5720-7f61-b957-2e29f972223a\",\"parentId\":\"01a1beb6-5720-7dd7-af76-237ea7470bc3\",\"ordinal\":1,\"maxScore\":\"30\",\"method\":null},{\"criterionId\":\"01a1beb6-5720-7f64-8212-a040b791b14d\",\"parentId\":\"01a1beb6-5720-7f63-a095-0c13b58e422d\",\"ordinal\":2,\"maxScore\":\"30\",\"method\":null},{\"criterionId\":\"01a1beb6-5720-7f63-a095-0c13b58e422d\",\"parentId\":null,\"ordinal\":3,\"maxScore\":\"30\",\"method\":null},{\"criterionId\":\"01a1beb6-5720-7f62-971d-4825fcde2db8\",\"parentId\":\"01a1beb6-5720-7dd7-af76-237ea7470bc3\",\"ordinal\":4,\"maxScore\":\"40\",\"method\":null}],\"structuredLimits\":[],\"profile\":{\"profileVersion\":3,\"companyEvidence\":[{\"evidenceId\":\"01a1beb6-0000-7000-8000-0000000e0001\",\"contentHash\":\"aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa\"},{\"evidenceId\":\"01a1beb6-0000-7000-8000-0000000e0002\",\"contentHash\":\"bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb\"}]},\"catalog\":{\"criteriaCatalogVersion\":\"be3-criteria-catalog/v0-draft\",\"reasonCodeVersion\":\"be3-reason-codes/v1\"}}"
+    },
+    {
+      "id": "decimal-exponent",
+      "note": "소수 지수 표기",
+      "inputText": "{\"envelopeSchemaVersion\":\"be3-fixed-input/v1\",\"subject\":{\"companyId\":\"01a1beb6-0000-7000-8000-00000000c001\",\"opportunityId\":\"01a1beb6-0000-7000-8000-00000000a002\",\"dataBasis\":\"COMPANY_SHARED\"},\"notice\":{\"noticeVersionId\":\"01a1beb6-5525-79e7-8e69-65bead73d083\",\"versionNo\":1},\"adoption\":{\"bundleId\":\"01a1beb6-57ea-7e08-8cf5-f663a9ee75c3\",\"pointerSeq\":1,\"bundleContentHash\":\"a7d8337db0d414344e92f637af7a4f2d9032c1e51b651d5bc49c4efe67600b8e\",\"resultSets\":[{\"resultSetId\":\"01a1beb6-5731-787f-8cca-9d1d5424fb0c\",\"sealSchemaVersion\":\"notice-result-set-seal/v2\",\"sealHash\":\"1c2cf690d0fca9ef497afc7cd7e891627f1975bb9c2dfbf49d16d3c81a29dcec\"}]},\"tasks\":[{\"taskId\":\"01a1beb6-5720-732e-990c-1d76a6b25bb3\",\"noticeEvidenceIds\":[\"01a1beb6-560f-7548-a8bc-9e0b308b2265\",\"01a1beb6-560f-7904-9edc-1d7fe883c294\",\"01a1beb6-560f-7905-ae70-4359217fc2df\",\"01a1beb6-5641-7aa6-ac6c-2575a0728fc0\",\"01a1beb6-5641-7aa7-b1b7-e989af4bc313\",\"01a1beb6-5641-7aa8-a8b5-422cfd47e023\",\"01a1beb6-5641-7aa9-abc9-b24be5c7b1e8\",\"01a1beb6-5641-7aaa-8103-1e08c1c3fa0b\",\"01a1beb6-5641-7aab-b0c5-555d54dda4ee\"]},{\"taskId\":\"01a1beb6-5720-7cf7-a49b-a567aa6027ed\",\"noticeEvidenceIds\":[\"01a1beb6-5641-7aa6-ac6c-2575a0728fc0\",\"01a1beb6-5641-7aa7-b1b7-e989af4bc313\",\"01a1beb6-5641-7aa8-a8b5-422cfd47e023\",\"01a1beb6-5641-7aa9-abc9-b24be5c7b1e8\",\"01a1beb6-5641-7aaa-8103-1e08c1c3fa0b\",\"01a1beb6-5641-7aab-b0c5-555d54dda4ee\"]}],\"weights\":{\"mode\":\"EQUAL\",\"policy\":\"equal-weight/v1\",\"values\":{\"01a1beb6-5720-732e-990c-1d76a6b25bb3\":\"1e3\",\"01a1beb6-5720-7cf7-a49b-a567aa6027ed\":\"1\"}},\"eligibilityRules\":[{\"ruleId\":\"01a1beb6-5720-7cf9-a74c-a9d3b827464d\",\"parentRuleId\":null,\"ordinal\":0,\"kind\":\"LOGICAL\",\"logicalOperator\":\"AND\",\"mandatory\":true,\"noticeEvidenceIds\":[]},{\"ruleId\":\"01a1beb6-5720-7cfa-b5b9-5f155f491c31\",\"parentRuleId\":\"01a1beb6-5720-7cf9-a74c-a9d3b827464d\",\"ordinal\":1,\"kind\":\"CONDITION\",\"logicalOperator\":null,\"mandatory\":true,\"noticeEvidenceIds\":[]},{\"ruleId\":\"01a1beb6-5720-7dd1-9893-6e3b89f9b217\",\"parentRuleId\":\"01a1beb6-5720-7dd0-9c81-a2044e1bf675\",\"ordinal\":2,\"kind\":\"CONDITION\",\"logicalOperator\":null,\"mandatory\":true,\"noticeEvidenceIds\":[]},{\"ruleId\":\"01a1beb6-5720-7dd4-9a70-0a7e77a61d6b\",\"parentRuleId\":\"01a1beb6-5720-7dd3-8f3d-a0662fe074ed\",\"ordinal\":3,\"kind\":\"CONDITION\",\"logicalOperator\":null,\"mandatory\":true,\"noticeEvidenceIds\":[]},{\"ruleId\":\"01a1beb6-5720-7dd6-b49b-6fe83d150a32\",\"parentRuleId\":\"01a1beb6-5720-7dd5-9ba2-b0b0f1848ff8\",\"ordinal\":4,\"kind\":\"CONDITION\",\"logicalOperator\":null,\"mandatory\":true,\"noticeEvidenceIds\":[]},{\"ruleId\":\"01a1beb6-5720-7dd0-9c81-a2044e1bf675\",\"parentRuleId\":\"01a1beb6-5720-7cf9-a74c-a9d3b827464d\",\"ordinal\":5,\"kind\":\"LOGICAL\",\"logicalOperator\":\"OR\",\"mandatory\":true,\"noticeEvidenceIds\":[]},{\"ruleId\":\"01a1beb6-5720-7dd2-9f3c-eced10208782\",\"parentRuleId\":\"01a1beb6-5720-7dd0-9c81-a2044e1bf675\",\"ordinal\":6,\"kind\":\"CONDITION\",\"logicalOperator\":null,\"mandatory\":true,\"noticeEvidenceIds\":[]},{\"ruleId\":\"01a1beb6-5720-7dd3-8f3d-a0662fe074ed\",\"parentRuleId\":\"01a1beb6-5720-7cf9-a74c-a9d3b827464d\",\"ordinal\":7,\"kind\":\"LOGICAL\",\"logicalOperator\":\"AND\",\"mandatory\":true,\"noticeEvidenceIds\":[]},{\"ruleId\":\"01a1beb6-5720-7dd5-9ba2-b0b0f1848ff8\",\"parentRuleId\":\"01a1beb6-5720-7cf9-a74c-a9d3b827464d\",\"ordinal\":8,\"kind\":\"LOGICAL\",\"logicalOperator\":\"NOT\",\"mandatory\":true,\"noticeEvidenceIds\":[]}],\"evaluationCriteria\":[{\"criterionId\":\"01a1beb6-5720-7dd7-af76-237ea7470bc3\",\"parentId\":null,\"ordinal\":0,\"maxScore\":\"70\",\"method\":null},{\"criterionId\":\"01a1beb6-5720-7f61-b957-2e29f972223a\",\"parentId\":\"01a1beb6-5720-7dd7-af76-237ea7470bc3\",\"ordinal\":1,\"maxScore\":\"30\",\"method\":null},{\"criterionId\":\"01a1beb6-5720-7f64-8212-a040b791b14d\",\"parentId\":\"01a1beb6-5720-7f63-a095-0c13b58e422d\",\"ordinal\":2,\"maxScore\":\"30\",\"method\":null},{\"criterionId\":\"01a1beb6-5720-7f63-a095-0c13b58e422d\",\"parentId\":null,\"ordinal\":3,\"maxScore\":\"30\",\"method\":null},{\"criterionId\":\"01a1beb6-5720-7f62-971d-4825fcde2db8\",\"parentId\":\"01a1beb6-5720-7dd7-af76-237ea7470bc3\",\"ordinal\":4,\"maxScore\":\"40\",\"method\":null}],\"structuredLimits\":[],\"profile\":{\"profileVersion\":3,\"companyEvidence\":[{\"evidenceId\":\"01a1beb6-0000-7000-8000-0000000e0001\",\"contentHash\":\"aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa\"},{\"evidenceId\":\"01a1beb6-0000-7000-8000-0000000e0002\",\"contentHash\":\"bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb\"}]},\"catalog\":{\"criteriaCatalogVersion\":\"be3-criteria-catalog/v0-draft\",\"reasonCodeVersion\":\"be3-reason-codes/v1\"}}"
+    },
+    {
+      "id": "decimal-negative-zero",
+      "note": "-0",
+      "inputText": "{\"envelopeSchemaVersion\":\"be3-fixed-input/v1\",\"subject\":{\"companyId\":\"01a1beb6-0000-7000-8000-00000000c001\",\"opportunityId\":\"01a1beb6-0000-7000-8000-00000000a002\",\"dataBasis\":\"COMPANY_SHARED\"},\"notice\":{\"noticeVersionId\":\"01a1beb6-5525-79e7-8e69-65bead73d083\",\"versionNo\":1},\"adoption\":{\"bundleId\":\"01a1beb6-57ea-7e08-8cf5-f663a9ee75c3\",\"pointerSeq\":1,\"bundleContentHash\":\"a7d8337db0d414344e92f637af7a4f2d9032c1e51b651d5bc49c4efe67600b8e\",\"resultSets\":[{\"resultSetId\":\"01a1beb6-5731-787f-8cca-9d1d5424fb0c\",\"sealSchemaVersion\":\"notice-result-set-seal/v2\",\"sealHash\":\"1c2cf690d0fca9ef497afc7cd7e891627f1975bb9c2dfbf49d16d3c81a29dcec\"}]},\"tasks\":[{\"taskId\":\"01a1beb6-5720-732e-990c-1d76a6b25bb3\",\"noticeEvidenceIds\":[\"01a1beb6-560f-7548-a8bc-9e0b308b2265\",\"01a1beb6-560f-7904-9edc-1d7fe883c294\",\"01a1beb6-560f-7905-ae70-4359217fc2df\",\"01a1beb6-5641-7aa6-ac6c-2575a0728fc0\",\"01a1beb6-5641-7aa7-b1b7-e989af4bc313\",\"01a1beb6-5641-7aa8-a8b5-422cfd47e023\",\"01a1beb6-5641-7aa9-abc9-b24be5c7b1e8\",\"01a1beb6-5641-7aaa-8103-1e08c1c3fa0b\",\"01a1beb6-5641-7aab-b0c5-555d54dda4ee\"]},{\"taskId\":\"01a1beb6-5720-7cf7-a49b-a567aa6027ed\",\"noticeEvidenceIds\":[\"01a1beb6-5641-7aa6-ac6c-2575a0728fc0\",\"01a1beb6-5641-7aa7-b1b7-e989af4bc313\",\"01a1beb6-5641-7aa8-a8b5-422cfd47e023\",\"01a1beb6-5641-7aa9-abc9-b24be5c7b1e8\",\"01a1beb6-5641-7aaa-8103-1e08c1c3fa0b\",\"01a1beb6-5641-7aab-b0c5-555d54dda4ee\"]}],\"weights\":{\"mode\":\"EQUAL\",\"policy\":\"equal-weight/v1\",\"values\":{\"01a1beb6-5720-732e-990c-1d76a6b25bb3\":\"1\",\"01a1beb6-5720-7cf7-a49b-a567aa6027ed\":\"1\"}},\"eligibilityRules\":[{\"ruleId\":\"01a1beb6-5720-7cf9-a74c-a9d3b827464d\",\"parentRuleId\":null,\"ordinal\":0,\"kind\":\"LOGICAL\",\"logicalOperator\":\"AND\",\"mandatory\":true,\"noticeEvidenceIds\":[]},{\"ruleId\":\"01a1beb6-5720-7cfa-b5b9-5f155f491c31\",\"parentRuleId\":\"01a1beb6-5720-7cf9-a74c-a9d3b827464d\",\"ordinal\":1,\"kind\":\"CONDITION\",\"logicalOperator\":null,\"mandatory\":true,\"noticeEvidenceIds\":[]},{\"ruleId\":\"01a1beb6-5720-7dd1-9893-6e3b89f9b217\",\"parentRuleId\":\"01a1beb6-5720-7dd0-9c81-a2044e1bf675\",\"ordinal\":2,\"kind\":\"CONDITION\",\"logicalOperator\":null,\"mandatory\":true,\"noticeEvidenceIds\":[]},{\"ruleId\":\"01a1beb6-5720-7dd4-9a70-0a7e77a61d6b\",\"parentRuleId\":\"01a1beb6-5720-7dd3-8f3d-a0662fe074ed\",\"ordinal\":3,\"kind\":\"CONDITION\",\"logicalOperator\":null,\"mandatory\":true,\"noticeEvidenceIds\":[]},{\"ruleId\":\"01a1beb6-5720-7dd6-b49b-6fe83d150a32\",\"parentRuleId\":\"01a1beb6-5720-7dd5-9ba2-b0b0f1848ff8\",\"ordinal\":4,\"kind\":\"CONDITION\",\"logicalOperator\":null,\"mandatory\":true,\"noticeEvidenceIds\":[]},{\"ruleId\":\"01a1beb6-5720-7dd0-9c81-a2044e1bf675\",\"parentRuleId\":\"01a1beb6-5720-7cf9-a74c-a9d3b827464d\",\"ordinal\":5,\"kind\":\"LOGICAL\",\"logicalOperator\":\"OR\",\"mandatory\":true,\"noticeEvidenceIds\":[]},{\"ruleId\":\"01a1beb6-5720-7dd2-9f3c-eced10208782\",\"parentRuleId\":\"01a1beb6-5720-7dd0-9c81-a2044e1bf675\",\"ordinal\":6,\"kind\":\"CONDITION\",\"logicalOperator\":null,\"mandatory\":true,\"noticeEvidenceIds\":[]},{\"ruleId\":\"01a1beb6-5720-7dd3-8f3d-a0662fe074ed\",\"parentRuleId\":\"01a1beb6-5720-7cf9-a74c-a9d3b827464d\",\"ordinal\":7,\"kind\":\"LOGICAL\",\"logicalOperator\":\"AND\",\"mandatory\":true,\"noticeEvidenceIds\":[]},{\"ruleId\":\"01a1beb6-5720-7dd5-9ba2-b0b0f1848ff8\",\"parentRuleId\":\"01a1beb6-5720-7cf9-a74c-a9d3b827464d\",\"ordinal\":8,\"kind\":\"LOGICAL\",\"logicalOperator\":\"NOT\",\"mandatory\":true,\"noticeEvidenceIds\":[]}],\"evaluationCriteria\":[{\"criterionId\":\"01a1beb6-5720-7dd7-af76-237ea7470bc3\",\"parentId\":null,\"ordinal\":0,\"maxScore\":\"-0\",\"method\":null},{\"criterionId\":\"01a1beb6-5720-7f61-b957-2e29f972223a\",\"parentId\":\"01a1beb6-5720-7dd7-af76-237ea7470bc3\",\"ordinal\":1,\"maxScore\":\"30\",\"method\":null},{\"criterionId\":\"01a1beb6-5720-7f64-8212-a040b791b14d\",\"parentId\":\"01a1beb6-5720-7f63-a095-0c13b58e422d\",\"ordinal\":2,\"maxScore\":\"30\",\"method\":null},{\"criterionId\":\"01a1beb6-5720-7f63-a095-0c13b58e422d\",\"parentId\":null,\"ordinal\":3,\"maxScore\":\"30\",\"method\":null},{\"criterionId\":\"01a1beb6-5720-7f62-971d-4825fcde2db8\",\"parentId\":\"01a1beb6-5720-7dd7-af76-237ea7470bc3\",\"ordinal\":4,\"maxScore\":\"40\",\"method\":null}],\"structuredLimits\":[],\"profile\":{\"profileVersion\":3,\"companyEvidence\":[{\"evidenceId\":\"01a1beb6-0000-7000-8000-0000000e0001\",\"contentHash\":\"aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa\"},{\"evidenceId\":\"01a1beb6-0000-7000-8000-0000000e0002\",\"contentHash\":\"bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb\"}]},\"catalog\":{\"criteriaCatalogVersion\":\"be3-criteria-catalog/v0-draft\",\"reasonCodeVersion\":\"be3-reason-codes/v1\"}}"
+    },
+    {
+      "id": "decimal-leading-plus",
+      "note": "+1",
+      "inputText": "{\"envelopeSchemaVersion\":\"be3-fixed-input/v1\",\"subject\":{\"companyId\":\"01a1beb6-0000-7000-8000-00000000c001\",\"opportunityId\":\"01a1beb6-0000-7000-8000-00000000a002\",\"dataBasis\":\"COMPANY_SHARED\"},\"notice\":{\"noticeVersionId\":\"01a1beb6-5525-79e7-8e69-65bead73d083\",\"versionNo\":1},\"adoption\":{\"bundleId\":\"01a1beb6-57ea-7e08-8cf5-f663a9ee75c3\",\"pointerSeq\":1,\"bundleContentHash\":\"a7d8337db0d414344e92f637af7a4f2d9032c1e51b651d5bc49c4efe67600b8e\",\"resultSets\":[{\"resultSetId\":\"01a1beb6-5731-787f-8cca-9d1d5424fb0c\",\"sealSchemaVersion\":\"notice-result-set-seal/v2\",\"sealHash\":\"1c2cf690d0fca9ef497afc7cd7e891627f1975bb9c2dfbf49d16d3c81a29dcec\"}]},\"tasks\":[{\"taskId\":\"01a1beb6-5720-732e-990c-1d76a6b25bb3\",\"noticeEvidenceIds\":[\"01a1beb6-560f-7548-a8bc-9e0b308b2265\",\"01a1beb6-560f-7904-9edc-1d7fe883c294\",\"01a1beb6-560f-7905-ae70-4359217fc2df\",\"01a1beb6-5641-7aa6-ac6c-2575a0728fc0\",\"01a1beb6-5641-7aa7-b1b7-e989af4bc313\",\"01a1beb6-5641-7aa8-a8b5-422cfd47e023\",\"01a1beb6-5641-7aa9-abc9-b24be5c7b1e8\",\"01a1beb6-5641-7aaa-8103-1e08c1c3fa0b\",\"01a1beb6-5641-7aab-b0c5-555d54dda4ee\"]},{\"taskId\":\"01a1beb6-5720-7cf7-a49b-a567aa6027ed\",\"noticeEvidenceIds\":[\"01a1beb6-5641-7aa6-ac6c-2575a0728fc0\",\"01a1beb6-5641-7aa7-b1b7-e989af4bc313\",\"01a1beb6-5641-7aa8-a8b5-422cfd47e023\",\"01a1beb6-5641-7aa9-abc9-b24be5c7b1e8\",\"01a1beb6-5641-7aaa-8103-1e08c1c3fa0b\",\"01a1beb6-5641-7aab-b0c5-555d54dda4ee\"]}],\"weights\":{\"mode\":\"EQUAL\",\"policy\":\"equal-weight/v1\",\"values\":{\"01a1beb6-5720-732e-990c-1d76a6b25bb3\":\"1\",\"01a1beb6-5720-7cf7-a49b-a567aa6027ed\":\"1\"}},\"eligibilityRules\":[{\"ruleId\":\"01a1beb6-5720-7cf9-a74c-a9d3b827464d\",\"parentRuleId\":null,\"ordinal\":0,\"kind\":\"LOGICAL\",\"logicalOperator\":\"AND\",\"mandatory\":true,\"noticeEvidenceIds\":[]},{\"ruleId\":\"01a1beb6-5720-7cfa-b5b9-5f155f491c31\",\"parentRuleId\":\"01a1beb6-5720-7cf9-a74c-a9d3b827464d\",\"ordinal\":1,\"kind\":\"CONDITION\",\"logicalOperator\":null,\"mandatory\":true,\"noticeEvidenceIds\":[]},{\"ruleId\":\"01a1beb6-5720-7dd1-9893-6e3b89f9b217\",\"parentRuleId\":\"01a1beb6-5720-7dd0-9c81-a2044e1bf675\",\"ordinal\":2,\"kind\":\"CONDITION\",\"logicalOperator\":null,\"mandatory\":true,\"noticeEvidenceIds\":[]},{\"ruleId\":\"01a1beb6-5720-7dd4-9a70-0a7e77a61d6b\",\"parentRuleId\":\"01a1beb6-5720-7dd3-8f3d-a0662fe074ed\",\"ordinal\":3,\"kind\":\"CONDITION\",\"logicalOperator\":null,\"mandatory\":true,\"noticeEvidenceIds\":[]},{\"ruleId\":\"01a1beb6-5720-7dd6-b49b-6fe83d150a32\",\"parentRuleId\":\"01a1beb6-5720-7dd5-9ba2-b0b0f1848ff8\",\"ordinal\":4,\"kind\":\"CONDITION\",\"logicalOperator\":null,\"mandatory\":true,\"noticeEvidenceIds\":[]},{\"ruleId\":\"01a1beb6-5720-7dd0-9c81-a2044e1bf675\",\"parentRuleId\":\"01a1beb6-5720-7cf9-a74c-a9d3b827464d\",\"ordinal\":5,\"kind\":\"LOGICAL\",\"logicalOperator\":\"OR\",\"mandatory\":true,\"noticeEvidenceIds\":[]},{\"ruleId\":\"01a1beb6-5720-7dd2-9f3c-eced10208782\",\"parentRuleId\":\"01a1beb6-5720-7dd0-9c81-a2044e1bf675\",\"ordinal\":6,\"kind\":\"CONDITION\",\"logicalOperator\":null,\"mandatory\":true,\"noticeEvidenceIds\":[]},{\"ruleId\":\"01a1beb6-5720-7dd3-8f3d-a0662fe074ed\",\"parentRuleId\":\"01a1beb6-5720-7cf9-a74c-a9d3b827464d\",\"ordinal\":7,\"kind\":\"LOGICAL\",\"logicalOperator\":\"AND\",\"mandatory\":true,\"noticeEvidenceIds\":[]},{\"ruleId\":\"01a1beb6-5720-7dd5-9ba2-b0b0f1848ff8\",\"parentRuleId\":\"01a1beb6-5720-7cf9-a74c-a9d3b827464d\",\"ordinal\":8,\"kind\":\"LOGICAL\",\"logicalOperator\":\"NOT\",\"mandatory\":true,\"noticeEvidenceIds\":[]}],\"evaluationCriteria\":[{\"criterionId\":\"01a1beb6-5720-7dd7-af76-237ea7470bc3\",\"parentId\":null,\"ordinal\":0,\"maxScore\":\"+1\",\"method\":null},{\"criterionId\":\"01a1beb6-5720-7f61-b957-2e29f972223a\",\"parentId\":\"01a1beb6-5720-7dd7-af76-237ea7470bc3\",\"ordinal\":1,\"maxScore\":\"30\",\"method\":null},{\"criterionId\":\"01a1beb6-5720-7f64-8212-a040b791b14d\",\"parentId\":\"01a1beb6-5720-7f63-a095-0c13b58e422d\",\"ordinal\":2,\"maxScore\":\"30\",\"method\":null},{\"criterionId\":\"01a1beb6-5720-7f63-a095-0c13b58e422d\",\"parentId\":null,\"ordinal\":3,\"maxScore\":\"30\",\"method\":null},{\"criterionId\":\"01a1beb6-5720-7f62-971d-4825fcde2db8\",\"parentId\":\"01a1beb6-5720-7dd7-af76-237ea7470bc3\",\"ordinal\":4,\"maxScore\":\"40\",\"method\":null}],\"structuredLimits\":[],\"profile\":{\"profileVersion\":3,\"companyEvidence\":[{\"evidenceId\":\"01a1beb6-0000-7000-8000-0000000e0001\",\"contentHash\":\"aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa\"},{\"evidenceId\":\"01a1beb6-0000-7000-8000-0000000e0002\",\"contentHash\":\"bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb\"}]},\"catalog\":{\"criteriaCatalogVersion\":\"be3-criteria-catalog/v0-draft\",\"reasonCodeVersion\":\"be3-reason-codes/v1\"}}"
+    },
+    {
+      "id": "decimal-as-number",
+      "note": "소수를 JSON 숫자로",
+      "inputText": "{\"envelopeSchemaVersion\":\"be3-fixed-input/v1\",\"subject\":{\"companyId\":\"01a1beb6-0000-7000-8000-00000000c001\",\"opportunityId\":\"01a1beb6-0000-7000-8000-00000000a002\",\"dataBasis\":\"COMPANY_SHARED\"},\"notice\":{\"noticeVersionId\":\"01a1beb6-5525-79e7-8e69-65bead73d083\",\"versionNo\":1},\"adoption\":{\"bundleId\":\"01a1beb6-57ea-7e08-8cf5-f663a9ee75c3\",\"pointerSeq\":1,\"bundleContentHash\":\"a7d8337db0d414344e92f637af7a4f2d9032c1e51b651d5bc49c4efe67600b8e\",\"resultSets\":[{\"resultSetId\":\"01a1beb6-5731-787f-8cca-9d1d5424fb0c\",\"sealSchemaVersion\":\"notice-result-set-seal/v2\",\"sealHash\":\"1c2cf690d0fca9ef497afc7cd7e891627f1975bb9c2dfbf49d16d3c81a29dcec\"}]},\"tasks\":[{\"taskId\":\"01a1beb6-5720-732e-990c-1d76a6b25bb3\",\"noticeEvidenceIds\":[\"01a1beb6-560f-7548-a8bc-9e0b308b2265\",\"01a1beb6-560f-7904-9edc-1d7fe883c294\",\"01a1beb6-560f-7905-ae70-4359217fc2df\",\"01a1beb6-5641-7aa6-ac6c-2575a0728fc0\",\"01a1beb6-5641-7aa7-b1b7-e989af4bc313\",\"01a1beb6-5641-7aa8-a8b5-422cfd47e023\",\"01a1beb6-5641-7aa9-abc9-b24be5c7b1e8\",\"01a1beb6-5641-7aaa-8103-1e08c1c3fa0b\",\"01a1beb6-5641-7aab-b0c5-555d54dda4ee\"]},{\"taskId\":\"01a1beb6-5720-7cf7-a49b-a567aa6027ed\",\"noticeEvidenceIds\":[\"01a1beb6-5641-7aa6-ac6c-2575a0728fc0\",\"01a1beb6-5641-7aa7-b1b7-e989af4bc313\",\"01a1beb6-5641-7aa8-a8b5-422cfd47e023\",\"01a1beb6-5641-7aa9-abc9-b24be5c7b1e8\",\"01a1beb6-5641-7aaa-8103-1e08c1c3fa0b\",\"01a1beb6-5641-7aab-b0c5-555d54dda4ee\"]}],\"weights\":{\"mode\":\"EQUAL\",\"policy\":\"equal-weight/v1\",\"values\":{\"01a1beb6-5720-732e-990c-1d76a6b25bb3\":\"1\",\"01a1beb6-5720-7cf7-a49b-a567aa6027ed\":\"1\"}},\"eligibilityRules\":[{\"ruleId\":\"01a1beb6-5720-7cf9-a74c-a9d3b827464d\",\"parentRuleId\":null,\"ordinal\":0,\"kind\":\"LOGICAL\",\"logicalOperator\":\"AND\",\"mandatory\":true,\"noticeEvidenceIds\":[]},{\"ruleId\":\"01a1beb6-5720-7cfa-b5b9-5f155f491c31\",\"parentRuleId\":\"01a1beb6-5720-7cf9-a74c-a9d3b827464d\",\"ordinal\":1,\"kind\":\"CONDITION\",\"logicalOperator\":null,\"mandatory\":true,\"noticeEvidenceIds\":[]},{\"ruleId\":\"01a1beb6-5720-7dd1-9893-6e3b89f9b217\",\"parentRuleId\":\"01a1beb6-5720-7dd0-9c81-a2044e1bf675\",\"ordinal\":2,\"kind\":\"CONDITION\",\"logicalOperator\":null,\"mandatory\":true,\"noticeEvidenceIds\":[]},{\"ruleId\":\"01a1beb6-5720-7dd4-9a70-0a7e77a61d6b\",\"parentRuleId\":\"01a1beb6-5720-7dd3-8f3d-a0662fe074ed\",\"ordinal\":3,\"kind\":\"CONDITION\",\"logicalOperator\":null,\"mandatory\":true,\"noticeEvidenceIds\":[]},{\"ruleId\":\"01a1beb6-5720-7dd6-b49b-6fe83d150a32\",\"parentRuleId\":\"01a1beb6-5720-7dd5-9ba2-b0b0f1848ff8\",\"ordinal\":4,\"kind\":\"CONDITION\",\"logicalOperator\":null,\"mandatory\":true,\"noticeEvidenceIds\":[]},{\"ruleId\":\"01a1beb6-5720-7dd0-9c81-a2044e1bf675\",\"parentRuleId\":\"01a1beb6-5720-7cf9-a74c-a9d3b827464d\",\"ordinal\":5,\"kind\":\"LOGICAL\",\"logicalOperator\":\"OR\",\"mandatory\":true,\"noticeEvidenceIds\":[]},{\"ruleId\":\"01a1beb6-5720-7dd2-9f3c-eced10208782\",\"parentRuleId\":\"01a1beb6-5720-7dd0-9c81-a2044e1bf675\",\"ordinal\":6,\"kind\":\"CONDITION\",\"logicalOperator\":null,\"mandatory\":true,\"noticeEvidenceIds\":[]},{\"ruleId\":\"01a1beb6-5720-7dd3-8f3d-a0662fe074ed\",\"parentRuleId\":\"01a1beb6-5720-7cf9-a74c-a9d3b827464d\",\"ordinal\":7,\"kind\":\"LOGICAL\",\"logicalOperator\":\"AND\",\"mandatory\":true,\"noticeEvidenceIds\":[]},{\"ruleId\":\"01a1beb6-5720-7dd5-9ba2-b0b0f1848ff8\",\"parentRuleId\":\"01a1beb6-5720-7cf9-a74c-a9d3b827464d\",\"ordinal\":8,\"kind\":\"LOGICAL\",\"logicalOperator\":\"NOT\",\"mandatory\":true,\"noticeEvidenceIds\":[]}],\"evaluationCriteria\":[{\"criterionId\":\"01a1beb6-5720-7dd7-af76-237ea7470bc3\",\"parentId\":null,\"ordinal\":0,\"maxScore\":70,\"method\":null},{\"criterionId\":\"01a1beb6-5720-7f61-b957-2e29f972223a\",\"parentId\":\"01a1beb6-5720-7dd7-af76-237ea7470bc3\",\"ordinal\":1,\"maxScore\":\"30\",\"method\":null},{\"criterionId\":\"01a1beb6-5720-7f64-8212-a040b791b14d\",\"parentId\":\"01a1beb6-5720-7f63-a095-0c13b58e422d\",\"ordinal\":2,\"maxScore\":\"30\",\"method\":null},{\"criterionId\":\"01a1beb6-5720-7f63-a095-0c13b58e422d\",\"parentId\":null,\"ordinal\":3,\"maxScore\":\"30\",\"method\":null},{\"criterionId\":\"01a1beb6-5720-7f62-971d-4825fcde2db8\",\"parentId\":\"01a1beb6-5720-7dd7-af76-237ea7470bc3\",\"ordinal\":4,\"maxScore\":\"40\",\"method\":null}],\"structuredLimits\":[],\"profile\":{\"profileVersion\":3,\"companyEvidence\":[{\"evidenceId\":\"01a1beb6-0000-7000-8000-0000000e0001\",\"contentHash\":\"aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa\"},{\"evidenceId\":\"01a1beb6-0000-7000-8000-0000000e0002\",\"contentHash\":\"bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb\"}]},\"catalog\":{\"criteriaCatalogVersion\":\"be3-criteria-catalog/v0-draft\",\"reasonCodeVersion\":\"be3-reason-codes/v1\"}}"
+    },
+    {
+      "id": "ordinal-gap",
+      "note": "ordinal 불연속",
+      "inputText": "{\"envelopeSchemaVersion\":\"be3-fixed-input/v1\",\"subject\":{\"companyId\":\"01a1beb6-0000-7000-8000-00000000c001\",\"opportunityId\":\"01a1beb6-0000-7000-8000-00000000a002\",\"dataBasis\":\"COMPANY_SHARED\"},\"notice\":{\"noticeVersionId\":\"01a1beb6-5525-79e7-8e69-65bead73d083\",\"versionNo\":1},\"adoption\":{\"bundleId\":\"01a1beb6-57ea-7e08-8cf5-f663a9ee75c3\",\"pointerSeq\":1,\"bundleContentHash\":\"a7d8337db0d414344e92f637af7a4f2d9032c1e51b651d5bc49c4efe67600b8e\",\"resultSets\":[{\"resultSetId\":\"01a1beb6-5731-787f-8cca-9d1d5424fb0c\",\"sealSchemaVersion\":\"notice-result-set-seal/v2\",\"sealHash\":\"1c2cf690d0fca9ef497afc7cd7e891627f1975bb9c2dfbf49d16d3c81a29dcec\"}]},\"tasks\":[{\"taskId\":\"01a1beb6-5720-732e-990c-1d76a6b25bb3\",\"noticeEvidenceIds\":[\"01a1beb6-560f-7548-a8bc-9e0b308b2265\",\"01a1beb6-560f-7904-9edc-1d7fe883c294\",\"01a1beb6-560f-7905-ae70-4359217fc2df\",\"01a1beb6-5641-7aa6-ac6c-2575a0728fc0\",\"01a1beb6-5641-7aa7-b1b7-e989af4bc313\",\"01a1beb6-5641-7aa8-a8b5-422cfd47e023\",\"01a1beb6-5641-7aa9-abc9-b24be5c7b1e8\",\"01a1beb6-5641-7aaa-8103-1e08c1c3fa0b\",\"01a1beb6-5641-7aab-b0c5-555d54dda4ee\"]},{\"taskId\":\"01a1beb6-5720-7cf7-a49b-a567aa6027ed\",\"noticeEvidenceIds\":[\"01a1beb6-5641-7aa6-ac6c-2575a0728fc0\",\"01a1beb6-5641-7aa7-b1b7-e989af4bc313\",\"01a1beb6-5641-7aa8-a8b5-422cfd47e023\",\"01a1beb6-5641-7aa9-abc9-b24be5c7b1e8\",\"01a1beb6-5641-7aaa-8103-1e08c1c3fa0b\",\"01a1beb6-5641-7aab-b0c5-555d54dda4ee\"]}],\"weights\":{\"mode\":\"EQUAL\",\"policy\":\"equal-weight/v1\",\"values\":{\"01a1beb6-5720-732e-990c-1d76a6b25bb3\":\"1\",\"01a1beb6-5720-7cf7-a49b-a567aa6027ed\":\"1\"}},\"eligibilityRules\":[{\"ruleId\":\"01a1beb6-5720-7cf9-a74c-a9d3b827464d\",\"parentRuleId\":null,\"ordinal\":0,\"kind\":\"LOGICAL\",\"logicalOperator\":\"AND\",\"mandatory\":true,\"noticeEvidenceIds\":[]},{\"ruleId\":\"01a1beb6-5720-7cfa-b5b9-5f155f491c31\",\"parentRuleId\":\"01a1beb6-5720-7cf9-a74c-a9d3b827464d\",\"ordinal\":5,\"kind\":\"CONDITION\",\"logicalOperator\":null,\"mandatory\":true,\"noticeEvidenceIds\":[]},{\"ruleId\":\"01a1beb6-5720-7dd1-9893-6e3b89f9b217\",\"parentRuleId\":\"01a1beb6-5720-7dd0-9c81-a2044e1bf675\",\"ordinal\":2,\"kind\":\"CONDITION\",\"logicalOperator\":null,\"mandatory\":true,\"noticeEvidenceIds\":[]},{\"ruleId\":\"01a1beb6-5720-7dd4-9a70-0a7e77a61d6b\",\"parentRuleId\":\"01a1beb6-5720-7dd3-8f3d-a0662fe074ed\",\"ordinal\":3,\"kind\":\"CONDITION\",\"logicalOperator\":null,\"mandatory\":true,\"noticeEvidenceIds\":[]},{\"ruleId\":\"01a1beb6-5720-7dd6-b49b-6fe83d150a32\",\"parentRuleId\":\"01a1beb6-5720-7dd5-9ba2-b0b0f1848ff8\",\"ordinal\":4,\"kind\":\"CONDITION\",\"logicalOperator\":null,\"mandatory\":true,\"noticeEvidenceIds\":[]},{\"ruleId\":\"01a1beb6-5720-7dd0-9c81-a2044e1bf675\",\"parentRuleId\":\"01a1beb6-5720-7cf9-a74c-a9d3b827464d\",\"ordinal\":5,\"kind\":\"LOGICAL\",\"logicalOperator\":\"OR\",\"mandatory\":true,\"noticeEvidenceIds\":[]},{\"ruleId\":\"01a1beb6-5720-7dd2-9f3c-eced10208782\",\"parentRuleId\":\"01a1beb6-5720-7dd0-9c81-a2044e1bf675\",\"ordinal\":6,\"kind\":\"CONDITION\",\"logicalOperator\":null,\"mandatory\":true,\"noticeEvidenceIds\":[]},{\"ruleId\":\"01a1beb6-5720-7dd3-8f3d-a0662fe074ed\",\"parentRuleId\":\"01a1beb6-5720-7cf9-a74c-a9d3b827464d\",\"ordinal\":7,\"kind\":\"LOGICAL\",\"logicalOperator\":\"AND\",\"mandatory\":true,\"noticeEvidenceIds\":[]},{\"ruleId\":\"01a1beb6-5720-7dd5-9ba2-b0b0f1848ff8\",\"parentRuleId\":\"01a1beb6-5720-7cf9-a74c-a9d3b827464d\",\"ordinal\":8,\"kind\":\"LOGICAL\",\"logicalOperator\":\"NOT\",\"mandatory\":true,\"noticeEvidenceIds\":[]}],\"evaluationCriteria\":[{\"criterionId\":\"01a1beb6-5720-7dd7-af76-237ea7470bc3\",\"parentId\":null,\"ordinal\":0,\"maxScore\":\"70\",\"method\":null},{\"criterionId\":\"01a1beb6-5720-7f61-b957-2e29f972223a\",\"parentId\":\"01a1beb6-5720-7dd7-af76-237ea7470bc3\",\"ordinal\":1,\"maxScore\":\"30\",\"method\":null},{\"criterionId\":\"01a1beb6-5720-7f64-8212-a040b791b14d\",\"parentId\":\"01a1beb6-5720-7f63-a095-0c13b58e422d\",\"ordinal\":2,\"maxScore\":\"30\",\"method\":null},{\"criterionId\":\"01a1beb6-5720-7f63-a095-0c13b58e422d\",\"parentId\":null,\"ordinal\":3,\"maxScore\":\"30\",\"method\":null},{\"criterionId\":\"01a1beb6-5720-7f62-971d-4825fcde2db8\",\"parentId\":\"01a1beb6-5720-7dd7-af76-237ea7470bc3\",\"ordinal\":4,\"maxScore\":\"40\",\"method\":null}],\"structuredLimits\":[],\"profile\":{\"profileVersion\":3,\"companyEvidence\":[{\"evidenceId\":\"01a1beb6-0000-7000-8000-0000000e0001\",\"contentHash\":\"aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa\"},{\"evidenceId\":\"01a1beb6-0000-7000-8000-0000000e0002\",\"contentHash\":\"bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb\"}]},\"catalog\":{\"criteriaCatalogVersion\":\"be3-criteria-catalog/v0-draft\",\"reasonCodeVersion\":\"be3-reason-codes/v1\"}}"
+    },
+    {
+      "id": "weights-keys-mismatch",
+      "note": "가중치 키 ≠ 과업 집합",
+      "inputText": "{\"envelopeSchemaVersion\":\"be3-fixed-input/v1\",\"subject\":{\"companyId\":\"01a1beb6-0000-7000-8000-00000000c001\",\"opportunityId\":\"01a1beb6-0000-7000-8000-00000000a002\",\"dataBasis\":\"COMPANY_SHARED\"},\"notice\":{\"noticeVersionId\":\"01a1beb6-5525-79e7-8e69-65bead73d083\",\"versionNo\":1},\"adoption\":{\"bundleId\":\"01a1beb6-57ea-7e08-8cf5-f663a9ee75c3\",\"pointerSeq\":1,\"bundleContentHash\":\"a7d8337db0d414344e92f637af7a4f2d9032c1e51b651d5bc49c4efe67600b8e\",\"resultSets\":[{\"resultSetId\":\"01a1beb6-5731-787f-8cca-9d1d5424fb0c\",\"sealSchemaVersion\":\"notice-result-set-seal/v2\",\"sealHash\":\"1c2cf690d0fca9ef497afc7cd7e891627f1975bb9c2dfbf49d16d3c81a29dcec\"}]},\"tasks\":[{\"taskId\":\"01a1beb6-5720-732e-990c-1d76a6b25bb3\",\"noticeEvidenceIds\":[\"01a1beb6-560f-7548-a8bc-9e0b308b2265\",\"01a1beb6-560f-7904-9edc-1d7fe883c294\",\"01a1beb6-560f-7905-ae70-4359217fc2df\",\"01a1beb6-5641-7aa6-ac6c-2575a0728fc0\",\"01a1beb6-5641-7aa7-b1b7-e989af4bc313\",\"01a1beb6-5641-7aa8-a8b5-422cfd47e023\",\"01a1beb6-5641-7aa9-abc9-b24be5c7b1e8\",\"01a1beb6-5641-7aaa-8103-1e08c1c3fa0b\",\"01a1beb6-5641-7aab-b0c5-555d54dda4ee\"]},{\"taskId\":\"01a1beb6-5720-7cf7-a49b-a567aa6027ed\",\"noticeEvidenceIds\":[\"01a1beb6-5641-7aa6-ac6c-2575a0728fc0\",\"01a1beb6-5641-7aa7-b1b7-e989af4bc313\",\"01a1beb6-5641-7aa8-a8b5-422cfd47e023\",\"01a1beb6-5641-7aa9-abc9-b24be5c7b1e8\",\"01a1beb6-5641-7aaa-8103-1e08c1c3fa0b\",\"01a1beb6-5641-7aab-b0c5-555d54dda4ee\"]}],\"weights\":{\"mode\":\"EQUAL\",\"policy\":\"equal-weight/v1\",\"values\":{\"01a1beb6-5720-7cf7-a49b-a567aa6027ed\":\"1\"}},\"eligibilityRules\":[{\"ruleId\":\"01a1beb6-5720-7cf9-a74c-a9d3b827464d\",\"parentRuleId\":null,\"ordinal\":0,\"kind\":\"LOGICAL\",\"logicalOperator\":\"AND\",\"mandatory\":true,\"noticeEvidenceIds\":[]},{\"ruleId\":\"01a1beb6-5720-7cfa-b5b9-5f155f491c31\",\"parentRuleId\":\"01a1beb6-5720-7cf9-a74c-a9d3b827464d\",\"ordinal\":1,\"kind\":\"CONDITION\",\"logicalOperator\":null,\"mandatory\":true,\"noticeEvidenceIds\":[]},{\"ruleId\":\"01a1beb6-5720-7dd1-9893-6e3b89f9b217\",\"parentRuleId\":\"01a1beb6-5720-7dd0-9c81-a2044e1bf675\",\"ordinal\":2,\"kind\":\"CONDITION\",\"logicalOperator\":null,\"mandatory\":true,\"noticeEvidenceIds\":[]},{\"ruleId\":\"01a1beb6-5720-7dd4-9a70-0a7e77a61d6b\",\"parentRuleId\":\"01a1beb6-5720-7dd3-8f3d-a0662fe074ed\",\"ordinal\":3,\"kind\":\"CONDITION\",\"logicalOperator\":null,\"mandatory\":true,\"noticeEvidenceIds\":[]},{\"ruleId\":\"01a1beb6-5720-7dd6-b49b-6fe83d150a32\",\"parentRuleId\":\"01a1beb6-5720-7dd5-9ba2-b0b0f1848ff8\",\"ordinal\":4,\"kind\":\"CONDITION\",\"logicalOperator\":null,\"mandatory\":true,\"noticeEvidenceIds\":[]},{\"ruleId\":\"01a1beb6-5720-7dd0-9c81-a2044e1bf675\",\"parentRuleId\":\"01a1beb6-5720-7cf9-a74c-a9d3b827464d\",\"ordinal\":5,\"kind\":\"LOGICAL\",\"logicalOperator\":\"OR\",\"mandatory\":true,\"noticeEvidenceIds\":[]},{\"ruleId\":\"01a1beb6-5720-7dd2-9f3c-eced10208782\",\"parentRuleId\":\"01a1beb6-5720-7dd0-9c81-a2044e1bf675\",\"ordinal\":6,\"kind\":\"CONDITION\",\"logicalOperator\":null,\"mandatory\":true,\"noticeEvidenceIds\":[]},{\"ruleId\":\"01a1beb6-5720-7dd3-8f3d-a0662fe074ed\",\"parentRuleId\":\"01a1beb6-5720-7cf9-a74c-a9d3b827464d\",\"ordinal\":7,\"kind\":\"LOGICAL\",\"logicalOperator\":\"AND\",\"mandatory\":true,\"noticeEvidenceIds\":[]},{\"ruleId\":\"01a1beb6-5720-7dd5-9ba2-b0b0f1848ff8\",\"parentRuleId\":\"01a1beb6-5720-7cf9-a74c-a9d3b827464d\",\"ordinal\":8,\"kind\":\"LOGICAL\",\"logicalOperator\":\"NOT\",\"mandatory\":true,\"noticeEvidenceIds\":[]}],\"evaluationCriteria\":[{\"criterionId\":\"01a1beb6-5720-7dd7-af76-237ea7470bc3\",\"parentId\":null,\"ordinal\":0,\"maxScore\":\"70\",\"method\":null},{\"criterionId\":\"01a1beb6-5720-7f61-b957-2e29f972223a\",\"parentId\":\"01a1beb6-5720-7dd7-af76-237ea7470bc3\",\"ordinal\":1,\"maxScore\":\"30\",\"method\":null},{\"criterionId\":\"01a1beb6-5720-7f64-8212-a040b791b14d\",\"parentId\":\"01a1beb6-5720-7f63-a095-0c13b58e422d\",\"ordinal\":2,\"maxScore\":\"30\",\"method\":null},{\"criterionId\":\"01a1beb6-5720-7f63-a095-0c13b58e422d\",\"parentId\":null,\"ordinal\":3,\"maxScore\":\"30\",\"method\":null},{\"criterionId\":\"01a1beb6-5720-7f62-971d-4825fcde2db8\",\"parentId\":\"01a1beb6-5720-7dd7-af76-237ea7470bc3\",\"ordinal\":4,\"maxScore\":\"40\",\"method\":null}],\"structuredLimits\":[],\"profile\":{\"profileVersion\":3,\"companyEvidence\":[{\"evidenceId\":\"01a1beb6-0000-7000-8000-0000000e0001\",\"contentHash\":\"aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa\"},{\"evidenceId\":\"01a1beb6-0000-7000-8000-0000000e0002\",\"contentHash\":\"bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb\"}]},\"catalog\":{\"criteriaCatalogVersion\":\"be3-criteria-catalog/v0-draft\",\"reasonCodeVersion\":\"be3-reason-codes/v1\"}}"
+    },
+    {
+      "id": "version-zero",
+      "note": "버전 0",
+      "inputText": "{\"envelopeSchemaVersion\":\"be3-fixed-input/v1\",\"subject\":{\"companyId\":\"01a1beb6-0000-7000-8000-00000000c001\",\"opportunityId\":\"01a1beb6-0000-7000-8000-00000000a002\",\"dataBasis\":\"COMPANY_SHARED\"},\"notice\":{\"noticeVersionId\":\"01a1beb6-5525-79e7-8e69-65bead73d083\",\"versionNo\":0},\"adoption\":{\"bundleId\":\"01a1beb6-57ea-7e08-8cf5-f663a9ee75c3\",\"pointerSeq\":1,\"bundleContentHash\":\"a7d8337db0d414344e92f637af7a4f2d9032c1e51b651d5bc49c4efe67600b8e\",\"resultSets\":[{\"resultSetId\":\"01a1beb6-5731-787f-8cca-9d1d5424fb0c\",\"sealSchemaVersion\":\"notice-result-set-seal/v2\",\"sealHash\":\"1c2cf690d0fca9ef497afc7cd7e891627f1975bb9c2dfbf49d16d3c81a29dcec\"}]},\"tasks\":[{\"taskId\":\"01a1beb6-5720-732e-990c-1d76a6b25bb3\",\"noticeEvidenceIds\":[\"01a1beb6-560f-7548-a8bc-9e0b308b2265\",\"01a1beb6-560f-7904-9edc-1d7fe883c294\",\"01a1beb6-560f-7905-ae70-4359217fc2df\",\"01a1beb6-5641-7aa6-ac6c-2575a0728fc0\",\"01a1beb6-5641-7aa7-b1b7-e989af4bc313\",\"01a1beb6-5641-7aa8-a8b5-422cfd47e023\",\"01a1beb6-5641-7aa9-abc9-b24be5c7b1e8\",\"01a1beb6-5641-7aaa-8103-1e08c1c3fa0b\",\"01a1beb6-5641-7aab-b0c5-555d54dda4ee\"]},{\"taskId\":\"01a1beb6-5720-7cf7-a49b-a567aa6027ed\",\"noticeEvidenceIds\":[\"01a1beb6-5641-7aa6-ac6c-2575a0728fc0\",\"01a1beb6-5641-7aa7-b1b7-e989af4bc313\",\"01a1beb6-5641-7aa8-a8b5-422cfd47e023\",\"01a1beb6-5641-7aa9-abc9-b24be5c7b1e8\",\"01a1beb6-5641-7aaa-8103-1e08c1c3fa0b\",\"01a1beb6-5641-7aab-b0c5-555d54dda4ee\"]}],\"weights\":{\"mode\":\"EQUAL\",\"policy\":\"equal-weight/v1\",\"values\":{\"01a1beb6-5720-732e-990c-1d76a6b25bb3\":\"1\",\"01a1beb6-5720-7cf7-a49b-a567aa6027ed\":\"1\"}},\"eligibilityRules\":[{\"ruleId\":\"01a1beb6-5720-7cf9-a74c-a9d3b827464d\",\"parentRuleId\":null,\"ordinal\":0,\"kind\":\"LOGICAL\",\"logicalOperator\":\"AND\",\"mandatory\":true,\"noticeEvidenceIds\":[]},{\"ruleId\":\"01a1beb6-5720-7cfa-b5b9-5f155f491c31\",\"parentRuleId\":\"01a1beb6-5720-7cf9-a74c-a9d3b827464d\",\"ordinal\":1,\"kind\":\"CONDITION\",\"logicalOperator\":null,\"mandatory\":true,\"noticeEvidenceIds\":[]},{\"ruleId\":\"01a1beb6-5720-7dd1-9893-6e3b89f9b217\",\"parentRuleId\":\"01a1beb6-5720-7dd0-9c81-a2044e1bf675\",\"ordinal\":2,\"kind\":\"CONDITION\",\"logicalOperator\":null,\"mandatory\":true,\"noticeEvidenceIds\":[]},{\"ruleId\":\"01a1beb6-5720-7dd4-9a70-0a7e77a61d6b\",\"parentRuleId\":\"01a1beb6-5720-7dd3-8f3d-a0662fe074ed\",\"ordinal\":3,\"kind\":\"CONDITION\",\"logicalOperator\":null,\"mandatory\":true,\"noticeEvidenceIds\":[]},{\"ruleId\":\"01a1beb6-5720-7dd6-b49b-6fe83d150a32\",\"parentRuleId\":\"01a1beb6-5720-7dd5-9ba2-b0b0f1848ff8\",\"ordinal\":4,\"kind\":\"CONDITION\",\"logicalOperator\":null,\"mandatory\":true,\"noticeEvidenceIds\":[]},{\"ruleId\":\"01a1beb6-5720-7dd0-9c81-a2044e1bf675\",\"parentRuleId\":\"01a1beb6-5720-7cf9-a74c-a9d3b827464d\",\"ordinal\":5,\"kind\":\"LOGICAL\",\"logicalOperator\":\"OR\",\"mandatory\":true,\"noticeEvidenceIds\":[]},{\"ruleId\":\"01a1beb6-5720-7dd2-9f3c-eced10208782\",\"parentRuleId\":\"01a1beb6-5720-7dd0-9c81-a2044e1bf675\",\"ordinal\":6,\"kind\":\"CONDITION\",\"logicalOperator\":null,\"mandatory\":true,\"noticeEvidenceIds\":[]},{\"ruleId\":\"01a1beb6-5720-7dd3-8f3d-a0662fe074ed\",\"parentRuleId\":\"01a1beb6-5720-7cf9-a74c-a9d3b827464d\",\"ordinal\":7,\"kind\":\"LOGICAL\",\"logicalOperator\":\"AND\",\"mandatory\":true,\"noticeEvidenceIds\":[]},{\"ruleId\":\"01a1beb6-5720-7dd5-9ba2-b0b0f1848ff8\",\"parentRuleId\":\"01a1beb6-5720-7cf9-a74c-a9d3b827464d\",\"ordinal\":8,\"kind\":\"LOGICAL\",\"logicalOperator\":\"NOT\",\"mandatory\":true,\"noticeEvidenceIds\":[]}],\"evaluationCriteria\":[{\"criterionId\":\"01a1beb6-5720-7dd7-af76-237ea7470bc3\",\"parentId\":null,\"ordinal\":0,\"maxScore\":\"70\",\"method\":null},{\"criterionId\":\"01a1beb6-5720-7f61-b957-2e29f972223a\",\"parentId\":\"01a1beb6-5720-7dd7-af76-237ea7470bc3\",\"ordinal\":1,\"maxScore\":\"30\",\"method\":null},{\"criterionId\":\"01a1beb6-5720-7f64-8212-a040b791b14d\",\"parentId\":\"01a1beb6-5720-7f63-a095-0c13b58e422d\",\"ordinal\":2,\"maxScore\":\"30\",\"method\":null},{\"criterionId\":\"01a1beb6-5720-7f63-a095-0c13b58e422d\",\"parentId\":null,\"ordinal\":3,\"maxScore\":\"30\",\"method\":null},{\"criterionId\":\"01a1beb6-5720-7f62-971d-4825fcde2db8\",\"parentId\":\"01a1beb6-5720-7dd7-af76-237ea7470bc3\",\"ordinal\":4,\"maxScore\":\"40\",\"method\":null}],\"structuredLimits\":[],\"profile\":{\"profileVersion\":3,\"companyEvidence\":[{\"evidenceId\":\"01a1beb6-0000-7000-8000-0000000e0001\",\"contentHash\":\"aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa\"},{\"evidenceId\":\"01a1beb6-0000-7000-8000-0000000e0002\",\"contentHash\":\"bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb\"}]},\"catalog\":{\"criteriaCatalogVersion\":\"be3-criteria-catalog/v0-draft\",\"reasonCodeVersion\":\"be3-reason-codes/v1\"}}"
+    },
+    {
+      "id": "negative-integer",
+      "note": "음수 정수",
+      "inputText": "{\"envelopeSchemaVersion\":\"be3-fixed-input/v1\",\"subject\":{\"companyId\":\"01a1beb6-0000-7000-8000-00000000c001\",\"opportunityId\":\"01a1beb6-0000-7000-8000-00000000a002\",\"dataBasis\":\"COMPANY_SHARED\"},\"notice\":{\"noticeVersionId\":\"01a1beb6-5525-79e7-8e69-65bead73d083\",\"versionNo\":1},\"adoption\":{\"bundleId\":\"01a1beb6-57ea-7e08-8cf5-f663a9ee75c3\",\"pointerSeq\":1,\"bundleContentHash\":\"a7d8337db0d414344e92f637af7a4f2d9032c1e51b651d5bc49c4efe67600b8e\",\"resultSets\":[{\"resultSetId\":\"01a1beb6-5731-787f-8cca-9d1d5424fb0c\",\"sealSchemaVersion\":\"notice-result-set-seal/v2\",\"sealHash\":\"1c2cf690d0fca9ef497afc7cd7e891627f1975bb9c2dfbf49d16d3c81a29dcec\"}]},\"tasks\":[{\"taskId\":\"01a1beb6-5720-732e-990c-1d76a6b25bb3\",\"noticeEvidenceIds\":[\"01a1beb6-560f-7548-a8bc-9e0b308b2265\",\"01a1beb6-560f-7904-9edc-1d7fe883c294\",\"01a1beb6-560f-7905-ae70-4359217fc2df\",\"01a1beb6-5641-7aa6-ac6c-2575a0728fc0\",\"01a1beb6-5641-7aa7-b1b7-e989af4bc313\",\"01a1beb6-5641-7aa8-a8b5-422cfd47e023\",\"01a1beb6-5641-7aa9-abc9-b24be5c7b1e8\",\"01a1beb6-5641-7aaa-8103-1e08c1c3fa0b\",\"01a1beb6-5641-7aab-b0c5-555d54dda4ee\"]},{\"taskId\":\"01a1beb6-5720-7cf7-a49b-a567aa6027ed\",\"noticeEvidenceIds\":[\"01a1beb6-5641-7aa6-ac6c-2575a0728fc0\",\"01a1beb6-5641-7aa7-b1b7-e989af4bc313\",\"01a1beb6-5641-7aa8-a8b5-422cfd47e023\",\"01a1beb6-5641-7aa9-abc9-b24be5c7b1e8\",\"01a1beb6-5641-7aaa-8103-1e08c1c3fa0b\",\"01a1beb6-5641-7aab-b0c5-555d54dda4ee\"]}],\"weights\":{\"mode\":\"EQUAL\",\"policy\":\"equal-weight/v1\",\"values\":{\"01a1beb6-5720-732e-990c-1d76a6b25bb3\":\"1\",\"01a1beb6-5720-7cf7-a49b-a567aa6027ed\":\"1\"}},\"eligibilityRules\":[{\"ruleId\":\"01a1beb6-5720-7cf9-a74c-a9d3b827464d\",\"parentRuleId\":null,\"ordinal\":0,\"kind\":\"LOGICAL\",\"logicalOperator\":\"AND\",\"mandatory\":true,\"noticeEvidenceIds\":[]},{\"ruleId\":\"01a1beb6-5720-7cfa-b5b9-5f155f491c31\",\"parentRuleId\":\"01a1beb6-5720-7cf9-a74c-a9d3b827464d\",\"ordinal\":1,\"kind\":\"CONDITION\",\"logicalOperator\":null,\"mandatory\":true,\"noticeEvidenceIds\":[]},{\"ruleId\":\"01a1beb6-5720-7dd1-9893-6e3b89f9b217\",\"parentRuleId\":\"01a1beb6-5720-7dd0-9c81-a2044e1bf675\",\"ordinal\":2,\"kind\":\"CONDITION\",\"logicalOperator\":null,\"mandatory\":true,\"noticeEvidenceIds\":[]},{\"ruleId\":\"01a1beb6-5720-7dd4-9a70-0a7e77a61d6b\",\"parentRuleId\":\"01a1beb6-5720-7dd3-8f3d-a0662fe074ed\",\"ordinal\":3,\"kind\":\"CONDITION\",\"logicalOperator\":null,\"mandatory\":true,\"noticeEvidenceIds\":[]},{\"ruleId\":\"01a1beb6-5720-7dd6-b49b-6fe83d150a32\",\"parentRuleId\":\"01a1beb6-5720-7dd5-9ba2-b0b0f1848ff8\",\"ordinal\":4,\"kind\":\"CONDITION\",\"logicalOperator\":null,\"mandatory\":true,\"noticeEvidenceIds\":[]},{\"ruleId\":\"01a1beb6-5720-7dd0-9c81-a2044e1bf675\",\"parentRuleId\":\"01a1beb6-5720-7cf9-a74c-a9d3b827464d\",\"ordinal\":5,\"kind\":\"LOGICAL\",\"logicalOperator\":\"OR\",\"mandatory\":true,\"noticeEvidenceIds\":[]},{\"ruleId\":\"01a1beb6-5720-7dd2-9f3c-eced10208782\",\"parentRuleId\":\"01a1beb6-5720-7dd0-9c81-a2044e1bf675\",\"ordinal\":6,\"kind\":\"CONDITION\",\"logicalOperator\":null,\"mandatory\":true,\"noticeEvidenceIds\":[]},{\"ruleId\":\"01a1beb6-5720-7dd3-8f3d-a0662fe074ed\",\"parentRuleId\":\"01a1beb6-5720-7cf9-a74c-a9d3b827464d\",\"ordinal\":7,\"kind\":\"LOGICAL\",\"logicalOperator\":\"AND\",\"mandatory\":true,\"noticeEvidenceIds\":[]},{\"ruleId\":\"01a1beb6-5720-7dd5-9ba2-b0b0f1848ff8\",\"parentRuleId\":\"01a1beb6-5720-7cf9-a74c-a9d3b827464d\",\"ordinal\":8,\"kind\":\"LOGICAL\",\"logicalOperator\":\"NOT\",\"mandatory\":true,\"noticeEvidenceIds\":[]}],\"evaluationCriteria\":[{\"criterionId\":\"01a1beb6-5720-7dd7-af76-237ea7470bc3\",\"parentId\":null,\"ordinal\":0,\"maxScore\":\"70\",\"method\":null},{\"criterionId\":\"01a1beb6-5720-7f61-b957-2e29f972223a\",\"parentId\":\"01a1beb6-5720-7dd7-af76-237ea7470bc3\",\"ordinal\":1,\"maxScore\":\"30\",\"method\":null},{\"criterionId\":\"01a1beb6-5720-7f64-8212-a040b791b14d\",\"parentId\":\"01a1beb6-5720-7f63-a095-0c13b58e422d\",\"ordinal\":2,\"maxScore\":\"30\",\"method\":null},{\"criterionId\":\"01a1beb6-5720-7f63-a095-0c13b58e422d\",\"parentId\":null,\"ordinal\":3,\"maxScore\":\"30\",\"method\":null},{\"criterionId\":\"01a1beb6-5720-7f62-971d-4825fcde2db8\",\"parentId\":\"01a1beb6-5720-7dd7-af76-237ea7470bc3\",\"ordinal\":4,\"maxScore\":\"40\",\"method\":null}],\"structuredLimits\":[],\"profile\":{\"profileVersion\":-1,\"companyEvidence\":[{\"evidenceId\":\"01a1beb6-0000-7000-8000-0000000e0001\",\"contentHash\":\"aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa\"},{\"evidenceId\":\"01a1beb6-0000-7000-8000-0000000e0002\",\"contentHash\":\"bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb\"}]},\"catalog\":{\"criteriaCatalogVersion\":\"be3-criteria-catalog/v0-draft\",\"reasonCodeVersion\":\"be3-reason-codes/v1\"}}"
+    },
+    {
+      "id": "integer-over-range",
+      "note": "2^53",
+      "inputText": "{\"envelopeSchemaVersion\":\"be3-fixed-input/v1\",\"subject\":{\"companyId\":\"01a1beb6-0000-7000-8000-00000000c001\",\"opportunityId\":\"01a1beb6-0000-7000-8000-00000000a002\",\"dataBasis\":\"COMPANY_SHARED\"},\"notice\":{\"noticeVersionId\":\"01a1beb6-5525-79e7-8e69-65bead73d083\",\"versionNo\":1},\"adoption\":{\"bundleId\":\"01a1beb6-57ea-7e08-8cf5-f663a9ee75c3\",\"pointerSeq\":9007199254740992,\"bundleContentHash\":\"a7d8337db0d414344e92f637af7a4f2d9032c1e51b651d5bc49c4efe67600b8e\",\"resultSets\":[{\"resultSetId\":\"01a1beb6-5731-787f-8cca-9d1d5424fb0c\",\"sealSchemaVersion\":\"notice-result-set-seal/v2\",\"sealHash\":\"1c2cf690d0fca9ef497afc7cd7e891627f1975bb9c2dfbf49d16d3c81a29dcec\"}]},\"tasks\":[{\"taskId\":\"01a1beb6-5720-732e-990c-1d76a6b25bb3\",\"noticeEvidenceIds\":[\"01a1beb6-560f-7548-a8bc-9e0b308b2265\",\"01a1beb6-560f-7904-9edc-1d7fe883c294\",\"01a1beb6-560f-7905-ae70-4359217fc2df\",\"01a1beb6-5641-7aa6-ac6c-2575a0728fc0\",\"01a1beb6-5641-7aa7-b1b7-e989af4bc313\",\"01a1beb6-5641-7aa8-a8b5-422cfd47e023\",\"01a1beb6-5641-7aa9-abc9-b24be5c7b1e8\",\"01a1beb6-5641-7aaa-8103-1e08c1c3fa0b\",\"01a1beb6-5641-7aab-b0c5-555d54dda4ee\"]},{\"taskId\":\"01a1beb6-5720-7cf7-a49b-a567aa6027ed\",\"noticeEvidenceIds\":[\"01a1beb6-5641-7aa6-ac6c-2575a0728fc0\",\"01a1beb6-5641-7aa7-b1b7-e989af4bc313\",\"01a1beb6-5641-7aa8-a8b5-422cfd47e023\",\"01a1beb6-5641-7aa9-abc9-b24be5c7b1e8\",\"01a1beb6-5641-7aaa-8103-1e08c1c3fa0b\",\"01a1beb6-5641-7aab-b0c5-555d54dda4ee\"]}],\"weights\":{\"mode\":\"EQUAL\",\"policy\":\"equal-weight/v1\",\"values\":{\"01a1beb6-5720-732e-990c-1d76a6b25bb3\":\"1\",\"01a1beb6-5720-7cf7-a49b-a567aa6027ed\":\"1\"}},\"eligibilityRules\":[{\"ruleId\":\"01a1beb6-5720-7cf9-a74c-a9d3b827464d\",\"parentRuleId\":null,\"ordinal\":0,\"kind\":\"LOGICAL\",\"logicalOperator\":\"AND\",\"mandatory\":true,\"noticeEvidenceIds\":[]},{\"ruleId\":\"01a1beb6-5720-7cfa-b5b9-5f155f491c31\",\"parentRuleId\":\"01a1beb6-5720-7cf9-a74c-a9d3b827464d\",\"ordinal\":1,\"kind\":\"CONDITION\",\"logicalOperator\":null,\"mandatory\":true,\"noticeEvidenceIds\":[]},{\"ruleId\":\"01a1beb6-5720-7dd1-9893-6e3b89f9b217\",\"parentRuleId\":\"01a1beb6-5720-7dd0-9c81-a2044e1bf675\",\"ordinal\":2,\"kind\":\"CONDITION\",\"logicalOperator\":null,\"mandatory\":true,\"noticeEvidenceIds\":[]},{\"ruleId\":\"01a1beb6-5720-7dd4-9a70-0a7e77a61d6b\",\"parentRuleId\":\"01a1beb6-5720-7dd3-8f3d-a0662fe074ed\",\"ordinal\":3,\"kind\":\"CONDITION\",\"logicalOperator\":null,\"mandatory\":true,\"noticeEvidenceIds\":[]},{\"ruleId\":\"01a1beb6-5720-7dd6-b49b-6fe83d150a32\",\"parentRuleId\":\"01a1beb6-5720-7dd5-9ba2-b0b0f1848ff8\",\"ordinal\":4,\"kind\":\"CONDITION\",\"logicalOperator\":null,\"mandatory\":true,\"noticeEvidenceIds\":[]},{\"ruleId\":\"01a1beb6-5720-7dd0-9c81-a2044e1bf675\",\"parentRuleId\":\"01a1beb6-5720-7cf9-a74c-a9d3b827464d\",\"ordinal\":5,\"kind\":\"LOGICAL\",\"logicalOperator\":\"OR\",\"mandatory\":true,\"noticeEvidenceIds\":[]},{\"ruleId\":\"01a1beb6-5720-7dd2-9f3c-eced10208782\",\"parentRuleId\":\"01a1beb6-5720-7dd0-9c81-a2044e1bf675\",\"ordinal\":6,\"kind\":\"CONDITION\",\"logicalOperator\":null,\"mandatory\":true,\"noticeEvidenceIds\":[]},{\"ruleId\":\"01a1beb6-5720-7dd3-8f3d-a0662fe074ed\",\"parentRuleId\":\"01a1beb6-5720-7cf9-a74c-a9d3b827464d\",\"ordinal\":7,\"kind\":\"LOGICAL\",\"logicalOperator\":\"AND\",\"mandatory\":true,\"noticeEvidenceIds\":[]},{\"ruleId\":\"01a1beb6-5720-7dd5-9ba2-b0b0f1848ff8\",\"parentRuleId\":\"01a1beb6-5720-7cf9-a74c-a9d3b827464d\",\"ordinal\":8,\"kind\":\"LOGICAL\",\"logicalOperator\":\"NOT\",\"mandatory\":true,\"noticeEvidenceIds\":[]}],\"evaluationCriteria\":[{\"criterionId\":\"01a1beb6-5720-7dd7-af76-237ea7470bc3\",\"parentId\":null,\"ordinal\":0,\"maxScore\":\"70\",\"method\":null},{\"criterionId\":\"01a1beb6-5720-7f61-b957-2e29f972223a\",\"parentId\":\"01a1beb6-5720-7dd7-af76-237ea7470bc3\",\"ordinal\":1,\"maxScore\":\"30\",\"method\":null},{\"criterionId\":\"01a1beb6-5720-7f64-8212-a040b791b14d\",\"parentId\":\"01a1beb6-5720-7f63-a095-0c13b58e422d\",\"ordinal\":2,\"maxScore\":\"30\",\"method\":null},{\"criterionId\":\"01a1beb6-5720-7f63-a095-0c13b58e422d\",\"parentId\":null,\"ordinal\":3,\"maxScore\":\"30\",\"method\":null},{\"criterionId\":\"01a1beb6-5720-7f62-971d-4825fcde2db8\",\"parentId\":\"01a1beb6-5720-7dd7-af76-237ea7470bc3\",\"ordinal\":4,\"maxScore\":\"40\",\"method\":null}],\"structuredLimits\":[],\"profile\":{\"profileVersion\":3,\"companyEvidence\":[{\"evidenceId\":\"01a1beb6-0000-7000-8000-0000000e0001\",\"contentHash\":\"aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa\"},{\"evidenceId\":\"01a1beb6-0000-7000-8000-0000000e0002\",\"contentHash\":\"bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb\"}]},\"catalog\":{\"criteriaCatalogVersion\":\"be3-criteria-catalog/v0-draft\",\"reasonCodeVersion\":\"be3-reason-codes/v1\"}}"
+    },
+    {
+      "id": "unsorted-rule-evidence",
+      "note": "규칙 근거 집합 역순(2026-11-12 추가)",
+      "inputText": "{\"envelopeSchemaVersion\":\"be3-fixed-input/v1\",\"subject\":{\"companyId\":\"01a1beb6-0000-7000-8000-00000000c001\",\"opportunityId\":\"01a1beb6-0000-7000-8000-00000000a002\",\"dataBasis\":\"COMPANY_SHARED\"},\"notice\":{\"noticeVersionId\":\"01a1beb6-5525-79e7-8e69-65bead73d083\",\"versionNo\":1},\"adoption\":{\"bundleId\":\"01a1beb6-57ea-7e08-8cf5-f663a9ee75c3\",\"pointerSeq\":1,\"bundleContentHash\":\"a7d8337db0d414344e92f637af7a4f2d9032c1e51b651d5bc49c4efe67600b8e\",\"resultSets\":[{\"resultSetId\":\"01a1beb6-5731-787f-8cca-9d1d5424fb0c\",\"sealSchemaVersion\":\"notice-result-set-seal/v2\",\"sealHash\":\"1c2cf690d0fca9ef497afc7cd7e891627f1975bb9c2dfbf49d16d3c81a29dcec\"}]},\"tasks\":[{\"taskId\":\"01a1beb6-5720-732e-990c-1d76a6b25bb3\",\"noticeEvidenceIds\":[\"01a1beb6-560f-7548-a8bc-9e0b308b2265\",\"01a1beb6-560f-7904-9edc-1d7fe883c294\",\"01a1beb6-560f-7905-ae70-4359217fc2df\",\"01a1beb6-5641-7aa6-ac6c-2575a0728fc0\",\"01a1beb6-5641-7aa7-b1b7-e989af4bc313\",\"01a1beb6-5641-7aa8-a8b5-422cfd47e023\",\"01a1beb6-5641-7aa9-abc9-b24be5c7b1e8\",\"01a1beb6-5641-7aaa-8103-1e08c1c3fa0b\",\"01a1beb6-5641-7aab-b0c5-555d54dda4ee\"]},{\"taskId\":\"01a1beb6-5720-7cf7-a49b-a567aa6027ed\",\"noticeEvidenceIds\":[\"01a1beb6-5641-7aa6-ac6c-2575a0728fc0\",\"01a1beb6-5641-7aa7-b1b7-e989af4bc313\",\"01a1beb6-5641-7aa8-a8b5-422cfd47e023\",\"01a1beb6-5641-7aa9-abc9-b24be5c7b1e8\",\"01a1beb6-5641-7aaa-8103-1e08c1c3fa0b\",\"01a1beb6-5641-7aab-b0c5-555d54dda4ee\"]}],\"weights\":{\"mode\":\"EQUAL\",\"policy\":\"equal-weight/v1\",\"values\":{\"01a1beb6-5720-732e-990c-1d76a6b25bb3\":\"1\",\"01a1beb6-5720-7cf7-a49b-a567aa6027ed\":\"1\"}},\"eligibilityRules\":[{\"ruleId\":\"01a1beb6-5720-7cf9-a74c-a9d3b827464d\",\"parentRuleId\":null,\"ordinal\":0,\"kind\":\"LOGICAL\",\"logicalOperator\":\"AND\",\"mandatory\":true,\"noticeEvidenceIds\":[\"01a1beb6-560f-7548-a8bc-9e0b308b2265\",\"01a1beb6-0000-7000-8000-0000000d0001\"]},{\"ruleId\":\"01a1beb6-5720-7cfa-b5b9-5f155f491c31\",\"parentRuleId\":\"01a1beb6-5720-7cf9-a74c-a9d3b827464d\",\"ordinal\":1,\"kind\":\"CONDITION\",\"logicalOperator\":null,\"mandatory\":true,\"noticeEvidenceIds\":[]},{\"ruleId\":\"01a1beb6-5720-7dd1-9893-6e3b89f9b217\",\"parentRuleId\":\"01a1beb6-5720-7dd0-9c81-a2044e1bf675\",\"ordinal\":2,\"kind\":\"CONDITION\",\"logicalOperator\":null,\"mandatory\":true,\"noticeEvidenceIds\":[]},{\"ruleId\":\"01a1beb6-5720-7dd4-9a70-0a7e77a61d6b\",\"parentRuleId\":\"01a1beb6-5720-7dd3-8f3d-a0662fe074ed\",\"ordinal\":3,\"kind\":\"CONDITION\",\"logicalOperator\":null,\"mandatory\":true,\"noticeEvidenceIds\":[]},{\"ruleId\":\"01a1beb6-5720-7dd6-b49b-6fe83d150a32\",\"parentRuleId\":\"01a1beb6-5720-7dd5-9ba2-b0b0f1848ff8\",\"ordinal\":4,\"kind\":\"CONDITION\",\"logicalOperator\":null,\"mandatory\":true,\"noticeEvidenceIds\":[]},{\"ruleId\":\"01a1beb6-5720-7dd0-9c81-a2044e1bf675\",\"parentRuleId\":\"01a1beb6-5720-7cf9-a74c-a9d3b827464d\",\"ordinal\":5,\"kind\":\"LOGICAL\",\"logicalOperator\":\"OR\",\"mandatory\":true,\"noticeEvidenceIds\":[]},{\"ruleId\":\"01a1beb6-5720-7dd2-9f3c-eced10208782\",\"parentRuleId\":\"01a1beb6-5720-7dd0-9c81-a2044e1bf675\",\"ordinal\":6,\"kind\":\"CONDITION\",\"logicalOperator\":null,\"mandatory\":true,\"noticeEvidenceIds\":[]},{\"ruleId\":\"01a1beb6-5720-7dd3-8f3d-a0662fe074ed\",\"parentRuleId\":\"01a1beb6-5720-7cf9-a74c-a9d3b827464d\",\"ordinal\":7,\"kind\":\"LOGICAL\",\"logicalOperator\":\"AND\",\"mandatory\":true,\"noticeEvidenceIds\":[]},{\"ruleId\":\"01a1beb6-5720-7dd5-9ba2-b0b0f1848ff8\",\"parentRuleId\":\"01a1beb6-5720-7cf9-a74c-a9d3b827464d\",\"ordinal\":8,\"kind\":\"LOGICAL\",\"logicalOperator\":\"NOT\",\"mandatory\":true,\"noticeEvidenceIds\":[]}],\"evaluationCriteria\":[{\"criterionId\":\"01a1beb6-5720-7dd7-af76-237ea7470bc3\",\"parentId\":null,\"ordinal\":0,\"maxScore\":\"70\",\"method\":null},{\"criterionId\":\"01a1beb6-5720-7f61-b957-2e29f972223a\",\"parentId\":\"01a1beb6-5720-7dd7-af76-237ea7470bc3\",\"ordinal\":1,\"maxScore\":\"30\",\"method\":null},{\"criterionId\":\"01a1beb6-5720-7f64-8212-a040b791b14d\",\"parentId\":\"01a1beb6-5720-7f63-a095-0c13b58e422d\",\"ordinal\":2,\"maxScore\":\"30\",\"method\":null},{\"criterionId\":\"01a1beb6-5720-7f63-a095-0c13b58e422d\",\"parentId\":null,\"ordinal\":3,\"maxScore\":\"30\",\"method\":null},{\"criterionId\":\"01a1beb6-5720-7f62-971d-4825fcde2db8\",\"parentId\":\"01a1beb6-5720-7dd7-af76-237ea7470bc3\",\"ordinal\":4,\"maxScore\":\"40\",\"method\":null}],\"structuredLimits\":[],\"profile\":{\"profileVersion\":3,\"companyEvidence\":[{\"evidenceId\":\"01a1beb6-0000-7000-8000-0000000e0001\",\"contentHash\":\"aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa\"},{\"evidenceId\":\"01a1beb6-0000-7000-8000-0000000e0002\",\"contentHash\":\"bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb\"}]},\"catalog\":{\"criteriaCatalogVersion\":\"be3-criteria-catalog/v0-draft\",\"reasonCodeVersion\":\"be3-reason-codes/v1\"}}"
+    },
+    {
+      "id": "float-integer",
+      "note": "정수 자리에 실수",
+      "inputText": "{\"envelopeSchemaVersion\":\"be3-fixed-input/v1\",\"subject\":{\"companyId\":\"01a1beb6-0000-7000-8000-00000000c001\",\"opportunityId\":\"01a1beb6-0000-7000-8000-00000000a002\",\"dataBasis\":\"COMPANY_SHARED\"},\"notice\":{\"noticeVersionId\":\"01a1beb6-5525-79e7-8e69-65bead73d083\",\"versionNo\":1},\"adoption\":{\"bundleId\":\"01a1beb6-57ea-7e08-8cf5-f663a9ee75c3\",\"pointerSeq\":1.0,\"bundleContentHash\":\"a7d8337db0d414344e92f637af7a4f2d9032c1e51b651d5bc49c4efe67600b8e\",\"resultSets\":[{\"resultSetId\":\"01a1beb6-5731-787f-8cca-9d1d5424fb0c\",\"sealSchemaVersion\":\"notice-result-set-seal/v2\",\"sealHash\":\"1c2cf690d0fca9ef497afc7cd7e891627f1975bb9c2dfbf49d16d3c81a29dcec\"}]},\"tasks\":[{\"taskId\":\"01a1beb6-5720-732e-990c-1d76a6b25bb3\",\"noticeEvidenceIds\":[\"01a1beb6-560f-7548-a8bc-9e0b308b2265\",\"01a1beb6-560f-7904-9edc-1d7fe883c294\",\"01a1beb6-560f-7905-ae70-4359217fc2df\",\"01a1beb6-5641-7aa6-ac6c-2575a0728fc0\",\"01a1beb6-5641-7aa7-b1b7-e989af4bc313\",\"01a1beb6-5641-7aa8-a8b5-422cfd47e023\",\"01a1beb6-5641-7aa9-abc9-b24be5c7b1e8\",\"01a1beb6-5641-7aaa-8103-1e08c1c3fa0b\",\"01a1beb6-5641-7aab-b0c5-555d54dda4ee\"]},{\"taskId\":\"01a1beb6-5720-7cf7-a49b-a567aa6027ed\",\"noticeEvidenceIds\":[\"01a1beb6-5641-7aa6-ac6c-2575a0728fc0\",\"01a1beb6-5641-7aa7-b1b7-e989af4bc313\",\"01a1beb6-5641-7aa8-a8b5-422cfd47e023\",\"01a1beb6-5641-7aa9-abc9-b24be5c7b1e8\",\"01a1beb6-5641-7aaa-8103-1e08c1c3fa0b\",\"01a1beb6-5641-7aab-b0c5-555d54dda4ee\"]}],\"weights\":{\"mode\":\"EQUAL\",\"policy\":\"equal-weight/v1\",\"values\":{\"01a1beb6-5720-732e-990c-1d76a6b25bb3\":\"1\",\"01a1beb6-5720-7cf7-a49b-a567aa6027ed\":\"1\"}},\"eligibilityRules\":[{\"ruleId\":\"01a1beb6-5720-7cf9-a74c-a9d3b827464d\",\"parentRuleId\":null,\"ordinal\":0,\"kind\":\"LOGICAL\",\"logicalOperator\":\"AND\",\"mandatory\":true,\"noticeEvidenceIds\":[]},{\"ruleId\":\"01a1beb6-5720-7cfa-b5b9-5f155f491c31\",\"parentRuleId\":\"01a1beb6-5720-7cf9-a74c-a9d3b827464d\",\"ordinal\":1,\"kind\":\"CONDITION\",\"logicalOperator\":null,\"mandatory\":true,\"noticeEvidenceIds\":[]},{\"ruleId\":\"01a1beb6-5720-7dd1-9893-6e3b89f9b217\",\"parentRuleId\":\"01a1beb6-5720-7dd0-9c81-a2044e1bf675\",\"ordinal\":2,\"kind\":\"CONDITION\",\"logicalOperator\":null,\"mandatory\":true,\"noticeEvidenceIds\":[]},{\"ruleId\":\"01a1beb6-5720-7dd4-9a70-0a7e77a61d6b\",\"parentRuleId\":\"01a1beb6-5720-7dd3-8f3d-a0662fe074ed\",\"ordinal\":3,\"kind\":\"CONDITION\",\"logicalOperator\":null,\"mandatory\":true,\"noticeEvidenceIds\":[]},{\"ruleId\":\"01a1beb6-5720-7dd6-b49b-6fe83d150a32\",\"parentRuleId\":\"01a1beb6-5720-7dd5-9ba2-b0b0f1848ff8\",\"ordinal\":4,\"kind\":\"CONDITION\",\"logicalOperator\":null,\"mandatory\":true,\"noticeEvidenceIds\":[]},{\"ruleId\":\"01a1beb6-5720-7dd0-9c81-a2044e1bf675\",\"parentRuleId\":\"01a1beb6-5720-7cf9-a74c-a9d3b827464d\",\"ordinal\":5,\"kind\":\"LOGICAL\",\"logicalOperator\":\"OR\",\"mandatory\":true,\"noticeEvidenceIds\":[]},{\"ruleId\":\"01a1beb6-5720-7dd2-9f3c-eced10208782\",\"parentRuleId\":\"01a1beb6-5720-7dd0-9c81-a2044e1bf675\",\"ordinal\":6,\"kind\":\"CONDITION\",\"logicalOperator\":null,\"mandatory\":true,\"noticeEvidenceIds\":[]},{\"ruleId\":\"01a1beb6-5720-7dd3-8f3d-a0662fe074ed\",\"parentRuleId\":\"01a1beb6-5720-7cf9-a74c-a9d3b827464d\",\"ordinal\":7,\"kind\":\"LOGICAL\",\"logicalOperator\":\"AND\",\"mandatory\":true,\"noticeEvidenceIds\":[]},{\"ruleId\":\"01a1beb6-5720-7dd5-9ba2-b0b0f1848ff8\",\"parentRuleId\":\"01a1beb6-5720-7cf9-a74c-a9d3b827464d\",\"ordinal\":8,\"kind\":\"LOGICAL\",\"logicalOperator\":\"NOT\",\"mandatory\":true,\"noticeEvidenceIds\":[]}],\"evaluationCriteria\":[{\"criterionId\":\"01a1beb6-5720-7dd7-af76-237ea7470bc3\",\"parentId\":null,\"ordinal\":0,\"maxScore\":\"70\",\"method\":null},{\"criterionId\":\"01a1beb6-5720-7f61-b957-2e29f972223a\",\"parentId\":\"01a1beb6-5720-7dd7-af76-237ea7470bc3\",\"ordinal\":1,\"maxScore\":\"30\",\"method\":null},{\"criterionId\":\"01a1beb6-5720-7f64-8212-a040b791b14d\",\"parentId\":\"01a1beb6-5720-7f63-a095-0c13b58e422d\",\"ordinal\":2,\"maxScore\":\"30\",\"method\":null},{\"criterionId\":\"01a1beb6-5720-7f63-a095-0c13b58e422d\",\"parentId\":null,\"ordinal\":3,\"maxScore\":\"30\",\"method\":null},{\"criterionId\":\"01a1beb6-5720-7f62-971d-4825fcde2db8\",\"parentId\":\"01a1beb6-5720-7dd7-af76-237ea7470bc3\",\"ordinal\":4,\"maxScore\":\"40\",\"method\":null}],\"structuredLimits\":[],\"profile\":{\"profileVersion\":3,\"companyEvidence\":[{\"evidenceId\":\"01a1beb6-0000-7000-8000-0000000e0001\",\"contentHash\":\"aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa\"},{\"evidenceId\":\"01a1beb6-0000-7000-8000-0000000e0002\",\"contentHash\":\"bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb\"}]},\"catalog\":{\"criteriaCatalogVersion\":\"be3-criteria-catalog/v0-draft\",\"reasonCodeVersion\":\"be3-reason-codes/v1\"}}"
+    }
+  ]
+}

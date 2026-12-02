@@ -1,0 +1,22 @@
+{
+  "id": "resp_synthetic_company",
+  "object": "response",
+  "status": "completed",
+  "model": "gpt-6.1-sol",
+  "output": [
+    {
+      "type": "message",
+      "content": [
+        {
+          "type": "output_text",
+          "text": "{\"documentKind\": null, \"candidates\": [{\"type\": \"PROJECT\", \"fields\": {\"projectName\": {\"src\": 1, \"text\": \"[PII:TEXT_1]\"}, \"totalAmount\": {\"src\": 10, \"text\": \"300,000,000원\"}}}], \"notFound\": [], \"review\": []}"
+        }
+      ]
+    }
+  ],
+  "usage": {
+    "input_tokens": 0,
+    "output_tokens": 0,
+    "_synthetic": true
+  }
+}

@@ -1,0 +1,15 @@
+{{companyName}} 오늘의 맞춤 공고 {{totalCount}}
+
+{{recipientName}}님, {{baseTime}} 기준 맞춤 공고입니다.
+{{#items}}
+
+[{{group}}] {{title}}
+{{organization}} · 마감 {{deadline}} {{dDay}}
+{{#reason}}{{reason}}
+{{/reason}}{{url}}
+{{/items}}
+
+맞춤 공고 모두 보기: {{recommendationsUrl}}
+
+알림 설정에서 받을 알림을 바꾸거나 수신 동의를 철회할 수 있으며, 철회하면 더 이상 보내지 않습니다.
+알림 설정: {{settingsUrl}}

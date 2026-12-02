@@ -1,0 +1,65 @@
+# AI required checks: schema/hash, parsing (PDF via the real parser child), post-processing, auth, BM25,
+# scope/version refusals, 503 without parser/model. No torch/transformers/Docling/OCR, no model or source document,
+# no paid/external API, no deploy. Details: docs/ai/ci.md. Included from /.gitlab-ci.yml.
+ai_required_checks:
+  stage: test
+  # The runner's allowed_images admits only this Java image (infra/ci/config.toml.example, infra/ci/README.md),
+  # so Python is provisioned inside it instead of using a python:* image.
+  image: eclipse-temurin:21-jdk-jammy@sha256:742daacb9316be4b6fc60258f6e4ac2a11882f6c597373c92290a57bfad0d2e0
+  tags: [sai42-build]
+  interruptible: true
+  timeout: 15m
+  needs: []
+  rules:
+    # Keep the path list equal to the AI workflow rules in /.gitlab-ci.yml.
+    - if: '$CI_PIPELINE_SOURCE == "merge_request_event" && $CI_MERGE_REQUEST_TARGET_BRANCH_NAME == "backend"'
+      changes: &ai_changes
+        - .gitlab-ci.yml
+        - .gitlab/ci/ai.yml
+        - ai-lab/notice_ai/**/*
+        - ai-lab/requirements/**/*
+        - ai-lab/ci/**/*
+    - if: '$CI_PIPELINE_SOURCE == "push" && $CI_COMMIT_BRANCH == "backend"'
+      changes: *ai_changes
+    - if: '$CI_PIPELINE_SOURCE == "web" && ($CI_COMMIT_BRANCH == "backend" || $CI_COMMIT_BRANCH == "infra")'
+    - when: never
+  variables:
+    AI_CI_PYTHON: "3.12.12"
+    UV_VERSION: "0.12.5"
+    UV_SHA256: "68a509da24b06b4223a1c0175fb5eb5bc79342b76cbeff0cfe51ac3f5b17b6b2"  # uv-x86_64-unknown-linux-gnu.tar.gz
+    AI_CI_CACHE: "$CI_PROJECT_DIR/.cache/ai-ci"
+    UV_CACHE_DIR: "$CI_PROJECT_DIR/.cache/ai-ci/uv"
+    UV_PYTHON_INSTALL_DIR: "$CI_PROJECT_DIR/.cache/ai-ci/python"
+    UV_NO_PROGRESS: "1"
+    UV_LINK_MODE: copy
+    AI_CI_VENV: /tmp/ai-ci-venv
+    PYTHONDONTWRITEBYTECODE: "1"
+    HF_HUB_OFFLINE: "1"
+    TRANSFORMERS_OFFLINE: "1"
+  cache:
+    key:
+      prefix: ai-ci-py3.12.12-uv0.12.5
+      files:
+        - ai-lab/requirements/ci.lock.txt
+    paths:
+      - .cache/ai-ci/
+  before_script:
+    - apt-get update -qq
+    - apt-get install -y -qq --no-install-recommends ca-certificates curl
+    - mkdir -p "$AI_CI_CACHE/dist" /tmp/uv
+    - test -f "$AI_CI_CACHE/dist/uv-$UV_VERSION.tar.gz" || curl -fsSL --retry 3 -o "$AI_CI_CACHE/dist/uv-$UV_VERSION.tar.gz" "https://github.com/astral-sh/uv/releases/download/$UV_VERSION/uv-x86_64-unknown-linux-gnu.tar.gz"
+    - echo "$UV_SHA256  $AI_CI_CACHE/dist/uv-$UV_VERSION.tar.gz" | sha256sum -c -
+    - tar -xzf "$AI_CI_CACHE/dist/uv-$UV_VERSION.tar.gz" -C /tmp/uv --strip-components=1
+    - /tmp/uv/uv python install "$AI_CI_PYTHON"
+    - /tmp/uv/uv venv --python "$AI_CI_PYTHON" "$AI_CI_VENV"
+    - '/tmp/uv/uv pip install --python "$AI_CI_VENV/bin/python" --require-hashes --only-binary=:all: -r ai-lab/requirements/ci.lock.txt'
+  script:
+    - cd ai-lab
+    - '"$AI_CI_VENV/bin/python" -B ci/run_required.py --strict-env --out "$CI_PROJECT_DIR/ai-ci-report"'
+  artifacts:
+    when: always
+    expire_in: 7 days
+    reports:
+      junit: ai-ci-report/junit.xml
+    paths:
+      - ai-ci-report/

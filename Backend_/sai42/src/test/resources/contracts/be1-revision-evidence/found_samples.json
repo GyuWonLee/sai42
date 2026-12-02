@@ -1,0 +1,91 @@
+[
+  {
+    "revisionEvidenceId": "01a1baaf-a18a-7f92-aad9-77a52dd98fb2",
+    "status": "FOUND",
+    "content": {
+      "evidenceType": "OTHER",
+      "title": "COMPANY_DOCUMENT certifications",
+      "field": "certifications",
+      "scope": {
+        "itemKey": "01a1baaf-a072-7fa2-af4e-4d87a56bc25d",
+        "certType": "ISO_9001"
+      },
+      "value": {
+        "name": "ISO 9001",
+        "validUntil": "2027-05-31"
+      },
+      "canonicalText": "certifications\n{\"itemKey\": \"01a1baaf-a072-7fa2-af4e-4d87a56bc25d\", \"certType\": \"ISO_9001\"}\n{\"name\": \"ISO 9001\", \"validUntil\": \"2027-05-31\"}",
+      "evidenceHash": "d53e53758c03c3634c54298577811857f833d55407d635db8a9592b3c450bcff",
+      "source": {
+        "kind": "DOCUMENT_REVIEW",
+        "sourceCode": null,
+        "observedAt": null,
+        "itemId": "01a1baaf-a072-7fa2-af4e-4d87a56bc25d",
+        "documentId": "01a1baaf-9f82-73a6-984a-cad3c6d47cb7",
+        "extractionId": "01a1baaf-9f83-76b3-9aed-c7d2c26a8017",
+        "location": {
+          "bbox": [
+            10,
+            20,
+            30,
+            40
+          ],
+          "page": 1
+        },
+        "sourceText": "인증 certificationName"
+      }
+    }
+  },
+  {
+    "revisionEvidenceId": "01a1baaf-a180-72d7-b2a5-b1914d6fbc5b",
+    "status": "FOUND",
+    "content": {
+      "evidenceType": "OTHER",
+      "title": "FSC_CORP_OUTLINE companyName",
+      "field": "companyName",
+      "scope": {},
+      "value": "주식회사 사이",
+      "canonicalText": "companyName\n{}\n\"주식회사 사이\"",
+      "evidenceHash": "c1425b3aaad36c09da14b191590f4f04d7e220e8c7a87c082bce790ff19426ce",
+      "source": {
+        "kind": "PUBLIC_SOURCE",
+        "sourceCode": "FSC_CORP_OUTLINE",
+        "observedAt": "2026-11-08T10:23:54.228766Z",
+        "itemId": null,
+        "documentId": null,
+        "extractionId": null,
+        "location": null,
+        "sourceText": null
+      }
+    }
+  },
+  {
+    "revisionEvidenceId": "01a1baaf-a185-7ca5-9d15-ac9f7e1d971b",
+    "status": "FOUND",
+    "content": {
+      "evidenceType": "OTHER",
+      "title": "USER_SUPPLEMENT annualRevenue",
+      "field": "annualRevenue",
+      "scope": {
+        "fiscalYear": 2025,
+        "consolidation": "OFS"
+      },
+      "value": {
+        "amount": 100000000,
+        "currency": "KRW"
+      },
+      "canonicalText": "annualRevenue\n{\"fiscalYear\": 2025, \"consolidation\": \"OFS\"}\n{\"amount\": 100000000, \"currency\": \"KRW\"}",
+      "evidenceHash": "e3db1acbdd4834af6d805bee91824bdd3b0499eeb62727f6a6986ea8422e4446",
+      "source": {
+        "kind": "MEMBER_INPUT",
+        "sourceCode": null,
+        "observedAt": null,
+        "itemId": "d7bc68d6-9da6-48f7-8313-b73f0c9f586a",
+        "documentId": null,
+        "extractionId": null,
+        "location": null,
+        "sourceText": null
+      }
+    }
+  }
+]

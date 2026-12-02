@@ -1,0 +1,25 @@
+{
+  "name": "04_mr_ai_docs_only",
+  "description": "AI documents only (no machine check reads them)",
+  "variables": {
+    "CI_PIPELINE_SOURCE": "merge_request_event",
+    "CI_MERGE_REQUEST_TARGET_BRANCH_NAME": "backend",
+    "CI_MERGE_REQUEST_SOURCE_BRANCH_NAME": "feature/x"
+  },
+  "changedFiles": [
+    "docs/ai/internal-api-contract.md",
+    "docs/ai/ci.md",
+    "ai-lab/README.md"
+  ],
+  "expected": {
+    "current": {
+      "pipeline": false,
+      "jobs": []
+    },
+    "baseline": {
+      "pipeline": false,
+      "jobs": []
+    }
+  },
+  "source": "hand-written path list"
+}

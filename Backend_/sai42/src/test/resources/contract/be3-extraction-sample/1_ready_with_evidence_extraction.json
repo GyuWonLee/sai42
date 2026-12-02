@@ -1,0 +1,210 @@
+{
+  "_note": "BE3 → BE2 1단계 추출 합성 표본. 3_ready_with_evidence.json v2의 SYNA·SYNB 요청 입력과 대표 D-4·T-5에 맞춘다. SYNB의 009 page_no는 null이고 추출 DTO의 page=1은 단일 section의 합성 페이지다. location의 section/문단과 원문으로 대응한다. citationSpans는 BE3 인용 위치 대응이다.",
+  "requestId": "01a1bea7-3a00-7000-8000-000000000001",
+  "documentManifestHash": "5c1d0a3f8b2e4c6d9a7f1e0b3c5d7f9a1b3c5e7f9a0b2c4d6e8f0a1b3c5d7e9f",
+  "documents": [
+    {
+      "documentId": "01a1beb6-552c-7513-b713-5598714feb53",
+      "status": "COMPLETE",
+      "reason": null
+    },
+    {
+      "status": "COMPLETE",
+      "reason": null,
+      "documentId": "01a1beb6-5530-72df-ac40-1c3ade653905"
+    }
+  ],
+  "candidates": [
+    {
+      "candidateId": "elig-1",
+      "parentId": null,
+      "kind": "ELIGIBILITY",
+      "title": "소프트웨어사업자 등록",
+      "detail": null,
+      "maxScore": null,
+      "unit": null,
+      "method": null,
+      "citations": [
+        {
+          "documentId": "01a1beb6-552c-7513-b713-5598714feb53",
+          "page": 2,
+          "location": "2. 입찰참가자격 > 가",
+          "quote": "소프트웨어사업자로 등록한 자"
+        }
+      ]
+    },
+    {
+      "candidateId": "elig-2",
+      "parentId": null,
+      "kind": "ELIGIBILITY",
+      "title": "최근 3년 이내 유사 사업 실적 1건 이상",
+      "detail": null,
+      "maxScore": null,
+      "unit": null,
+      "method": null,
+      "citations": [
+        {
+          "documentId": "01a1beb6-552c-7513-b713-5598714feb53",
+          "page": 2,
+          "location": "2. 입찰참가자격 > 나",
+          "quote": "최근 3년 이내 유사 사업 실적이 1건 이상"
+        }
+      ]
+    },
+    {
+      "candidateId": "elig-3",
+      "parentId": null,
+      "kind": "ELIGIBILITY",
+      "title": "부정당업자 제재 기간 중이 아닐 것",
+      "detail": null,
+      "maxScore": null,
+      "unit": null,
+      "method": null,
+      "citations": [
+        {
+          "documentId": "01a1beb6-552c-7513-b713-5598714feb53",
+          "page": 2,
+          "location": "2. 입찰참가자격 > 라",
+          "quote": "부정당업자 제재 기간 중"
+        }
+      ]
+    },
+    {
+      "candidateId": "eval-1",
+      "parentId": null,
+      "kind": "OFFICIAL_QUALITATIVE",
+      "title": "사업 이해도",
+      "detail": null,
+      "maxScore": 30,
+      "unit": "점",
+      "method": "평가위원 정성 평가",
+      "citations": [
+        {
+          "documentId": "01a1beb6-552c-7513-b713-5598714feb53",
+          "page": 3,
+          "location": "3. 평가기준 > 기술평가 표 > 사업 이해도",
+          "quote": "사업 이해도"
+        }
+      ]
+    },
+    {
+      "candidateId": "eval-2",
+      "parentId": null,
+      "kind": "OFFICIAL_QUALITATIVE",
+      "title": "수행 방법론",
+      "detail": null,
+      "maxScore": 40,
+      "unit": "점",
+      "method": "평가위원 정성 평가",
+      "citations": [
+        {
+          "documentId": "01a1beb6-552c-7513-b713-5598714feb53",
+          "page": 3,
+          "location": "3. 평가기준 > 기술평가 표 > 수행 방법론",
+          "quote": "수행 방법론"
+        }
+      ]
+    },
+    {
+      "candidateId": "eval-3",
+      "parentId": null,
+      "kind": "OFFICIAL_QUANTITATIVE",
+      "title": "입찰가격",
+      "detail": null,
+      "maxScore": 30,
+      "unit": "점",
+      "method": "입찰가격 평가 산식(조달청 기준)",
+      "citations": [
+        {
+          "documentId": "01a1beb6-552c-7513-b713-5598714feb53",
+          "page": 3,
+          "location": "3. 평가기준 > 가격평가 표 > 입찰가격",
+          "quote": "입찰가격"
+        }
+      ]
+    },
+    {
+      "candidateId": "task-1",
+      "parentId": null,
+      "kind": "TASK",
+      "title": "5. 계약조건",
+      "detail": "계약 체결 후 7일 이내 착수계 제출, 과업 완료 시 결과보고서 제출",
+      "maxScore": null,
+      "unit": null,
+      "method": null,
+      "citations": [
+        {
+          "documentId": "01a1beb6-552c-7513-b713-5598714feb53",
+          "page": 4,
+          "location": "5. 계약조건",
+          "quote": "5. 계약조건"
+        },
+        {
+          "documentId": "01a1beb6-552c-7513-b713-5598714feb53",
+          "page": 4,
+          "location": "5. 계약조건 > 가",
+          "quote": "가. 계약 체결 후 7일 이내 착수계를 제출하여야 함"
+        },
+        {
+          "documentId": "01a1beb6-552c-7513-b713-5598714feb53",
+          "page": 4,
+          "location": "5. 계약조건 > 나",
+          "quote": "나. 과업 완료 시 결과보고서를 제출하여야 함"
+        }
+      ]
+    },
+    {
+      "citations": [
+        {
+          "location": "SYNB-section0-P0001",
+          "quote": "1. 과업 내용",
+          "documentId": "01a1beb6-5530-72df-ac40-1c3ade653905",
+          "page": 1
+        },
+        {
+          "location": "SYNB-section0-P0002",
+          "quote": "가. 공공 데이터 수집 기능 구축",
+          "documentId": "01a1beb6-5530-72df-ac40-1c3ade653905",
+          "page": 1
+        },
+        {
+          "location": "SYNB-section0-P0003",
+          "quote": "나. 의미 기반 검색 기능 구축",
+          "documentId": "01a1beb6-5530-72df-ac40-1c3ade653905",
+          "page": 1
+        },
+        {
+          "location": "SYNB-section0-P0004",
+          "quote": "2. 산출물",
+          "documentId": "01a1beb6-5530-72df-ac40-1c3ade653905",
+          "page": 1
+        },
+        {
+          "location": "SYNB-section0-P0005",
+          "quote": "가. 착수보고서",
+          "documentId": "01a1beb6-5530-72df-ac40-1c3ade653905",
+          "page": 1
+        },
+        {
+          "location": "SYNB-section0-P0006",
+          "quote": "나. 완료보고서",
+          "documentId": "01a1beb6-5530-72df-ac40-1c3ade653905",
+          "page": 1
+        }
+      ],
+      "parentId": null,
+      "method": null,
+      "kind": "TASK",
+      "unit": null,
+      "title": "1. 과업 내용",
+      "maxScore": null,
+      "candidateId": "task-2",
+      "detail": "공공 데이터 수집 및 의미 기반 검색 기능 구축, 착수·완료보고서 제출"
+    }
+  ],
+  "extractionCoverage": [
+    "01a1beb6-552c-7513-b713-5598714feb53: pages 1-4 read (all blocks)",
+    "01a1beb6-5530-72df-ac40-1c3ade653905: section0 read (all blocks)"
+  ],
+  "unresolved": []
+}

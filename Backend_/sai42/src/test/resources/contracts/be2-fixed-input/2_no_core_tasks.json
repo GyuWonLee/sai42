@@ -1,0 +1,77 @@
+{
+  "noticeVersionId" : "01a1b5b5-8bbd-75a4-8783-886be358ec3c",
+  "be2FixedInput" : {
+    "noticeId" : "01a1b5b5-8bb5-707c-90d1-cfe3650d361a",
+    "noticeVersionId" : "01a1b5b5-8bbd-75a4-8783-886be358ec3c",
+    "noticeVersionNo" : 1,
+    "requirementVersionId" : "01a1b5b5-8bbd-75a4-8783-886be358ec3c",
+    "requirementVersionNo" : 1,
+    "inputHash" : "in-01a1b5b5-8bbd-75a4-8783-886be358ec3c",
+    "structureVersion" : "test",
+    "canonicalHash" : "cn-01a1b5b5-8bbd-75a4-8783-886be358ec3c",
+    "adoption" : {
+      "bundleId" : "01a1b5b5-8be0-7363-aad3-4a9a89652c66",
+      "pointerSeq" : 1,
+      "contentHash" : "a4b5102968d9be6bdcbcb07d1cb7a9c4cb14db895a166af86df28a76fcdff369",
+      "taskReadiness" : "NO_CORE_TASKS",
+      "taskSelectionId" : null,
+      "weightPackageId" : null,
+      "weightMode" : null
+    },
+    "eligibility" : {
+      "name" : "ELIGIBILITY",
+      "status" : "EMPTY_CONFIRMED",
+      "sourceStatus" : "NOT_FOUND_IN_PROCESSED_INPUT",
+      "reason" : "NONE_FOUND"
+    },
+    "evaluation" : {
+      "name" : "EVALUATION",
+      "status" : "EMPTY_CONFIRMED",
+      "sourceStatus" : "NOT_FOUND_IN_PROCESSED_INPUT",
+      "reason" : "NONE_FOUND"
+    },
+    "tasks" : {
+      "name" : "TASK",
+      "status" : "READY_DATA",
+      "sourceStatus" : "SUCCEEDED",
+      "reason" : null
+    },
+    "submissions" : {
+      "name" : "BID_SUBMISSION",
+      "status" : "EMPTY_CONFIRMED",
+      "sourceStatus" : "NOT_FOUND_IN_PROCESSED_INPUT",
+      "reason" : "NONE_FOUND"
+    },
+    "eligibilityRules" : [ ],
+    "evaluationCriteria" : [ ],
+    "evaluationGroups" : [ ],
+    "coreTasks" : [ ],
+    "weights" : [ ]
+  },
+  "be3Port" : {
+    "noticeVersionId" : "01a1b5b5-8bbd-75a4-8783-886be358ec3c",
+    "revisionNo" : 1,
+    "bundleId" : "01a1b5b5-8be0-7363-aad3-4a9a89652c66",
+    "pointerSeq" : 1,
+    "contentHash" : "a4b5102968d9be6bdcbcb07d1cb7a9c4cb14db895a166af86df28a76fcdff369",
+    "eligibilityArea" : {
+      "status" : "EMPTY_CONFIRMED",
+      "proofRef" : "01a1b5b5-8bd5-71ca-b4f2-47ccc6857703"
+    },
+    "eligibilityRules" : [ ],
+    "criteriaArea" : {
+      "status" : "EMPTY_CONFIRMED",
+      "proofRef" : "01a1b5b5-8bd5-71ca-b4f2-47ccc6857703"
+    },
+    "criteria" : [ ],
+    "stages" : [ ],
+    "tasksArea" : {
+      "status" : "NOT_READY",
+      "proofRef" : null,
+      "reason" : "CORE_TASKS_NOT_SELECTED",
+      "taskSelectionId" : null
+    },
+    "tasks" : [ ],
+    "weights" : [ ]
+  }
+}

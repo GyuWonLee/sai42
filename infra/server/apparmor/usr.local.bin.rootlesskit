@@ -1,0 +1,8 @@
+# sai42 루트리스 DinD 실행에 필요한 AppArmor 설정.
+abi <abi/4.0>,
+include <tunables/global>
+
+/usr/local/bin/rootlesskit flags=(unconfined) {
+  userns,
+  include if exists <local/usr.local.bin.rootlesskit>
+}

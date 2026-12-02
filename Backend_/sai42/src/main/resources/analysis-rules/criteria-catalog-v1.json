@@ -1,0 +1,6 @@
+{
+  "version": "criteria-catalog-v1",
+  "status": "CONFIRMED_BY_AI_2026-11-12",
+  "note": "BE3 기준 카탈로그 v1 초안(2026-11-12). 카탈로그는 공식 항목과 BE3 자체 가산 후보를 대응시키는 데만 쓴다(분류 프롬프트: 카탈로그에 없어도 공식 항목은 그대로 채점, criteriaCodes는 비어도 됨). 자체 가산(체크리스트 §13, P2)은 보류이므로 v1은 코드 없이 시작한다. 이 경우 분류 응답의 criteriaCodes·bonusCandidates는 빈 목록이어야 하고, 공식 항목 채점은 바뀌지 않는다. 자체 가산을 열 때 코드·정의·허용 용도·중복 제외를 채워 버전을 올린다. AI 확인(11-12): 빈 카탈로그 동의, 공식 항목은 criteriaCodes·bonusCandidates·overlapMap 모두 빈 목록, 카탈로그 밖 코드 거절 유지. AI가 빈 카탈로그 응답 규칙을 프롬프트에 명시하는 보완을 한다.",
+  "criteria": []
+}

@@ -1,0 +1,19 @@
+name: sai42-runner
+services:
+  runner:
+    image: gitlab/gitlab-runner:alpine-v18.11.4@sha256:a501830ac32f2cdbc53317ed8c0538e90f2d6a6f07d67de9a608091d13e95253
+    container_name: sai42-gitlab-runner
+    restart: unless-stopped
+    cpus: 0.5
+    mem_limit: 256m
+    security_opt:
+      - no-new-privileges:true
+    volumes:
+      - /opt/sai42/runner/config:/etc/gitlab-runner
+      # 관리자 전용 소켓. 작업 컨테이너에는 /cache만 전달하고 이 소켓은 전달하지 않는다.
+      - /var/run/docker.sock:/var/run/docker.sock
+    logging:
+      driver: local
+      options:
+        max-size: 10m
+        max-file: "3"

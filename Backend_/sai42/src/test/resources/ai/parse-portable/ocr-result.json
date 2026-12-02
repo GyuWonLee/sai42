@@ -1,0 +1,179 @@
+{
+  "resultEnvelopeVersion": "parse-api-result-0.1",
+  "serviceJobId": "4480cac9-ddc0-4438-82ae-e3ae7ef01960",
+  "attemptNo": 1,
+  "aiJobId": "apj-ec840f20c9144906",
+  "documentDomain": "NOTICE",
+  "documentId": "be64ad0a-2a94-4167-8dbe-1afff57ae2ba",
+  "contentVersion": 1,
+  "noticeVersionId": "108af2bb-6ab9-4b2a-8cc5-1659928d050b",
+  "accessScope": {
+    "noticeVersionId": "108af2bb-6ab9-4b2a-8cc5-1659928d050b"
+  },
+  "file": {
+    "sha256": "1541eb3e8db587c701aef2b148933e3581f89a91b4142ec2e422675e01ed2efd",
+    "sizeBytes": 3,
+    "declaredFormat": "PDF",
+    "detectedFormat": "PDF"
+  },
+  "parseIdentitySha256": "3c5bdc756dce031c0d013fc49ad0574d74552628cbfd85bdeed59f8e78b9dcb7",
+  "parsedDocument": {
+    "parseSchemaVersion": "parse-local-0.1",
+    "parseResultId": "prs-931267ca9b564cf8a020e8dda184fd28",
+    "documentId": "be64ad0a-2a94-4167-8dbe-1afff57ae2ba",
+    "contentVersion": 1,
+    "documentDomain": "NOTICE",
+    "fileSha256": "1541eb3e8db587c701aef2b148933e3581f89a91b4142ec2e422675e01ed2efd",
+    "documentStatus": "PARTIAL",
+    "versions": {
+      "pipelineVersion": "integrated-parse-0.1.0",
+      "parserVersion": "synthetic-contract",
+      "segmentationVersion": "seg-v2",
+      "ocrEngineVersion": null
+    },
+    "coverage": {
+      "state": "PARTIAL",
+      "processedUnits": [
+        "page:1"
+      ],
+      "missingUnits": [
+        "page:1"
+      ],
+      "reasons": [
+        {
+          "code": "SYNTHETIC_PARTIAL",
+          "units": [
+            "page:1"
+          ]
+        }
+      ]
+    },
+    "blocks": [
+      {
+        "blockId": "be64ad0a-2a94-4167-8dbe-1afff57ae2ba-b1",
+        "documentId": "be64ad0a-2a94-4167-8dbe-1afff57ae2ba",
+        "order": 1,
+        "kind": "TEXT",
+        "locationKind": "PDF_OCR_LINE",
+        "location": {
+          "page": 1,
+          "block": 1,
+          "bbox": [
+            0,
+            0,
+            10,
+            10
+          ],
+          "source": "OCR",
+          "line": 1,
+          "bboxUnit": "pt"
+        },
+        "text": "synthetic contract paragraph",
+        "textSha256": "f7b2c32e3a512f09a479fdfc6c6da383347048ccdc897beb303bcc337f978e19",
+        "spanKey": "be64ad0a-2a94-4167-8dbe-1afff57ae2ba-b1@53bb938f8cf9",
+        "normalizedText": "synthetic contract paragraph"
+      }
+    ],
+    "units": [
+      {
+        "unitId": "seg-v2:53bb938f8cf9:0",
+        "n": 0,
+        "page": 1,
+        "blockIds": [
+          "be64ad0a-2a94-4167-8dbe-1afff57ae2ba-b1"
+        ],
+        "charCount": 28,
+        "text": "synthetic contract paragraph"
+      }
+    ],
+    "blocksSha256": "53bb938f8cf9bba48c582adfa697cf1ee4842e8a69e0209552f04f6fd01067e7",
+    "warnings": [
+      {
+        "code": "SYNTHETIC_PARTIAL",
+        "units": [
+          "page:1"
+        ],
+        "message": "synthetic incomplete page"
+      }
+    ],
+    "extensions": {
+      "parseApi": {
+        "format": {
+          "declared": "PDF",
+          "declaredNormalized": "PDF",
+          "detected": "PDF"
+        },
+        "parserLibraries": {},
+        "normalizationVersion": "norm-nfc-ws-ctl-2",
+        "ocr": {
+          "status": "NOT_ATTEMPTED",
+          "reason": "OCR_NOT_ENABLED",
+          "mode": "OFF",
+          "unitsThatMayNeedOcr": []
+        },
+        "requestedOutputs": [
+          "BLOCKS",
+          "UNITS"
+        ],
+        "processingUnits": [],
+        "segmentation": {
+          "state": "DONE",
+          "duplicatePages": [],
+          "excludedBlocks": [],
+          "blockAliases": {},
+          "allSourceBlocksAccountedFor": true
+        },
+        "scan": {
+          "status": "NOT_CHECKED"
+        },
+        "error": null,
+        "textStats": {
+          "blockCount": 1,
+          "charCount": 28
+        },
+        "locationSpec": {
+          "PDF_OCR_LINE": "optional OCR (off by default). page: 1-based page; line: 1-based OCR line of the page; bbox: [x0, y0, x1, y1] PDF points of the unrotated page, origin top-left (same as PDF_BLOCK); bboxUnit pt; source OCR"
+        },
+        "ocrSources": [
+          {
+            "source": "OCR",
+            "engine": "synthetic",
+            "page": 1
+          }
+        ]
+      },
+      "integration": {
+        "version": "integration-ext-0.1",
+        "textSource": "PDF_TEXT_LAYER",
+        "normalization": {
+          "normalizedText": "norm-nfc-ws-ctl-2",
+          "projectionText": "control-to-space-1"
+        },
+        "coverageDetail": {
+          "unread": [],
+          "partial": [
+            {
+              "code": "SYNTHETIC_PARTIAL",
+              "units": [
+                "page:1"
+              ]
+            }
+          ],
+          "criteria": {
+            "imageAreaRatioPartial": 0.3,
+            "replacementCharsPartial": 1,
+            "note": "그림 면적 비율과 U+FFFD 기준만 사용했다. 작은 그림 속 글자·벡터 도형 속 글자는 확인하지 않았다."
+          }
+        },
+        "characters": {
+          "totals": {},
+          "byUnit": {}
+        },
+        "blocks": {}
+      }
+    }
+  },
+  "createdAt": "2026-11-05T01:50:27Z",
+  "humanReview": "PENDING",
+  "resultContentSha256": "0bda2228a0d1cb86f9a15566f9865f3e668fb2de62da312266905f63564b118e"
+}

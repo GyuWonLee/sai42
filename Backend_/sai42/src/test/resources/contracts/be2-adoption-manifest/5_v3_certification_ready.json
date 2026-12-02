@@ -1,0 +1,187 @@
+{
+  "_note" : "BE2 v3 채택 표본(11-12, BE3 요청). AI v3 FINAL cert-ISMS을 실제 DB에 저장·봉인(v3)하고 S1~S4 → 채택까지 이은 뒤 고정 입력 포트(NoticeFixedInputSource.FixedInput)를 그대로 직렬화했다. 생성: PostprocessV3SampleStoreTest",
+  "noticeVersionId" : "01a1ce71-402c-7b0f-9100-1a284dec370a",
+  "bundleId" : "01a1ce71-40b7-78be-b0c5-237de4612521",
+  "pointerSeq" : 1,
+  "resultSetId" : "01a1ce71-4075-7182-9b5d-9e4cb177f92d",
+  "sealSchemaVersion" : "notice-result-set-seal/v3",
+  "sealHash" : "f09eeb2cb1b2980a84091a0ffa6d286a37b8e2c0994a92a47c8fea9420cc17b5",
+  "be3Port" : {
+    "noticeVersionId" : "01a1ce71-402c-7b0f-9100-1a284dec370a",
+    "revisionNo" : 1,
+    "bundleId" : "01a1ce71-40b7-78be-b0c5-237de4612521",
+    "pointerSeq" : 1,
+    "contentHash" : "9298cc17aa003e8cd045744832cca8fbfd32346c2edd4df8dcee3e734f9f25c1",
+    "eligibilityArea" : {
+      "status" : "READY_DATA",
+      "proofRef" : null,
+      "reason" : null,
+      "taskSelectionId" : null,
+      "taskEvidenceState" : null
+    },
+    "eligibilityRules" : [ {
+      "ruleId" : "01a1ce71-4072-7848-994e-7f9d5500db23",
+      "parentRuleId" : null,
+      "kind" : "CONDITION",
+      "logicalOperator" : null,
+      "mandatory" : true,
+      "requirement" : "정보보호 관리체계 인증",
+      "applicationScope" : "ALL",
+      "comparison" : {
+        "unit" : null,
+        "target" : "정보보호 관리체계 인증",
+        "subject" : "CERTIFICATION",
+        "lookback" : null,
+        "operator" : "EXISTS",
+        "vatBasis" : null,
+        "targetCode" : "ISMS",
+        "sourceQuote" : "정보보호 관리체계 인증 보유",
+        "referenceDate" : null,
+        "referenceTime" : null,
+        "referenceBasis" : null,
+        "jointPerformance" : null,
+        "dictionaryVersion" : "2026-11-05.v6",
+        "performanceDateBasis" : null,
+        "performanceAggregation" : null,
+        "jointPerformanceCondition" : null
+      },
+      "requiredValue" : null,
+      "resultSchemaVersion" : "postprocess/v3",
+      "processorVersion" : "v5|notice-structure-0.2|seg-v2|v5-s1-b8f2f9bc2ff7|v5-s2-883d1c0350e6|transmissionPolicyVersion=transmission-ko-1.0|evidenceEligibilityVersion=be2-009-btrim-1",
+      "evidenceSpanIds" : [ "01a1ce71-403e-7ff7-9b75-cf5fb864ee73" ]
+    } ],
+    "criteriaArea" : {
+      "status" : "READY_DATA",
+      "proofRef" : null,
+      "reason" : null,
+      "taskSelectionId" : null,
+      "taskEvidenceState" : null
+    },
+    "criteria" : [ {
+      "criterionId" : "01a1ce71-4072-7baa-9436-20c882e5fb8a",
+      "parentId" : null,
+      "evaluationStage" : "TECHNICAL",
+      "title" : "기술평가",
+      "detail" : null,
+      "officialPoints" : 70.0000,
+      "unit" : null,
+      "scoringMethodText" : null,
+      "leaf" : false,
+      "displayOrder" : 0
+    }, {
+      "criterionId" : "01a1ce71-4072-7bab-81f2-d0bb34536520",
+      "parentId" : "01a1ce71-4072-7baa-9436-20c882e5fb8a",
+      "evaluationStage" : "TECHNICAL",
+      "title" : "사업 이해도",
+      "detail" : null,
+      "officialPoints" : 30.0000,
+      "unit" : null,
+      "scoringMethodText" : null,
+      "leaf" : true,
+      "displayOrder" : 0
+    }, {
+      "criterionId" : "01a1ce71-4072-7f08-80a7-fc3e094ff5cc",
+      "parentId" : "01a1ce71-4072-7f07-93f5-5b0d74c2b104",
+      "evaluationStage" : "PRICE",
+      "title" : "입찰가격",
+      "detail" : null,
+      "officialPoints" : 30.0000,
+      "unit" : null,
+      "scoringMethodText" : null,
+      "leaf" : true,
+      "displayOrder" : 0
+    }, {
+      "criterionId" : "01a1ce71-4072-7f07-93f5-5b0d74c2b104",
+      "parentId" : null,
+      "evaluationStage" : "PRICE",
+      "title" : "가격평가",
+      "detail" : null,
+      "officialPoints" : 30.0000,
+      "unit" : null,
+      "scoringMethodText" : null,
+      "leaf" : false,
+      "displayOrder" : 1
+    }, {
+      "criterionId" : "01a1ce71-4072-7bac-b76a-5e65b7aae247",
+      "parentId" : "01a1ce71-4072-7baa-9436-20c882e5fb8a",
+      "evaluationStage" : "TECHNICAL",
+      "title" : "수행 방법론",
+      "detail" : null,
+      "officialPoints" : 40.0000,
+      "unit" : null,
+      "scoringMethodText" : null,
+      "leaf" : true,
+      "displayOrder" : 1
+    } ],
+    "stages" : [ {
+      "evaluationStage" : "TECHNICAL",
+      "kind" : "TECHNICAL",
+      "leafPointsSum" : 7E+1,
+      "topLevelPointsSum" : 7E+1,
+      "unscoredLeafCount" : 0
+    }, {
+      "evaluationStage" : "PRICE",
+      "kind" : "PRICE",
+      "leafPointsSum" : 3E+1,
+      "topLevelPointsSum" : 3E+1,
+      "unscoredLeafCount" : 0
+    } ],
+    "tasksArea" : {
+      "status" : "READY_DATA",
+      "proofRef" : null,
+      "reason" : null,
+      "taskSelectionId" : null,
+      "taskEvidenceState" : "ADOPTED_013"
+    },
+    "tasks" : [ {
+      "taskId" : "01a1ce71-4072-7845-95db-8f970d97b9c1",
+      "purpose" : "5. 계약조건",
+      "technology" : null,
+      "deliverables" : null,
+      "scope" : "5. 계약조건\n가. 계약 체결 후 7일 이내 착수계를 제출하여야 함\n나. 과업 완료 시 결과보고서를 제출하여야 함",
+      "evidenceSpanIds" : [ "01a1ce71-403f-700d-9a97-3acd24ee71c2", "01a1ce71-403f-700e-841f-dba5d21b064d", "01a1ce71-403f-700f-887b-95d632712db3" ]
+    }, {
+      "taskId" : "01a1ce71-4072-7846-81c3-c23d44a59730",
+      "purpose" : "1. 과업 내용",
+      "technology" : null,
+      "deliverables" : null,
+      "scope" : "1. 과업 내용\n가. 공공 데이터 수집 기능 구축\n나. 의미 기반 검색 기능 구축\n2. 산출물\n가. 착수보고서\n나. 완료보고서",
+      "evidenceSpanIds" : [ "01a1ce71-405b-7d5c-beba-50d454a44c5c", "01a1ce71-405b-7f30-b913-0277188e8765", "01a1ce71-405b-7f31-be7b-78a71fce2815", "01a1ce71-405b-7f32-84e0-84ff0ad4bc71", "01a1ce71-405b-7f33-a2b8-b7c9100699af", "01a1ce71-405c-70f6-be69-e095f9a6395b" ]
+    }, {
+      "taskId" : "01a1ce71-4072-7847-8170-049ee9ce8177",
+      "purpose" : "1. 과업 내용",
+      "technology" : null,
+      "deliverables" : null,
+      "scope" : "1. 과업 내용\n가. 공공 데이터 수집 기능 구축\n나. 의미 기반 검색 기능 구축\n2. 산출물\n가. 착수보고서\n나. 완료보고서",
+      "evidenceSpanIds" : [ "01a1ce71-405b-7d5c-beba-50d454a44c5c", "01a1ce71-405b-7f30-b913-0277188e8765", "01a1ce71-405b-7f31-be7b-78a71fce2815", "01a1ce71-405b-7f32-84e0-84ff0ad4bc71", "01a1ce71-405b-7f33-a2b8-b7c9100699af", "01a1ce71-405c-70f6-be69-e095f9a6395b" ]
+    } ],
+    "weights" : [ {
+      "taskId" : "01a1ce71-4072-7845-95db-8f970d97b9c1",
+      "weight" : 1.0000,
+      "weightVersion" : "equal-weight/v1",
+      "basis" : "EQUAL"
+    }, {
+      "taskId" : "01a1ce71-4072-7846-81c3-c23d44a59730",
+      "weight" : 1.0000,
+      "weightVersion" : "equal-weight/v1",
+      "basis" : "EQUAL"
+    }, {
+      "taskId" : "01a1ce71-4072-7847-8170-049ee9ce8177",
+      "weight" : 1.0000,
+      "weightVersion" : "equal-weight/v1",
+      "basis" : "EQUAL"
+    } ],
+    "ruleVersions" : {
+      "inputSelection" : "input-select-auto/v1",
+      "reviewAggregation" : "review-auto/v2",
+      "coreTaskSelection" : "task-auto/v1",
+      "weights" : "equal-weight/v1"
+    },
+    "dates" : {
+      "noticePublishedAt" : "2026-11-10T00:00:00Z",
+      "originalNoticePublishedAt" : "2026-11-10T00:00:00Z",
+      "registrationDeadlineAt" : null,
+      "bidDeadlineAt" : "2026-12-01T01:00:00Z"
+    }
+  }
+}

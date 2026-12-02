@@ -1,0 +1,161 @@
+/*
+ * 관심 분야(11-09 D안): 분야 이름(건수)을 묶음 제목으로 두고 그 아래 작은 카드 두 열(휴대폰은 한 열).
+ * 카드 겉모양은 추천 · 전체 맞춤 공고와 같게(모서리 6px · 같은 회색 테두리 · 그림자 없음). 분야는 묶음 제목이 말하므로 카드 안 분야 이름표는 숨긴다.
+ * 관심 분야 공고는 참가자격 · 사업 설명을 보여 주지 않는다(사용자 결정). 카드는 내용 높이만큼만(화면 높이에 맞춰 늘리지 않음)
+ */
+/* 11-09: 목록 안 스크롤은 없앰. 화면에 들어가는 묶음 수만큼 쪽으로 나눈다(homeViewport interestGroups) */
+.home-flow.home-deck .home-interest-groups { display: flex; width: 100%; min-height: 0; flex-direction: column; align-self: start; gap: 20px; padding-block: 4px; }
+.home-interest-group { display: flex; min-width: 0; flex-direction: column; gap: 10px; }
+.home-interest-group-head { display: flex; align-items: baseline; gap: 8px; padding-bottom: 8px; border-bottom: 1px solid #e5e5e5; color: #292929; font-size: 16px; font-weight: 700; line-height: 1.4; }
+.home-interest-group-head > span { color: #737373; font-size: 13px; font-weight: 500; font-variant-numeric: tabular-nums; }
+/* 묶음 한 줄 = 보이는 창(넘치는 카드는 옆에 숨김). 5초마다 한 줄씩 옆으로 민다(HomePage InterestGroups) */
+.home-interest-group-viewport { overflow: hidden; }
+.home-interest-group-track { display: flex; gap: 12px; transition: transform 600ms cubic-bezier(.22, .85, .2, 1); }
+.home-interest-group-track > * { min-width: 0; flex: 0 0 calc((100% - 12px * (var(--per, 2) - 1)) / var(--per, 2)); }
+/* 캐러셀(11-09 사용자가 보여 준 모양): 양옆 회색 동그라미 화살표(그림자 없음), 아래 점 · 지금 위치는 길쭉한 진한 막대. 한 장씩 넘김 */
+.home-interest-carousel { position: relative; }
+.home-interest-group-viewport { touch-action: pan-y; }
+.home-interest-arrow { position: absolute; z-index: 2; top: 50%; display: grid; width: 28px; height: 28px; place-items: center; padding: 0; border-radius: 50%; background: #8f8f8f; color: #fff; transform: translateY(-50%); transition: background-color 140ms; }
+.home-interest-arrow:hover { background: #545454; }
+.home-interest-arrow:focus-visible { outline: 2px solid #545454; outline-offset: 2px; }
+.home-interest-arrow.is-prev { left: -14px; }
+.home-interest-arrow.is-next { right: -14px; }
+.home-interest-dots { display: flex; justify-content: center; gap: 0; margin-top: 2px; }
+.home-interest-dots button { display: grid; height: 16px; place-items: center; padding: 0 3px; }
+.home-interest-dots i { display: block; width: 6px; height: 6px; border-radius: 3px; background: #c7c7c7; transition: width 240ms ease, background-color 240ms ease; }
+.home-interest-dots button:hover i { background: #8f8f8f; }
+.home-interest-dots button[aria-current='true'] i { width: 26px; background: #545454; }
+.home-interest-dots button:focus-visible { outline: 2px solid #545454; outline-offset: 1px; border-radius: 4px; }
+.home-flow.home-deck .home-interest-group .today-card { min-width: 0; height: 100%; border: 1px solid var(--home-card-line); border-radius: var(--home-card-radius); background: #fff; box-shadow: none; transition: border-color 180ms; }
+.home-flow.home-deck .home-interest-group .today-card:hover, .home-flow.home-deck .home-interest-group .today-card:focus-within { border-color: var(--home-card-line-hover); }
+/* 11-09: 사업예산은 공고명 오른쪽, 공고명 첫 줄 높이(D-day 바로 아래)로 올림. 위 줄 기관 · D-day / 아래 줄 공고명 | 사업예산 */
+.home-interest-body { display: grid; width: 100%; min-height: 0; grid-template-columns: minmax(0, 1fr) auto; grid-template-rows: 22px auto; grid-template-areas: 'head head' 'title budget'; gap: 8px 16px; padding: 14px 18px; }
+.home-interest-head { grid-area: head; }
+.home-interest-copy { grid-area: title; align-self: start; }
+.home-interest-facts { grid-area: budget; align-self: start; text-align: right; }
+.home-interest-head { display: flex; min-width: 0; align-items: center; justify-content: space-between; gap: 10px; }
+.home-interest-head .project-dday { flex-shrink: 0; font-size: 16px; }
+.home-interest-agency { display: flex; min-width: 0; align-items: center; gap: 8px; }
+.home-interest-agency .agency-identity { min-width: 0; max-width: 180px; }
+.home-interest-agency .agency-identity img { width: auto; max-width: 100%; height: 22px; object-fit: contain; object-position: left; }
+.home-interest-agency > span:not(.agency-identity) { flex-shrink: 0; color: #737373; font-size: 13px; }
+.home-interest-agency > .home-interest-tag { display: none; }
+.home-interest-copy { min-width: 0; }
+.home-flow .home-interest-copy .fv-title { min-height: 0; margin: 0; padding: 0; color: #292929; font-size: 18px; font-weight: 700; line-height: 1.4; letter-spacing: -.02em; word-break: keep-all; }
+/* 11-09: 공고명이 한 줄에서 잘려('도시 교통 디지털 트…') 두 줄까지 보인다 */
+.home-interest-copy .today-link { display: -webkit-box; overflow: hidden; -webkit-box-orient: vertical; -webkit-line-clamp: 2; }
+.home-interest-facts > div { display: block; }
+.home-interest-facts dt { color: #737373; font-size: 13px; }
+.home-interest-facts dd { margin-top: 2px; color: #292929; font-size: 18px; line-height: 1.3; font-weight: 700; letter-spacing: -.02em; font-variant-numeric: tabular-nums; white-space: nowrap; }
+@container home-viewport (max-width: 760px) {
+  .home-flow.home-deck .home-interest-groups { gap: 16px; }
+  .home-interest-body { padding: 12px 14px; }
+  .home-flow .home-interest-copy .fv-title { font-size: 16px; }
+  .home-interest-agency .agency-identity img { height: 18px; }
+}
+
+@media (prefers-reduced-motion: reduce) { .home-flow.home-deck .home-interest-group .today-card, .home-interest-group-track, .home-interest-dots i { transition: none; } }
+/* 11-09: 화살표(카드 가장자리에 반쯤 걸침, 안쪽 14px)가 예산 · 기관 글자를 가렸다 → 넘김이 있는 묶음은 카드 좌우 안쪽 여백을 24px로 */
+.home-interest-carousel:has(.home-interest-arrow) .home-interest-body { padding-inline: 24px; }
+/* 11-09: 꺽쇠의 회색 동그라미 바탕을 없앰(사용자 요청). 꺽쇠만, 평소 회색 · 올리면 진하게. 누르는 칸 크기(28px)는 그대로 */
+.home-interest-arrow { border-radius: 4px; background: transparent; color: #707070; }
+.home-interest-arrow:hover { background: transparent; color: #292929; }
+.home-interest-arrow svg { width: 22px; height: 22px; }
+/* 동그라미가 없으니 카드 테두리 위에 걸친 꺽쇠가 선과 겹쳐 지저분해 보여, 카드 바깥 여백 쪽으로 뺀다(휴대폰은 여백이 20px이라 덜 뺀다) */
+.home-interest-arrow.is-prev { left: -26px; }
+.home-interest-arrow.is-next { right: -26px; }
+@container home-viewport (max-width: 560px) {
+  .home-interest-arrow.is-prev { left: -20px; }
+  .home-interest-arrow.is-next { right: -20px; }
+}
+/* 11-09 다시: '위로'는 이름표 '사업예산'을 금액(n억 원) 위에 두라는 뜻이었다. 예산 칸은 공고명 오른쪽 아래(마지막 줄 높이)로 되돌리고,
+   그 안에서 '사업예산'(13px) 아래 금액(18px)으로 두 줄. 반쪽 창에서 한 줄로 붙이던 옛 규칙은 지움 */
+.home-interest-facts { align-self: end; }
+.home-interest-facts > div { display: flex; flex-direction: column; align-items: flex-end; gap: 2px; }
+.home-interest-facts dd { margin-top: 0; }
+/* 11-09: 쪽이 둘 이상이라 오른쪽 ↑↓ 줄이 생기면 오른쪽 꺽쇠가 그 줄과 2px 겹쳤다 → 그때만 꺽쇠를 카드 쪽으로 붙인다 */
+.home-scene-stage[data-has-jump] .home-interest-arrow.is-next { right: -16px; }
+/* 11-09: 한 화면에 세 묶음이 들어가게 묶음 사이 20 → 14, 묶음 안 사이 10 → 8 (homeViewport · useInterestGroupFit 계산과 같은 값) */
+.home-flow.home-deck .home-interest-groups { gap: 14px; }
+.home-interest-group { gap: 8px; }
+.home-interest-dots { margin-top: 0; }
+/* 오른쪽 꺽쇠도 왼쪽과 같은 거리(-26px). 카드에 너무 붙어 보였다(11-09). 반쪽 창에서 ↑↓ 줄과 부딪히던 것은 카드 칸 오른쪽 자리를 넓혀 푼다(home-scene-deck.css) */
+.home-scene-stage[data-has-jump] .home-interest-arrow.is-next { right: -26px; }
+/* 11-09: 반쪽 창(카드 칸 525px)에 세 묶음이 들어가게 한 번 더 조임: 묶음 안 사이 6, 제목 아래 6, 점 줄 14 */
+.home-interest-group { gap: 6px; }
+.home-interest-group-head { padding-bottom: 6px; }
+.home-interest-dots button { height: 14px; }
+/* 점 줄 높이를 고정(점이 없는 묶음도 같은 자리) */
+.home-interest-dots { min-height: 14px; }
+/* 11-10: 공통 규칙(motion.css)이 기관 로고 칸을 줄어들지 않게(flex-shrink: 0) 해 두어, 한국지능정보사회진흥원처럼 긴 로고가
+   공고 종류 · D-day 위로 겹쳤다 → 카드 위 줄에서는 로고가 남는 폭만큼 줄어든다(비율 유지 · 왼쪽 맞춤). 공고 종류 · D-day는 그대로 */
+.home-interest-agency .agency-identity { flex: 0 1 auto; }
+.home-interest-agency .agency-identity img { max-width: 100%; }
+/*
+ * 11-10 관심 분야 마감 순 목록: 분야 묶음 · 캐러셀 대신 두 열(휴대폰 한 열) 카드. 카드는 내용 높이만큼, 위에서부터 채운다.
+ * 묶음 제목이 없어졌으니 카드 위 줄에 관심 분야 이름표를 다시 보인다(기관 로고 옆, 작게)
+ */
+.home-flow.home-deck .home-interest-list { display: grid; width: 100%; min-height: 0; grid-template-columns: repeat(var(--interest-columns, 2), minmax(0, 1fr)); align-content: start; align-self: start; gap: 12px; padding-block: 4px; }
+.home-flow.home-deck .home-interest-list .today-card { min-width: 0; border: 1px solid var(--home-card-line); border-radius: var(--home-card-radius); background: #fff; box-shadow: none; transition: border-color 180ms; }
+.home-flow.home-deck .home-interest-list .today-card:hover, .home-flow.home-deck .home-interest-list .today-card:focus-within { border-color: var(--home-card-line-hover); }
+.home-interest-list .home-interest-agency > .home-interest-tag { display: inline-block; flex-shrink: 1; min-width: 0; }
+@media (prefers-reduced-motion: reduce) { .home-flow.home-deck .home-interest-list .today-card { transition: none; } }
+/* 11-10: 위 줄(기관 · 분야 이름표 · D-day)이 좁아지면 분야 이름표와 로고 없는 기관 이름이 두 줄로 꺾여 서로 겹쳤다
+   → 셋 다 한 줄로, 자리가 모자라면 분야 이름표 → 기관 이름 순으로 '…'로 줄인다. D-day는 줄이지 않는다 */
+.home-interest-head { flex-wrap: nowrap; }
+.home-interest-agency { flex: 1 1 auto; overflow: hidden; }
+.home-interest-list .home-interest-agency > .home-interest-tag { overflow: hidden; flex: 0 100 auto; text-overflow: ellipsis; white-space: nowrap; }
+.home-interest-agency .agency-identity { min-width: 0; overflow: hidden; }
+.home-interest-agency .agency-identity > span { display: block; min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.home-interest-agency .agency-identity > span > svg { display: inline-block; margin-right: 6px; vertical-align: -3px; }
+/*
+ * 11-10 C안: 위 분야 고르기 줄(전체 · 분야별 건수, 고른 것은 진한 바탕) + 카드 맨 위 분야 한 줄.
+ * 고르기 줄은 한 줄로 두고 넘치면 옆으로 밀어 본다(스크롤바 숨김). 카드는 분야 줄 / 기관 · D-day / 공고명 | 사업예산
+ */
+.home-interest-chips { display: flex; min-width: 0; gap: 6px; overflow-x: auto; }
+.home-interest-chips button { display: inline-flex; flex-shrink: 0; min-height: 32px; align-items: center; gap: 6px; padding: 0 12px; border: 1px solid #d8d8d8; border-radius: 5px; background: #fff; color: #545454; font-size: 13px; font-weight: 600; white-space: nowrap; transition: border-color 140ms, background-color 140ms, color 140ms; }
+.home-interest-chips button b { color: #707070; font-weight: 600; font-variant-numeric: tabular-nums; }
+.home-interest-chips button:hover { border-color: #8f8f8f; color: #292929; }
+.home-interest-chips button[aria-pressed='true'] { border-color: #292929; background: #292929; color: #fff; }
+.home-interest-chips button[aria-pressed='true'] b { color: #cdcdcd; }
+.home-interest-chips button:focus-visible { outline: 2px solid #545454; outline-offset: 2px; }
+.home-interest-list .home-interest-body:has(.home-interest-field-line) { grid-template-rows: auto 22px auto; grid-template-areas: 'field field' 'head head' 'title budget'; }
+.home-interest-field-line { grid-area: field; overflow: hidden; margin: 0; color: #545454; font-size: 13px; font-weight: 700; line-height: 18px; text-overflow: ellipsis; white-space: nowrap; }
+@media (prefers-reduced-motion: reduce) { .home-interest-chips button { transition: none; } }
+/* 11-10: 로고가 맨 위가 아니라 어색했다 → 기관 로고 · D-day 줄을 맨 위로, 분야 이름은 그 아래 작게(13px · 옅게).
+   '사업예산' 글자를 빼서 금액은 공고명 오른쪽 아래에 한 줄 */
+.home-interest-list .home-interest-body:has(.home-interest-field-line) { grid-template-rows: 22px auto auto; grid-template-areas: 'head head' 'field field' 'title budget'; row-gap: 6px; }
+.home-interest-field-line { margin-top: -2px; color: #737373; font-weight: 600; }
+.home-interest-facts { align-self: end; }
+/* 11-10: 고르기 줄이 넘치면 양 끝에 ‹ › (흰 바탕으로 덮고 그 뒤 단추는 가려짐). 가려진 쪽에만 보인다 */
+.home-interest-chips-wrap { position: relative; min-width: 0; flex: 1 1 auto; }
+.home-interest-chips-arrow { position: absolute; top: 0; bottom: 0; z-index: 1; display: grid; width: 36px; place-items: center; padding: 0; background: #fff; color: #737373; transition: color 140ms; }
+.home-interest-chips-arrow:hover { color: #292929; }
+.home-interest-chips-arrow:focus-visible { outline: 2px solid #545454; outline-offset: -2px; border-radius: 5px; }
+.home-interest-chips-arrow.is-left { left: 0; justify-content: start; box-shadow: 8px 0 8px -6px #fff; }
+.home-interest-chips-arrow.is-right { right: 0; justify-content: end; box-shadow: -8px 0 8px -6px #fff; }
+/* 11-10: 분야 고르기 줄 = 왼쪽 분야 단추들(넘치면 ‹ ›) + 맨 오른쪽 '관심 분야 수정' */
+.home-scene-filters .home-deck-filter-row:has(.home-interest-edit) { gap: 12px; }
+.home-interest-edit { display: flex; flex-shrink: 0; align-items: center; }
+.home-flow.home-deck .home-scene-filters .home-deck-filter-row:has(.home-interest-edit) { flex-wrap: nowrap; }
+/* 11-10: '관심 분야 수정'이 분야 단추(13px)보다 크고 진해(16px · 굵게 · 남색) 줄에서 가장 튀었다 → 13px · 보통 굵기 · 회색, 올리면 진하게 */
+/* 단추 칸 안에 '관심 분야 설정' 창(dialog)이 같이 열리므로, 창 안 단추에는 걸리지 않게 한다(11-10: 창 안 분야 단추 글자가 회색이 되어 안 보였음) */
+.home-interest-edit button:not(dialog *), .home-interest-edit a:not(dialog *) { min-height: 32px; color: #737373; font-size: 13px; font-weight: 500; white-space: nowrap; }
+.home-interest-edit button:not(dialog *):hover, .home-interest-edit a:not(dialog *):hover { color: #292929; }
+/* 11-10: 관심 분야 설정 창에서 고른 분야는 회청색(--color-indigo #486783) 대신 회사 정보 관심 분야와 같은 남색 #23284a · 흰 글자 */
+.home-interest-edit dialog button[aria-pressed='true'] { border-color: #292929; background: #292929; color: #fff; }
+
+/* 11-10 반쪽 창(561~760): 공고명이 두 줄로 꺾여 카드가 높아져 세 줄만 들어가고 밑이 비었음(사용자) → 카드 안 위아래 여백 · 줄 사이를 조금 줄여 네 줄 */
+@container home-viewport (min-width: 561px) and (max-width: 760px) {
+  .home-flow.home-deck .home-interest-list { gap: 10px; }
+  .home-interest-list .home-interest-body { padding-block: 10px; }
+  .home-interest-list .home-interest-body:has(.home-interest-field-line) { row-gap: 4px; }
+}
+
+/* 11-12 휴대폰(560px 이하): 분야 단추 줄이 옆으로 넘치면 두 번째 단추가 › 밑에 반쯤 가려지고 '관심 분야 수정'과 붙어 답답했다
+   → 옆으로 밀지 않고 다음 줄로 내려 모두 보이게(›‹은 넘칠 때만 나와서 저절로 사라짐). '관심 분야 수정'은 첫 줄 높이에 맞춤 */
+@container home-viewport (max-width: 560px) {
+  .home-interest-chips { flex-wrap: wrap; overflow-x: visible; }
+  .home-scene-filters .home-deck-filter-row:has(.home-interest-edit) { align-items: flex-start; }
+  .home-interest-edit { min-height: 32px; }
+}

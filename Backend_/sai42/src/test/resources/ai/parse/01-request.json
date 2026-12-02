@@ -1,0 +1,25 @@
+{
+  "serviceJobId": "7febabb8-ba3e-481a-8325-e7e3c38a4798",
+  "attemptNo": 1,
+  "documentDomain": "NOTICE",
+  "documentId": "de1e9dc3-a575-43c2-9be5-a7b68d6296c1",
+  "contentVersion": 1,
+  "noticeVersionId": "07ccb023-e935-4e7e-b39b-c2d90a2557d0",
+  "accessScope": {
+    "noticeVersionId": "07ccb023-e935-4e7e-b39b-c2d90a2557d0"
+  },
+  "file": {
+    "downloadUrl": "https://storage.example.com/example.pdf?signature=EXAMPLE_ONLY",
+    "expiresAt": "2099-01-01T00:00:00Z",
+    "fileFormat": "PDF",
+    "fileName": "example.pdf",
+    "sizeBytes": 2494,
+    "sha256": "21b8bf56e4bb082b749bc4400c8d54b7d27bf41968aba5e8f31546f6b37bed91"
+  },
+  "requestedOutputs": [
+    "BLOCKS",
+    "UNITS"
+  ],
+  "parseSchemaMajor": 0,
+  "resultDelivery": "POLLING"
+}

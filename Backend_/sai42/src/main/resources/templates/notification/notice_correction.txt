@@ -1,0 +1,12 @@
+공고가 정정되었습니다 {{count}}건
+
+{{recipientName}}님이 저장하거나 준비 중인 공고가 정정되었습니다. 바뀐 내용은 공고 화면의 변경 이력에서 확인해 주세요.
+{{#items}}
+
+[{{correctionOrder}} · {{correctedAt}} 반영 · {{source}}] {{title}}
+공고번호 {{noticeNo}} · 마감 {{deadline}} {{dDay}}
+{{url}}
+{{/items}}
+
+알림 설정에서 받을 알림을 바꾸거나 수신 동의를 철회할 수 있으며, 철회하면 더 이상 보내지 않습니다.
+알림 설정: {{settingsUrl}}

@@ -1,0 +1,21 @@
+{
+  "version": "assessment-rubric-v1",
+  "includeEligibilityContext": false,
+  "officialMethods": {
+    "QUALITATIVE": {
+      "rubricId": "official-qualitative-v1",
+      "instruction": "Judge how well the cited company evidence demonstrates the criterion. Full score only for direct, verified evidence covering the whole criterion; partial score for partial coverage; 0 only when evidence exists and shows the criterion is not met."
+    },
+    "QUANTITATIVE": {
+      "rubricId": "official-quantitative-v1",
+      "instruction": "Apply the stated quantitative method to the cited numeric evidence only. If the method or a required number is missing, return NOT_EVALUABLE."
+    }
+  },
+  "notEvaluableMethods": ["PRICE", "PROPOSAL", "STAFFING_PLAN", "PRESENTATION"],
+  "bonusCriteria": {
+    "PURPOSE_TASK_FIT": { "approved": false, "cap": null, "rubricId": null, "instruction": "Approval pending: cap and rubric not decided." },
+    "TECHNOLOGY_FIT": { "approved": false, "cap": null, "rubricId": null, "instruction": "Approval pending: cap and rubric not decided." },
+    "DELIVERABLE_OPERATION_FIT": { "approved": false, "cap": null, "rubricId": null, "instruction": "Approval pending: cap and rubric not decided." },
+    "SCOPE_CONSTRAINT_FIT": { "approved": false, "cap": null, "rubricId": null, "instruction": "Approval pending: cap and rubric not decided." }
+  }
+}

@@ -1,0 +1,24 @@
+<response>
+  <header>
+    <resultCode>00</resultCode>
+    <resultMsg>정상</resultMsg>
+  </header>
+  <body>
+    <items>
+      <item>
+        <bidNtceNo>R26BK01779921</bidNtceNo>
+        <bidNtceOrd>000</bidNtceOrd>
+        <lmtGrpNo>1</lmtGrpNo>
+        <lmtSno>1</lmtSno>
+        <lcnsLmtNm>기타자유업종/9999</lcnsLmtNm>
+        <permsnIndstrytyList></permsnIndstrytyList>
+        <indstrytyMfrcFldList></indstrytyMfrcFldList>
+        <rgstDt>2026-10-26 08:56:32</rgstDt>
+        <bsnsDivNm>용역</bsnsDivNm>
+      </item>
+    </items>
+    <numOfRows>10</numOfRows>
+    <pageNo>1</pageNo>
+    <totalCount>1</totalCount>
+  </body>
+</response>

@@ -1,0 +1,30 @@
+{
+  "name": "09_mr_infra_deploy",
+  "description": "Infra/deploy MR (real merge 810c567, includes .gitlab-ci.yml)",
+  "variables": {
+    "CI_PIPELINE_SOURCE": "merge_request_event",
+    "CI_MERGE_REQUEST_TARGET_BRANCH_NAME": "backend",
+    "CI_MERGE_REQUEST_SOURCE_BRANCH_NAME": "feature/x"
+  },
+  "changedFilesFrom": "infra_deploy_810c567.txt",
+  "expected": {
+    "current": {
+      "pipeline": true,
+      "jobs": [
+        "ai_required_checks",
+        "package_backend",
+        "test_backend",
+        "validate_deploy_config"
+      ]
+    },
+    "baseline": {
+      "pipeline": true,
+      "jobs": [
+        "package_backend",
+        "test_backend",
+        "validate_deploy_config"
+      ]
+    }
+  },
+  "source": "real git diff"
+}

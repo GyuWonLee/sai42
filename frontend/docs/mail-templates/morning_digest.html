@@ -1,0 +1,63 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="color-scheme" content="light">
+<meta name="supported-color-schemes" content="light">
+<title>오늘의 맞춤 공고</title>
+</head>
+<body style="margin:0;padding:0;background:#f5f5f6;-webkit-text-size-adjust:100%;">
+<span style="display:none;max-height:0;overflow:hidden;font-size:1px;line-height:1px;color:#f5f5f6;opacity:0;">{{companyName}}에 맞는 공고 {{totalCount}} · {{baseTime}} 기준</span>
+<table role="presentation" width="100%" cellpadding="0" cellspacing="0" border="0" style="background:#f5f5f6;">
+  <tr>
+    <td align="center" style="padding:32px 12px;">
+      <table role="presentation" width="600" cellpadding="0" cellspacing="0" border="0" style="width:100%;max-width:600px;background:#ffffff;border:1px solid #e4e4e8;border-radius:8px;font-family:'Apple SD Gothic Neo','Malgun Gothic',sans-serif;color:#223349;word-break:keep-all;overflow-wrap:break-word;">
+        <tr>
+          <td style="padding:28px 32px 0;font-size:18px;font-weight:800;letter-spacing:-0.3px;color:#223349;">사이42</td>
+        </tr>
+        <tr>
+          <td style="padding:24px 32px 0;">
+            <p style="margin:0;font-size:24px;line-height:1.4;font-weight:700;letter-spacing:-0.4px;color:#223349;">{{companyName}}에 맞는 공고 {{totalCount}}</p>
+            <p style="margin:8px 0 0;font-size:13px;line-height:1.6;color:#6a6c74;">{{recipientName}}님, {{baseTime}} 기준 맞춤 공고입니다.</p>
+          </td>
+        </tr>
+        <tr>
+          <td style="padding:24px 32px 0;">
+            <table role="presentation" width="100%" cellpadding="0" cellspacing="0" border="0" style="border-top:1px solid #e4e4e8;">
+              {{#items}}
+              <tr>
+                <td style="padding:20px 0;border-bottom:1px solid #e4e4e8;">
+                  <p style="margin:0;font-size:13px;line-height:1.5;"><span style="font-weight:700;color:{{#groupColor}}{{groupColor}}{{/groupColor}}{{^groupColor}}#223349{{/groupColor}};">{{group}}</span><span style="color:#6a6c74;"> · {{organization}}</span></p>
+                  <p style="margin:6px 0 0;font-size:16px;line-height:1.5;font-weight:700;"><a href="{{url}}" style="color:#223349;text-decoration:none;">{{title}}</a></p>
+                  {{#reason}}<p style="margin:6px 0 0;font-size:14px;line-height:1.6;color:#50525a;">{{reason}}</p>{{/reason}}
+                  <p style="margin:10px 0 0;font-size:13px;line-height:1.5;color:#6a6c74;">{{#dDay}}<span style="font-weight:700;color:#223349;">{{dDay}}</span> · {{/dDay}}{{deadline}}</p>
+                </td>
+              </tr>
+              {{/items}}
+            </table>
+          </td>
+        </tr>
+        <tr>
+          <td style="padding:28px 32px 0;">
+            <table role="presentation" cellpadding="0" cellspacing="0" border="0">
+              <tr>
+                <td bgcolor="#223349" style="border-radius:6px;background:#223349;">
+                  <a href="{{recommendationsUrl}}" style="display:inline-block;padding:12px 20px;font-size:14px;font-weight:700;line-height:1.2;color:#ffffff;text-decoration:none;border-radius:6px;">맞춤 공고 {{totalCount}} 모두 보기</a>
+                </td>
+              </tr>
+            </table>
+          </td>
+        </tr>
+        <tr>
+          <td style="padding:32px 32px 28px;">
+            <p style="margin:0;padding-top:20px;border-top:1px solid #e4e4e8;font-size:12px;line-height:1.7;color:#6a6c74;">이 메일은 사이42 이메일 알림을 켜 두셔서 보내 드렸으며, 발신 전용입니다.<br>알림 설정에서 받을 알림을 바꾸거나 수신 동의를 철회할 수 있으며, 철회하면 더 이상 보내지 않습니다.</p>
+            <p style="margin:8px 0 0;font-size:12px;line-height:1.7;color:#6a6c74;"><a href="{{settingsUrl}}" style="color:#50525a;text-decoration:underline;">알림 설정</a> · <a href="{{homeUrl}}" style="color:#50525a;text-decoration:underline;">사이42</a></p>
+          </td>
+        </tr>
+      </table>
+    </td>
+  </tr>
+</table>
+</body>
+</html>

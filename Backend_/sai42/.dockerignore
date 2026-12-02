@@ -1,0 +1,17 @@
+# Only files needed for the Gradle application build enter the context.
+**
+!Dockerfile
+!gradlew
+!settings.gradle
+!build.gradle
+!gradle/
+!gradle/**
+!src/
+!src/**
+
+# Credentials stay out even if placed below src/.
+**/.env
+**/.env.*
+**/*.pem
+**/*.key
+**/secrets/**

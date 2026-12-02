@@ -1,0 +1,189 @@
+:root {
+  --ease-fluid: cubic-bezier(.22, 1, .36, 1);
+  --motion-fast: 160ms;
+  --motion-flow: 360ms;
+  --motion-card: 500ms;
+}
+
+html { scroll-padding-block: 24px; }
+body { overflow-x: clip; }
+
+/* Keep the shell fixed; the selected card is the only object that changes place. */
+::view-transition { pointer-events: none; background: var(--color-canvas); }
+::view-transition-group(*) { animation-duration: var(--motion-flow); animation-timing-function: var(--ease-fluid); }
+/* Root snapshots have viewport bounds. A named, scrolling main would slide the entire page
+   when ScrollRestoration changes its bounding rectangle during navigation. */
+::view-transition-group(root) { z-index: 1; animation: none; }
+::view-transition-old(root) { animation: page-out 140ms ease-out both; }
+::view-transition-new(root) { animation: page-in 300ms var(--ease-fluid) 60ms both; }
+::view-transition-group(notice-card), ::view-transition-group(notice-surface) {
+  animation-duration: var(--motion-card);
+  animation-timing-function: cubic-bezier(.22, .85, .2, 1);
+  overflow: clip;
+  border-radius: 10px;
+}
+::view-transition-group(notice-surface) { z-index: 2; }
+::view-transition-group(notice-card) { z-index: 3; }
+/* An opaque surface underneath the crossfade keeps the old page from showing through. */
+::view-transition-old(notice-surface), ::view-transition-new(notice-surface) {
+  width: 100%; height: 100%; object-fit: fill; mix-blend-mode: normal; animation: none;
+}
+::view-transition-old(notice-surface):only-child { animation: page-out 120ms ease-out both; }
+::view-transition-new(notice-surface):only-child { animation: page-in 280ms ease-out both; }
+::view-transition-old(notice-card), ::view-transition-new(notice-card) {
+  width: 100%;
+  height: 100%;
+  object-fit: none;
+  object-position: left top;
+  background: var(--color-paper);
+  mix-blend-mode: normal;
+}
+::view-transition-old(notice-card) { animation: card-out var(--motion-card) ease both; }
+::view-transition-new(notice-card) { animation: card-in var(--motion-card) ease both; }
+@keyframes page-out { to { opacity: 0; } }
+@keyframes page-in { from { opacity: 0; } }
+@keyframes card-out { 0% { opacity: 1; } 40%, 100% { opacity: 0; } }
+@keyframes card-in { 0%, 8% { opacity: 0; } 55%, 100% { opacity: 1; } }
+
+/* Fixed controls remain above the moving content, including on narrow screens. */
+.motion-sidebar { view-transition-name: sidebar; }
+.mobile-navigation { view-transition-name: mobile-navigation; }
+/* 11-16: 입력창 자리(#workspace-assistant-anchor)도 화면 전환 때 함께 움직이지 않게 따로 뗀다. 예전 .assistant-dock은 없어진 이름 */
+#workspace-assistant-anchor { view-transition-name: assistant-dock; }
+.assistant-panel { view-transition-name: assistant-panel; }
+::view-transition-group(sidebar), ::view-transition-group(mobile-navigation),
+::view-transition-group(assistant-dock), ::view-transition-group(assistant-panel) { z-index: 10; animation: none; }
+::view-transition-old(sidebar), ::view-transition-old(mobile-navigation),
+::view-transition-old(assistant-dock), ::view-transition-old(assistant-panel) { animation: none; opacity: 0; }
+::view-transition-new(sidebar), ::view-transition-new(mobile-navigation),
+::view-transition-new(assistant-dock), ::view-transition-new(assistant-panel) { animation: none; mix-blend-mode: normal; }
+.fit-row, .notice-hero { position: relative; isolation: isolate; }
+.notice-transition-surface {
+  position: absolute; inset: -1px; z-index: -1;
+  border: 1px solid; border-color: inherit; border-radius: inherit;
+  background: var(--color-paper); pointer-events: none;
+}
+
+/* Feedback is local to the control, without scaling surrounding text. */
+@layer base {
+  button, a, input, textarea, select, summary {
+    -webkit-tap-highlight-color: transparent;
+    transition-duration: var(--motion-fast);
+    transition-timing-function: var(--ease-fluid);
+  }
+  button, a, summary { touch-action: manipulation; }
+  button:not(:disabled) { cursor: pointer; }
+  button:disabled { cursor: not-allowed; }
+  button { transition-property: color, background-color, border-color, box-shadow, opacity, scale; }
+  button:active:not(:disabled) { scale: .985; }
+  :focus-visible { outline: 2px solid var(--color-indigo); outline-offset: 4px; }
+  input, textarea { transition-property: border-color, box-shadow, background-color; }
+}
+
+.motion-sidebar { transition: width 360ms var(--ease-fluid), box-shadow 360ms var(--ease-fluid); }
+.motion-body { transition: margin-right 420ms var(--ease-fluid); }
+.motion-sidebar .nav-label { transition: opacity 180ms ease-out, translate 320ms var(--ease-fluid); translate: -5px 0; }
+.motion-sidebar:is(:hover, :has(:focus-visible)) .nav-label { translate: 0 0; }
+.nav-indicator { position: absolute; inset: 3px 6px; border-radius: 6px; background: var(--color-indigo-soft); }
+.mobile-nav-indicator { position: absolute; inset: 5px 3px; border-radius: 6px; background: var(--color-indigo-soft); }
+.tab-indicator { position: absolute; bottom: 0; left: 0; right: 0; height: 2px; background: var(--color-indigo); }
+:root {
+  --scrollbar-size: 8px;
+  --scrollbar-thumb: var(--color-border-emphasis);
+  --scrollbar-thumb-hover: var(--color-faint);
+}
+
+/* Use the same draggable thumb for viewport, panel and horizontal scrolling. */
+@supports selector(::-webkit-scrollbar) {
+  ::-webkit-scrollbar { width: var(--scrollbar-size); height: var(--scrollbar-size); }
+  ::-webkit-scrollbar-track, ::-webkit-scrollbar-corner { background: transparent; }
+  ::-webkit-scrollbar-thumb {
+    border: 2px solid transparent;
+    border-radius: 999px;
+    background-color: var(--scrollbar-thumb);
+    background-clip: padding-box;
+  }
+  ::-webkit-scrollbar-thumb:hover { background-color: var(--scrollbar-thumb-hover); }
+
+  @media (forced-colors: none) {
+    :root:has(.workspace-shell, .operator-shell) {
+      /* Paint a short mark inside the full native drag target. */
+      &::-webkit-scrollbar-thumb, & ::-webkit-scrollbar-thumb {
+        --mark-size: min(32px, calc(100% - var(--scrollbar-size) + 3px));
+        border: 0;
+        border-radius: 0;
+        color: var(--color-faint);
+        background: linear-gradient(currentColor, currentColor) center / var(--mark-size) var(--mark-size) no-repeat;
+      }
+      &::-webkit-scrollbar-thumb:hover, & ::-webkit-scrollbar-thumb:hover {
+        color: var(--color-muted);
+      }
+    }
+  }
+}
+
+@supports not selector(::-webkit-scrollbar) {
+  * { scrollbar-width: thin; scrollbar-color: var(--scrollbar-thumb) transparent; }
+}
+
+.flow-tabs-wrap { position: relative; }
+.flow-tabs-arrow { position: absolute; top: 0; bottom: 1px; z-index: 1; display: grid; place-items: center; width: 32px; background: var(--tabs-bg, #fff); color: var(--color-muted); transition: color 160ms ease; }
+.flow-tabs-arrow:hover { color: var(--color-ink); }
+.flow-tabs-arrow.is-left { left: 0; justify-content: start; }
+.flow-tabs-arrow.is-right { right: 0; justify-content: end; }
+
+.home-flow { container-type: inline-size; background: var(--color-canvas); }
+.continuation-strip { transition: border-color 200ms ease, box-shadow 320ms var(--ease-fluid); }
+.continuation-strip:hover { border-color: var(--color-line-strong); box-shadow: 0 8px 24px -20px color-mix(in srgb, var(--color-shadow) 30%, transparent); }
+.guided-review { transition: border-color 400ms ease, background-color 400ms ease; }
+.answer-receipt svg { animation: check-in 360ms var(--ease-fluid); }
+.review-answers summary svg, details > summary > svg { transition: rotate 320ms var(--ease-fluid); }
+.review-answers[open] summary svg, details[open] > summary > svg { rotate: 180deg; }
+.notice-detail-flow .detail-facts { transition: background-color 320ms ease; }
+.motion-check { transition: background-color 180ms ease, border-color 180ms ease; }
+.motion-check svg { animation: check-in 240ms var(--ease-fluid); }
+.motion-switch { transition: background-color 180ms ease, border-color 180ms ease; }
+.motion-switch > span { transition: translate 320ms var(--ease-fluid); }
+@keyframes check-in { from { opacity: 0; transform: scale(.55); } }
+.save-icon { transition: fill 160ms ease, color 160ms ease; }
+.save-icon.is-saved { animation: save-in 360ms var(--ease-fluid); }
+@keyframes save-in { 0% { transform: scale(.8); } 45% { transform: scale(1.16); } 100% { transform: scale(1); } }
+.progress-fill { transition: width 480ms var(--ease-fluid); }
+.agency-identity { display: inline-flex; align-items: center; justify-content: flex-start; flex-shrink: 0; max-width: 100%; vertical-align: middle; }
+.agency-identity img { display: block; width: auto; height: auto; object-fit: contain; object-position: left center; }
+.agency-card { height: 32px; }
+.agency-card img { max-width: 156px; max-height: 28px; }
+.agency-detail { height: 40px; }
+.agency-detail img { max-width: 200px; max-height: 36px; }
+.agency-compact { height: 24px; }
+.agency-compact img { max-width: 132px; max-height: 22px; }
+
+.workspace-modal[open] { animation: sheet-in 360ms var(--ease-fluid); }
+.workspace-modal[open]::backdrop { animation: backdrop-in 240ms ease both; backdrop-filter: blur(4px); }
+.workspace-modal[data-closing="true"] { animation: sheet-out 170ms ease-in both; pointer-events: none; }
+.workspace-modal[data-closing="true"]::backdrop { animation: backdrop-out 170ms ease-in both; }
+@keyframes sheet-in { from { opacity: 0; transform: translateY(20px) scale(.97); } }
+@keyframes sheet-out { to { opacity: 0; transform: translateY(12px) scale(.985); } }
+@keyframes backdrop-in { from { background-color: transparent; backdrop-filter: blur(0); } }
+@keyframes backdrop-out { to { background-color: transparent; backdrop-filter: blur(0); } }
+@media (max-width: 639px) {
+  .workspace-modal { margin: auto 0 0; width: 100%; max-width: none; max-height: calc(100svh - 16px); border-radius: 10px 10px 0 0; padding-bottom: env(safe-area-inset-bottom); }
+  .workspace-modal[open] { animation-name: mobile-sheet-in; }
+  .workspace-modal[data-closing="true"] { animation-name: mobile-sheet-out; }
+  @keyframes mobile-sheet-in { from { opacity: .75; transform: translateY(64px); } }
+  @keyframes mobile-sheet-out { to { opacity: 0; transform: translateY(40px); } }
+}
+
+/* Native disclosure stays fully keyboard accessible, including when motion is unavailable. */
+@supports (interpolate-size: allow-keywords) {
+  details { interpolate-size: allow-keywords; }
+  details::details-content { block-size: 0; opacity: 0; overflow: clip; transition: block-size 340ms var(--ease-fluid), opacity 180ms ease, content-visibility 340ms allow-discrete; }
+  details[open]::details-content { block-size: auto; opacity: 1; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+  *, *::before, *::after { animation-delay: 0ms !important; animation-duration: .01ms !important; animation-iteration-count: 1 !important; transition-duration: .01ms !important; scroll-behavior: auto !important; }
+  ::view-transition-group(*), ::view-transition-old(*), ::view-transition-new(*) { animation: none !important; }
+  button:active:not(:disabled) { scale: 1; }
+}

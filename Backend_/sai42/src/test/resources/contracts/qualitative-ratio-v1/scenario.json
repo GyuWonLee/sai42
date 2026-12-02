@@ -1,0 +1,35 @@
+{
+  "synthetic": true,
+  "modelCalls": 0,
+  "description": "PRICE 외 정량 잎 없는 공고: 정성 3개 및 서버에서 보류한 PRICE 1개",
+  "completeOfficialLeaves": [
+    {
+      "itemRef": "10000000-0000-4000-8000-00000000000a",
+      "method": "QUALITATIVE",
+      "maxScore": 20
+    },
+    {
+      "itemRef": "10000000-0000-4000-8000-00000000000b",
+      "method": "QUALITATIVE",
+      "maxScore": 10
+    },
+    {
+      "itemRef": "10000000-0000-4000-8000-00000000000c",
+      "method": "QUALITATIVE",
+      "maxScore": 10
+    },
+    {
+      "itemRef": "10000000-0000-4000-8000-00000000005a",
+      "method": "PRICE",
+      "maxScore": 60
+    }
+  ],
+  "planHashIsPlaceholder": true,
+  "expectedUnroundedPointsByItem": {
+    "10": "15",
+    "11": null,
+    "12": "0"
+  },
+  "roundingOwner": "BE3",
+  "notEvaluableMustNotBecomeZero": true
+}

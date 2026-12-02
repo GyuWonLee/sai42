@@ -1,0 +1,29 @@
+{
+  "name": "13_push_backend_cd_disabled",
+  "description": "Backend push with SAI42_CD_ENABLED unset",
+  "variables": {
+    "CI_PIPELINE_SOURCE": "push",
+    "CI_COMMIT_BRANCH": "backend",
+    "CI_COMMIT_REF_PROTECTED": "true"
+  },
+  "changedFilesFrom": "be_es_89aaad3.txt",
+  "expected": {
+    "current": {
+      "pipeline": true,
+      "jobs": [
+        "package_backend",
+        "test_backend",
+        "validate_deploy_config"
+      ]
+    },
+    "baseline": {
+      "pipeline": true,
+      "jobs": [
+        "package_backend",
+        "test_backend",
+        "validate_deploy_config"
+      ]
+    }
+  },
+  "source": "real git diff"
+}

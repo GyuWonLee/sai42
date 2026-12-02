@@ -1,0 +1,27 @@
+# 로컬 개발용. Working directory가 Backend_/sai42일 때 .env를 읽는다.
+spring:
+  config:
+    import: optional:file:.env[.properties]
+  flyway:
+    out-of-order: true
+
+springdoc:
+  api-docs:
+    enabled: true
+  swagger-ui:
+    enabled: true
+
+sai42:
+  # 로컬에서는 새벽 정기 갱신으로 외부 API를 부르지 않는다(필요하면 관리자 수동 갱신)
+  profile-refresh:
+    enabled: false
+  # 분석 무효화 구현이 없어도 삭제를 확인할 수 있게 건너뛴다(경고 로그)
+  analysis:
+    invalidation-required: false
+  # 메일 없이 가입 흐름을 확인하도록 발급 응답에 인증 코드를 담는다(실제 발송하려면 false + MAIL_* 설정)
+  auth:
+    email-verification:
+      expose-dev-code: true
+  # 로컬 개발용 역할·프로필 덮어쓰기(TemporaryMembershipQueryService·TemporaryCompanyProfileQueryService)가 쓰는 개발용 기업
+  dev-stub:
+    company-id: 00000000-0000-4000-8000-000000000042

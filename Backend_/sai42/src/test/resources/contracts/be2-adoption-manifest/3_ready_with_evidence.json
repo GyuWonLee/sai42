@@ -1,0 +1,1367 @@
+{
+  "labels" : {
+    "D-4" : "01a1beb6-5720-732e-990c-1d76a6b25bb3",
+    "T-5" : "01a1beb6-5720-7cf7-a49b-a567aa6027ed",
+    "D-6" : "01a1beb6-5720-7cf8-b19f-a85e99d59518",
+    "document_SYNA_제안요청서(요청 입력)" : "01a1beb6-552c-7513-b713-5598714feb53",
+    "document_SYNB_과업지시서(요청 입력)" : "01a1beb6-5530-72df-ac40-1c3ade653905",
+    "document_제안요청서_사본(요청 입력 아님)" : "01a1beb6-5650-7dd9-aa4a-7a613aabbfb7"
+  },
+  "adoption" : {
+    "bundleId" : "01a1beb6-57ea-7e08-8cf5-f663a9ee75c3",
+    "pointerSeq" : 1
+  },
+  "sealHash" : "1c2cf690d0fca9ef497afc7cd7e891627f1975bb9c2dfbf49d16d3c81a29dcec",
+  "manifest" : {
+    "noticeVersionId" : "01a1beb6-5525-79e7-8e69-65bead73d083",
+    "pointer" : [ {
+      "opportunity_revision_id" : "01a1beb6-5525-79e7-8e69-65bead73d083",
+      "adoption_bundle_id" : "01a1beb6-57ea-7e08-8cf5-f663a9ee75c3",
+      "pointer_seq" : 1
+    } ],
+    "bundle_B" : [ {
+      "id" : "01a1beb6-57ea-7e08-8cf5-f663a9ee75c3",
+      "created_at" : "2026-11-09T05:09:43.524Z",
+      "opportunity_revision_id" : "01a1beb6-5525-79e7-8e69-65bead73d083",
+      "review_snapshot_id" : "01a1beb6-57a6-7b92-881b-6d408970907a",
+      "task_selection_id" : "01a1beb6-57ca-7f03-9af6-5e22d05e7668",
+      "weight_package_id" : "01a1beb6-57dc-7d09-aba0-c12c9db24a82",
+      "task_readiness" : "READY",
+      "schema_version" : "notice-adoption/v1",
+      "content_hash" : "a7d8337db0d414344e92f637af7a4f2d9032c1e51b651d5bc49c4efe67600b8e",
+      "normalized_content" : {
+        "null" : false,
+        "type" : "jsonb",
+        "value" : "{\"schemaVersion\": \"notice-adoption/v1\", \"taskReadiness\": \"READY\", \"taskSelection\": {\"id\": \"01a1beb6-57ca-7f03-9af6-5e22d05e7668\", \"contentHash\": \"d31aa0a97a2ef5eecfdc5bb5632627323031b6f8fec22b34eaabbf293867bebf\"}, \"weightPackage\": {\"id\": \"01a1beb6-57dc-7d09-aba0-c12c9db24a82\", \"contentHash\": \"3361a1c0978125217d2931f9665c67cbf5d75de98d7659f05f235a8939a035b9\"}, \"reviewSnapshot\": {\"id\": \"01a1beb6-57a6-7b92-881b-6d408970907a\", \"contentHash\": \"d80e6a7b94755bc373397e5ebf82be92b5e7e7a8c7aefd7d72baa9b78ec0cb38\"}, \"opportunityRevisionId\": \"01a1beb6-5525-79e7-8e69-65bead73d083\"}"
+      }
+    } ],
+    "inputSelection_S1" : [ {
+      "id" : "01a1beb6-578e-74bc-b0ae-b16e5bef0232",
+      "created_at" : "2026-11-09T05:09:43.421Z",
+      "opportunity_revision_id" : "01a1beb6-5525-79e7-8e69-65bead73d083",
+      "selection_no" : 1,
+      "selection_policy_version" : "select/v1",
+      "required_document_count" : 2,
+      "undetermined_count" : 0,
+      "schema_version" : "notice-adoption/v1",
+      "content_hash" : "5024344fbac1c7ebced5e4cbf5dd84221dc709bf7346cda53188515fc083889f",
+      "normalized_content" : {
+        "null" : false,
+        "type" : "jsonb",
+        "value" : "{\"items\": [{\"reason\": null, \"inputKey\": \"PARSE:prs-4d17dac7fcff49dcb9fd5042e27d3289\", \"inputKind\": \"DOCUMENT\", \"evidenceRefs\": null, \"requiredness\": \"REQUIRED\", \"expectedAreas\": [\"BID_SUBMISSION\", \"DELIVERABLE\", \"ELIGIBILITY\", \"EVALUATION\", \"OVERVIEW\", \"TASK\"], \"contentFingerprint\": \"c7e6eff2e027a886912e2f5e4a1b601100de58bce4ab63ff304aafb399aba2af\"}, {\"reason\": null, \"inputKey\": \"PARSE:prs-748320c5ccad4b4387d18e17166282a4\", \"inputKind\": \"DOCUMENT\", \"evidenceRefs\": null, \"requiredness\": \"REQUIRED\", \"expectedAreas\": [\"BID_SUBMISSION\", \"DELIVERABLE\", \"ELIGIBILITY\", \"EVALUATION\", \"OVERVIEW\", \"TASK\"], \"contentFingerprint\": \"6b29238219575a2c8f9f5b706cae056d49b73d977926bd69d852b3f9a5d854da\"}], \"policyVersion\": \"select/v1\", \"schemaVersion\": \"notice-adoption/v1\", \"opportunityRevisionId\": \"01a1beb6-5525-79e7-8e69-65bead73d083\", \"requiredDocumentCount\": 2}"
+      }
+    } ],
+    "inputSelectionItems_S1" : [ {
+      "input_selection_id" : "01a1beb6-578e-74bc-b0ae-b16e5bef0232",
+      "input_key" : "PARSE:prs-4d17dac7fcff49dcb9fd5042e27d3289",
+      "input_kind" : "DOCUMENT",
+      "content_fingerprint" : "c7e6eff2e027a886912e2f5e4a1b601100de58bce4ab63ff304aafb399aba2af",
+      "requiredness" : "REQUIRED",
+      "expected_areas_json" : {
+        "null" : false,
+        "type" : "jsonb",
+        "value" : "[\"BID_SUBMISSION\", \"DELIVERABLE\", \"ELIGIBILITY\", \"EVALUATION\", \"OVERVIEW\", \"TASK\"]"
+      },
+      "reason" : null,
+      "evidence_refs_json" : null
+    }, {
+      "input_selection_id" : "01a1beb6-578e-74bc-b0ae-b16e5bef0232",
+      "input_key" : "PARSE:prs-748320c5ccad4b4387d18e17166282a4",
+      "input_kind" : "DOCUMENT",
+      "content_fingerprint" : "6b29238219575a2c8f9f5b706cae056d49b73d977926bd69d852b3f9a5d854da",
+      "requiredness" : "REQUIRED",
+      "expected_areas_json" : {
+        "null" : false,
+        "type" : "jsonb",
+        "value" : "[\"BID_SUBMISSION\", \"DELIVERABLE\", \"ELIGIBILITY\", \"EVALUATION\", \"OVERVIEW\", \"TASK\"]"
+      },
+      "reason" : null,
+      "evidence_refs_json" : null
+    } ],
+    "reviewSnapshot_S2" : [ {
+      "id" : "01a1beb6-57a6-7b92-881b-6d408970907a",
+      "created_at" : "2026-11-09T05:09:43.449Z",
+      "opportunity_revision_id" : "01a1beb6-5525-79e7-8e69-65bead73d083",
+      "review_no" : 1,
+      "input_selection_id" : "01a1beb6-578e-74bc-b0ae-b16e5bef0232",
+      "aggregation_policy_version" : "agg/v1",
+      "eligibility_area_complete" : true,
+      "mandatory_root_rule_count" : null,
+      "schema_version" : "notice-adoption/v1",
+      "content_hash" : "d80e6a7b94755bc373397e5ebf82be92b5e7e7a8c7aefd7d72baa9b78ec0cb38",
+      "normalized_content" : {
+        "null" : false,
+        "type" : "jsonb",
+        "value" : "{\"inputs\": [{\"areas\": [\"BID_SUBMISSION\", \"DELIVERABLE\", \"ELIGIBILITY\", \"EVALUATION\", \"OVERVIEW\", \"TASK\"], \"inputKey\": \"PARSE:prs-4d17dac7fcff49dcb9fd5042e27d3289\", \"resultSetId\": \"01a1beb6-5731-787f-8cca-9d1d5424fb0c\"}, {\"areas\": [\"BID_SUBMISSION\", \"DELIVERABLE\", \"ELIGIBILITY\", \"EVALUATION\", \"OVERVIEW\", \"TASK\"], \"inputKey\": \"PARSE:prs-748320c5ccad4b4387d18e17166282a4\", \"resultSetId\": \"01a1beb6-5731-787f-8cca-9d1d5424fb0c\"}], \"proofs\": [{\"kind\": \"REQUIRED_INPUTS_COMPLETE\", \"detail\": {\"inputs\": 2}, \"status\": \"PROVEN\"}], \"unresolved\": {}, \"schemaVersion\": \"notice-adoption/v1\", \"inputSelection\": {\"id\": \"01a1beb6-578e-74bc-b0ae-b16e5bef0232\", \"contentHash\": \"5024344fbac1c7ebced5e4cbf5dd84221dc709bf7346cda53188515fc083889f\"}, \"opportunityRevisionId\": \"01a1beb6-5525-79e7-8e69-65bead73d083\", \"mandatoryRootRuleCount\": null, \"eligibilityAreaComplete\": true, \"aggregationPolicyVersion\": \"agg/v1\"}"
+      }
+    } ],
+    "reviewInputAdoption_S2" : [ {
+      "review_snapshot_id" : "01a1beb6-57a6-7b92-881b-6d408970907a",
+      "input_selection_id" : "01a1beb6-578e-74bc-b0ae-b16e5bef0232",
+      "input_key" : "PARSE:prs-4d17dac7fcff49dcb9fd5042e27d3289",
+      "result_set_id" : "01a1beb6-5731-787f-8cca-9d1d5424fb0c"
+    }, {
+      "review_snapshot_id" : "01a1beb6-57a6-7b92-881b-6d408970907a",
+      "input_selection_id" : "01a1beb6-578e-74bc-b0ae-b16e5bef0232",
+      "input_key" : "PARSE:prs-748320c5ccad4b4387d18e17166282a4",
+      "result_set_id" : "01a1beb6-5731-787f-8cca-9d1d5424fb0c"
+    } ],
+    "reviewAreaAdoption_S2" : [ {
+      "review_snapshot_id" : "01a1beb6-57a6-7b92-881b-6d408970907a",
+      "input_key" : "PARSE:prs-4d17dac7fcff49dcb9fd5042e27d3289",
+      "area" : "BID_SUBMISSION",
+      "result_set_id" : "01a1beb6-5731-787f-8cca-9d1d5424fb0c"
+    }, {
+      "review_snapshot_id" : "01a1beb6-57a6-7b92-881b-6d408970907a",
+      "input_key" : "PARSE:prs-4d17dac7fcff49dcb9fd5042e27d3289",
+      "area" : "DELIVERABLE",
+      "result_set_id" : "01a1beb6-5731-787f-8cca-9d1d5424fb0c"
+    }, {
+      "review_snapshot_id" : "01a1beb6-57a6-7b92-881b-6d408970907a",
+      "input_key" : "PARSE:prs-4d17dac7fcff49dcb9fd5042e27d3289",
+      "area" : "ELIGIBILITY",
+      "result_set_id" : "01a1beb6-5731-787f-8cca-9d1d5424fb0c"
+    }, {
+      "review_snapshot_id" : "01a1beb6-57a6-7b92-881b-6d408970907a",
+      "input_key" : "PARSE:prs-4d17dac7fcff49dcb9fd5042e27d3289",
+      "area" : "EVALUATION",
+      "result_set_id" : "01a1beb6-5731-787f-8cca-9d1d5424fb0c"
+    }, {
+      "review_snapshot_id" : "01a1beb6-57a6-7b92-881b-6d408970907a",
+      "input_key" : "PARSE:prs-4d17dac7fcff49dcb9fd5042e27d3289",
+      "area" : "OVERVIEW",
+      "result_set_id" : "01a1beb6-5731-787f-8cca-9d1d5424fb0c"
+    }, {
+      "review_snapshot_id" : "01a1beb6-57a6-7b92-881b-6d408970907a",
+      "input_key" : "PARSE:prs-4d17dac7fcff49dcb9fd5042e27d3289",
+      "area" : "TASK",
+      "result_set_id" : "01a1beb6-5731-787f-8cca-9d1d5424fb0c"
+    }, {
+      "review_snapshot_id" : "01a1beb6-57a6-7b92-881b-6d408970907a",
+      "input_key" : "PARSE:prs-748320c5ccad4b4387d18e17166282a4",
+      "area" : "BID_SUBMISSION",
+      "result_set_id" : "01a1beb6-5731-787f-8cca-9d1d5424fb0c"
+    }, {
+      "review_snapshot_id" : "01a1beb6-57a6-7b92-881b-6d408970907a",
+      "input_key" : "PARSE:prs-748320c5ccad4b4387d18e17166282a4",
+      "area" : "DELIVERABLE",
+      "result_set_id" : "01a1beb6-5731-787f-8cca-9d1d5424fb0c"
+    }, {
+      "review_snapshot_id" : "01a1beb6-57a6-7b92-881b-6d408970907a",
+      "input_key" : "PARSE:prs-748320c5ccad4b4387d18e17166282a4",
+      "area" : "ELIGIBILITY",
+      "result_set_id" : "01a1beb6-5731-787f-8cca-9d1d5424fb0c"
+    }, {
+      "review_snapshot_id" : "01a1beb6-57a6-7b92-881b-6d408970907a",
+      "input_key" : "PARSE:prs-748320c5ccad4b4387d18e17166282a4",
+      "area" : "EVALUATION",
+      "result_set_id" : "01a1beb6-5731-787f-8cca-9d1d5424fb0c"
+    }, {
+      "review_snapshot_id" : "01a1beb6-57a6-7b92-881b-6d408970907a",
+      "input_key" : "PARSE:prs-748320c5ccad4b4387d18e17166282a4",
+      "area" : "OVERVIEW",
+      "result_set_id" : "01a1beb6-5731-787f-8cca-9d1d5424fb0c"
+    }, {
+      "review_snapshot_id" : "01a1beb6-57a6-7b92-881b-6d408970907a",
+      "input_key" : "PARSE:prs-748320c5ccad4b4387d18e17166282a4",
+      "area" : "TASK",
+      "result_set_id" : "01a1beb6-5731-787f-8cca-9d1d5424fb0c"
+    } ],
+    "coreTaskSelection_S3" : [ {
+      "id" : "01a1beb6-57ca-7f03-9af6-5e22d05e7668",
+      "created_at" : "2026-11-09T05:09:43.487Z",
+      "opportunity_revision_id" : "01a1beb6-5525-79e7-8e69-65bead73d083",
+      "selection_no" : 1,
+      "review_snapshot_id" : "01a1beb6-57a6-7b92-881b-6d408970907a",
+      "task_selection_policy_version" : "task/v1",
+      "core_task_count" : 2,
+      "unresolved_count" : 0,
+      "completion_proof_json" : null,
+      "schema_version" : "notice-adoption/v1",
+      "content_hash" : "d31aa0a97a2ef5eecfdc5bb5632627323031b6f8fec22b34eaabbf293867bebf",
+      "normalized_content" : {
+        "null" : false,
+        "type" : "jsonb",
+        "value" : "{\"items\": [{\"reason\": null, \"coreTaskKey\": \"core-1\", \"disposition\": \"ADOPTED\", \"resultSetId\": \"01a1beb6-5731-787f-8cca-9d1d5424fb0c\", \"evidenceRefs\": [], \"mergedIntoKey\": null, \"requirementId\": \"01a1beb6-5720-732e-990c-1d76a6b25bb3\"}, {\"reason\": null, \"coreTaskKey\": \"core-2\", \"disposition\": \"ADOPTED\", \"resultSetId\": \"01a1beb6-5731-787f-8cca-9d1d5424fb0c\", \"evidenceRefs\": [], \"mergedIntoKey\": null, \"requirementId\": \"01a1beb6-5720-7cf7-a49b-a567aa6027ed\"}, {\"reason\": null, \"coreTaskKey\": null, \"disposition\": \"MERGED\", \"resultSetId\": \"01a1beb6-5731-787f-8cca-9d1d5424fb0c\", \"evidenceRefs\": [], \"mergedIntoKey\": \"core-1\", \"requirementId\": \"01a1beb6-5720-7cf8-b19f-a85e99d59518\"}], \"policyVersion\": \"task/v1\", \"schemaVersion\": \"notice-adoption/v1\", \"reviewSnapshot\": {\"id\": \"01a1beb6-57a6-7b92-881b-6d408970907a\", \"contentHash\": \"d80e6a7b94755bc373397e5ebf82be92b5e7e7a8c7aefd7d72baa9b78ec0cb38\"}, \"completionProof\": null, \"unresolvedCount\": 0, \"opportunityRevisionId\": \"01a1beb6-5525-79e7-8e69-65bead73d083\"}"
+      }
+    } ],
+    "coreTaskSelectionItems_S3" : [ {
+      "task_selection_id" : "01a1beb6-57ca-7f03-9af6-5e22d05e7668",
+      "requirement_id" : "01a1beb6-5720-732e-990c-1d76a6b25bb3",
+      "result_set_id" : "01a1beb6-5731-787f-8cca-9d1d5424fb0c",
+      "disposition" : "ADOPTED",
+      "core_task_key" : "core-1",
+      "merged_into_key" : null,
+      "reason" : null,
+      "evidence_refs_json" : {
+        "null" : false,
+        "type" : "jsonb",
+        "value" : "[]"
+      }
+    }, {
+      "task_selection_id" : "01a1beb6-57ca-7f03-9af6-5e22d05e7668",
+      "requirement_id" : "01a1beb6-5720-7cf7-a49b-a567aa6027ed",
+      "result_set_id" : "01a1beb6-5731-787f-8cca-9d1d5424fb0c",
+      "disposition" : "ADOPTED",
+      "core_task_key" : "core-2",
+      "merged_into_key" : null,
+      "reason" : null,
+      "evidence_refs_json" : {
+        "null" : false,
+        "type" : "jsonb",
+        "value" : "[]"
+      }
+    }, {
+      "task_selection_id" : "01a1beb6-57ca-7f03-9af6-5e22d05e7668",
+      "requirement_id" : "01a1beb6-5720-7cf8-b19f-a85e99d59518",
+      "result_set_id" : "01a1beb6-5731-787f-8cca-9d1d5424fb0c",
+      "disposition" : "MERGED",
+      "core_task_key" : null,
+      "merged_into_key" : "core-1",
+      "reason" : null,
+      "evidence_refs_json" : {
+        "null" : false,
+        "type" : "jsonb",
+        "value" : "[]"
+      }
+    } ],
+    "weightPackage_S4" : [ {
+      "id" : "01a1beb6-57dc-7d09-aba0-c12c9db24a82",
+      "created_at" : "2026-11-09T05:09:43.507Z",
+      "opportunity_revision_id" : "01a1beb6-5525-79e7-8e69-65bead73d083",
+      "package_no" : 1,
+      "task_selection_id" : "01a1beb6-57ca-7f03-9af6-5e22d05e7668",
+      "weight_mode" : "EQUAL",
+      "weight_policy_version" : "equal-weight/v1",
+      "schema_version" : "notice-adoption/v1",
+      "content_hash" : "3361a1c0978125217d2931f9665c67cbf5d75de98d7659f05f235a8939a035b9",
+      "normalized_content" : {
+        "null" : false,
+        "type" : "jsonb",
+        "value" : "{\"items\": [{\"sourceRefs\": [], \"sourceUnit\": null, \"weightText\": \"1\", \"coreTaskKey\": \"core-1\", \"sourceValue\": null}, {\"sourceRefs\": [], \"sourceUnit\": null, \"weightText\": \"1\", \"coreTaskKey\": \"core-2\", \"sourceValue\": null}], \"weightMode\": \"EQUAL\", \"policyVersion\": \"equal-weight/v1\", \"schemaVersion\": \"notice-adoption/v1\", \"taskSelection\": {\"id\": \"01a1beb6-57ca-7f03-9af6-5e22d05e7668\", \"contentHash\": \"d31aa0a97a2ef5eecfdc5bb5632627323031b6f8fec22b34eaabbf293867bebf\"}, \"opportunityRevisionId\": \"01a1beb6-5525-79e7-8e69-65bead73d083\"}"
+      }
+    } ],
+    "weightPackageItems_S4" : [ {
+      "weight_package_id" : "01a1beb6-57dc-7d09-aba0-c12c9db24a82",
+      "task_selection_id" : "01a1beb6-57ca-7f03-9af6-5e22d05e7668",
+      "core_task_key" : "core-1",
+      "weight_text" : "1",
+      "weight" : 1.0000,
+      "source_value" : null,
+      "source_unit" : null,
+      "source_refs_json" : {
+        "null" : false,
+        "type" : "jsonb",
+        "value" : "[]"
+      }
+    }, {
+      "weight_package_id" : "01a1beb6-57dc-7d09-aba0-c12c9db24a82",
+      "task_selection_id" : "01a1beb6-57ca-7f03-9af6-5e22d05e7668",
+      "core_task_key" : "core-2",
+      "weight_text" : "1",
+      "weight" : 1.0000,
+      "source_value" : null,
+      "source_unit" : null,
+      "source_refs_json" : {
+        "null" : false,
+        "type" : "jsonb",
+        "value" : "[]"
+      }
+    } ],
+    "resultSet_R" : [ {
+      "id" : "01a1beb6-5731-787f-8cca-9d1d5424fb0c",
+      "set_status" : "SEALED",
+      "processor_kind" : "AI_STRUCTURING",
+      "processor_version" : "v4|notice-structure-0.1|seg-v2|v4-s1-e9fd22756051|v4-s2-dd22c7a042b4",
+      "result_schema_version" : "postprocess/v1",
+      "ai_result_id" : "143532b2-4ce5-5891-b67e-fc606218c36d",
+      "result_content_sha256" : "9043f6c73397da2fa8ce954e2f9dbdd021fc93330f6838ae0e517e1926c3ebef",
+      "content_hash" : "1c2cf690d0fca9ef497afc7cd7e891627f1975bb9c2dfbf49d16d3c81a29dcec",
+      "seal_schema_version" : "notice-result-set-seal/v2",
+      "sealed_at" : "2026-11-09T05:09:43.414Z"
+    } ],
+    "resultSetInput_RI" : [ {
+      "result_set_id" : "01a1beb6-5731-787f-8cca-9d1d5424fb0c",
+      "opportunity_revision_id" : "01a1beb6-5525-79e7-8e69-65bead73d083",
+      "input_key" : "PARSE:prs-4d17dac7fcff49dcb9fd5042e27d3289",
+      "input_kind" : "DOCUMENT",
+      "document_id" : "01a1beb6-552c-7513-b713-5598714feb53",
+      "parse_result_id" : "01a1beb6-560f-7906-a90b-67e12f3894d2",
+      "api_call_id" : null,
+      "content_fingerprint" : "c7e6eff2e027a886912e2f5e4a1b601100de58bce4ab63ff304aafb399aba2af",
+      "requested_scope_json" : {
+        "null" : false,
+        "type" : "jsonb",
+        "value" : "{\"scopeVersion\": \"ALL_PARSED_BLOCKS/v1\", \"requiredAreas\": [\"O\", \"E\", \"T\", \"V\", \"S\", \"D\"], \"contentVersion\": 1, \"parseResultKey\": \"prs-4d17dac7fcff49dcb9fd5042e27d3289\"}"
+      },
+      "outcome_status" : "PROCESSED",
+      "outcome_complete" : true,
+      "processed_scope_json" : {
+        "null" : false,
+        "type" : "jsonb",
+        "value" : "{\"reason\": null, \"blockIds\": [\"SYNA-p1-b1\", \"SYNA-p1-b2\", \"SYNA-p1-b3\", \"SYNA-p1-b4\", \"SYNA-p2-b1\", \"SYNA-p2-b2\", \"SYNA-p2-b3\", \"SYNA-p2-b4\", \"SYNA-p2-b5\", \"SYNA-p2-b6\", \"SYNA-p3-b1\", \"SYNA-p3-b2\", \"SYNA-p3-b3\", \"SYNA-p3-b4\", \"SYNA-p3-b5\", \"SYNA-p3-b6\", \"SYNA-p3-b7\", \"SYNA-p3-b8\", \"SYNA-p3-b9\", \"SYNA-p3-b10\", \"SYNA-p3-b11\", \"SYNA-p3-b12\", \"SYNA-p3-b13\", \"SYNA-p3-b14\", \"SYNA-p3-b15\", \"SYNA-p4-b1\", \"SYNA-p4-b2\", \"SYNA-p4-b3\", \"SYNA-p4-b4\", \"SYNA-p4-b5\", \"SYNA-p4-b6\", \"SYNA-p4-b7\"], \"documentId\": \"01a1beb6-552c-7513-b713-5598714feb53\", \"scopeVersion\": \"ALL_PARSED_BLOCKS/v1\", \"parseResultId\": \"prs-4d17dac7fcff49dcb9fd5042e27d3289\", \"requiredAreas\": [\"O\", \"E\", \"T\", \"V\", \"S\", \"D\"], \"contentVersion\": 1, \"contentFingerprint\": \"c7e6eff2e027a886912e2f5e4a1b601100de58bce4ab63ff304aafb399aba2af\"}"
+      }
+    }, {
+      "result_set_id" : "01a1beb6-5731-787f-8cca-9d1d5424fb0c",
+      "opportunity_revision_id" : "01a1beb6-5525-79e7-8e69-65bead73d083",
+      "input_key" : "PARSE:prs-748320c5ccad4b4387d18e17166282a4",
+      "input_kind" : "DOCUMENT",
+      "document_id" : "01a1beb6-5530-72df-ac40-1c3ade653905",
+      "parse_result_id" : "01a1beb6-5641-7aac-88b8-382a0dd25310",
+      "api_call_id" : null,
+      "content_fingerprint" : "6b29238219575a2c8f9f5b706cae056d49b73d977926bd69d852b3f9a5d854da",
+      "requested_scope_json" : {
+        "null" : false,
+        "type" : "jsonb",
+        "value" : "{\"scopeVersion\": \"ALL_PARSED_BLOCKS/v1\", \"requiredAreas\": [\"O\", \"E\", \"T\", \"V\", \"S\", \"D\"], \"contentVersion\": 1, \"parseResultKey\": \"prs-748320c5ccad4b4387d18e17166282a4\"}"
+      },
+      "outcome_status" : "PROCESSED",
+      "outcome_complete" : true,
+      "processed_scope_json" : {
+        "null" : false,
+        "type" : "jsonb",
+        "value" : "{\"reason\": null, \"blockIds\": [\"SYNB-section0-P0001\", \"SYNB-section0-P0002\", \"SYNB-section0-P0003\", \"SYNB-section0-P0004\", \"SYNB-section0-P0005\", \"SYNB-section0-P0006\"], \"documentId\": \"01a1beb6-5530-72df-ac40-1c3ade653905\", \"scopeVersion\": \"ALL_PARSED_BLOCKS/v1\", \"parseResultId\": \"prs-748320c5ccad4b4387d18e17166282a4\", \"requiredAreas\": [\"O\", \"E\", \"T\", \"V\", \"S\", \"D\"], \"contentVersion\": 1, \"contentFingerprint\": \"6b29238219575a2c8f9f5b706cae056d49b73d977926bd69d852b3f9a5d854da\"}"
+      }
+    } ],
+    "parseResults_P" : [ {
+      "id" : "01a1beb6-560f-7906-a90b-67e12f3894d2",
+      "parse_result_id" : "prs-4d17dac7fcff49dcb9fd5042e27d3289",
+      "document_id" : "01a1beb6-552c-7513-b713-5598714feb53",
+      "input_file_sha256" : "c7e6eff2e027a886912e2f5e4a1b601100de58bce4ab63ff304aafb399aba2af",
+      "document_status" : "PARSED",
+      "coverage_state" : "COMPLETE",
+      "block_count" : 28
+    }, {
+      "id" : "01a1beb6-5670-7f63-888a-2fc2d93cea2b",
+      "parse_result_id" : "prs-63868e5f277e4602b6b2424a7ce0ebbd",
+      "document_id" : "01a1beb6-5650-7dd9-aa4a-7a613aabbfb7",
+      "input_file_sha256" : "e7e6eff2e027a886912e2f5e4a1b601100de58bce4ab63ff304aafb399aba2af",
+      "document_status" : "PARSED",
+      "coverage_state" : "COMPLETE",
+      "block_count" : 28
+    }, {
+      "id" : "01a1beb6-5641-7aac-88b8-382a0dd25310",
+      "parse_result_id" : "prs-748320c5ccad4b4387d18e17166282a4",
+      "document_id" : "01a1beb6-5530-72df-ac40-1c3ade653905",
+      "input_file_sha256" : "6b29238219575a2c8f9f5b706cae056d49b73d977926bd69d852b3f9a5d854da",
+      "document_status" : "PARSED",
+      "coverage_state" : "COMPLETE",
+      "block_count" : 6
+    } ],
+    "representativeTasks_011_013_009_006" : [ {
+      "core_task_key" : "core-1",
+      "disposition" : "ADOPTED",
+      "merged_into_key" : null,
+      "requirement_id" : "01a1beb6-5720-732e-990c-1d76a6b25bb3",
+      "item_id" : "D-4",
+      "title" : "5. 계약조건",
+      "requiredness" : "UNKNOWN",
+      "entity_evidence_id" : "01a1beb6-5724-7a01-abf2-468e872f7627",
+      "link_role" : "DIRECT",
+      "evidence_span_id" : "01a1beb6-560f-7548-a8bc-9e0b308b2265",
+      "span_key" : "prs-4d17dac7fcff49dcb9fd5042e27d3289:SYNA-p4-b4",
+      "page_no" : 4,
+      "location_json" : {
+        "null" : false,
+        "type" : "jsonb",
+        "value" : "{\"location\": {\"bbox\": [0, 0, 1, 1], \"page\": 4, \"block\": 4}, \"locationKind\": null}"
+      },
+      "content_hash" : "fbb7492b1cf6c78649754c4e793bf56febb0f56f59266bd6ae8fa35d88b4648b",
+      "quote_text" : "5. 계약조건",
+      "document_id" : "01a1beb6-552c-7513-b713-5598714feb53",
+      "original_name" : "제안요청서.pdf",
+      "document_revision_id" : "01a1beb6-5525-79e7-8e69-65bead73d083"
+    }, {
+      "core_task_key" : "core-1",
+      "disposition" : "ADOPTED",
+      "merged_into_key" : null,
+      "requirement_id" : "01a1beb6-5720-732e-990c-1d76a6b25bb3",
+      "item_id" : "D-4",
+      "title" : "5. 계약조건",
+      "requiredness" : "UNKNOWN",
+      "entity_evidence_id" : "01a1beb6-5724-7a02-8bd5-e043f73ea344",
+      "link_role" : "DIRECT",
+      "evidence_span_id" : "01a1beb6-560f-7904-9edc-1d7fe883c294",
+      "span_key" : "prs-4d17dac7fcff49dcb9fd5042e27d3289:SYNA-p4-b5",
+      "page_no" : 4,
+      "location_json" : {
+        "null" : false,
+        "type" : "jsonb",
+        "value" : "{\"location\": {\"bbox\": [0, 0, 1, 1], \"page\": 4, \"block\": 5}, \"locationKind\": null}"
+      },
+      "content_hash" : "08fc0a768862f812cae22c2e3a27918ae2e8f72d706b14fab9661a1c99f22c10",
+      "quote_text" : "가. 계약 체결 후 7일 이내 착수계를 제출하여야 함",
+      "document_id" : "01a1beb6-552c-7513-b713-5598714feb53",
+      "original_name" : "제안요청서.pdf",
+      "document_revision_id" : "01a1beb6-5525-79e7-8e69-65bead73d083"
+    }, {
+      "core_task_key" : "core-1",
+      "disposition" : "ADOPTED",
+      "merged_into_key" : null,
+      "requirement_id" : "01a1beb6-5720-732e-990c-1d76a6b25bb3",
+      "item_id" : "D-4",
+      "title" : "5. 계약조건",
+      "requiredness" : "UNKNOWN",
+      "entity_evidence_id" : "01a1beb6-5724-7e45-86a8-48124902eef9",
+      "link_role" : "DIRECT",
+      "evidence_span_id" : "01a1beb6-560f-7905-ae70-4359217fc2df",
+      "span_key" : "prs-4d17dac7fcff49dcb9fd5042e27d3289:SYNA-p4-b6",
+      "page_no" : 4,
+      "location_json" : {
+        "null" : false,
+        "type" : "jsonb",
+        "value" : "{\"location\": {\"bbox\": [0, 0, 1, 1], \"page\": 4, \"block\": 6}, \"locationKind\": null}"
+      },
+      "content_hash" : "f1cd561499843bab9171e5d808b90e440782442965391409022ab2088e3d2221",
+      "quote_text" : "나. 과업 완료 시 결과보고서를 제출하여야 함",
+      "document_id" : "01a1beb6-552c-7513-b713-5598714feb53",
+      "original_name" : "제안요청서.pdf",
+      "document_revision_id" : "01a1beb6-5525-79e7-8e69-65bead73d083"
+    }, {
+      "core_task_key" : "core-2",
+      "disposition" : "ADOPTED",
+      "merged_into_key" : null,
+      "requirement_id" : "01a1beb6-5720-7cf7-a49b-a567aa6027ed",
+      "item_id" : "T-5",
+      "title" : "1. 과업 내용",
+      "requiredness" : "UNKNOWN",
+      "entity_evidence_id" : "01a1beb6-5724-7ef3-aef6-2bdbb33ce354",
+      "link_role" : "DIRECT",
+      "evidence_span_id" : "01a1beb6-5641-7aa6-ac6c-2575a0728fc0",
+      "span_key" : "prs-748320c5ccad4b4387d18e17166282a4:SYNB-section0-P0001",
+      "page_no" : null,
+      "location_json" : {
+        "null" : false,
+        "type" : "jsonb",
+        "value" : "{\"location\": {\"page\": null, \"table\": null, \"section\": \"Contents/section0.xml\", \"paragraph\": 1}, \"locationKind\": null}"
+      },
+      "content_hash" : "8259b2f1f743973392bf54cbc14c4ce7572272b5e0f04ffc0ec9a28efb936fc2",
+      "quote_text" : "1. 과업 내용",
+      "document_id" : "01a1beb6-5530-72df-ac40-1c3ade653905",
+      "original_name" : "과업지시서.hwpx",
+      "document_revision_id" : "01a1beb6-5525-79e7-8e69-65bead73d083"
+    }, {
+      "core_task_key" : "core-2",
+      "disposition" : "ADOPTED",
+      "merged_into_key" : null,
+      "requirement_id" : "01a1beb6-5720-7cf7-a49b-a567aa6027ed",
+      "item_id" : "T-5",
+      "title" : "1. 과업 내용",
+      "requiredness" : "UNKNOWN",
+      "entity_evidence_id" : "01a1beb6-5724-7ef4-9c97-76970dd19f10",
+      "link_role" : "DIRECT",
+      "evidence_span_id" : "01a1beb6-5641-7aa7-b1b7-e989af4bc313",
+      "span_key" : "prs-748320c5ccad4b4387d18e17166282a4:SYNB-section0-P0002",
+      "page_no" : null,
+      "location_json" : {
+        "null" : false,
+        "type" : "jsonb",
+        "value" : "{\"location\": {\"page\": null, \"table\": null, \"section\": \"Contents/section0.xml\", \"paragraph\": 2}, \"locationKind\": null}"
+      },
+      "content_hash" : "385918db5f788ea9774a820d9d709beeaa7146d6efd5cd9ea6b488fa2d507348",
+      "quote_text" : "가. 공공 데이터 수집 기능 구축",
+      "document_id" : "01a1beb6-5530-72df-ac40-1c3ade653905",
+      "original_name" : "과업지시서.hwpx",
+      "document_revision_id" : "01a1beb6-5525-79e7-8e69-65bead73d083"
+    }, {
+      "core_task_key" : "core-2",
+      "disposition" : "ADOPTED",
+      "merged_into_key" : null,
+      "requirement_id" : "01a1beb6-5720-7cf7-a49b-a567aa6027ed",
+      "item_id" : "T-5",
+      "title" : "1. 과업 내용",
+      "requiredness" : "UNKNOWN",
+      "entity_evidence_id" : "01a1beb6-5724-7ef5-a0b1-6ddcea825d59",
+      "link_role" : "DIRECT",
+      "evidence_span_id" : "01a1beb6-5641-7aa8-a8b5-422cfd47e023",
+      "span_key" : "prs-748320c5ccad4b4387d18e17166282a4:SYNB-section0-P0003",
+      "page_no" : null,
+      "location_json" : {
+        "null" : false,
+        "type" : "jsonb",
+        "value" : "{\"location\": {\"page\": null, \"table\": null, \"section\": \"Contents/section0.xml\", \"paragraph\": 3}, \"locationKind\": null}"
+      },
+      "content_hash" : "de436dd5c89481c7387cd331e0d65b3fc839d7ec6076172332e2c0c9e68bec1c",
+      "quote_text" : "나. 의미 기반 검색 기능 구축",
+      "document_id" : "01a1beb6-5530-72df-ac40-1c3ade653905",
+      "original_name" : "과업지시서.hwpx",
+      "document_revision_id" : "01a1beb6-5525-79e7-8e69-65bead73d083"
+    }, {
+      "core_task_key" : "core-2",
+      "disposition" : "ADOPTED",
+      "merged_into_key" : null,
+      "requirement_id" : "01a1beb6-5720-7cf7-a49b-a567aa6027ed",
+      "item_id" : "T-5",
+      "title" : "1. 과업 내용",
+      "requiredness" : "UNKNOWN",
+      "entity_evidence_id" : "01a1beb6-5724-7ef6-bf5e-8cbd58397811",
+      "link_role" : "DIRECT",
+      "evidence_span_id" : "01a1beb6-5641-7aa9-abc9-b24be5c7b1e8",
+      "span_key" : "prs-748320c5ccad4b4387d18e17166282a4:SYNB-section0-P0004",
+      "page_no" : null,
+      "location_json" : {
+        "null" : false,
+        "type" : "jsonb",
+        "value" : "{\"location\": {\"page\": null, \"table\": null, \"section\": \"Contents/section0.xml\", \"paragraph\": 4}, \"locationKind\": null}"
+      },
+      "content_hash" : "3a0058f3a297fa960f0c33a8a2cc16a48e48c9e2135d06e6511e730f2b907b4f",
+      "quote_text" : "2. 산출물",
+      "document_id" : "01a1beb6-5530-72df-ac40-1c3ade653905",
+      "original_name" : "과업지시서.hwpx",
+      "document_revision_id" : "01a1beb6-5525-79e7-8e69-65bead73d083"
+    }, {
+      "core_task_key" : "core-2",
+      "disposition" : "ADOPTED",
+      "merged_into_key" : null,
+      "requirement_id" : "01a1beb6-5720-7cf7-a49b-a567aa6027ed",
+      "item_id" : "T-5",
+      "title" : "1. 과업 내용",
+      "requiredness" : "UNKNOWN",
+      "entity_evidence_id" : "01a1beb6-5724-7ef7-bba8-11f72c3908b1",
+      "link_role" : "DIRECT",
+      "evidence_span_id" : "01a1beb6-5641-7aaa-8103-1e08c1c3fa0b",
+      "span_key" : "prs-748320c5ccad4b4387d18e17166282a4:SYNB-section0-P0005",
+      "page_no" : null,
+      "location_json" : {
+        "null" : false,
+        "type" : "jsonb",
+        "value" : "{\"location\": {\"page\": null, \"table\": null, \"section\": \"Contents/section0.xml\", \"paragraph\": 5}, \"locationKind\": null}"
+      },
+      "content_hash" : "e1f6cbbd27006fea4265a30ef7834bc47a3b6341b200572b3d79dfa6c665fb2f",
+      "quote_text" : "가. 착수보고서",
+      "document_id" : "01a1beb6-5530-72df-ac40-1c3ade653905",
+      "original_name" : "과업지시서.hwpx",
+      "document_revision_id" : "01a1beb6-5525-79e7-8e69-65bead73d083"
+    }, {
+      "core_task_key" : "core-2",
+      "disposition" : "ADOPTED",
+      "merged_into_key" : null,
+      "requirement_id" : "01a1beb6-5720-7cf7-a49b-a567aa6027ed",
+      "item_id" : "T-5",
+      "title" : "1. 과업 내용",
+      "requiredness" : "UNKNOWN",
+      "entity_evidence_id" : "01a1beb6-5724-7f05-a13a-9b8dce49389f",
+      "link_role" : "DIRECT",
+      "evidence_span_id" : "01a1beb6-5641-7aab-b0c5-555d54dda4ee",
+      "span_key" : "prs-748320c5ccad4b4387d18e17166282a4:SYNB-section0-P0006",
+      "page_no" : null,
+      "location_json" : {
+        "null" : false,
+        "type" : "jsonb",
+        "value" : "{\"location\": {\"page\": null, \"table\": null, \"section\": \"Contents/section0.xml\", \"paragraph\": 6}, \"locationKind\": null}"
+      },
+      "content_hash" : "e389d4ecdfb0a18fc741b32253dbfbf2a84cac82b35b90f35a816fd101b5e4bc",
+      "quote_text" : "나. 완료보고서",
+      "document_id" : "01a1beb6-5530-72df-ac40-1c3ade653905",
+      "original_name" : "과업지시서.hwpx",
+      "document_revision_id" : "01a1beb6-5525-79e7-8e69-65bead73d083"
+    }, {
+      "core_task_key" : null,
+      "disposition" : "MERGED",
+      "merged_into_key" : "core-1",
+      "requirement_id" : "01a1beb6-5720-7cf8-b19f-a85e99d59518",
+      "item_id" : "D-6",
+      "title" : "1. 과업 내용",
+      "requiredness" : "UNKNOWN",
+      "entity_evidence_id" : "01a1beb6-5724-7f06-b612-454ecaad1fc3",
+      "link_role" : "DIRECT",
+      "evidence_span_id" : "01a1beb6-5641-7aa6-ac6c-2575a0728fc0",
+      "span_key" : "prs-748320c5ccad4b4387d18e17166282a4:SYNB-section0-P0001",
+      "page_no" : null,
+      "location_json" : {
+        "null" : false,
+        "type" : "jsonb",
+        "value" : "{\"location\": {\"page\": null, \"table\": null, \"section\": \"Contents/section0.xml\", \"paragraph\": 1}, \"locationKind\": null}"
+      },
+      "content_hash" : "8259b2f1f743973392bf54cbc14c4ce7572272b5e0f04ffc0ec9a28efb936fc2",
+      "quote_text" : "1. 과업 내용",
+      "document_id" : "01a1beb6-5530-72df-ac40-1c3ade653905",
+      "original_name" : "과업지시서.hwpx",
+      "document_revision_id" : "01a1beb6-5525-79e7-8e69-65bead73d083"
+    }, {
+      "core_task_key" : null,
+      "disposition" : "MERGED",
+      "merged_into_key" : "core-1",
+      "requirement_id" : "01a1beb6-5720-7cf8-b19f-a85e99d59518",
+      "item_id" : "D-6",
+      "title" : "1. 과업 내용",
+      "requiredness" : "UNKNOWN",
+      "entity_evidence_id" : "01a1beb6-5724-7f07-9f08-a2a671dba689",
+      "link_role" : "DIRECT",
+      "evidence_span_id" : "01a1beb6-5641-7aa7-b1b7-e989af4bc313",
+      "span_key" : "prs-748320c5ccad4b4387d18e17166282a4:SYNB-section0-P0002",
+      "page_no" : null,
+      "location_json" : {
+        "null" : false,
+        "type" : "jsonb",
+        "value" : "{\"location\": {\"page\": null, \"table\": null, \"section\": \"Contents/section0.xml\", \"paragraph\": 2}, \"locationKind\": null}"
+      },
+      "content_hash" : "385918db5f788ea9774a820d9d709beeaa7146d6efd5cd9ea6b488fa2d507348",
+      "quote_text" : "가. 공공 데이터 수집 기능 구축",
+      "document_id" : "01a1beb6-5530-72df-ac40-1c3ade653905",
+      "original_name" : "과업지시서.hwpx",
+      "document_revision_id" : "01a1beb6-5525-79e7-8e69-65bead73d083"
+    }, {
+      "core_task_key" : null,
+      "disposition" : "MERGED",
+      "merged_into_key" : "core-1",
+      "requirement_id" : "01a1beb6-5720-7cf8-b19f-a85e99d59518",
+      "item_id" : "D-6",
+      "title" : "1. 과업 내용",
+      "requiredness" : "UNKNOWN",
+      "entity_evidence_id" : "01a1beb6-5724-7f08-8524-3987ab1c8a8b",
+      "link_role" : "DIRECT",
+      "evidence_span_id" : "01a1beb6-5641-7aa8-a8b5-422cfd47e023",
+      "span_key" : "prs-748320c5ccad4b4387d18e17166282a4:SYNB-section0-P0003",
+      "page_no" : null,
+      "location_json" : {
+        "null" : false,
+        "type" : "jsonb",
+        "value" : "{\"location\": {\"page\": null, \"table\": null, \"section\": \"Contents/section0.xml\", \"paragraph\": 3}, \"locationKind\": null}"
+      },
+      "content_hash" : "de436dd5c89481c7387cd331e0d65b3fc839d7ec6076172332e2c0c9e68bec1c",
+      "quote_text" : "나. 의미 기반 검색 기능 구축",
+      "document_id" : "01a1beb6-5530-72df-ac40-1c3ade653905",
+      "original_name" : "과업지시서.hwpx",
+      "document_revision_id" : "01a1beb6-5525-79e7-8e69-65bead73d083"
+    }, {
+      "core_task_key" : null,
+      "disposition" : "MERGED",
+      "merged_into_key" : "core-1",
+      "requirement_id" : "01a1beb6-5720-7cf8-b19f-a85e99d59518",
+      "item_id" : "D-6",
+      "title" : "1. 과업 내용",
+      "requiredness" : "UNKNOWN",
+      "entity_evidence_id" : "01a1beb6-5724-7feb-bcab-60dca200874a",
+      "link_role" : "DIRECT",
+      "evidence_span_id" : "01a1beb6-5641-7aa9-abc9-b24be5c7b1e8",
+      "span_key" : "prs-748320c5ccad4b4387d18e17166282a4:SYNB-section0-P0004",
+      "page_no" : null,
+      "location_json" : {
+        "null" : false,
+        "type" : "jsonb",
+        "value" : "{\"location\": {\"page\": null, \"table\": null, \"section\": \"Contents/section0.xml\", \"paragraph\": 4}, \"locationKind\": null}"
+      },
+      "content_hash" : "3a0058f3a297fa960f0c33a8a2cc16a48e48c9e2135d06e6511e730f2b907b4f",
+      "quote_text" : "2. 산출물",
+      "document_id" : "01a1beb6-5530-72df-ac40-1c3ade653905",
+      "original_name" : "과업지시서.hwpx",
+      "document_revision_id" : "01a1beb6-5525-79e7-8e69-65bead73d083"
+    }, {
+      "core_task_key" : null,
+      "disposition" : "MERGED",
+      "merged_into_key" : "core-1",
+      "requirement_id" : "01a1beb6-5720-7cf8-b19f-a85e99d59518",
+      "item_id" : "D-6",
+      "title" : "1. 과업 내용",
+      "requiredness" : "UNKNOWN",
+      "entity_evidence_id" : "01a1beb6-5724-7fec-9f13-e11ada59bd4f",
+      "link_role" : "DIRECT",
+      "evidence_span_id" : "01a1beb6-5641-7aaa-8103-1e08c1c3fa0b",
+      "span_key" : "prs-748320c5ccad4b4387d18e17166282a4:SYNB-section0-P0005",
+      "page_no" : null,
+      "location_json" : {
+        "null" : false,
+        "type" : "jsonb",
+        "value" : "{\"location\": {\"page\": null, \"table\": null, \"section\": \"Contents/section0.xml\", \"paragraph\": 5}, \"locationKind\": null}"
+      },
+      "content_hash" : "e1f6cbbd27006fea4265a30ef7834bc47a3b6341b200572b3d79dfa6c665fb2f",
+      "quote_text" : "가. 착수보고서",
+      "document_id" : "01a1beb6-5530-72df-ac40-1c3ade653905",
+      "original_name" : "과업지시서.hwpx",
+      "document_revision_id" : "01a1beb6-5525-79e7-8e69-65bead73d083"
+    }, {
+      "core_task_key" : null,
+      "disposition" : "MERGED",
+      "merged_into_key" : "core-1",
+      "requirement_id" : "01a1beb6-5720-7cf8-b19f-a85e99d59518",
+      "item_id" : "D-6",
+      "title" : "1. 과업 내용",
+      "requiredness" : "UNKNOWN",
+      "entity_evidence_id" : "01a1beb6-5724-7fed-b4cf-43097964df54",
+      "link_role" : "DIRECT",
+      "evidence_span_id" : "01a1beb6-5641-7aab-b0c5-555d54dda4ee",
+      "span_key" : "prs-748320c5ccad4b4387d18e17166282a4:SYNB-section0-P0006",
+      "page_no" : null,
+      "location_json" : {
+        "null" : false,
+        "type" : "jsonb",
+        "value" : "{\"location\": {\"page\": null, \"table\": null, \"section\": \"Contents/section0.xml\", \"paragraph\": 6}, \"locationKind\": null}"
+      },
+      "content_hash" : "e389d4ecdfb0a18fc741b32253dbfbf2a84cac82b35b90f35a816fd101b5e4bc",
+      "quote_text" : "나. 완료보고서",
+      "document_id" : "01a1beb6-5530-72df-ac40-1c3ade653905",
+      "original_name" : "과업지시서.hwpx",
+      "document_revision_id" : "01a1beb6-5525-79e7-8e69-65bead73d083"
+    } ],
+    "allowedEvidence_013_by_entityType" : [ {
+      "entity_type" : "ELIGIBILITY_RULE",
+      "link_role" : "DIRECT",
+      "links" : 8,
+      "spans" : 4
+    }, {
+      "entity_type" : "EVALUATION_CRITERION",
+      "link_role" : "DIRECT",
+      "links" : 5,
+      "spans" : 5
+    }, {
+      "entity_type" : "REQUIREMENT",
+      "link_role" : "DIRECT",
+      "links" : 15,
+      "spans" : 9
+    }, {
+      "entity_type" : "SUBMISSION_REQUIREMENT",
+      "link_role" : "DIRECT",
+      "links" : 2,
+      "spans" : 2
+    } ],
+    "allowedEvidence_013" : [ {
+      "entity_type" : "ELIGIBILITY_RULE",
+      "json_item_id" : "n2",
+      "link_role" : "DIRECT",
+      "evidence_span_id" : "01a1beb6-560d-7f10-9c0a-f1510b82048a",
+      "span_key" : "prs-4d17dac7fcff49dcb9fd5042e27d3289:SYNA-p2-b2",
+      "document_id" : "01a1beb6-552c-7513-b713-5598714feb53",
+      "page_no" : 2,
+      "location_json" : {
+        "null" : false,
+        "type" : "jsonb",
+        "value" : "{\"location\": {\"bbox\": [0, 0, 1, 1], \"page\": 2, \"block\": 2}, \"locationKind\": null}"
+      },
+      "content_hash" : "453df003bc084745fd6fd0638f8b4ad64c7e28bb94c7fec2cdf2a5b02b3dcc88"
+    }, {
+      "entity_type" : "ELIGIBILITY_RULE",
+      "json_item_id" : "n3",
+      "link_role" : "DIRECT",
+      "evidence_span_id" : "01a1beb6-560d-7f11-961b-abe74d01a669",
+      "span_key" : "prs-4d17dac7fcff49dcb9fd5042e27d3289:SYNA-p2-b3",
+      "document_id" : "01a1beb6-552c-7513-b713-5598714feb53",
+      "page_no" : 2,
+      "location_json" : {
+        "null" : false,
+        "type" : "jsonb",
+        "value" : "{\"location\": {\"bbox\": [0, 0, 1, 1], \"page\": 2, \"block\": 3}, \"locationKind\": null}"
+      },
+      "content_hash" : "90b1752cd44f656d9d112fb30d841ed6173fb3e20163777cef65b6c0f7392fd1"
+    }, {
+      "entity_type" : "ELIGIBILITY_RULE",
+      "json_item_id" : "n4",
+      "link_role" : "DIRECT",
+      "evidence_span_id" : "01a1beb6-560d-7f11-961b-abe74d01a669",
+      "span_key" : "prs-4d17dac7fcff49dcb9fd5042e27d3289:SYNA-p2-b3",
+      "document_id" : "01a1beb6-552c-7513-b713-5598714feb53",
+      "page_no" : 2,
+      "location_json" : {
+        "null" : false,
+        "type" : "jsonb",
+        "value" : "{\"location\": {\"bbox\": [0, 0, 1, 1], \"page\": 2, \"block\": 3}, \"locationKind\": null}"
+      },
+      "content_hash" : "90b1752cd44f656d9d112fb30d841ed6173fb3e20163777cef65b6c0f7392fd1"
+    }, {
+      "entity_type" : "ELIGIBILITY_RULE",
+      "json_item_id" : "n5",
+      "link_role" : "DIRECT",
+      "evidence_span_id" : "01a1beb6-560d-7f11-961b-abe74d01a669",
+      "span_key" : "prs-4d17dac7fcff49dcb9fd5042e27d3289:SYNA-p2-b3",
+      "document_id" : "01a1beb6-552c-7513-b713-5598714feb53",
+      "page_no" : 2,
+      "location_json" : {
+        "null" : false,
+        "type" : "jsonb",
+        "value" : "{\"location\": {\"bbox\": [0, 0, 1, 1], \"page\": 2, \"block\": 3}, \"locationKind\": null}"
+      },
+      "content_hash" : "90b1752cd44f656d9d112fb30d841ed6173fb3e20163777cef65b6c0f7392fd1"
+    }, {
+      "entity_type" : "ELIGIBILITY_RULE",
+      "json_item_id" : "n6",
+      "link_role" : "DIRECT",
+      "evidence_span_id" : "01a1beb6-560d-7f12-b9fd-cd2438d701b3",
+      "span_key" : "prs-4d17dac7fcff49dcb9fd5042e27d3289:SYNA-p2-b4",
+      "document_id" : "01a1beb6-552c-7513-b713-5598714feb53",
+      "page_no" : 2,
+      "location_json" : {
+        "null" : false,
+        "type" : "jsonb",
+        "value" : "{\"location\": {\"bbox\": [0, 0, 1, 1], \"page\": 2, \"block\": 4}, \"locationKind\": null}"
+      },
+      "content_hash" : "591d3a7221f73f34b5f044241b76c3128cd7a0cae4fb0a3b10abef87f1d74227"
+    }, {
+      "entity_type" : "ELIGIBILITY_RULE",
+      "json_item_id" : "n7",
+      "link_role" : "DIRECT",
+      "evidence_span_id" : "01a1beb6-560d-7f13-adc2-898a087ecd81",
+      "span_key" : "prs-4d17dac7fcff49dcb9fd5042e27d3289:SYNA-p2-b5",
+      "document_id" : "01a1beb6-552c-7513-b713-5598714feb53",
+      "page_no" : 2,
+      "location_json" : {
+        "null" : false,
+        "type" : "jsonb",
+        "value" : "{\"location\": {\"bbox\": [0, 0, 1, 1], \"page\": 2, \"block\": 5}, \"locationKind\": null}"
+      },
+      "content_hash" : "28433957224e7b44835da8ef217e964bce540556395710b5bc9a4b0bf956d4a0"
+    }, {
+      "entity_type" : "ELIGIBILITY_RULE",
+      "json_item_id" : "n8",
+      "link_role" : "DIRECT",
+      "evidence_span_id" : "01a1beb6-560d-7f12-b9fd-cd2438d701b3",
+      "span_key" : "prs-4d17dac7fcff49dcb9fd5042e27d3289:SYNA-p2-b4",
+      "document_id" : "01a1beb6-552c-7513-b713-5598714feb53",
+      "page_no" : 2,
+      "location_json" : {
+        "null" : false,
+        "type" : "jsonb",
+        "value" : "{\"location\": {\"bbox\": [0, 0, 1, 1], \"page\": 2, \"block\": 4}, \"locationKind\": null}"
+      },
+      "content_hash" : "591d3a7221f73f34b5f044241b76c3128cd7a0cae4fb0a3b10abef87f1d74227"
+    }, {
+      "entity_type" : "ELIGIBILITY_RULE",
+      "json_item_id" : "n9",
+      "link_role" : "DIRECT",
+      "evidence_span_id" : "01a1beb6-560d-7f13-adc2-898a087ecd81",
+      "span_key" : "prs-4d17dac7fcff49dcb9fd5042e27d3289:SYNA-p2-b5",
+      "document_id" : "01a1beb6-552c-7513-b713-5598714feb53",
+      "page_no" : 2,
+      "location_json" : {
+        "null" : false,
+        "type" : "jsonb",
+        "value" : "{\"location\": {\"bbox\": [0, 0, 1, 1], \"page\": 2, \"block\": 5}, \"locationKind\": null}"
+      },
+      "content_hash" : "28433957224e7b44835da8ef217e964bce540556395710b5bc9a4b0bf956d4a0"
+    }, {
+      "entity_type" : "EVALUATION_CRITERION",
+      "json_item_id" : "V-2/G0",
+      "link_role" : "DIRECT",
+      "evidence_span_id" : "01a1beb6-560e-7d4b-9c44-297e1b155cb7",
+      "span_key" : "prs-4d17dac7fcff49dcb9fd5042e27d3289:SYNA-p3-b4",
+      "document_id" : "01a1beb6-552c-7513-b713-5598714feb53",
+      "page_no" : 3,
+      "location_json" : {
+        "null" : false,
+        "type" : "jsonb",
+        "value" : "{\"location\": {\"bbox\": [0, 0, 1, 1], \"page\": 3, \"block\": 4}, \"locationKind\": null}"
+      },
+      "content_hash" : "f5bf081ac79551605398aa9a0190bd6aa20da8933fe1759c2365c63a9e72789a"
+    }, {
+      "entity_type" : "EVALUATION_CRITERION",
+      "json_item_id" : "V-2/G3",
+      "link_role" : "DIRECT",
+      "evidence_span_id" : "01a1beb6-560e-7d51-9810-38b2e3ec6873",
+      "span_key" : "prs-4d17dac7fcff49dcb9fd5042e27d3289:SYNA-p3-b10",
+      "document_id" : "01a1beb6-552c-7513-b713-5598714feb53",
+      "page_no" : 3,
+      "location_json" : {
+        "null" : false,
+        "type" : "jsonb",
+        "value" : "{\"location\": {\"bbox\": [0, 0, 1, 1], \"page\": 3, \"block\": 10}, \"locationKind\": null}"
+      },
+      "content_hash" : "84c1aca6e1ff2b5b5fec9f509733c047e532d68e7ba357305692a66ff3556e09"
+    }, {
+      "entity_type" : "EVALUATION_CRITERION",
+      "json_item_id" : "V-2/I1",
+      "link_role" : "DIRECT",
+      "evidence_span_id" : "01a1beb6-560e-7d4d-a634-69ea3191ae82",
+      "span_key" : "prs-4d17dac7fcff49dcb9fd5042e27d3289:SYNA-p3-b6",
+      "document_id" : "01a1beb6-552c-7513-b713-5598714feb53",
+      "page_no" : 3,
+      "location_json" : {
+        "null" : false,
+        "type" : "jsonb",
+        "value" : "{\"location\": {\"bbox\": [0, 0, 1, 1], \"page\": 3, \"block\": 6}, \"locationKind\": null}"
+      },
+      "content_hash" : "624b60c58c9d8bfb6ff1886c2fd605d2adeb6ea4da576068201b6c6958ce93f4"
+    }, {
+      "entity_type" : "EVALUATION_CRITERION",
+      "json_item_id" : "V-2/I2",
+      "link_role" : "DIRECT",
+      "evidence_span_id" : "01a1beb6-560e-7d4f-87de-3c4f38e02b56",
+      "span_key" : "prs-4d17dac7fcff49dcb9fd5042e27d3289:SYNA-p3-b8",
+      "document_id" : "01a1beb6-552c-7513-b713-5598714feb53",
+      "page_no" : 3,
+      "location_json" : {
+        "null" : false,
+        "type" : "jsonb",
+        "value" : "{\"location\": {\"bbox\": [0, 0, 1, 1], \"page\": 3, \"block\": 8}, \"locationKind\": null}"
+      },
+      "content_hash" : "d59eced1ded07f84c145592f65bdf854358e009c5cd705f5215bf18697fed103"
+    }, {
+      "entity_type" : "EVALUATION_CRITERION",
+      "json_item_id" : "V-2/I4",
+      "link_role" : "DIRECT",
+      "evidence_span_id" : "01a1beb6-560e-7d53-9796-7474397650d5",
+      "span_key" : "prs-4d17dac7fcff49dcb9fd5042e27d3289:SYNA-p3-b12",
+      "document_id" : "01a1beb6-552c-7513-b713-5598714feb53",
+      "page_no" : 3,
+      "location_json" : {
+        "null" : false,
+        "type" : "jsonb",
+        "value" : "{\"location\": {\"bbox\": [0, 0, 1, 1], \"page\": 3, \"block\": 12}, \"locationKind\": null}"
+      },
+      "content_hash" : "624b60c58c9d8bfb6ff1886c2fd605d2adeb6ea4da576068201b6c6958ce93f4"
+    }, {
+      "entity_type" : "REQUIREMENT",
+      "json_item_id" : "D-4",
+      "link_role" : "DIRECT",
+      "evidence_span_id" : "01a1beb6-560f-7548-a8bc-9e0b308b2265",
+      "span_key" : "prs-4d17dac7fcff49dcb9fd5042e27d3289:SYNA-p4-b4",
+      "document_id" : "01a1beb6-552c-7513-b713-5598714feb53",
+      "page_no" : 4,
+      "location_json" : {
+        "null" : false,
+        "type" : "jsonb",
+        "value" : "{\"location\": {\"bbox\": [0, 0, 1, 1], \"page\": 4, \"block\": 4}, \"locationKind\": null}"
+      },
+      "content_hash" : "fbb7492b1cf6c78649754c4e793bf56febb0f56f59266bd6ae8fa35d88b4648b"
+    }, {
+      "entity_type" : "REQUIREMENT",
+      "json_item_id" : "D-4",
+      "link_role" : "DIRECT",
+      "evidence_span_id" : "01a1beb6-560f-7904-9edc-1d7fe883c294",
+      "span_key" : "prs-4d17dac7fcff49dcb9fd5042e27d3289:SYNA-p4-b5",
+      "document_id" : "01a1beb6-552c-7513-b713-5598714feb53",
+      "page_no" : 4,
+      "location_json" : {
+        "null" : false,
+        "type" : "jsonb",
+        "value" : "{\"location\": {\"bbox\": [0, 0, 1, 1], \"page\": 4, \"block\": 5}, \"locationKind\": null}"
+      },
+      "content_hash" : "08fc0a768862f812cae22c2e3a27918ae2e8f72d706b14fab9661a1c99f22c10"
+    }, {
+      "entity_type" : "REQUIREMENT",
+      "json_item_id" : "D-4",
+      "link_role" : "DIRECT",
+      "evidence_span_id" : "01a1beb6-560f-7905-ae70-4359217fc2df",
+      "span_key" : "prs-4d17dac7fcff49dcb9fd5042e27d3289:SYNA-p4-b6",
+      "document_id" : "01a1beb6-552c-7513-b713-5598714feb53",
+      "page_no" : 4,
+      "location_json" : {
+        "null" : false,
+        "type" : "jsonb",
+        "value" : "{\"location\": {\"bbox\": [0, 0, 1, 1], \"page\": 4, \"block\": 6}, \"locationKind\": null}"
+      },
+      "content_hash" : "f1cd561499843bab9171e5d808b90e440782442965391409022ab2088e3d2221"
+    }, {
+      "entity_type" : "REQUIREMENT",
+      "json_item_id" : "D-6",
+      "link_role" : "DIRECT",
+      "evidence_span_id" : "01a1beb6-5641-7aa6-ac6c-2575a0728fc0",
+      "span_key" : "prs-748320c5ccad4b4387d18e17166282a4:SYNB-section0-P0001",
+      "document_id" : "01a1beb6-5530-72df-ac40-1c3ade653905",
+      "page_no" : null,
+      "location_json" : {
+        "null" : false,
+        "type" : "jsonb",
+        "value" : "{\"location\": {\"page\": null, \"table\": null, \"section\": \"Contents/section0.xml\", \"paragraph\": 1}, \"locationKind\": null}"
+      },
+      "content_hash" : "8259b2f1f743973392bf54cbc14c4ce7572272b5e0f04ffc0ec9a28efb936fc2"
+    }, {
+      "entity_type" : "REQUIREMENT",
+      "json_item_id" : "D-6",
+      "link_role" : "DIRECT",
+      "evidence_span_id" : "01a1beb6-5641-7aa7-b1b7-e989af4bc313",
+      "span_key" : "prs-748320c5ccad4b4387d18e17166282a4:SYNB-section0-P0002",
+      "document_id" : "01a1beb6-5530-72df-ac40-1c3ade653905",
+      "page_no" : null,
+      "location_json" : {
+        "null" : false,
+        "type" : "jsonb",
+        "value" : "{\"location\": {\"page\": null, \"table\": null, \"section\": \"Contents/section0.xml\", \"paragraph\": 2}, \"locationKind\": null}"
+      },
+      "content_hash" : "385918db5f788ea9774a820d9d709beeaa7146d6efd5cd9ea6b488fa2d507348"
+    }, {
+      "entity_type" : "REQUIREMENT",
+      "json_item_id" : "D-6",
+      "link_role" : "DIRECT",
+      "evidence_span_id" : "01a1beb6-5641-7aa8-a8b5-422cfd47e023",
+      "span_key" : "prs-748320c5ccad4b4387d18e17166282a4:SYNB-section0-P0003",
+      "document_id" : "01a1beb6-5530-72df-ac40-1c3ade653905",
+      "page_no" : null,
+      "location_json" : {
+        "null" : false,
+        "type" : "jsonb",
+        "value" : "{\"location\": {\"page\": null, \"table\": null, \"section\": \"Contents/section0.xml\", \"paragraph\": 3}, \"locationKind\": null}"
+      },
+      "content_hash" : "de436dd5c89481c7387cd331e0d65b3fc839d7ec6076172332e2c0c9e68bec1c"
+    }, {
+      "entity_type" : "REQUIREMENT",
+      "json_item_id" : "D-6",
+      "link_role" : "DIRECT",
+      "evidence_span_id" : "01a1beb6-5641-7aa9-abc9-b24be5c7b1e8",
+      "span_key" : "prs-748320c5ccad4b4387d18e17166282a4:SYNB-section0-P0004",
+      "document_id" : "01a1beb6-5530-72df-ac40-1c3ade653905",
+      "page_no" : null,
+      "location_json" : {
+        "null" : false,
+        "type" : "jsonb",
+        "value" : "{\"location\": {\"page\": null, \"table\": null, \"section\": \"Contents/section0.xml\", \"paragraph\": 4}, \"locationKind\": null}"
+      },
+      "content_hash" : "3a0058f3a297fa960f0c33a8a2cc16a48e48c9e2135d06e6511e730f2b907b4f"
+    }, {
+      "entity_type" : "REQUIREMENT",
+      "json_item_id" : "D-6",
+      "link_role" : "DIRECT",
+      "evidence_span_id" : "01a1beb6-5641-7aaa-8103-1e08c1c3fa0b",
+      "span_key" : "prs-748320c5ccad4b4387d18e17166282a4:SYNB-section0-P0005",
+      "document_id" : "01a1beb6-5530-72df-ac40-1c3ade653905",
+      "page_no" : null,
+      "location_json" : {
+        "null" : false,
+        "type" : "jsonb",
+        "value" : "{\"location\": {\"page\": null, \"table\": null, \"section\": \"Contents/section0.xml\", \"paragraph\": 5}, \"locationKind\": null}"
+      },
+      "content_hash" : "e1f6cbbd27006fea4265a30ef7834bc47a3b6341b200572b3d79dfa6c665fb2f"
+    }, {
+      "entity_type" : "REQUIREMENT",
+      "json_item_id" : "D-6",
+      "link_role" : "DIRECT",
+      "evidence_span_id" : "01a1beb6-5641-7aab-b0c5-555d54dda4ee",
+      "span_key" : "prs-748320c5ccad4b4387d18e17166282a4:SYNB-section0-P0006",
+      "document_id" : "01a1beb6-5530-72df-ac40-1c3ade653905",
+      "page_no" : null,
+      "location_json" : {
+        "null" : false,
+        "type" : "jsonb",
+        "value" : "{\"location\": {\"page\": null, \"table\": null, \"section\": \"Contents/section0.xml\", \"paragraph\": 6}, \"locationKind\": null}"
+      },
+      "content_hash" : "e389d4ecdfb0a18fc741b32253dbfbf2a84cac82b35b90f35a816fd101b5e4bc"
+    }, {
+      "entity_type" : "REQUIREMENT",
+      "json_item_id" : "T-5",
+      "link_role" : "DIRECT",
+      "evidence_span_id" : "01a1beb6-5641-7aa6-ac6c-2575a0728fc0",
+      "span_key" : "prs-748320c5ccad4b4387d18e17166282a4:SYNB-section0-P0001",
+      "document_id" : "01a1beb6-5530-72df-ac40-1c3ade653905",
+      "page_no" : null,
+      "location_json" : {
+        "null" : false,
+        "type" : "jsonb",
+        "value" : "{\"location\": {\"page\": null, \"table\": null, \"section\": \"Contents/section0.xml\", \"paragraph\": 1}, \"locationKind\": null}"
+      },
+      "content_hash" : "8259b2f1f743973392bf54cbc14c4ce7572272b5e0f04ffc0ec9a28efb936fc2"
+    }, {
+      "entity_type" : "REQUIREMENT",
+      "json_item_id" : "T-5",
+      "link_role" : "DIRECT",
+      "evidence_span_id" : "01a1beb6-5641-7aa7-b1b7-e989af4bc313",
+      "span_key" : "prs-748320c5ccad4b4387d18e17166282a4:SYNB-section0-P0002",
+      "document_id" : "01a1beb6-5530-72df-ac40-1c3ade653905",
+      "page_no" : null,
+      "location_json" : {
+        "null" : false,
+        "type" : "jsonb",
+        "value" : "{\"location\": {\"page\": null, \"table\": null, \"section\": \"Contents/section0.xml\", \"paragraph\": 2}, \"locationKind\": null}"
+      },
+      "content_hash" : "385918db5f788ea9774a820d9d709beeaa7146d6efd5cd9ea6b488fa2d507348"
+    }, {
+      "entity_type" : "REQUIREMENT",
+      "json_item_id" : "T-5",
+      "link_role" : "DIRECT",
+      "evidence_span_id" : "01a1beb6-5641-7aa8-a8b5-422cfd47e023",
+      "span_key" : "prs-748320c5ccad4b4387d18e17166282a4:SYNB-section0-P0003",
+      "document_id" : "01a1beb6-5530-72df-ac40-1c3ade653905",
+      "page_no" : null,
+      "location_json" : {
+        "null" : false,
+        "type" : "jsonb",
+        "value" : "{\"location\": {\"page\": null, \"table\": null, \"section\": \"Contents/section0.xml\", \"paragraph\": 3}, \"locationKind\": null}"
+      },
+      "content_hash" : "de436dd5c89481c7387cd331e0d65b3fc839d7ec6076172332e2c0c9e68bec1c"
+    }, {
+      "entity_type" : "REQUIREMENT",
+      "json_item_id" : "T-5",
+      "link_role" : "DIRECT",
+      "evidence_span_id" : "01a1beb6-5641-7aa9-abc9-b24be5c7b1e8",
+      "span_key" : "prs-748320c5ccad4b4387d18e17166282a4:SYNB-section0-P0004",
+      "document_id" : "01a1beb6-5530-72df-ac40-1c3ade653905",
+      "page_no" : null,
+      "location_json" : {
+        "null" : false,
+        "type" : "jsonb",
+        "value" : "{\"location\": {\"page\": null, \"table\": null, \"section\": \"Contents/section0.xml\", \"paragraph\": 4}, \"locationKind\": null}"
+      },
+      "content_hash" : "3a0058f3a297fa960f0c33a8a2cc16a48e48c9e2135d06e6511e730f2b907b4f"
+    }, {
+      "entity_type" : "REQUIREMENT",
+      "json_item_id" : "T-5",
+      "link_role" : "DIRECT",
+      "evidence_span_id" : "01a1beb6-5641-7aaa-8103-1e08c1c3fa0b",
+      "span_key" : "prs-748320c5ccad4b4387d18e17166282a4:SYNB-section0-P0005",
+      "document_id" : "01a1beb6-5530-72df-ac40-1c3ade653905",
+      "page_no" : null,
+      "location_json" : {
+        "null" : false,
+        "type" : "jsonb",
+        "value" : "{\"location\": {\"page\": null, \"table\": null, \"section\": \"Contents/section0.xml\", \"paragraph\": 5}, \"locationKind\": null}"
+      },
+      "content_hash" : "e1f6cbbd27006fea4265a30ef7834bc47a3b6341b200572b3d79dfa6c665fb2f"
+    }, {
+      "entity_type" : "REQUIREMENT",
+      "json_item_id" : "T-5",
+      "link_role" : "DIRECT",
+      "evidence_span_id" : "01a1beb6-5641-7aab-b0c5-555d54dda4ee",
+      "span_key" : "prs-748320c5ccad4b4387d18e17166282a4:SYNB-section0-P0006",
+      "document_id" : "01a1beb6-5530-72df-ac40-1c3ade653905",
+      "page_no" : null,
+      "location_json" : {
+        "null" : false,
+        "type" : "jsonb",
+        "value" : "{\"location\": {\"page\": null, \"table\": null, \"section\": \"Contents/section0.xml\", \"paragraph\": 6}, \"locationKind\": null}"
+      },
+      "content_hash" : "e389d4ecdfb0a18fc741b32253dbfbf2a84cac82b35b90f35a816fd101b5e4bc"
+    }, {
+      "entity_type" : "SUBMISSION_REQUIREMENT",
+      "json_item_id" : "SYNA-p4-b1#1",
+      "link_role" : "DIRECT",
+      "evidence_span_id" : "01a1beb6-560f-7546-88eb-19ad070b9a34",
+      "span_key" : "prs-4d17dac7fcff49dcb9fd5042e27d3289:SYNA-p4-b2",
+      "document_id" : "01a1beb6-552c-7513-b713-5598714feb53",
+      "page_no" : 4,
+      "location_json" : {
+        "null" : false,
+        "type" : "jsonb",
+        "value" : "{\"location\": {\"bbox\": [0, 0, 1, 1], \"page\": 4, \"block\": 2}, \"locationKind\": null}"
+      },
+      "content_hash" : "e770e488c8f37bd5afbf90f786e876750f23a5fc37f8ca56783e636473dea847"
+    }, {
+      "entity_type" : "SUBMISSION_REQUIREMENT",
+      "json_item_id" : "SYNA-p4-b1#2",
+      "link_role" : "DIRECT",
+      "evidence_span_id" : "01a1beb6-560f-7547-a225-679fc418b104",
+      "span_key" : "prs-4d17dac7fcff49dcb9fd5042e27d3289:SYNA-p4-b3",
+      "document_id" : "01a1beb6-552c-7513-b713-5598714feb53",
+      "page_no" : 4,
+      "location_json" : {
+        "null" : false,
+        "type" : "jsonb",
+        "value" : "{\"location\": {\"bbox\": [0, 0, 1, 1], \"page\": 4, \"block\": 3}, \"locationKind\": null}"
+      },
+      "content_hash" : "d73fc3bcfd17f0a90e672dc903b19966137e2a85eb5741077071c3b2c4622696"
+    } ],
+    "samePageLocation_twoDocuments_009" : [ {
+      "document_id" : "01a1beb6-552c-7513-b713-5598714feb53",
+      "span_key" : "prs-4d17dac7fcff49dcb9fd5042e27d3289:SYNA-p2-b3",
+      "page_no" : 2,
+      "location_json" : {
+        "null" : false,
+        "type" : "jsonb",
+        "value" : "{\"location\": {\"bbox\": [0, 0, 1, 1], \"page\": 2, \"block\": 3}, \"locationKind\": null}"
+      },
+      "content_hash" : "90b1752cd44f656d9d112fb30d841ed6173fb3e20163777cef65b6c0f7392fd1",
+      "linked_by_013" : true
+    }, {
+      "document_id" : "01a1beb6-5650-7dd9-aa4a-7a613aabbfb7",
+      "span_key" : "prs-63868e5f277e4602b6b2424a7ce0ebbd:SYNA-p2-b3",
+      "page_no" : 2,
+      "location_json" : {
+        "null" : false,
+        "type" : "jsonb",
+        "value" : "{\"location\": {\"bbox\": [0, 0, 1, 1], \"page\": 2, \"block\": 3}, \"locationKind\": null}"
+      },
+      "content_hash" : "90b1752cd44f656d9d112fb30d841ed6173fb3e20163777cef65b6c0f7392fd1",
+      "linked_by_013" : false
+    } ]
+  },
+  "be3Port" : {
+    "noticeVersionId" : "01a1beb6-5525-79e7-8e69-65bead73d083",
+    "revisionNo" : 1,
+    "bundleId" : "01a1beb6-57ea-7e08-8cf5-f663a9ee75c3",
+    "pointerSeq" : 1,
+    "contentHash" : "a7d8337db0d414344e92f637af7a4f2d9032c1e51b651d5bc49c4efe67600b8e",
+    "eligibilityArea" : {
+      "status" : "READY_DATA",
+      "proofRef" : null,
+      "reason" : null,
+      "taskSelectionId" : null
+    },
+    "eligibilityRules" : [ {
+      "ruleId" : "01a1beb6-5720-7cf9-a74c-a9d3b827464d",
+      "parentRuleId" : null,
+      "kind" : "LOGICAL",
+      "logicalOperator" : "AND",
+      "mandatory" : true,
+      "requirement" : "AND",
+      "applicationScope" : "ALL"
+    }, {
+      "ruleId" : "01a1beb6-5720-7cfa-b5b9-5f155f491c31",
+      "parentRuleId" : "01a1beb6-5720-7cf9-a74c-a9d3b827464d",
+      "kind" : "CONDITION",
+      "logicalOperator" : null,
+      "mandatory" : true,
+      "requirement" : "소프트웨어사업자 등록",
+      "applicationScope" : "ALL"
+    }, {
+      "ruleId" : "01a1beb6-5720-7dd1-9893-6e3b89f9b217",
+      "parentRuleId" : "01a1beb6-5720-7dd0-9c81-a2044e1bf675",
+      "kind" : "CONDITION",
+      "logicalOperator" : null,
+      "mandatory" : true,
+      "requirement" : "최근 3년 이내 유사 사업 실적 1건 이상",
+      "applicationScope" : "ALL"
+    }, {
+      "ruleId" : "01a1beb6-5720-7dd4-9a70-0a7e77a61d6b",
+      "parentRuleId" : "01a1beb6-5720-7dd3-8f3d-a0662fe074ed",
+      "kind" : "CONDITION",
+      "logicalOperator" : null,
+      "mandatory" : true,
+      "requirement" : "구성원 모두 소프트웨어사업자 자격 보유",
+      "applicationScope" : "CONSORTIUM"
+    }, {
+      "ruleId" : "01a1beb6-5720-7dd6-b49b-6fe83d150a32",
+      "parentRuleId" : "01a1beb6-5720-7dd5-9ba2-b0b0f1848ff8",
+      "kind" : "CONDITION",
+      "logicalOperator" : null,
+      "mandatory" : true,
+      "requirement" : "부정당업자 제재 기간 중",
+      "applicationScope" : "ALL"
+    }, {
+      "ruleId" : "01a1beb6-5720-7dd0-9c81-a2044e1bf675",
+      "parentRuleId" : "01a1beb6-5720-7cf9-a74c-a9d3b827464d",
+      "kind" : "LOGICAL",
+      "logicalOperator" : "OR",
+      "mandatory" : true,
+      "requirement" : "OR",
+      "applicationScope" : "ALL"
+    }, {
+      "ruleId" : "01a1beb6-5720-7dd2-9f3c-eced10208782",
+      "parentRuleId" : "01a1beb6-5720-7dd0-9c81-a2044e1bf675",
+      "kind" : "CONDITION",
+      "logicalOperator" : null,
+      "mandatory" : true,
+      "requirement" : "정보보호 관리체계 인증 보유",
+      "applicationScope" : "ALL"
+    }, {
+      "ruleId" : "01a1beb6-5720-7dd3-8f3d-a0662fe074ed",
+      "parentRuleId" : "01a1beb6-5720-7cf9-a74c-a9d3b827464d",
+      "kind" : "LOGICAL",
+      "logicalOperator" : "AND",
+      "mandatory" : true,
+      "requirement" : "AND",
+      "applicationScope" : "CONSORTIUM"
+    }, {
+      "ruleId" : "01a1beb6-5720-7dd5-9ba2-b0b0f1848ff8",
+      "parentRuleId" : "01a1beb6-5720-7cf9-a74c-a9d3b827464d",
+      "kind" : "LOGICAL",
+      "logicalOperator" : "NOT",
+      "mandatory" : true,
+      "requirement" : "NOT",
+      "applicationScope" : "ALL"
+    } ],
+    "criteriaArea" : {
+      "status" : "READY_DATA",
+      "proofRef" : null,
+      "reason" : null,
+      "taskSelectionId" : null
+    },
+    "criteria" : [ {
+      "criterionId" : "01a1beb6-5720-7dd7-af76-237ea7470bc3",
+      "parentId" : null,
+      "evaluationStage" : "UNSPECIFIED",
+      "title" : "기술평가",
+      "detail" : null,
+      "officialPoints" : 70.0000,
+      "unit" : null,
+      "scoringMethodText" : null,
+      "leaf" : false,
+      "displayOrder" : 0
+    }, {
+      "criterionId" : "01a1beb6-5720-7f61-b957-2e29f972223a",
+      "parentId" : "01a1beb6-5720-7dd7-af76-237ea7470bc3",
+      "evaluationStage" : "UNSPECIFIED",
+      "title" : "사업 이해도",
+      "detail" : null,
+      "officialPoints" : 30.0000,
+      "unit" : null,
+      "scoringMethodText" : null,
+      "leaf" : true,
+      "displayOrder" : 0
+    }, {
+      "criterionId" : "01a1beb6-5720-7f64-8212-a040b791b14d",
+      "parentId" : "01a1beb6-5720-7f63-a095-0c13b58e422d",
+      "evaluationStage" : "UNSPECIFIED",
+      "title" : "입찰가격",
+      "detail" : null,
+      "officialPoints" : 30.0000,
+      "unit" : null,
+      "scoringMethodText" : null,
+      "leaf" : true,
+      "displayOrder" : 0
+    }, {
+      "criterionId" : "01a1beb6-5720-7f63-a095-0c13b58e422d",
+      "parentId" : null,
+      "evaluationStage" : "UNSPECIFIED",
+      "title" : "가격평가",
+      "detail" : null,
+      "officialPoints" : 30.0000,
+      "unit" : null,
+      "scoringMethodText" : null,
+      "leaf" : false,
+      "displayOrder" : 1
+    }, {
+      "criterionId" : "01a1beb6-5720-7f62-971d-4825fcde2db8",
+      "parentId" : "01a1beb6-5720-7dd7-af76-237ea7470bc3",
+      "evaluationStage" : "UNSPECIFIED",
+      "title" : "수행 방법론",
+      "detail" : null,
+      "officialPoints" : 40.0000,
+      "unit" : null,
+      "scoringMethodText" : null,
+      "leaf" : true,
+      "displayOrder" : 1
+    } ],
+    "stages" : [ {
+      "evaluationStage" : "UNSPECIFIED",
+      "kind" : "OTHER",
+      "leafPointsSum" : 1E+2,
+      "topLevelPointsSum" : 1E+2,
+      "unscoredLeafCount" : 0
+    } ],
+    "tasksArea" : {
+      "status" : "READY_DATA",
+      "proofRef" : null,
+      "reason" : null,
+      "taskSelectionId" : null
+    },
+    "tasks" : [ {
+      "taskId" : "01a1beb6-5720-732e-990c-1d76a6b25bb3",
+      "purpose" : "5. 계약조건",
+      "technology" : null,
+      "deliverables" : null,
+      "scope" : "5. 계약조건\n가. 계약 체결 후 7일 이내 착수계를 제출하여야 함\n나. 과업 완료 시 결과보고서를 제출하여야 함"
+    }, {
+      "taskId" : "01a1beb6-5720-7cf7-a49b-a567aa6027ed",
+      "purpose" : "1. 과업 내용",
+      "technology" : null,
+      "deliverables" : null,
+      "scope" : "1. 과업 내용\n가. 공공 데이터 수집 기능 구축\n나. 의미 기반 검색 기능 구축\n2. 산출물\n가. 착수보고서\n나. 완료보고서"
+    } ],
+    "weights" : [ {
+      "taskId" : "01a1beb6-5720-732e-990c-1d76a6b25bb3",
+      "weight" : 1.0000,
+      "weightVersion" : "equal-weight/v1",
+      "basis" : "EQUAL"
+    }, {
+      "taskId" : "01a1beb6-5720-7cf7-a49b-a567aa6027ed",
+      "weight" : 1.0000,
+      "weightVersion" : "equal-weight/v1",
+      "basis" : "EQUAL"
+    } ]
+  },
+  "rejectedWhenEvidenceUnresolved" : {
+    "case" : "SYNB를 요청 입력에서 뺀 같은 응답",
+    "code" : "EVIDENCE_UNRESOLVED",
+    "detail" : {
+      "REQUIREMENT/D-6/SYNB-section0-P0001@853a996d1e78" : "EVIDENCE_SOURCE_MISMATCH",
+      "REQUIREMENT/D-6/SYNB-section0-P0002@853a996d1e78" : "EVIDENCE_SOURCE_MISMATCH",
+      "REQUIREMENT/D-6/SYNB-section0-P0003@853a996d1e78" : "EVIDENCE_SOURCE_MISMATCH",
+      "REQUIREMENT/D-6/SYNB-section0-P0004@853a996d1e78" : "EVIDENCE_SOURCE_MISMATCH",
+      "REQUIREMENT/D-6/SYNB-section0-P0005@853a996d1e78" : "EVIDENCE_SOURCE_MISMATCH",
+      "REQUIREMENT/D-6/SYNB-section0-P0006@853a996d1e78" : "EVIDENCE_SOURCE_MISMATCH",
+      "REQUIREMENT/T-5/SYNB-section0-P0001@853a996d1e78" : "EVIDENCE_SOURCE_MISMATCH",
+      "REQUIREMENT/T-5/SYNB-section0-P0002@853a996d1e78" : "EVIDENCE_SOURCE_MISMATCH",
+      "REQUIREMENT/T-5/SYNB-section0-P0003@853a996d1e78" : "EVIDENCE_SOURCE_MISMATCH",
+      "REQUIREMENT/T-5/SYNB-section0-P0004@853a996d1e78" : "EVIDENCE_SOURCE_MISMATCH",
+      "REQUIREMENT/T-5/SYNB-section0-P0005@853a996d1e78" : "EVIDENCE_SOURCE_MISMATCH",
+      "REQUIREMENT/T-5/SYNB-section0-P0006@853a996d1e78" : "EVIDENCE_SOURCE_MISMATCH"
+    },
+    "resultSetCreated" : 0
+  }
+}

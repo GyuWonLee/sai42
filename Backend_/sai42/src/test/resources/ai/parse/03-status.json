@@ -1,0 +1,23 @@
+{
+  "serviceJobId": "7febabb8-ba3e-481a-8325-e7e3c38a4798",
+  "aiJobId": "apj-8262594ff6674cdd",
+  "attemptNo": 1,
+  "documentDomain": "NOTICE",
+  "documentId": "de1e9dc3-a575-43c2-9be5-a7b68d6296c1",
+  "contentVersion": 1,
+  "noticeVersionId": "07ccb023-e935-4e7e-b39b-c2d90a2557d0",
+  "status": "SUCCEEDED",
+  "stage": "WRITING_RESULT",
+  "progress": null,
+  "resultAvailable": true,
+  "parseResultId": "prs-d11838d63ecc408184ec2a849044d863",
+  "resultContentSha256": "a2e2dc1bb922f9ec9716502834537cff6b597910bd06f8955cbf82c6b2ee7c11",
+  "documentStatus": "PARSED",
+  "resultExpiresAt": "2026-11-09T02:54:44Z",
+  "resultExpired": false,
+  "latestAttemptNo": 1,
+  "cancelRequested": false,
+  "error": null,
+  "pipelineVersion": "integrated-parse-0.1.0",
+  "updatedAt": "2026-11-02T02:55:13Z"
+}

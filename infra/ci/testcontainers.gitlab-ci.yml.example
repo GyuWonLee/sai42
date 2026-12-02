@@ -1,0 +1,69 @@
+# 비활성 제안. 백엔드 테스트 구성 통합과 EC2 러너 검증을 마친 뒤에만 활성화한다.
+workflow:
+  rules:
+    - if: '$CI_PIPELINE_SOURCE == "merge_request_event" && $CI_MERGE_REQUEST_TARGET_BRANCH_NAME == "backend"'
+    - if: '$CI_PIPELINE_SOURCE == "push" && $CI_COMMIT_BRANCH == "backend"'
+    - if: '$CI_PIPELINE_SOURCE == "web" && ($CI_COMMIT_BRANCH == "backend" || $CI_COMMIT_BRANCH == "infra")'
+    - when: never
+
+stages: [test, build]
+
+.java_backend:
+  image: eclipse-temurin:21-jdk-jammy@sha256:742daacb9316be4b6fc60258f6e4ac2a11882f6c597373c92290a57bfad0d2e0
+  tags: [sai42-build]
+  interruptible: true
+  timeout: 15m
+  resource_group: sai42-backend-build
+  variables:
+    GRADLE_USER_HOME: "$CI_PROJECT_DIR/.gradle-ci"
+  cache:
+    key:
+      prefix: gradle-java21
+      files:
+        - Backend_/sai42/gradle/wrapper/gradle-wrapper.properties
+        - Backend_/sai42/build.gradle
+    paths:
+      - .gradle-ci/caches/
+      - .gradle-ci/wrapper/
+
+test_backend:
+  extends: .java_backend
+  stage: test
+  services:
+    - name: docker:29.9.2-dind-rootless@sha256:ae083cc7de51e7a8e5a597f8fb774ca7914c408a95fc0f1477826a913479518a
+      alias: docker
+      variables:
+        HEALTHCHECK_TCP_PORT: "2376"
+  variables:
+    DOCKER_HOST: tcp://docker:2376
+    DOCKER_TLS_CERTDIR: /certs
+    DOCKER_TLS_VERIFY: "1"
+    DOCKER_CERT_PATH: /certs/client
+    TESTCONTAINERS_HOST_OVERRIDE: docker
+    TESTCONTAINERS_DOCKER_SOCKET_OVERRIDE: /run/user/1000/docker.sock
+  script:
+    - cd Backend_/sai42
+    - sh ./gradlew --no-daemon --max-workers=2 -Dorg.gradle.jvmargs=-Xmx1024m test
+    - find build/test-results/test -name 'TEST-*.xml' -type f | grep -q .
+  artifacts:
+    when: always
+    expire_in: 7 days
+    reports:
+      junit: Backend_/sai42/build/test-results/test/TEST-*.xml
+    paths:
+      - Backend_/sai42/build/reports/tests/test/
+
+package_backend:
+  extends: .java_backend
+  stage: build
+  needs:
+    - job: test_backend
+      artifacts: false
+  script:
+    - cd Backend_/sai42
+    - sh ./gradlew --no-daemon --max-workers=2 -Dorg.gradle.jvmargs=-Xmx1024m bootJar
+  artifacts:
+    name: "sai42-backend-$CI_COMMIT_SHORT_SHA"
+    paths:
+      - Backend_/sai42/build/libs/*.jar
+    expire_in: 7 days

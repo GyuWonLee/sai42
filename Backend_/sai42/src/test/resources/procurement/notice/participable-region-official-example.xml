@@ -1,0 +1,22 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<response>
+    <header>
+        <resultCode>00</resultCode>
+        <resultMsg>정상</resultMsg>
+    </header>
+    <body>
+        <items>
+            <item>
+                <bidNtceNo>R25BK00932003</bidNtceNo>
+                <bidNtceOrd>000</bidNtceOrd>
+                <lmtSno>1</lmtSno>
+                <prtcptPsblRgnNm>광주광역시</prtcptPsblRgnNm>
+                <rgstDt>2025-07-01 06:23:47</rgstDt>
+                <bsnsDivNm>공사</bsnsDivNm>
+            </item>
+        </items>
+        <numOfRows>999</numOfRows>
+        <pageNo>1</pageNo>
+        <totalCount>1</totalCount>
+    </body>
+</response>

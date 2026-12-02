@@ -1,0 +1,50 @@
+kind	schema	name	identity_arguments
+TABLE	public	quality_policies	-
+TABLE	public	company_opportunity_analyses	-
+TABLE	public	eligibility_results	-
+TABLE	public	requirement_results	-
+TABLE	public	evaluation_preparation_results	-
+TABLE	public	analysis_evidence_links	-
+TABLE	public	analysis_filter_results	-
+TABLE	public	analysis_jobs	-
+TABLE	public	analysis_job_items	-
+TABLE	public	analysis_job_dispatches	-
+TABLE	public	analysis_invalidations	-
+TABLE	public	current_recommendations	-
+TABLE	public	recommendation_changes	-
+VIEW	public	v_operational_readiness	-
+FUNCTION	public	fn_be3_quality_policy_immutable	-
+FUNCTION	public	fn_quality_policy	text, jsonb
+FUNCTION	public	fn_check_application_context_json	jsonb
+FUNCTION	public	fn_be3_normalize_application_context	jsonb
+FUNCTION	public	fn_be3_application_context_hash	jsonb
+FUNCTION	public	fn_check_result_summary_json	jsonb
+FUNCTION	public	fn_be3_lock_revision_chain	uuid[], boolean
+FUNCTION	public	fn_lock_company_opportunity_basis	uuid, uuid, text
+FUNCTION	public	fn_be3_lock_dispatch_id	uuid
+FUNCTION	public	fn_be3_lock_job_queue_key	uuid, text, text, text
+FUNCTION	public	fn_check_quality_decision_json	jsonb, boolean
+FUNCTION	public	fn_be3_is_table_owner	regclass
+FUNCTION	public	fn_be3_has_active_admin_candidate	uuid
+FUNCTION	public	fn_be3_append_only	-
+FUNCTION	public	fn_be3_touch_updated_at	-
+FUNCTION	public	fn_be3_check_json_api_refs	jsonb
+FUNCTION	public	fn_be3_json_refs_guard	-
+FUNCTION	public	fn_be3_profile_evidence_usable	uuid, uuid, uuid, text
+FUNCTION	public	fn_be3_analysis_guard	-
+FUNCTION	public	fn_be3_analysis_version_guard	-
+FUNCTION	public	fn_be3_combine_judgments	text[], text
+FUNCTION	public	fn_be3_rule_judgment	uuid, uuid
+FUNCTION	public	fn_be3_result_guard	-
+FUNCTION	public	fn_be3_job_guard	-
+FUNCTION	public	fn_be3_item_guard	-
+FUNCTION	public	fn_be3_refresh_job_counts	-
+FUNCTION	public	fn_be3_dispatch_guard	-
+FUNCTION	public	fn_be3_invalidation_guard	-
+FUNCTION	public	fn_be3_pointer_guard	-
+FUNCTION	public	fn_be3_change_scope_guard	-
+FUNCTION	public	fn_be3_pointer_change_logged	-
+FUNCTION	public	sp_accept_reanalysis_request	uuid, text, uuid, text, text, text, text, uuid, bigint, bigint, bigint, jsonb, text, timestamp with time zone, jsonb, uuid, jsonb
+FUNCTION	public	fn_be3_lock_invalidation_id	uuid
+FUNCTION	public	fn_be3_invalidation_targets	text, uuid, uuid
+FUNCTION	public	sp_invalidate_analyses	uuid, text, text, uuid, uuid, text, timestamp with time zone, text

@@ -1,0 +1,23 @@
+{
+  "name": "01_mr_ai_only",
+  "description": "AI-only MR (AI runtime file list)",
+  "variables": {
+    "CI_PIPELINE_SOURCE": "merge_request_event",
+    "CI_MERGE_REQUEST_TARGET_BRANCH_NAME": "backend",
+    "CI_MERGE_REQUEST_SOURCE_BRANCH_NAME": "feature/x"
+  },
+  "changedFilesFrom": "ai_runtime_only.txt",
+  "expected": {
+    "current": {
+      "pipeline": true,
+      "jobs": [
+        "ai_required_checks"
+      ]
+    },
+    "baseline": {
+      "pipeline": false,
+      "jobs": []
+    }
+  },
+  "source": "real git diff"
+}

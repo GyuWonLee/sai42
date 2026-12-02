@@ -1,0 +1,58 @@
+{
+  "dictionaryVersion": "2026-11-05.v6",
+  "source": "2026-11-11 사용자 전달: BE3가 BE1에서 수신한 프로필 항목 사전(6.11 입력 검사 기준)",
+  "certificationGroups": {
+    "확인서": [
+      "SME_CONFIRMATION",
+      "DIRECT_PRODUCTION",
+      "VENTURE",
+      "INNOBIZ",
+      "MAINBIZ",
+      "WOMEN_OWNED",
+      "DISABLED_OWNED",
+      "SOCIAL_ENTERPRISE",
+      "RESEARCH_INSTITUTE"
+    ],
+    "관리체계 인증": [
+      "ISO_9001",
+      "ISO_27001",
+      "ISMS",
+      "ISMS_P"
+    ],
+    "제품 인증": [
+      "GS",
+      "CC"
+    ],
+    "기타": [
+      "OTHER"
+    ]
+  },
+  "suppliedLabels": {
+    "SME_CONFIRMATION": "중소기업 확인서",
+    "DIRECT_PRODUCTION": "직접생산 확인",
+    "RESEARCH_INSTITUTE": "기업부설연구소"
+  },
+  "companySize": [
+    "LARGE",
+    "MIDDLE_STANDING",
+    "SMALL_MEDIUM",
+    "SMALL",
+    "MICRO",
+    "UNKNOWN"
+  ],
+  "companySizeSuppliedLabels": {
+    "SMALL_MEDIUM": "중소기업, 세부 모름"
+  },
+  "rules": {
+    "preserveExactCodes": true,
+    "recordMappingDictionaryVersion": true,
+    "unlistedCertificationCode": "OTHER",
+    "preserveOriginalText": true,
+    "fuzzyMappingAllowed": false,
+    "otherDecisionOwner": "BE3",
+    "otherDecision": "판정 불가",
+    "separateProductAndCompanyRequirement": true,
+    "companySizeIsCertification": false,
+    "companySizeSubject": "미확정: 재무·규모 subject 협의에서 결정"
+  }
+}

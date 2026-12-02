@@ -1,0 +1,710 @@
+{
+  "postprocessSchemaVersion": "postprocess/v2",
+  "requestId": "pp-syn-1",
+  "noticeVersionId": "nv-synthetic",
+  "structuringAttemptId": "attempt-synthetic-1",
+  "inputSha256": "da8bf469e92924a8a427766d16d3b7b6fa21054abcbc296929e70d5655b1ff8e",
+  "versions": {
+    "evidenceApiVersion": "evidence-api-0.1.1",
+    "noticeAiPipelineVersion": "notice-ai-0.4.0",
+    "schemaVersion": "notice-structure-0.1",
+    "profile": "v4.2",
+    "model": "gpt-6.1-sol",
+    "segmentationVersion": "seg-v2",
+    "stage1PromptVersion": "v4.2-s1-b8f2f9bc2ff7",
+    "stage2PromptVersion": "v4.2-s2-337526b1707d",
+    "contextVersion": "context-0.3",
+    "treeChecksVersion": "tree-checks-0.3",
+    "evidenceEligibilityVersion": "be2-009-btrim-1",
+    "evaluationStageVersion": "evaluation-stage-label-1",
+    "evaluationEvidenceVersion": "evaluation-evidence-labels-1",
+    "transmissionPolicyVersion": "transmission-ko-1.0"
+  },
+  "source": {
+    "scope": "FULL",
+    "inputManifestSha256": "c326125f0aef7b45369bd726ffbb1f9233332a0b7b0737404b18e64ce28afc4b",
+    "documents": [
+      {
+        "documentId": "SYNA",
+        "contentVersion": 1,
+        "parseResultId": "prs-SYNA-1",
+        "documentStatus": "PARSED",
+        "blocksSha256": "89e5bf7395ea218b180488c577b0c93dd926005306551383c69488863ecf34c5",
+        "blockCount": 32
+      },
+      {
+        "documentId": "SYNB",
+        "contentVersion": 1,
+        "parseResultId": "prs-SYNB-1",
+        "documentStatus": "PARSED",
+        "blocksSha256": "853a996d1e78454bb94bc3e3b7834bf540a48152ec5bee79e8b7e3b8b5faf5cf",
+        "blockCount": 6
+      }
+    ],
+    "blocksReceived": 38,
+    "trustBoundary": "BE_SOURCE_MANIFEST_NOT_REVERIFIED_AGAINST_DB",
+    "checks": {
+      "blockTextHash": "VERIFIED",
+      "documentBlocksHash": "VERIFIED",
+      "promptUnits": "REBUILT_FROM_SOURCE",
+      "blockAliases": "REBUILT_FROM_SOURCE"
+    }
+  },
+  "stages": {
+    "stage1": {
+      "inputStatus": "RESPONDED",
+      "inputReason": null,
+      "requestIdentity": "VERIFIED",
+      "requestSha256": "b31e03abeb4aeee7fdf83358a78ffed5a5fc55230ff015fda819a0719a5be0d6",
+      "responseId": "resp_synthetic",
+      "responseModel": "gpt-6.1-sol",
+      "responseStatus": "completed",
+      "status": "COMPLETED",
+      "source": "BE_STORED_RESPONSE",
+      "providerUsage": {
+        "input_tokens": 0,
+        "output_tokens": 0
+      }
+    },
+    "stage2": {
+      "inputStatus": "RESPONDED",
+      "inputReason": null,
+      "requestIdentity": "VERIFIED",
+      "requestSha256": "80f1f986d2ba31c92acea8d9012f11b21b68571d407b6728f61cfbae0f8ee5ea",
+      "responseId": "resp_synthetic",
+      "responseModel": "gpt-6.1-sol",
+      "responseStatus": "completed",
+      "status": "COMPLETED",
+      "source": "BE_STORED_RESPONSE",
+      "providerUsage": {
+        "input_tokens": 0,
+        "output_tokens": 0
+      }
+    }
+  },
+  "overallStatus": "PARTIAL",
+  "overallReason": "SOME_AREAS_NOT_COMPLETED",
+  "areas": {
+    "OVERVIEW": {
+      "status": "SUCCEEDED",
+      "reason": null,
+      "itemCount": 1,
+      "reviewRequired": false,
+      "possibleOmissions": [],
+      "completeness": {
+        "localSectionCheck": "EXECUTED",
+        "omissionHintCheck": "EXECUTED",
+        "noOmissionConfirmed": false
+      },
+      "inputReadiness": {
+        "status": "NOT_READY",
+        "proof": null,
+        "requiredInputKeys": [
+          "PARSE:prs-SYNA-1",
+          "PARSE:prs-SYNB-1"
+        ]
+      }
+    },
+    "ELIGIBILITY": {
+      "status": "FAILED",
+      "reason": "INVALID_MODEL_ROWS",
+      "itemCount": null,
+      "reviewRequired": true,
+      "possibleOmissions": [
+        {
+          "area": "E",
+          "keyword": "참가자격",
+          "unitNs": [
+            1
+          ]
+        },
+        {
+          "area": "E",
+          "kind": "SECTION_NOT_SELECTED",
+          "heading": "2. 입찰 참가자격",
+          "headingBlockId": "SYNA-p2-b1",
+          "status": "NOT_SELECTED",
+          "uncoveredBlocks": 4,
+          "equivalentTextRatio": 0.0
+        }
+      ],
+      "completeness": {
+        "localSectionCheck": "EXECUTED",
+        "omissionHintCheck": "EXECUTED",
+        "noOmissionConfirmed": false
+      },
+      "inputReadiness": {
+        "status": "NOT_READY",
+        "proof": null,
+        "requiredInputKeys": [
+          "PARSE:prs-SYNA-1",
+          "PARSE:prs-SYNB-1"
+        ]
+      }
+    },
+    "TASK": {
+      "status": "NOT_FOUND_IN_PROCESSED_INPUT",
+      "reason": null,
+      "itemCount": 0,
+      "reviewRequired": true,
+      "possibleOmissions": [
+        {
+          "area": "T",
+          "keyword": "과업 내용",
+          "unitNs": [
+            4
+          ]
+        }
+      ],
+      "completeness": {
+        "localSectionCheck": "EXECUTED",
+        "omissionHintCheck": "EXECUTED",
+        "noOmissionConfirmed": false
+      },
+      "inputReadiness": {
+        "status": "NOT_READY",
+        "proof": null,
+        "requiredInputKeys": [
+          "PARSE:prs-SYNA-1",
+          "PARSE:prs-SYNB-1"
+        ]
+      }
+    },
+    "EVALUATION": {
+      "status": "NOT_FOUND_IN_PROCESSED_INPUT",
+      "reason": null,
+      "itemCount": 0,
+      "reviewRequired": true,
+      "possibleOmissions": [
+        {
+          "area": "V",
+          "keyword": "배점",
+          "unitNs": [
+            2
+          ]
+        },
+        {
+          "area": "V",
+          "kind": "SECTION_NOT_SELECTED",
+          "heading": "3. 평가 방법",
+          "headingBlockId": "SYNA-p3-b1",
+          "status": "NOT_SELECTED",
+          "uncoveredBlocks": 13,
+          "equivalentTextRatio": 0.0
+        }
+      ],
+      "completeness": {
+        "localSectionCheck": "EXECUTED",
+        "omissionHintCheck": "EXECUTED",
+        "noOmissionConfirmed": false
+      },
+      "inputReadiness": {
+        "status": "NOT_READY",
+        "proof": null,
+        "requiredInputKeys": [
+          "PARSE:prs-SYNA-1",
+          "PARSE:prs-SYNB-1"
+        ]
+      }
+    },
+    "BID_SUBMISSION": {
+      "status": "NOT_FOUND_IN_PROCESSED_INPUT",
+      "reason": null,
+      "itemCount": 0,
+      "reviewRequired": true,
+      "possibleOmissions": [
+        {
+          "area": "S",
+          "keyword": "제출서류",
+          "unitNs": [
+            3
+          ]
+        },
+        {
+          "area": "S",
+          "kind": "SECTION_NOT_SELECTED",
+          "heading": "4. 제출서류",
+          "headingBlockId": "SYNA-p4-b1",
+          "status": "NOT_SELECTED",
+          "uncoveredBlocks": 2,
+          "equivalentTextRatio": 0.0
+        }
+      ],
+      "completeness": {
+        "localSectionCheck": "EXECUTED",
+        "omissionHintCheck": "EXECUTED",
+        "noOmissionConfirmed": false
+      },
+      "inputReadiness": {
+        "status": "NOT_READY",
+        "proof": null,
+        "requiredInputKeys": [
+          "PARSE:prs-SYNA-1",
+          "PARSE:prs-SYNB-1"
+        ]
+      }
+    },
+    "DELIVERABLE": {
+      "status": "NOT_FOUND_IN_PROCESSED_INPUT",
+      "reason": null,
+      "itemCount": 0,
+      "reviewRequired": true,
+      "possibleOmissions": [
+        {
+          "area": "D",
+          "keyword": "산출물",
+          "unitNs": [
+            4
+          ]
+        }
+      ],
+      "completeness": {
+        "localSectionCheck": "EXECUTED",
+        "omissionHintCheck": "EXECUTED",
+        "noOmissionConfirmed": false
+      },
+      "inputReadiness": {
+        "status": "NOT_READY",
+        "proof": null,
+        "requiredInputKeys": [
+          "PARSE:prs-SYNA-1",
+          "PARSE:prs-SYNB-1"
+        ]
+      }
+    }
+  },
+  "items": [
+    {
+      "itemKey": "O-0",
+      "area": "OVERVIEW",
+      "modelArea": "OVERVIEW",
+      "areaSource": "MODEL",
+      "derivedFrom": null,
+      "selectionIndex": 0,
+      "unitRange": [
+        0,
+        0
+      ],
+      "unitKeys": [
+        "seg-v2:c326125f0aef:0"
+      ],
+      "documentId": "SYNA",
+      "evidenceKind": "RANGE",
+      "evidenceKeys": [
+        "SYNA-p1-b1@89e5bf7395ea",
+        "SYNA-p1-b2@89e5bf7395ea",
+        "SYNA-p1-b3@89e5bf7395ea"
+      ],
+      "text": "1. 사업개요\n가. 사업명: 합성 데이터 플랫폼 구축\n나. 사업기간: 계약일로부터 6개월",
+      "textSource": "SOURCE_BLOCKS",
+      "status": "AI_CANDIDATE",
+      "reviewRequired": true,
+      "reviewReasons": [
+        "REQUIREDNESS_UNKNOWN"
+      ],
+      "overlaps": [],
+      "requiredness": "UNKNOWN",
+      "requiredCondition": null
+    }
+  ],
+  "rejectedSelections": [
+    {
+      "index": 1,
+      "area": "E",
+      "error": "INVALID_RANGE"
+    }
+  ],
+  "unassignedValidationErrors": [],
+  "duplicateSelections": [],
+  "areaCorrections": [],
+  "eligibilityTree": {
+    "status": "NOT_REQUESTED",
+    "validationErrors": [],
+    "issues": [],
+    "nodeCount": null,
+    "humanReview": "PENDING",
+    "adoptionStatus": "REVIEW_REQUIRED",
+    "automaticEligibilityDecisionAllowed": false,
+    "basedOn": {
+      "inputManifestSha256": "c326125f0aef7b45369bd726ffbb1f9233332a0b7b0737404b18e64ce28afc4b",
+      "stage1RestoredSha256": "5a71620dc41bbeb225ab047e83f464b1a8b2aac76d9368f9f1a607ecdd735b9c",
+      "overviewUnitKeys": [
+        "seg-v2:c326125f0aef:0"
+      ]
+    },
+    "issueCheck": {
+      "checksRun": [],
+      "noIssueConfirmed": false,
+      "note": "트리가 없어 점검하지 않음"
+    },
+    "tree": null,
+    "rejectedTree": null
+  },
+  "summary": {
+    "status": "AI_DRAFT",
+    "reason": null,
+    "text": "합성 데이터 플랫폼 구축 사업 공고",
+    "rejectedText": null,
+    "sourceUnitIds": [
+      0
+    ],
+    "sourceUnitKeys": [
+      "seg-v2:c326125f0aef:0"
+    ],
+    "humanReview": "PENDING",
+    "basedOn": {
+      "inputManifestSha256": "c326125f0aef7b45369bd726ffbb1f9233332a0b7b0737404b18e64ce28afc4b",
+      "stage1RestoredSha256": "5a71620dc41bbeb225ab047e83f464b1a8b2aac76d9368f9f1a607ecdd735b9c",
+      "overviewUnitKeys": [
+        "seg-v2:c326125f0aef:0"
+      ]
+    }
+  },
+  "evaluationPoints": [],
+  "submissionDocuments": {
+    "version": "context-0.3",
+    "lists": [
+      {
+        "documentId": "SYNA",
+        "headingBlockId": "SYNA-p4-b1",
+        "heading": "4. 제출서류",
+        "context": "BID_SUBMISSION",
+        "items": [
+          {
+            "no": 1,
+            "text": "입찰참가신청서 1부",
+            "copies": "1부",
+            "appliesWhen": null,
+            "formRef": null,
+            "key": "입찰참가신청서1부",
+            "blockIds": [
+              "SYNA-p4-b2"
+            ],
+            "requiredness": "UNKNOWN",
+            "requiredCondition": null,
+            "reviewRequired": true,
+            "reviewReasons": [
+              "REQUIREDNESS_UNKNOWN"
+            ]
+          },
+          {
+            "no": 2,
+            "text": "공동수급협정서 1부(공동수급 시)",
+            "copies": "1부",
+            "appliesWhen": "공동수급 시",
+            "formRef": null,
+            "key": "공동수급협정서1부",
+            "blockIds": [
+              "SYNA-p4-b3"
+            ],
+            "requiredness": "UNKNOWN",
+            "requiredCondition": null,
+            "reviewRequired": true,
+            "reviewReasons": [
+              "REQUIREDNESS_UNKNOWN"
+            ]
+          }
+        ],
+        "notes": [],
+        "blockIds": [
+          "SYNA-p4-b2",
+          "SYNA-p4-b3"
+        ]
+      }
+    ],
+    "issues": []
+  },
+  "sectionCoverage": {
+    "version": "context-0.3",
+    "sections": [
+      {
+        "headingBlockId": "SYNA-p2-b1",
+        "heading": "2. 입찰 참가자격",
+        "documentId": "SYNA",
+        "context": "ELIGIBILITY",
+        "area": "E",
+        "blocks": 4,
+        "uncoveredBlocks": 4,
+        "equivalentTextRatio": 0.0,
+        "status": "NOT_SELECTED",
+        "uncoveredBlockIds": [
+          "SYNA-p2-b2",
+          "SYNA-p2-b3",
+          "SYNA-p2-b4",
+          "SYNA-p2-b5"
+        ]
+      },
+      {
+        "headingBlockId": "SYNA-p3-b1",
+        "heading": "3. 평가 방법",
+        "documentId": "SYNA",
+        "context": "EVALUATION",
+        "area": "V",
+        "blocks": 13,
+        "uncoveredBlocks": 13,
+        "equivalentTextRatio": 0.0,
+        "status": "NOT_SELECTED",
+        "uncoveredBlockIds": [
+          "SYNA-p3-b2",
+          "SYNA-p3-b3",
+          "SYNA-p3-b4",
+          "SYNA-p3-b5",
+          "SYNA-p3-b6",
+          "SYNA-p3-b7",
+          "SYNA-p3-b8",
+          "SYNA-p3-b9",
+          "SYNA-p3-b10",
+          "SYNA-p3-b11",
+          "SYNA-p3-b12",
+          "SYNA-p3-b13",
+          "SYNA-p3-b14"
+        ]
+      },
+      {
+        "headingBlockId": "SYNA-p4-b1",
+        "heading": "4. 제출서류",
+        "documentId": "SYNA",
+        "context": "BID_SUBMISSION",
+        "area": "S",
+        "blocks": 2,
+        "uncoveredBlocks": 2,
+        "equivalentTextRatio": 0.0,
+        "status": "NOT_SELECTED",
+        "uncoveredBlockIds": [
+          "SYNA-p4-b2",
+          "SYNA-p4-b3"
+        ]
+      }
+    ],
+    "hints": [
+      {
+        "area": "E",
+        "kind": "SECTION_NOT_SELECTED",
+        "heading": "2. 입찰 참가자격",
+        "headingBlockId": "SYNA-p2-b1",
+        "status": "NOT_SELECTED",
+        "uncoveredBlocks": 4,
+        "equivalentTextRatio": 0.0
+      },
+      {
+        "area": "V",
+        "kind": "SECTION_NOT_SELECTED",
+        "heading": "3. 평가 방법",
+        "headingBlockId": "SYNA-p3-b1",
+        "status": "NOT_SELECTED",
+        "uncoveredBlocks": 13,
+        "equivalentTextRatio": 0.0
+      },
+      {
+        "area": "S",
+        "kind": "SECTION_NOT_SELECTED",
+        "heading": "4. 제출서류",
+        "headingBlockId": "SYNA-p4-b1",
+        "status": "NOT_SELECTED",
+        "uncoveredBlocks": 2,
+        "equivalentTextRatio": 0.0
+      }
+    ]
+  },
+  "derivedStatuses": {
+    "ELIGIBILITY_TREE": {
+      "status": "NOT_REQUESTED",
+      "nodeCount": null,
+      "reviewRequired": true,
+      "validationErrors": []
+    },
+    "SUMMARY": {
+      "status": "AI_DRAFT",
+      "reason": null
+    },
+    "EVALUATION_POINTS": {
+      "status": "NOT_FOUND_IN_DOCUMENT"
+    }
+  },
+  "validity": {
+    "status": "NO_INVALID_PARTS",
+    "basis": "derivedStatuses",
+    "invalidParts": [],
+    "notValidatedParts": []
+  },
+  "pendingParts": [
+    {
+      "part": "ELIGIBILITY",
+      "status": "FAILED",
+      "reason": "INVALID_MODEL_ROWS"
+    }
+  ],
+  "evidence": {
+    "SYNA-p1-b1@89e5bf7395ea": {
+      "evidenceKey": "SYNA-p1-b1@89e5bf7395ea",
+      "spanKey": "SYNA-p1-b1@89e5bf7395ea",
+      "documentId": "SYNA",
+      "contentVersion": 1,
+      "parseResultId": "prs-SYNA-1",
+      "blockId": "SYNA-p1-b1",
+      "location": {
+        "page": 1,
+        "block": 1,
+        "bbox": [
+          0,
+          0,
+          1,
+          1
+        ]
+      },
+      "displayQuote": "1. 사업개요",
+      "displayQuoteSha256": "74d7182c7dc549713cf9204b7f24ab65534b50c22d2c524877efa41950b2f2b0",
+      "quoteSource": "SOURCE_BLOCK_HASH_ONLY",
+      "quoteSha256": "74d7182c7dc549713cf9204b7f24ab65534b50c22d2c524877efa41950b2f2b0",
+      "alsoAppearsAt": []
+    },
+    "SYNA-p1-b2@89e5bf7395ea": {
+      "evidenceKey": "SYNA-p1-b2@89e5bf7395ea",
+      "spanKey": "SYNA-p1-b2@89e5bf7395ea",
+      "documentId": "SYNA",
+      "contentVersion": 1,
+      "parseResultId": "prs-SYNA-1",
+      "blockId": "SYNA-p1-b2",
+      "location": {
+        "page": 1,
+        "block": 2,
+        "bbox": [
+          0,
+          0,
+          1,
+          1
+        ]
+      },
+      "displayQuote": "가. 사업명: 합성 데이터 플랫폼 구축",
+      "displayQuoteSha256": "f49f034f17522298ce1d86fd02c080de323de764252718f7c5ece2a9054a14fa",
+      "quoteSource": "SOURCE_BLOCK_HASH_ONLY",
+      "quoteSha256": "f49f034f17522298ce1d86fd02c080de323de764252718f7c5ece2a9054a14fa",
+      "alsoAppearsAt": []
+    },
+    "SYNA-p1-b3@89e5bf7395ea": {
+      "evidenceKey": "SYNA-p1-b3@89e5bf7395ea",
+      "spanKey": "SYNA-p1-b3@89e5bf7395ea",
+      "documentId": "SYNA",
+      "contentVersion": 1,
+      "parseResultId": "prs-SYNA-1",
+      "blockId": "SYNA-p1-b3",
+      "location": {
+        "page": 1,
+        "block": 3,
+        "bbox": [
+          0,
+          0,
+          1,
+          1
+        ]
+      },
+      "displayQuote": "나. 사업기간: 계약일로부터 6개월",
+      "displayQuoteSha256": "b706db4e128572a63d9bfd12629b37da400200d0e41afe42753fdf45db89895f",
+      "quoteSource": "SOURCE_BLOCK_HASH_ONLY",
+      "quoteSha256": "b706db4e128572a63d9bfd12629b37da400200d0e41afe42753fdf45db89895f",
+      "alsoAppearsAt": []
+    }
+  },
+  "nextModelRequest": null,
+  "humanReview": "PENDING",
+  "automaticEligibilityDecisionAllowed": false,
+  "notes": [
+    "인용문(quote)은 요청의 원문 블록에서 복원했고 모델 출력 문장을 근거로 쓰지 않았다.",
+    "자격 트리 condition은 모델이 줄여 쓴 문장이며 근거는 evidenceKeys의 원문이다.",
+    "source manifest는 BE 신뢰 경계다. AI는 DB로 원본을 재검증하지 않았다.",
+    "itemCount 0은 처리한 입력에서 모델이 고르지 않았다는 뜻이며 누락 없음의 증거가 아니다.",
+    "overallStatus는 처리 완전성이다. 구조 유효성은 validity(derivedStatuses 요약)로 따로 본다. NO_INVALID_PARTS는 검증 완료나 사용 허가가 아니다."
+  ],
+  "timing": {
+    "totalMs": 16.2
+  },
+  "responsePhase": "FINAL",
+  "inputOutcomes": [
+    {
+      "inputKey": "PARSE:prs-SYNA-1",
+      "outcomeStatus": "PARTIAL",
+      "outcomeComplete": false,
+      "processedScope": {
+        "scopeVersion": "ALL_PARSED_BLOCKS/v1",
+        "documentId": "SYNA",
+        "contentVersion": 1,
+        "parseResultId": "prs-SYNA-1",
+        "contentFingerprint": "c7e6eff2e027a886912e2f5e4a1b601100de58bce4ab63ff304aafb399aba2af",
+        "blockIds": [
+          "SYNA-p1-b1",
+          "SYNA-p1-b2",
+          "SYNA-p1-b3",
+          "SYNA-p1-b4",
+          "SYNA-p2-b1",
+          "SYNA-p2-b2",
+          "SYNA-p2-b3",
+          "SYNA-p2-b4",
+          "SYNA-p2-b5",
+          "SYNA-p2-b6",
+          "SYNA-p3-b1",
+          "SYNA-p3-b2",
+          "SYNA-p3-b3",
+          "SYNA-p3-b4",
+          "SYNA-p3-b5",
+          "SYNA-p3-b6",
+          "SYNA-p3-b7",
+          "SYNA-p3-b8",
+          "SYNA-p3-b9",
+          "SYNA-p3-b10",
+          "SYNA-p3-b11",
+          "SYNA-p3-b12",
+          "SYNA-p3-b13",
+          "SYNA-p3-b14",
+          "SYNA-p3-b15",
+          "SYNA-p4-b1",
+          "SYNA-p4-b2",
+          "SYNA-p4-b3",
+          "SYNA-p4-b4",
+          "SYNA-p4-b5",
+          "SYNA-p4-b6",
+          "SYNA-p4-b7"
+        ],
+        "requiredAreas": [
+          "O",
+          "E",
+          "T",
+          "V",
+          "S",
+          "D"
+        ],
+        "reason": "REQUIRED_SCOPE_NOT_COMPLETE"
+      }
+    },
+    {
+      "inputKey": "PARSE:prs-SYNB-1",
+      "outcomeStatus": "PARTIAL",
+      "outcomeComplete": false,
+      "processedScope": {
+        "scopeVersion": "ALL_PARSED_BLOCKS/v1",
+        "documentId": "SYNB",
+        "contentVersion": 1,
+        "parseResultId": "prs-SYNB-1",
+        "contentFingerprint": "6b29238219575a2c8f9f5b706cae056d49b73d977926bd69d852b3f9a5d854da",
+        "blockIds": [
+          "SYNB-section0-P0001",
+          "SYNB-section0-P0002",
+          "SYNB-section0-P0003",
+          "SYNB-section0-P0004",
+          "SYNB-section0-P0005",
+          "SYNB-section0-P0006"
+        ],
+        "requiredAreas": [
+          "O",
+          "E",
+          "T",
+          "V",
+          "S",
+          "D"
+        ],
+        "reason": "REQUIRED_SCOPE_NOT_COMPLETE"
+      }
+    }
+  ],
+  "resultId": "815df0bf-1a5a-59b9-b681-6e6fb5ce415e",
+  "resultContentSha256": "3b69acb1e1cf5a0803e8e969f80f8c03386dc926c4fd494f41d073e8c17e03b2"
+}

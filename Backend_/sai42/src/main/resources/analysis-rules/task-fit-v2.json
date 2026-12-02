@@ -1,0 +1,7 @@
+{
+  "version": "task-fit-v2",
+  "minComparableRatio": 0.5,
+  "highThreshold": 0.7,
+  "mediumThreshold": 0.2,
+  "relevance": {"DIRECT": 1.0, "PARTIAL": 0.6, "INDIRECT": 0.3, "NO_EVIDENCE": 0}
+}

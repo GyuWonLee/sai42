@@ -1,0 +1,7 @@
+{
+  "method": "GET",
+  "path": "/internal/v1/structuring/spec",
+  "query": {
+    "profile": "v5"
+  }
+}

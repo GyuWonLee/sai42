@@ -1,0 +1,22 @@
+package a509.sai42.analysis.llm.application;
+
+import java.util.*;
+import org.junit.jupiter.api.Test;
+import a509.sai42.analysis.input.NoticeAdoptedEvidenceSource.*;
+import a509.sai42.analysis.llm.api.*;
+import a509.sai42.analysis.llm.api.NoticeMethodEnrichment.*;
+import static a509.sai42.analysis.llm.AdoptedNoticeFixtures.*;
+import static org.junit.jupiter.api.Assertions.*;
+
+class AdoptedNoticePreparationTest {
+    @Test void adoptedFactsAndUnknownMethodRemainUnchanged(){var p=prepared();assertEquals(fixed(),p.fixed());assertEquals(List.of(LEAF),p.methodTargets().stream().map(c->c.criterionId()).toList());assertNull(p.fixed().criteria().get(1).scoringMethodText());assertEquals("OR",p.fixed().eligibilityRules().getFirst().logicalOperator());assertEquals(List.of(TASK_SOURCE.spanId()),p.fixed().tasks().getFirst().evidenceSpanIds());}
+    @Test void mismatchedBundleAndGenerationAreRejected(){assertThrows(AssessmentFailure.class,()->new AdoptedNoticePreparation(fixed(),new Snapshot(VERSION,UUID.randomUUID(),1,evidence().byEntity())));assertThrows(AssessmentFailure.class,()->new AdoptedNoticePreparation(fixed(),new Snapshot(VERSION,BUNDLE,2,evidence().byEntity())));}
+    @Test void missingAndForeignSourcesAreRejected(){var missing=new HashMap<>(evidence().byEntity());missing.put(TASK,List.of());assertThrows(AssessmentFailure.class,()->new AdoptedNoticePreparation(fixed(),new Snapshot(VERSION,BUNDLE,1,missing)));var foreign=new HashMap<>(evidence().byEntity());foreign.put(UUID.randomUUID(),List.of(QUALITY));assertThrows(AssessmentFailure.class,()->new AdoptedNoticePreparation(fixed(),new Snapshot(VERSION,BUNDLE,1,foreign)));}
+    @Test void sourceHashChangesWhenLiteralTextChanges(){var changed=new HashMap<>(evidence().byEntity());changed.put(LEAF,List.of(new Span(QUALITY.spanId(),DOC,3,"P001",QUALITY.quote()+" 단서")));assertNotEquals(prepared().checksum(),new AdoptedNoticePreparation(fixed(),new Snapshot(VERSION,BUNDLE,1,changed)).checksum());}
+    @Test void unavailableDocumentCannotSupplyAdoptedEvidence(){assertThrows(AssessmentFailure.class,()->prepared().requireDocuments(List.of()));}
+    @Test void onlySupplementedMethodsAreAccepted(){var in=input();assertEquals(Map.of(LEAF,"QUALITATIVE"),response(in).validate(in));assertTrue(response(in,Method.UNKNOWN,List.of()).validate(in).isEmpty());}
+    @Test void missingExtraAndDuplicateCriterionCannotBeSmuggledIntoResponse(){var in=input();var good=response(in);assertThrows(AssessmentFailure.class,()->new Response(good.requestId(),good.inputChecksum(),good.documentManifestHash(),good.adoptionChecksum(),List.of()).validate(in));assertThrows(AssessmentFailure.class,()->new Response(good.requestId(),good.inputChecksum(),good.documentManifestHash(),good.adoptionChecksum(),List.of(good.methods().getFirst(),good.methods().getFirst())).validate(in));var extra=new Item(PRICE,Method.QUALITATIVE,"wrong",good.methods().getFirst().citations());assertThrows(AssessmentFailure.class,()->new Response(good.requestId(),good.inputChecksum(),good.documentManifestHash(),good.adoptionChecksum(),List.of(extra)).validate(in));}
+    @Test void mismatchedIdentityUnavailableQuoteAndWrongPageAreRejected(){var in=input();var good=response(in);assertThrows(AssessmentFailure.class,()->new Response(UUID.randomUUID(),good.inputChecksum(),good.documentManifestHash(),good.adoptionChecksum(),good.methods()).validate(in));assertThrows(AssessmentFailure.class,()->response(in,Method.QUALITATIVE,List.of(new Citation(QUALITY.spanId(),"변조된 원문",3))).validate(in));assertThrows(AssessmentFailure.class,()->response(in,Method.QUALITATIVE,List.of(new Citation(PRICE_SOURCE.spanId(),PRICE_SOURCE.quote(),4))).validate(in));assertThrows(AssessmentFailure.class,()->response(in,Method.QUALITATIVE,List.of(new Citation(QUALITY.spanId(),QUALITY.quote(),4))).validate(in));}
+    @Test void knownMethodsNeedSourceAndUnknownCannotClaimSupport(){var in=input();assertThrows(AssessmentFailure.class,()->response(in,Method.QUALITATIVE,List.of()).validate(in));assertThrows(AssessmentFailure.class,()->response(in,Method.UNKNOWN,List.of(new Citation(QUALITY.spanId(),QUALITY.quote(),3))).validate(in));}
+    @Test void allowedSourceHashBindsUnmodifiedQuote(){var p=prepared();var q=p.allowedEvidence().stream().filter(e->e.ref().evidenceId().equals(QUALITY.spanId())).findFirst().orElseThrow();assertEquals(QUALITY.quote(),q.text());assertEquals(AllowedEvidence.ref(EvidenceDomain.NOTICE,QUALITY.spanId(),"adopted:P001",QUALITY.quote()),q.ref());}
+}

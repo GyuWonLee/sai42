@@ -1,0 +1,231 @@
+{
+  "type": "object",
+  "additionalProperties": false,
+  "properties": {
+    "schemaVersion": {
+      "const": "scoring-qualitative-ratio-request-v1"
+    },
+    "promptVersion": {
+      "const": "scoring-qualitative-ratio-v1"
+    },
+    "rubricVersion": {
+      "const": "assessment-qualitative-ratio-v1"
+    },
+    "policy": {
+      "const": "NO_NON_PRICE_QUANTITATIVE_LEAVES"
+    },
+    "scoringRequestId": {
+      "type": "string",
+      "format": "uuid"
+    },
+    "planId": {
+      "type": "string",
+      "format": "uuid"
+    },
+    "planHash": {
+      "type": "string",
+      "pattern": "^[0-9a-f]{64}$"
+    },
+    "officialItems": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "properties": {
+          "itemRef": {
+            "type": "string",
+            "format": "uuid"
+          },
+          "maxScore": {
+            "type": "number",
+            "exclusiveMinimum": 0
+          },
+          "method": {
+            "const": "QUALITATIVE"
+          },
+          "rubricId": {
+            "const": "official-qualitative-ratio-v1"
+          },
+          "title": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 4000,
+            "pattern": "\\S"
+          },
+          "unit": {
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "noticeEvidence": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "additionalProperties": false,
+              "properties": {
+                "ref": {
+                  "type": "object",
+                  "additionalProperties": false,
+                  "properties": {
+                    "domain": {
+                      "const": "NOTICE"
+                    },
+                    "evidenceId": {
+                      "type": "string",
+                      "format": "uuid"
+                    },
+                    "fragmentId": {
+                      "type": "string",
+                      "minLength": 1,
+                      "maxLength": 4000,
+                      "pattern": "\\S"
+                    },
+                    "textSha256": {
+                      "type": "string",
+                      "pattern": "^[0-9a-f]{64}$"
+                    }
+                  },
+                  "required": [
+                    "domain",
+                    "evidenceId",
+                    "fragmentId",
+                    "textSha256"
+                  ]
+                },
+                "text": {
+                  "type": "string",
+                  "minLength": 1,
+                  "maxLength": 4000,
+                  "pattern": "\\S"
+                },
+                "sourceType": {
+                  "type": "string",
+                  "minLength": 1,
+                  "maxLength": 4000,
+                  "pattern": "\\S"
+                },
+                "scope": {
+                  "type": "string",
+                  "minLength": 1,
+                  "maxLength": 4000,
+                  "pattern": "\\S"
+                }
+              },
+              "required": [
+                "ref",
+                "text",
+                "sourceType",
+                "scope"
+              ]
+            },
+            "minItems": 1,
+            "maxItems": 100
+          },
+          "allowedEvidence": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "additionalProperties": false,
+              "properties": {
+                "ref": {
+                  "type": "object",
+                  "additionalProperties": false,
+                  "properties": {
+                    "domain": {
+                      "const": "COMPANY"
+                    },
+                    "evidenceId": {
+                      "type": "string",
+                      "format": "uuid"
+                    },
+                    "fragmentId": {
+                      "type": "string",
+                      "minLength": 1,
+                      "maxLength": 4000,
+                      "pattern": "\\S"
+                    },
+                    "textSha256": {
+                      "type": "string",
+                      "pattern": "^[0-9a-f]{64}$"
+                    }
+                  },
+                  "required": [
+                    "domain",
+                    "evidenceId",
+                    "fragmentId",
+                    "textSha256"
+                  ]
+                },
+                "text": {
+                  "type": "string",
+                  "minLength": 1,
+                  "maxLength": 4000,
+                  "pattern": "\\S"
+                },
+                "sourceType": {
+                  "type": "string",
+                  "minLength": 1,
+                  "maxLength": 4000,
+                  "pattern": "\\S"
+                },
+                "scope": {
+                  "type": "string",
+                  "minLength": 1,
+                  "maxLength": 4000,
+                  "pattern": "\\S"
+                },
+                "evidenceStatus": {
+                  "enum": [
+                    "USABLE",
+                    "INSUFFICIENT",
+                    "AMBIGUOUS",
+                    "CONFLICT"
+                  ]
+                }
+              },
+              "required": [
+                "ref",
+                "text",
+                "sourceType",
+                "scope",
+                "evidenceStatus"
+              ]
+            },
+            "maxItems": 100
+          }
+        },
+        "required": [
+          "itemRef",
+          "maxScore",
+          "method",
+          "rubricId",
+          "title",
+          "unit",
+          "noticeEvidence",
+          "allowedEvidence"
+        ]
+      },
+      "minItems": 1,
+      "maxItems": 500
+    },
+    "bonusItems": {
+      "type": "array",
+      "items": {},
+      "maxItems": 0
+    }
+  },
+  "required": [
+    "schemaVersion",
+    "promptVersion",
+    "rubricVersion",
+    "policy",
+    "scoringRequestId",
+    "planId",
+    "planHash",
+    "officialItems",
+    "bonusItems"
+  ],
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "urn:sai42:scoring-qualitative-ratio-request-v1"
+}

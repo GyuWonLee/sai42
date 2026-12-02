@@ -1,0 +1,4912 @@
+{
+ "openapi": "3.1.0",
+ "info": {
+  "title": "notice-ai integrated AI API (local, task 105)",
+  "description": "로컬 통합 API. 파싱(비동기)·후처리·리랭킹·기업 문서 후보 추출 후처리(동기). BE·팀 합의 전. GMS·Docling PDF 호출 없음. OCR은 기본 OFF이며 운영자 환경 설정으로만 켠다(요청으로 켤 수 없음).",
+  "version": "integration-api-0.1.0"
+ },
+ "paths": {
+  "/internal/v1/document-processes": {
+   "post": {
+    "tags": [
+     "document-processes"
+    ],
+    "summary": "문서 파싱 요청(비동기)",
+    "operationId": "create_internal_v1_document_processes_post",
+    "requestBody": {
+     "content": {
+      "application/json": {
+       "schema": {
+        "$ref": "#/components/schemas/DocumentProcessRequest"
+       }
+      }
+     },
+     "required": true
+    },
+    "responses": {
+     "202": {
+      "description": "Successful Response",
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/Accepted"
+        }
+       }
+      }
+     },
+     "401": {
+      "description": "Unauthorized",
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/ErrorResponse"
+        }
+       }
+      }
+     },
+     "404": {
+      "description": "Not Found",
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/ErrorResponse"
+        }
+       }
+      }
+     },
+     "409": {
+      "description": "Conflict",
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/ErrorResponse"
+        }
+       }
+      }
+     },
+     "410": {
+      "description": "Gone",
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/ErrorResponse"
+        }
+       }
+      }
+     },
+     "413": {
+      "description": "Request Entity Too Large",
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/ErrorResponse"
+        }
+       }
+      }
+     },
+     "422": {
+      "description": "Unprocessable Entity",
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/ErrorResponse"
+        }
+       }
+      }
+     }
+    }
+   }
+  },
+  "/internal/v1/document-processes/preview-capability": {
+   "get": {
+    "tags": [
+     "document-processes"
+    ],
+    "summary": "SDK 원본 PDF 워커 가동 확인",
+    "operationId": "preview_capability_internal_v1_document_processes_preview_capability_get",
+    "responses": {
+     "200": {
+      "description": "Successful Response",
+      "content": {
+       "application/json": {
+        "schema": {}
+       }
+      }
+     },
+     "401": {
+      "description": "Unauthorized",
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/ErrorResponse"
+        }
+       }
+      }
+     },
+     "404": {
+      "description": "Not Found",
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/ErrorResponse"
+        }
+       }
+      }
+     },
+     "409": {
+      "description": "Conflict",
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/ErrorResponse"
+        }
+       }
+      }
+     },
+     "410": {
+      "description": "Gone",
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/ErrorResponse"
+        }
+       }
+      }
+     },
+     "413": {
+      "description": "Request Entity Too Large",
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/ErrorResponse"
+        }
+       }
+      }
+     },
+     "422": {
+      "description": "Unprocessable Entity",
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/ErrorResponse"
+        }
+       }
+      }
+     }
+    }
+   }
+  },
+  "/internal/v1/document-processes/{ai_job_id}": {
+   "get": {
+    "tags": [
+     "document-processes"
+    ],
+    "summary": "작업 상태(polling)",
+    "operationId": "status_internal_v1_document_processes__ai_job_id__get",
+    "parameters": [
+     {
+      "name": "ai_job_id",
+      "in": "path",
+      "required": true,
+      "schema": {
+       "type": "string",
+       "title": "Ai Job Id"
+      }
+     }
+    ],
+    "responses": {
+     "200": {
+      "description": "Successful Response",
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/JobStatusBody"
+        }
+       }
+      }
+     },
+     "401": {
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/ErrorResponse"
+        }
+       }
+      },
+      "description": "Unauthorized"
+     },
+     "404": {
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/ErrorResponse"
+        }
+       }
+      },
+      "description": "Not Found"
+     },
+     "409": {
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/ErrorResponse"
+        }
+       }
+      },
+      "description": "Conflict"
+     },
+     "410": {
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/ErrorResponse"
+        }
+       }
+      },
+      "description": "Gone"
+     },
+     "413": {
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/ErrorResponse"
+        }
+       }
+      },
+      "description": "Request Entity Too Large"
+     },
+     "422": {
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/ErrorResponse"
+        }
+       }
+      },
+      "description": "Unprocessable Entity"
+     }
+    }
+   }
+  },
+  "/internal/v1/document-processes/{ai_job_id}/result": {
+   "get": {
+    "tags": [
+     "document-processes"
+    ],
+    "summary": "불변 파싱 결과(SUCCEEDED 뒤)",
+    "operationId": "result_internal_v1_document_processes__ai_job_id__result_get",
+    "parameters": [
+     {
+      "name": "ai_job_id",
+      "in": "path",
+      "required": true,
+      "schema": {
+       "type": "string",
+       "title": "Ai Job Id"
+      }
+     }
+    ],
+    "responses": {
+     "200": {
+      "description": "Successful Response",
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/ParseResultEnvelope"
+        }
+       }
+      }
+     },
+     "401": {
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/ErrorResponse"
+        }
+       }
+      },
+      "description": "Unauthorized"
+     },
+     "404": {
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/ErrorResponse"
+        }
+       }
+      },
+      "description": "Not Found"
+     },
+     "409": {
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/ErrorResponse"
+        }
+       }
+      },
+      "description": "Conflict"
+     },
+     "410": {
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/ErrorResponse"
+        }
+       }
+      },
+      "description": "Gone"
+     },
+     "413": {
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/ErrorResponse"
+        }
+       }
+      },
+      "description": "Request Entity Too Large"
+     },
+     "422": {
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/ErrorResponse"
+        }
+       }
+      },
+      "description": "Unprocessable Entity"
+     }
+    }
+   }
+  },
+  "/internal/v1/document-processes/{ai_job_id}/preview": {
+   "get": {
+    "tags": [
+     "document-processes"
+    ],
+    "summary": "HWP SDK 원본 페이지 PDF(동일 결과 보관기간)",
+    "operationId": "sdk_preview_internal_v1_document_processes__ai_job_id__preview_get",
+    "parameters": [
+     {
+      "name": "ai_job_id",
+      "in": "path",
+      "required": true,
+      "schema": {
+       "type": "string",
+       "title": "Ai Job Id"
+      }
+     }
+    ],
+    "responses": {
+     "200": {
+      "description": "Successful Response",
+      "content": {
+       "application/json": {
+        "schema": {}
+       },
+       "application/pdf": {}
+      }
+     },
+     "401": {
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/ErrorResponse"
+        }
+       }
+      },
+      "description": "Unauthorized"
+     },
+     "404": {
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/ErrorResponse"
+        }
+       }
+      },
+      "description": "Not Found"
+     },
+     "409": {
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/ErrorResponse"
+        }
+       }
+      },
+      "description": "Conflict"
+     },
+     "410": {
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/ErrorResponse"
+        }
+       }
+      },
+      "description": "Gone"
+     },
+     "413": {
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/ErrorResponse"
+        }
+       }
+      },
+      "description": "Request Entity Too Large"
+     },
+     "422": {
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/ErrorResponse"
+        }
+       }
+      },
+      "description": "Unprocessable Entity"
+     }
+    }
+   }
+  },
+  "/internal/v1/document-processes/{ai_job_id}/derived-hwpx": {
+   "get": {
+    "tags": [
+     "document-processes"
+    ],
+    "summary": "HWP5를 이 서버에서 변환한 HWPX(동일 결과 보관기간). BE가 원본 미리보기 PDF를 직접 만든다",
+    "operationId": "derived_hwpx_internal_v1_document_processes__ai_job_id__derived_hwpx_get",
+    "parameters": [
+     {
+      "name": "ai_job_id",
+      "in": "path",
+      "required": true,
+      "schema": {
+       "type": "string",
+       "title": "Ai Job Id"
+      }
+     }
+    ],
+    "responses": {
+     "200": {
+      "description": "Successful Response",
+      "content": {
+       "application/json": {
+        "schema": {}
+       },
+       "application/hwp+zip": {}
+      }
+     },
+     "401": {
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/ErrorResponse"
+        }
+       }
+      },
+      "description": "Unauthorized"
+     },
+     "404": {
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/ErrorResponse"
+        }
+       }
+      },
+      "description": "Not Found"
+     },
+     "409": {
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/ErrorResponse"
+        }
+       }
+      },
+      "description": "Conflict"
+     },
+     "410": {
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/ErrorResponse"
+        }
+       }
+      },
+      "description": "Gone"
+     },
+     "413": {
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/ErrorResponse"
+        }
+       }
+      },
+      "description": "Request Entity Too Large"
+     },
+     "422": {
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/ErrorResponse"
+        }
+       }
+      },
+      "description": "Unprocessable Entity"
+     }
+    }
+   }
+  },
+  "/internal/v1/document-processes/{ai_job_id}/cancel": {
+   "post": {
+    "tags": [
+     "document-processes"
+    ],
+    "summary": "취소(협조적: 쪽·단계 경계에서 중단)",
+    "operationId": "cancel_internal_v1_document_processes__ai_job_id__cancel_post",
+    "parameters": [
+     {
+      "name": "ai_job_id",
+      "in": "path",
+      "required": true,
+      "schema": {
+       "type": "string",
+       "title": "Ai Job Id"
+      }
+     }
+    ],
+    "requestBody": {
+     "required": true,
+     "content": {
+      "application/json": {
+       "schema": {
+        "$ref": "#/components/schemas/CancelRequest"
+       }
+      }
+     }
+    },
+    "responses": {
+     "200": {
+      "description": "Successful Response",
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/JobStatusBody"
+        }
+       }
+      }
+     },
+     "401": {
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/ErrorResponse"
+        }
+       }
+      },
+      "description": "Unauthorized"
+     },
+     "404": {
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/ErrorResponse"
+        }
+       }
+      },
+      "description": "Not Found"
+     },
+     "409": {
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/ErrorResponse"
+        }
+       }
+      },
+      "description": "Conflict"
+     },
+     "410": {
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/ErrorResponse"
+        }
+       }
+      },
+      "description": "Gone"
+     },
+     "413": {
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/ErrorResponse"
+        }
+       }
+      },
+      "description": "Request Entity Too Large"
+     },
+     "422": {
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/ErrorResponse"
+        }
+       }
+      },
+      "description": "Unprocessable Entity"
+     }
+    }
+   }
+  },
+  "/internal/v1/structuring/source-projection": {
+   "post": {
+    "tags": [
+     "structuring"
+    ],
+    "summary": "파싱 결과 → 후처리 입력(SourceManifest·SourceBlock) 순수 변환",
+    "operationId": "source_projection_internal_v1_structuring_source_projection_post",
+    "requestBody": {
+     "content": {
+      "application/json": {
+       "schema": {
+        "$ref": "#/components/schemas/ProjectionRequest"
+       }
+      }
+     },
+     "required": true
+    },
+    "responses": {
+     "200": {
+      "description": "Successful Response",
+      "content": {
+       "application/json": {
+        "schema": {}
+       }
+      }
+     },
+     "422": {
+      "description": "봉투 해시·버전·블록 해시·순서·문서 상태 불일치"
+     }
+    }
+   }
+  },
+  "/internal/v1/structuring/spec": {
+   "get": {
+    "summary": "구조화 응답 버전·프롬프트 계약 조회",
+    "operationId": "structuring_spec_internal_v1_structuring_spec_get",
+    "parameters": [
+     {
+      "name": "profile",
+      "in": "query",
+      "required": false,
+      "schema": {
+       "enum": [
+        "v2",
+        "v3",
+        "v4",
+        "v4.1",
+        "v4.2",
+        "v4.3",
+        "v4.4",
+        "v4.5",
+        "v4.6",
+        "v5",
+        "v5.1",
+        "v5.2",
+        "v5.3",
+        "v5.4",
+        "v5.5",
+        "v5.6",
+        "v5.7"
+       ],
+       "type": "string",
+       "default": "v5.7",
+       "title": "Profile"
+      }
+     }
+    ],
+    "responses": {
+     "200": {
+      "description": "Successful Response",
+      "content": {
+       "application/json": {
+        "schema": {}
+       }
+      }
+     },
+     "422": {
+      "description": "Validation Error",
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/HTTPValidationError"
+        }
+       }
+      }
+     }
+    }
+   }
+  },
+  "/internal/v1/structuring/postprocess": {
+   "post": {
+    "summary": "BE가 보관한 단계별 GMS 응답의 결정적 후처리",
+    "operationId": "postprocess_route_internal_v1_structuring_postprocess_post",
+    "requestBody": {
+     "content": {
+      "application/json": {
+       "schema": {
+        "$ref": "#/components/schemas/PostprocessRequest"
+       }
+      }
+     },
+     "required": true
+    },
+    "responses": {
+     "200": {
+      "description": "major 2/3: postprocess/v2·v3 (RI·보안 바이트·근거 지문); major 0/1은 로컬 보관응답 재생 전용",
+      "content": {
+       "application/json": {
+        "schema": {}
+       }
+      }
+     },
+     "422": {
+      "description": "형식 오류 또는 원문·버전·해시·참조 불일치로 거절"
+     }
+    }
+   }
+  },
+  "/internal/v1/rerank": {
+   "post": {
+    "summary": "요청 안 후보의 질의별 관련성 재정렬",
+    "operationId": "rerank_route_internal_v1_rerank_post",
+    "requestBody": {
+     "content": {
+      "application/json": {
+       "schema": {
+        "$ref": "#/components/schemas/RerankRequest"
+       }
+      }
+     },
+     "required": true
+    },
+    "responses": {
+     "200": {
+      "description": "rerank-local-0.1 결과(ID·순위·원점수, 본문 없음)",
+      "content": {
+       "application/json": {
+        "schema": {}
+       }
+      }
+     },
+     "422": {
+      "description": "형식·범위·상한 위반"
+     },
+     "503": {
+      "description": "AI_MODEL_NOT_READY 또는 AI_RESOURCE_BUSY"
+     },
+     "504": {
+      "description": "AI_RERANK_TIMEOUT"
+     }
+    }
+   }
+  },
+  "/internal/v1/task-matches/spec": {
+   "get": {
+    "tags": [
+     "task-match-1.2"
+    ],
+    "summary": "Spec",
+    "operationId": "spec_internal_v1_task_matches_spec_get",
+    "responses": {
+     "200": {
+      "description": "Successful Response",
+      "content": {
+       "application/json": {
+        "schema": {}
+       }
+      }
+     }
+    }
+   }
+  },
+  "/internal/v1/task-matches/prepare": {
+   "post": {
+    "tags": [
+     "task-match-1.2"
+    ],
+    "summary": "Preparation",
+    "operationId": "preparation_internal_v1_task_matches_prepare_post",
+    "requestBody": {
+     "content": {
+      "application/json": {
+       "schema": {
+        "$ref": "#/components/schemas/Request"
+       }
+      }
+     },
+     "required": true
+    },
+    "responses": {
+     "200": {
+      "description": "Successful Response",
+      "content": {
+       "application/json": {
+        "schema": {}
+       }
+      }
+     },
+     "422": {
+      "description": "Validation Error",
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/HTTPValidationError"
+        }
+       }
+      }
+     }
+    }
+   }
+  },
+  "/internal/v1/task-matches": {
+   "post": {
+    "tags": [
+     "task-match-1.2"
+    ],
+    "summary": "Validation",
+    "operationId": "validation_internal_v1_task_matches_post",
+    "requestBody": {
+     "content": {
+      "application/json": {
+       "schema": {
+        "$ref": "#/components/schemas/Request"
+       }
+      }
+     },
+     "required": true
+    },
+    "responses": {
+     "200": {
+      "description": "Successful Response",
+      "content": {
+       "application/json": {
+        "schema": {}
+       }
+      }
+     },
+     "422": {
+      "description": "Validation Error",
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/HTTPValidationError"
+        }
+       }
+      }
+     }
+    }
+   }
+  },
+  "/internal/v1/index/documents/{document_id}": {
+   "put": {
+    "tags": [
+     "document-index"
+    ],
+    "summary": "Register",
+    "operationId": "register_internal_v1_index_documents__document_id__put",
+    "parameters": [
+     {
+      "name": "document_id",
+      "in": "path",
+      "required": true,
+      "schema": {
+       "type": "string",
+       "title": "Document Id"
+      }
+     }
+    ],
+    "requestBody": {
+     "required": true,
+     "content": {
+      "application/json": {
+       "schema": {
+        "$ref": "#/components/schemas/IndexRequest"
+       }
+      }
+     }
+    },
+    "responses": {
+     "200": {
+      "description": "Successful Response",
+      "content": {
+       "application/json": {
+        "schema": {}
+       }
+      }
+     },
+     "422": {
+      "description": "Validation Error",
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/HTTPValidationError"
+        }
+       }
+      }
+     }
+    }
+   },
+   "delete": {
+    "tags": [
+     "document-index"
+    ],
+    "summary": "Delete",
+    "operationId": "delete_internal_v1_index_documents__document_id__delete",
+    "parameters": [
+     {
+      "name": "document_id",
+      "in": "path",
+      "required": true,
+      "schema": {
+       "type": "string",
+       "title": "Document Id"
+      }
+     }
+    ],
+    "responses": {
+     "200": {
+      "description": "Successful Response",
+      "content": {
+       "application/json": {
+        "schema": {}
+       }
+      }
+     },
+     "422": {
+      "description": "Validation Error",
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/HTTPValidationError"
+        }
+       }
+      }
+     }
+    }
+   }
+  },
+  "/internal/v1/retrieval/search": {
+   "post": {
+    "tags": [
+     "document-index"
+    ],
+    "summary": "Search",
+    "operationId": "search_internal_v1_retrieval_search_post",
+    "requestBody": {
+     "content": {
+      "application/json": {
+       "schema": {
+        "$ref": "#/components/schemas/SearchRequest"
+       }
+      }
+     },
+     "required": true
+    },
+    "responses": {
+     "200": {
+      "description": "Successful Response",
+      "content": {
+       "application/json": {
+        "schema": {}
+       }
+      }
+     },
+     "422": {
+      "description": "Validation Error",
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/HTTPValidationError"
+        }
+       }
+      }
+     }
+    }
+   }
+  },
+  "/internal/v1/retrieval/notice-contexts": {
+   "post": {
+    "summary": "Notice Contexts",
+    "operationId": "notice_contexts_internal_v1_retrieval_notice_contexts_post",
+    "requestBody": {
+     "content": {
+      "application/json": {
+       "schema": {
+        "$ref": "#/components/schemas/NoticeContextsRequest"
+       }
+      }
+     },
+     "required": true
+    },
+    "responses": {
+     "200": {
+      "description": "Successful Response",
+      "content": {
+       "application/json": {
+        "schema": {}
+       }
+      }
+     },
+     "422": {
+      "description": "Validation Error",
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/HTTPValidationError"
+        }
+       }
+      }
+     }
+    }
+   }
+  },
+  "/internal/v1/retrieval/notice-contexts/warm": {
+   "post": {
+    "summary": "Notice Contexts Warm",
+    "operationId": "notice_contexts_warm_internal_v1_retrieval_notice_contexts_warm_post",
+    "requestBody": {
+     "content": {
+      "application/json": {
+       "schema": {
+        "$ref": "#/components/schemas/NoticeWarmRequest"
+       }
+      }
+     },
+     "required": true
+    },
+    "responses": {
+     "202": {
+      "description": "Successful Response",
+      "content": {
+       "application/json": {
+        "schema": {}
+       }
+      }
+     },
+     "422": {
+      "description": "Validation Error",
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/HTTPValidationError"
+        }
+       }
+      }
+     }
+    }
+   }
+  },
+  "/internal/v1/company-extractions/spec": {
+   "get": {
+    "tags": [
+     "company-extraction"
+    ],
+    "summary": "기업 추출 프롬프트·항목·BE1 매핑 고정값",
+    "operationId": "spec_internal_v1_company_extractions_spec_get",
+    "parameters": [
+     {
+      "name": "fieldSetVersion",
+      "in": "query",
+      "required": false,
+      "schema": {
+       "anyOf": [
+        {
+         "type": "string"
+        },
+        {
+         "type": "null"
+        }
+       ],
+       "title": "Fieldsetversion"
+      }
+     }
+    ],
+    "responses": {
+     "200": {
+      "description": "Successful Response",
+      "content": {
+       "application/json": {
+        "schema": {}
+       }
+      }
+     },
+     "422": {
+      "description": "Validation Error",
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/HTTPValidationError"
+        }
+       }
+      }
+     }
+    }
+   }
+  },
+  "/internal/v1/company-extractions/prepare": {
+   "post": {
+    "tags": [
+     "company-extraction"
+    ],
+    "summary": "기업 문서 1건의 GMS 요청 본문 조립(호출하지 않음)",
+    "operationId": "prepare_route_internal_v1_company_extractions_prepare_post",
+    "requestBody": {
+     "content": {
+      "application/json": {
+       "schema": {
+        "$ref": "#/components/schemas/CompanyPrepareRequest"
+       }
+      }
+     },
+     "required": true
+    },
+    "responses": {
+     "200": {
+      "description": "modelRequest(BE가 그대로 보낼 본문)와 입력 범위·지문",
+      "content": {
+       "application/json": {
+        "schema": {}
+       }
+      }
+     },
+     "401": {
+      "description": "AUTHENTICATION_REQUIRED (NOTICE_AI_INTERNAL_TOKEN set, wrong/missing Bearer)"
+     },
+     "413": {
+      "description": "PAYLOAD_TOO_LARGE"
+     },
+     "422": {
+      "description": "형식 오류(VALIDATION_ERROR, 필드 경로만) 또는 버전·해시·문서 상관 필드·요청 본문 불일치로 거절"
+     }
+    }
+   }
+  },
+  "/internal/v1/company-extractions/postprocess": {
+   "post": {
+    "tags": [
+     "company-extraction"
+    ],
+    "summary": "BE가 보관한 GMS 원응답의 결정적 후처리(AI_DRAFT 후보)",
+    "operationId": "postprocess_route_internal_v1_company_extractions_postprocess_post",
+    "requestBody": {
+     "content": {
+      "application/json": {
+       "schema": {
+        "$ref": "#/components/schemas/CompanyPostprocessRequest"
+       }
+      }
+     },
+     "required": true
+    },
+    "responses": {
+     "200": {
+      "description": "company-extraction-local-0.1 결과",
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/CompanyPostprocessResult"
+        }
+       }
+      }
+     },
+     "401": {
+      "description": "AUTHENTICATION_REQUIRED (NOTICE_AI_INTERNAL_TOKEN set, wrong/missing Bearer)"
+     },
+     "413": {
+      "description": "PAYLOAD_TOO_LARGE"
+     },
+     "422": {
+      "description": "형식 오류(VALIDATION_ERROR, 필드 경로만) 또는 버전·해시·문서 상관 필드·요청 본문 불일치로 거절"
+     }
+    }
+   }
+  },
+  "/health/live": {
+   "get": {
+    "tags": [
+     "health"
+    ],
+    "summary": "Live",
+    "operationId": "live_health_live_get",
+    "responses": {
+     "200": {
+      "description": "Successful Response",
+      "content": {
+       "application/json": {
+        "schema": {}
+       }
+      }
+     }
+    }
+   }
+  },
+  "/health/ready": {
+   "get": {
+    "tags": [
+     "health"
+    ],
+    "summary": "Ready",
+    "operationId": "ready_health_ready_get",
+    "responses": {
+     "200": {
+      "description": "Successful Response",
+      "content": {
+       "application/json": {
+        "schema": {}
+       }
+      }
+     }
+    }
+   }
+  }
+ },
+ "components": {
+  "schemas": {
+   "Accepted": {
+    "properties": {
+     "serviceJobId": {
+      "type": "string",
+      "title": "Servicejobid"
+     },
+     "aiJobId": {
+      "type": "string",
+      "title": "Aijobid"
+     },
+     "attemptNo": {
+      "type": "integer",
+      "title": "Attemptno"
+     },
+     "documentId": {
+      "type": "string",
+      "title": "Documentid"
+     },
+     "contentVersion": {
+      "type": "integer",
+      "title": "Contentversion"
+     },
+     "fileHash": {
+      "type": "string",
+      "title": "Filehash"
+     },
+     "noticeVersionId": {
+      "anyOf": [
+       {
+        "type": "string"
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "title": "Noticeversionid"
+     },
+     "status": {
+      "type": "string",
+      "enum": [
+       "QUEUED",
+       "PROCESSING",
+       "SUCCEEDED",
+       "FAILED",
+       "CANCELLED"
+      ],
+      "title": "Status"
+     },
+     "requestDisposition": {
+      "type": "string",
+      "enum": [
+       "CREATED",
+       "EXISTING_JOB"
+      ],
+      "title": "Requestdisposition"
+     },
+     "requestHash": {
+      "type": "string",
+      "title": "Requesthash"
+     },
+     "pipelineVersion": {
+      "type": "string",
+      "title": "Pipelineversion"
+     }
+    },
+    "additionalProperties": false,
+    "type": "object",
+    "required": [
+     "serviceJobId",
+     "aiJobId",
+     "attemptNo",
+     "documentId",
+     "contentVersion",
+     "fileHash",
+     "noticeVersionId",
+     "status",
+     "requestDisposition",
+     "requestHash",
+     "pipelineVersion"
+    ],
+    "title": "Accepted"
+   },
+   "AccessScope-Output": {
+    "properties": {
+     "companyId": {
+      "anyOf": [
+       {
+        "type": "string",
+        "pattern": "^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$"
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "title": "Companyid"
+     },
+     "noticeVersionId": {
+      "anyOf": [
+       {
+        "type": "string",
+        "pattern": "^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$"
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "title": "Noticeversionid"
+     }
+    },
+    "additionalProperties": false,
+    "type": "object",
+    "title": "AccessScope"
+   },
+   "AllowedResources": {
+    "properties": {
+     "noticeDocumentIds": {
+      "items": {
+       "type": "string"
+      },
+      "type": "array",
+      "maxItems": 64,
+      "title": "Noticedocumentids"
+     },
+     "companyDocumentIds": {
+      "items": {
+       "type": "string"
+      },
+      "type": "array",
+      "maxItems": 64,
+      "title": "Companydocumentids"
+     }
+    },
+    "additionalProperties": false,
+    "type": "object",
+    "title": "AllowedResources"
+   },
+   "Block": {
+    "properties": {
+     "blockId": {
+      "type": "string",
+      "title": "Blockid"
+     },
+     "documentId": {
+      "type": "string",
+      "title": "Documentid"
+     },
+     "order": {
+      "type": "integer",
+      "minimum": 1.0,
+      "title": "Order"
+     },
+     "kind": {
+      "type": "string",
+      "enum": [
+       "TEXT",
+       "HEADING",
+       "TABLE_CELL",
+       "OTHER"
+      ],
+      "title": "Kind"
+     },
+     "locationKind": {
+      "type": "string",
+      "title": "Locationkind"
+     },
+     "location": {
+      "additionalProperties": true,
+      "type": "object",
+      "title": "Location"
+     },
+     "text": {
+      "type": "string",
+      "minLength": 1,
+      "title": "Text"
+     },
+     "textSha256": {
+      "type": "string",
+      "pattern": "^[0-9a-f]{64}$",
+      "title": "Textsha256"
+     },
+     "spanKey": {
+      "type": "string",
+      "title": "Spankey"
+     },
+     "normalizedText": {
+      "type": "string",
+      "title": "Normalizedtext"
+     }
+    },
+    "additionalProperties": false,
+    "type": "object",
+    "required": [
+     "blockId",
+     "documentId",
+     "order",
+     "kind",
+     "locationKind",
+     "location",
+     "text",
+     "textSha256",
+     "spanKey",
+     "normalizedText"
+    ],
+    "title": "Block"
+   },
+   "CancelRequest": {
+    "properties": {
+     "serviceJobId": {
+      "type": "string",
+      "pattern": "^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$",
+      "title": "Servicejobid"
+     },
+     "attemptNo": {
+      "type": "integer",
+      "minimum": 1.0,
+      "title": "Attemptno"
+     },
+     "reasonCode": {
+      "type": "string",
+      "pattern": "^[A-Z][A-Z0-9_]{1,63}$",
+      "title": "Reasoncode"
+     }
+    },
+    "additionalProperties": false,
+    "type": "object",
+    "required": [
+     "serviceJobId",
+     "attemptNo",
+     "reasonCode"
+    ],
+    "title": "CancelRequest"
+   },
+   "Candidate": {
+    "properties": {
+     "candidateId": {
+      "type": "string",
+      "maxLength": 200,
+      "minLength": 1,
+      "title": "Candidateid"
+     },
+     "kind": {
+      "type": "string",
+      "enum": [
+       "COMPANY_DOCUMENT_UNIT",
+       "PERFORMANCE_RECORD",
+       "COMPANY_PROFILE_ITEM"
+      ],
+      "title": "Kind"
+     },
+     "text": {
+      "type": "string",
+      "maxLength": 20000,
+      "minLength": 1,
+      "title": "Text"
+     },
+     "textSha256": {
+      "type": "string",
+      "pattern": "^[0-9a-f]{64}$",
+      "title": "Textsha256"
+     },
+     "recordId": {
+      "anyOf": [
+       {
+        "type": "string"
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "title": "Recordid"
+     },
+     "evidenceId": {
+      "anyOf": [
+       {
+        "type": "string"
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "title": "Evidenceid"
+     },
+     "source": {
+      "$ref": "#/components/schemas/CandidateSource",
+      "default": {
+       "spanKeys": []
+      }
+     },
+     "scope": {
+      "$ref": "#/components/schemas/CandidateScope"
+     }
+    },
+    "additionalProperties": false,
+    "type": "object",
+    "required": [
+     "candidateId",
+     "kind",
+     "text",
+     "textSha256",
+     "scope"
+    ],
+    "title": "Candidate"
+   },
+   "CandidateScope": {
+    "properties": {
+     "companyId": {
+      "type": "string",
+      "maxLength": 200,
+      "minLength": 1,
+      "title": "Companyid"
+     }
+    },
+    "additionalProperties": false,
+    "type": "object",
+    "required": [
+     "companyId"
+    ],
+    "title": "CandidateScope"
+   },
+   "CandidateSource": {
+    "properties": {
+     "documentId": {
+      "anyOf": [
+       {
+        "type": "string"
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "title": "Documentid"
+     },
+     "contentVersion": {
+      "anyOf": [
+       {
+        "type": "integer"
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "title": "Contentversion"
+     },
+     "parseResultId": {
+      "anyOf": [
+       {
+        "type": "string"
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "title": "Parseresultid"
+     },
+     "unitId": {
+      "anyOf": [
+       {
+        "type": "string"
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "title": "Unitid"
+     },
+     "spanKeys": {
+      "items": {
+       "type": "string"
+      },
+      "type": "array",
+      "title": "Spankeys"
+     }
+    },
+    "additionalProperties": false,
+    "type": "object",
+    "title": "CandidateSource"
+   },
+   "CompanyCandidate": {
+    "properties": {
+     "candidateId": {
+      "type": "string",
+      "title": "Candidateid"
+     },
+     "type": {
+      "type": "string",
+      "enum": [
+       "PROJECT",
+       "CERTIFICATION"
+      ],
+      "title": "Type"
+     },
+     "status": {
+      "type": "string",
+      "enum": [
+       "AI_DRAFT",
+       "REJECTED"
+      ],
+      "title": "Status"
+     },
+     "proposalStatus": {
+      "type": "string",
+      "enum": [
+       "PROPOSED",
+       "INVALID"
+      ],
+      "title": "Proposalstatus",
+      "description": "ERD 078 proposal_status"
+     },
+     "reviewRequired": {
+      "type": "boolean",
+      "const": true,
+      "title": "Reviewrequired"
+     },
+     "userConfirmation": {
+      "type": "string",
+      "const": "PENDING",
+      "title": "Userconfirmation"
+     },
+     "confidence": {
+      "type": "null",
+      "title": "Confidence",
+      "description": "not produced: no calibrated confidence exists (078 confidence is nullable)"
+     },
+     "fields": {
+      "additionalProperties": {
+       "$ref": "#/components/schemas/CompanyFieldResult"
+      },
+      "type": "object",
+      "title": "Fields"
+     },
+     "reviewReasons": {
+      "items": {
+       "type": "string"
+      },
+      "type": "array",
+      "title": "Reviewreasons"
+     },
+     "modelReview": {
+      "items": {
+       "type": "string"
+      },
+      "type": "array",
+      "title": "Modelreview"
+     }
+    },
+    "type": "object",
+    "required": [
+     "candidateId",
+     "type",
+     "status",
+     "proposalStatus",
+     "reviewRequired",
+     "userConfirmation",
+     "confidence",
+     "fields",
+     "reviewReasons",
+     "modelReview"
+    ],
+    "title": "CompanyCandidate"
+   },
+   "CompanyEvidence": {
+    "properties": {
+     "spanKey": {
+      "type": "string",
+      "title": "Spankey"
+     },
+     "blockId": {
+      "type": "string",
+      "title": "Blockid"
+     },
+     "blockIndex": {
+      "type": "integer",
+      "title": "Blockindex",
+      "description": "[n] number in the model input"
+     },
+     "locationKind": {
+      "type": "string",
+      "title": "Locationkind"
+     },
+     "location": {
+      "additionalProperties": true,
+      "type": "object",
+      "title": "Location"
+     },
+     "kind": {
+      "type": "string",
+      "title": "Kind"
+     },
+     "quote": {
+      "type": "string",
+      "title": "Quote",
+      "description": "the stored block text, restored from the ParsedDocument (not model output)"
+     },
+     "quoteSha256": {
+      "type": "string",
+      "title": "Quotesha256"
+     },
+     "match": {
+      "additionalProperties": true,
+      "type": "object",
+      "title": "Match",
+      "description": "start/end/text of the value inside the block's projected text"
+     }
+    },
+    "type": "object",
+    "required": [
+     "spanKey",
+     "blockId",
+     "blockIndex",
+     "locationKind",
+     "location",
+     "kind",
+     "quote",
+     "quoteSha256",
+     "match"
+    ],
+    "title": "CompanyEvidence"
+   },
+   "CompanyFieldResult": {
+    "properties": {
+     "fieldCandidateId": {
+      "type": "string",
+      "title": "Fieldcandidateid",
+      "description": "candidateId.field, for per-field decisions (API 6.13)"
+     },
+     "status": {
+      "type": "string",
+      "enum": [
+       "EXTRACTED",
+       "UNRESOLVED",
+       "REJECTED",
+       "NOT_IN_RESPONSE"
+      ],
+      "title": "Status",
+      "description": "UNRESOLVED: the cited source text exists but gives no single value (relative/partial/two dates, two amounts, '천원' scale, ...); value is null with a reason"
+     },
+     "value": {
+      "title": "Value",
+      "description": "normalised from the restored source text; null when not normalisable"
+     },
+     "sourceText": {
+      "anyOf": [
+       {
+        "type": "string"
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "title": "Sourcetext",
+      "description": "restored source substring the value was read from"
+     },
+     "evidence": {
+      "anyOf": [
+       {
+        "$ref": "#/components/schemas/CompanyEvidence"
+       },
+       {
+        "type": "null"
+       }
+      ]
+     },
+     "labelContext": {
+      "anyOf": [
+       {
+        "type": "string"
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "title": "Labelcontext",
+      "description": "LABEL_FOUND / LABEL_NOT_FOUND / LABEL_AMBIGUOUS / LABEL_CONFLICT / NOT_CHECKED"
+     },
+     "reviewReasons": {
+      "items": {
+       "type": "string"
+      },
+      "type": "array",
+      "title": "Reviewreasons"
+     },
+     "rejectedReason": {
+      "anyOf": [
+       {
+        "type": "string"
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "title": "Rejectedreason"
+     },
+     "modelOutput": {
+      "anyOf": [
+       {
+        "additionalProperties": true,
+        "type": "object"
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "title": "Modeloutput",
+      "description": "the model's own field object, kept for review"
+     }
+    },
+    "type": "object",
+    "required": [
+     "fieldCandidateId",
+     "status",
+     "value",
+     "sourceText",
+     "evidence",
+     "labelContext",
+     "reviewReasons",
+     "rejectedReason",
+     "modelOutput"
+    ],
+    "title": "CompanyFieldResult"
+   },
+   "CompanyOptions": {
+    "properties": {
+     "maxInputChars": {
+      "anyOf": [
+       {
+        "type": "integer",
+        "minimum": 1000.0
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "title": "Maxinputchars",
+      "description": "may lower the server cap, never raise it"
+     },
+     "onOverflow": {
+      "type": "string",
+      "enum": [
+       "REJECT",
+       "TRUNCATE_AT_BLOCK"
+      ],
+      "title": "Onoverflow",
+      "description": "TRUNCATE_AT_BLOCK sends whole blocks up to the cap; the result is then never COMPLETE",
+      "default": "REJECT"
+     }
+    },
+    "additionalProperties": false,
+    "type": "object",
+    "title": "CompanyOptions"
+   },
+   "CompanyPostprocessRequest": {
+    "properties": {
+     "requestId": {
+      "type": "string",
+      "maxLength": 200,
+      "minLength": 1,
+      "title": "Requestid"
+     },
+     "extractionSchemaMajor": {
+      "type": "integer",
+      "title": "Extractionschemamajor"
+     },
+     "target": {
+      "$ref": "#/components/schemas/CompanyTarget"
+     },
+     "requestedCandidateTypes": {
+      "items": {
+       "type": "string",
+       "enum": [
+        "PROJECT",
+        "CERTIFICATION"
+       ]
+      },
+      "type": "array",
+      "minItems": 1,
+      "title": "Requestedcandidatetypes"
+     },
+     "versions": {
+      "$ref": "#/components/schemas/CompanyVersions"
+     },
+     "parsedDocument": {
+      "$ref": "#/components/schemas/ParsedDocument"
+     },
+     "options": {
+      "$ref": "#/components/schemas/CompanyOptions",
+      "default": {
+       "onOverflow": "REJECT"
+      }
+     },
+     "stage": {
+      "$ref": "#/components/schemas/CompanyStageInput",
+      "default": {
+       "status": "NOT_EXECUTED",
+       "reason": "NOT_CALLED_YET"
+      }
+     }
+    },
+    "additionalProperties": false,
+    "type": "object",
+    "required": [
+     "requestId",
+     "extractionSchemaMajor",
+     "target",
+     "requestedCandidateTypes",
+     "versions",
+     "parsedDocument"
+    ],
+    "title": "CompanyPostprocessRequest"
+   },
+   "CompanyPostprocessResult": {
+    "properties": {
+     "extractionSchemaVersion": {
+      "type": "string",
+      "title": "Extractionschemaversion"
+     },
+     "requestId": {
+      "type": "string",
+      "title": "Requestid"
+     },
+     "inputSha256": {
+      "type": "string",
+      "title": "Inputsha256"
+     },
+     "target": {
+      "additionalProperties": true,
+      "type": "object",
+      "title": "Target"
+     },
+     "versions": {
+      "additionalProperties": true,
+      "type": "object",
+      "title": "Versions"
+     },
+     "requestedCandidateTypes": {
+      "items": {
+       "type": "string",
+       "enum": [
+        "PROJECT",
+        "CERTIFICATION"
+       ]
+      },
+      "type": "array",
+      "title": "Requestedcandidatetypes"
+     },
+     "input": {
+      "additionalProperties": true,
+      "type": "object",
+      "title": "Input",
+      "description": "blocks sent, chars, cap, truncation, inputCoverage COMPLETE/PARTIAL/NOT_AVAILABLE"
+     },
+     "stage": {
+      "additionalProperties": true,
+      "type": "object",
+      "title": "Stage"
+     },
+     "overallStatus": {
+      "type": "string",
+      "enum": [
+       "COMPLETE",
+       "PARTIAL",
+       "FAILED",
+       "NOT_EXECUTED"
+      ],
+      "title": "Overallstatus",
+      "description": "processing completeness only; see contentCheck for rejected values"
+     },
+     "overallReason": {
+      "anyOf": [
+       {
+        "type": "string"
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "title": "Overallreason"
+     },
+     "contentCheck": {
+      "additionalProperties": true,
+      "type": "object",
+      "title": "Contentcheck",
+      "description": "validity axis, separate from overallStatus"
+     },
+     "typeStatuses": {
+      "additionalProperties": {
+       "$ref": "#/components/schemas/CompanyTypeStatus"
+      },
+      "type": "object",
+      "title": "Typestatuses"
+     },
+     "fieldCoverage": {
+      "anyOf": [
+       {
+        "additionalProperties": true,
+        "type": "object"
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "title": "Fieldcoverage",
+      "description": "per type, per field: status counts; null when not run"
+     },
+     "documentKind": {
+      "anyOf": [
+       {
+        "additionalProperties": true,
+        "type": "object"
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "title": "Documentkind"
+     },
+     "candidates": {
+      "items": {
+       "$ref": "#/components/schemas/CompanyCandidate"
+      },
+      "type": "array",
+      "title": "Candidates"
+     },
+     "rejectedOutputs": {
+      "items": {
+       "additionalProperties": true,
+       "type": "object"
+      },
+      "type": "array",
+      "title": "Rejectedoutputs"
+     },
+     "modelNotFound": {
+      "anyOf": [
+       {
+        "items": {
+         "type": "string"
+        },
+        "type": "array"
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "title": "Modelnotfound"
+     },
+     "modelReview": {
+      "anyOf": [
+       {
+        "items": {
+         "type": "string"
+        },
+        "type": "array"
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "title": "Modelreview"
+     },
+     "nextModelRequest": {
+      "anyOf": [
+       {
+        "additionalProperties": true,
+        "type": "object"
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "title": "Nextmodelrequest"
+     },
+     "humanReview": {
+      "type": "string",
+      "const": "PENDING",
+      "title": "Humanreview"
+     },
+     "automaticProfileAdoptionAllowed": {
+      "type": "boolean",
+      "const": false,
+      "title": "Automaticprofileadoptionallowed"
+     },
+     "notes": {
+      "items": {
+       "type": "string"
+      },
+      "type": "array",
+      "title": "Notes"
+     },
+     "ocrSources": {
+      "anyOf": [
+       {
+        "additionalProperties": true,
+        "type": "object"
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "title": "Ocrsources",
+      "description": "present only when the document has OCR blocks (task 117): OCR input blocks, review reasons and the candidate fields whose evidence is OCR text; not an adoption rule"
+     },
+     "resultContentSha256": {
+      "type": "string",
+      "title": "Resultcontentsha256"
+     },
+     "timing": {
+      "additionalProperties": true,
+      "type": "object",
+      "title": "Timing"
+     }
+    },
+    "type": "object",
+    "required": [
+     "extractionSchemaVersion",
+     "requestId",
+     "inputSha256",
+     "target",
+     "versions",
+     "requestedCandidateTypes",
+     "input",
+     "stage",
+     "overallStatus",
+     "overallReason",
+     "contentCheck",
+     "typeStatuses",
+     "fieldCoverage",
+     "documentKind",
+     "candidates",
+     "rejectedOutputs",
+     "modelNotFound",
+     "modelReview",
+     "nextModelRequest",
+     "humanReview",
+     "automaticProfileAdoptionAllowed",
+     "notes",
+     "resultContentSha256",
+     "timing"
+    ],
+    "title": "CompanyPostprocessResult"
+   },
+   "CompanyPrepareRequest": {
+    "properties": {
+     "requestId": {
+      "type": "string",
+      "maxLength": 200,
+      "minLength": 1,
+      "title": "Requestid"
+     },
+     "extractionSchemaMajor": {
+      "type": "integer",
+      "title": "Extractionschemamajor"
+     },
+     "target": {
+      "$ref": "#/components/schemas/CompanyTarget"
+     },
+     "requestedCandidateTypes": {
+      "items": {
+       "type": "string",
+       "enum": [
+        "PROJECT",
+        "CERTIFICATION"
+       ]
+      },
+      "type": "array",
+      "minItems": 1,
+      "title": "Requestedcandidatetypes"
+     },
+     "versions": {
+      "$ref": "#/components/schemas/CompanyVersions"
+     },
+     "parsedDocument": {
+      "$ref": "#/components/schemas/ParsedDocument"
+     },
+     "options": {
+      "$ref": "#/components/schemas/CompanyOptions",
+      "default": {
+       "onOverflow": "REJECT"
+      }
+     }
+    },
+    "additionalProperties": false,
+    "type": "object",
+    "required": [
+     "requestId",
+     "extractionSchemaMajor",
+     "target",
+     "requestedCandidateTypes",
+     "versions",
+     "parsedDocument"
+    ],
+    "title": "CompanyPrepareRequest"
+   },
+   "CompanyStageInput": {
+    "properties": {
+     "status": {
+      "type": "string",
+      "enum": [
+       "RESPONDED",
+       "FAILED",
+       "NOT_EXECUTED"
+      ],
+      "title": "Status"
+     },
+     "reason": {
+      "anyOf": [
+       {
+        "type": "string",
+        "enum": [
+         "NOT_CALLED_YET",
+         "BUDGET_BLOCKED",
+         "CANCELLED",
+         "CALL_FAILED",
+         "TIMEOUT",
+         "HTTP_ERROR"
+        ]
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "title": "Reason"
+     },
+     "requestSha256": {
+      "anyOf": [
+       {
+        "type": "string",
+        "pattern": "^[0-9a-f]{64}$"
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "title": "Requestsha256",
+      "description": "notice_ai.util.sha256_json of the exact request body sent"
+     },
+     "response": {
+      "anyOf": [
+       {
+        "additionalProperties": true,
+        "type": "object"
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "title": "Response",
+      "description": "raw Responses API object as received"
+     }
+    },
+    "additionalProperties": false,
+    "type": "object",
+    "required": [
+     "status"
+    ],
+    "title": "CompanyStageInput",
+    "description": "RESPONDED: GMS answered (any response status). FAILED: the call failed without a usable response.\nNOT_EXECUTED: the BE did not call (not yet, budget blocked, cancelled)."
+   },
+   "CompanyTarget": {
+    "properties": {
+     "companyId": {
+      "type": "string",
+      "maxLength": 200,
+      "minLength": 1,
+      "title": "Companyid",
+      "description": "echoed; the BE checks permission before the call"
+     },
+     "documentId": {
+      "type": "string",
+      "maxLength": 200,
+      "minLength": 1,
+      "title": "Documentid"
+     },
+     "contentVersion": {
+      "type": "integer",
+      "minimum": 1.0,
+      "title": "Contentversion"
+     },
+     "parseResultId": {
+      "type": "string",
+      "maxLength": 200,
+      "minLength": 1,
+      "title": "Parseresultid"
+     },
+     "fileSha256": {
+      "type": "string",
+      "pattern": "^[0-9a-f]{64}$",
+      "title": "Filesha256"
+     },
+     "documentType": {
+      "type": "string",
+      "enum": [
+       "PROJECT_EVIDENCE",
+       "CERTIFICATE",
+       "PORTFOLIO",
+       "FINANCIAL",
+       "OTHER"
+      ],
+      "title": "Documenttype",
+      "description": "BE1 075 document_type as uploaded (6.12). PORTFOLIO/FINANCIAL/OTHER are not handled in this version"
+     }
+    },
+    "additionalProperties": false,
+    "type": "object",
+    "required": [
+     "companyId",
+     "documentId",
+     "contentVersion",
+     "parseResultId",
+     "fileSha256",
+     "documentType"
+    ],
+    "title": "CompanyTarget",
+    "description": "Correlation fields. Each must equal the ParsedDocument's own value; nothing is looked up."
+   },
+   "CompanyTypeStatus": {
+    "properties": {
+     "status": {
+      "type": "string",
+      "enum": [
+       "SUCCEEDED",
+       "NOT_FOUND_IN_PROCESSED_INPUT",
+       "PARTIAL",
+       "FAILED",
+       "NOT_EXECUTED",
+       "NOT_REQUESTED"
+      ],
+      "title": "Status"
+     },
+     "reason": {
+      "anyOf": [
+       {
+        "type": "string"
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "title": "Reason"
+     },
+     "candidateCount": {
+      "anyOf": [
+       {
+        "type": "integer"
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "title": "Candidatecount",
+      "description": "null: not run / failed; 0: processed and nothing found"
+     },
+     "rejectedCount": {
+      "anyOf": [
+       {
+        "type": "integer"
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "title": "Rejectedcount"
+     }
+    },
+    "type": "object",
+    "required": [
+     "status",
+     "reason",
+     "candidateCount",
+     "rejectedCount"
+    ],
+    "title": "CompanyTypeStatus"
+   },
+   "CompanyVersions": {
+    "properties": {
+     "fieldSetVersion": {
+      "type": "string",
+      "title": "Fieldsetversion",
+      "description": "company-fields-local-0.1; opt-in company-fields-local-0.2 adds completedDate/noExpiry"
+     },
+     "promptVersion": {
+      "type": "string",
+      "title": "Promptversion",
+      "description": "HTTP 0.1: company-extract-ko-0.3-secure-structured1; HTTP 0.2: company-extract-ko-0.4-completion-validity1; internal legacy: company-extract-ko-0.2"
+     },
+     "profileFieldsVersion": {
+      "type": "string",
+      "title": "Profilefieldsversion",
+      "description": "BE1 ProfileFields.VERSION the BE pinned, e.g. 2026-11-01.v3"
+     }
+    },
+    "additionalProperties": false,
+    "type": "object",
+    "required": [
+     "fieldSetVersion",
+     "promptVersion",
+     "profileFieldsVersion"
+    ],
+    "title": "CompanyVersions"
+   },
+   "Coverage": {
+    "properties": {
+     "state": {
+      "type": "string",
+      "enum": [
+       "COMPLETE",
+       "PARTIAL",
+       "NOT_PROCESSED"
+      ],
+      "title": "State"
+     },
+     "processedUnits": {
+      "items": {
+       "type": "string"
+      },
+      "type": "array",
+      "title": "Processedunits"
+     },
+     "missingUnits": {
+      "items": {
+       "type": "string"
+      },
+      "type": "array",
+      "title": "Missingunits"
+     },
+     "reasons": {
+      "items": {
+       "$ref": "#/components/schemas/CoverageReason"
+      },
+      "type": "array",
+      "title": "Reasons"
+     }
+    },
+    "additionalProperties": false,
+    "type": "object",
+    "required": [
+     "state",
+     "processedUnits",
+     "missingUnits",
+     "reasons"
+    ],
+    "title": "Coverage"
+   },
+   "CoverageReason": {
+    "properties": {
+     "code": {
+      "type": "string",
+      "title": "Code"
+     },
+     "units": {
+      "items": {
+       "type": "string"
+      },
+      "type": "array",
+      "title": "Units"
+     }
+    },
+    "additionalProperties": false,
+    "type": "object",
+    "required": [
+     "code",
+     "units"
+    ],
+    "title": "CoverageReason"
+   },
+   "DocumentProcessRequest": {
+    "properties": {
+     "serviceJobId": {
+      "type": "string",
+      "pattern": "^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$",
+      "title": "Servicejobid"
+     },
+     "attemptNo": {
+      "type": "integer",
+      "minimum": 1.0,
+      "title": "Attemptno"
+     },
+     "documentDomain": {
+      "type": "string",
+      "enum": [
+       "NOTICE",
+       "COMPANY"
+      ],
+      "title": "Documentdomain"
+     },
+     "documentId": {
+      "type": "string",
+      "pattern": "^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$",
+      "title": "Documentid"
+     },
+     "contentVersion": {
+      "type": "integer",
+      "minimum": 1.0,
+      "title": "Contentversion"
+     },
+     "noticeVersionId": {
+      "anyOf": [
+       {
+        "type": "string",
+        "pattern": "^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$"
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "title": "Noticeversionid"
+     },
+     "accessScope": {
+      "$ref": "#/components/schemas/notice_ai__parse_api__models__AccessScope"
+     },
+     "file": {
+      "$ref": "#/components/schemas/FileRef"
+     },
+     "requestedOutputs": {
+      "items": {
+       "type": "string",
+       "enum": [
+        "BLOCKS",
+        "UNITS"
+       ]
+      },
+      "type": "array",
+      "minItems": 1,
+      "title": "Requestedoutputs"
+     },
+     "parseSchemaMajor": {
+      "type": "integer",
+      "minimum": 0.0,
+      "title": "Parseschemamajor",
+      "description": "parse-local-0.1의 주 버전 0만 지원. 그 밖은 422 PARSE_SCHEMA_UNSUPPORTED"
+     },
+     "resultDelivery": {
+      "type": "string",
+      "const": "POLLING",
+      "title": "Resultdelivery"
+     }
+    },
+    "additionalProperties": false,
+    "type": "object",
+    "required": [
+     "serviceJobId",
+     "attemptNo",
+     "documentDomain",
+     "documentId",
+     "contentVersion",
+     "noticeVersionId",
+     "accessScope",
+     "file",
+     "requestedOutputs",
+     "parseSchemaMajor",
+     "resultDelivery"
+    ],
+    "title": "DocumentProcessRequest"
+   },
+   "ErrorResponse": {
+    "properties": {
+     "success": {
+      "type": "boolean",
+      "const": false,
+      "title": "Success"
+     },
+     "error": {
+      "$ref": "#/components/schemas/JobError"
+     },
+     "meta": {
+      "additionalProperties": true,
+      "type": "object",
+      "title": "Meta"
+     }
+    },
+    "type": "object",
+    "required": [
+     "success",
+     "error",
+     "meta"
+    ],
+    "title": "ErrorResponse"
+   },
+   "Extraction": {
+    "properties": {
+     "profile": {
+      "type": "string",
+      "title": "Profile",
+      "description": "prompt profile served: v2 (default) or v3 (experimental)"
+     },
+     "schemaVersion": {
+      "type": "string",
+      "title": "Schemaversion"
+     },
+     "segmentationVersion": {
+      "type": "string",
+      "title": "Segmentationversion"
+     },
+     "stage1PromptVersion": {
+      "type": "string",
+      "title": "Stage1Promptversion"
+     },
+     "stage2PromptVersion": {
+      "type": "string",
+      "title": "Stage2Promptversion"
+     }
+    },
+    "additionalProperties": false,
+    "type": "object",
+    "required": [
+     "profile",
+     "schemaVersion",
+     "segmentationVersion",
+     "stage1PromptVersion",
+     "stage2PromptVersion"
+    ],
+    "title": "Extraction"
+   },
+   "FileRef": {
+    "properties": {
+     "downloadUrl": {
+      "type": "string",
+      "pattern": "^https?://",
+      "title": "Downloadurl",
+      "description": "짧은 만료 읽기 전용 URL. 저장·로그·응답에 남기지 않는다"
+     },
+     "expiresAt": {
+      "type": "string",
+      "format": "date-time",
+      "title": "Expiresat"
+     },
+     "fileFormat": {
+      "type": "string",
+      "enum": [
+       "PDF",
+       "HWP",
+       "HWPX",
+       "DOCX",
+       "PNG",
+       "JPG",
+       "JPEG",
+       "OTHER"
+      ],
+      "title": "Fileformat",
+      "description": "BE 신고 형식. JPG는 JPEG로 정규화해 내용 시그니처와 대조"
+     },
+     "fileName": {
+      "type": "string",
+      "maxLength": 255,
+      "minLength": 1,
+      "title": "Filename"
+     },
+     "sizeBytes": {
+      "type": "integer",
+      "minimum": 1.0,
+      "title": "Sizebytes"
+     },
+     "sha256": {
+      "type": "string",
+      "pattern": "^[0-9a-f]{64}$",
+      "title": "Sha256"
+     }
+    },
+    "additionalProperties": false,
+    "type": "object",
+    "required": [
+     "downloadUrl",
+     "expiresAt",
+     "fileFormat",
+     "fileName",
+     "sizeBytes",
+     "sha256"
+    ],
+    "title": "FileRef"
+   },
+   "FixedInput": {
+    "properties": {
+     "companyId": {
+      "type": "string",
+      "format": "uuid",
+      "title": "Companyid"
+     },
+     "dataBasis": {
+      "type": "string",
+      "enum": [
+       "PUBLIC_ONLY",
+       "COMPANY_SHARED"
+      ],
+      "title": "Databasis"
+     },
+     "profileRevisionId": {
+      "type": "string",
+      "format": "uuid",
+      "title": "Profilerevisionid"
+     },
+     "companyProfileVersion": {
+      "type": "integer",
+      "exclusiveMinimum": 0.0,
+      "title": "Companyprofileversion"
+     },
+     "noticeVersionId": {
+      "type": "string",
+      "format": "uuid",
+      "title": "Noticeversionid"
+     },
+     "tasks": {
+      "items": {
+       "$ref": "#/components/schemas/Task"
+      },
+      "type": "array",
+      "maxItems": 200,
+      "minItems": 1,
+      "title": "Tasks"
+     },
+     "projects": {
+      "items": {
+       "$ref": "#/components/schemas/Project"
+      },
+      "type": "array",
+      "maxItems": 500,
+      "title": "Projects"
+     },
+     "companyComparisonCompleted": {
+      "type": "boolean",
+      "title": "Companycomparisoncompleted"
+     },
+     "evidenceFallbackReason": {
+      "anyOf": [
+       {
+        "type": "string",
+        "const": "ADOPTION_HAS_NO_013"
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "title": "Evidencefallbackreason"
+     }
+    },
+    "additionalProperties": false,
+    "type": "object",
+    "required": [
+     "companyId",
+     "dataBasis",
+     "profileRevisionId",
+     "companyProfileVersion",
+     "noticeVersionId",
+     "tasks",
+     "projects",
+     "companyComparisonCompleted"
+    ],
+    "title": "FixedInput"
+   },
+   "HTTPValidationError": {
+    "properties": {
+     "detail": {
+      "items": {
+       "$ref": "#/components/schemas/ValidationError"
+      },
+      "type": "array",
+      "title": "Detail"
+     }
+    },
+    "type": "object",
+    "title": "HTTPValidationError"
+   },
+   "IndexRequest": {
+    "properties": {
+     "aiJobId": {
+      "type": "string",
+      "pattern": "^[A-Za-z0-9_-]{1,128}$",
+      "title": "Aijobid"
+     },
+     "documentDomain": {
+      "type": "string",
+      "enum": [
+       "COMPANY",
+       "NOTICE"
+      ],
+      "title": "Documentdomain"
+     },
+     "contentVersion": {
+      "type": "integer",
+      "minimum": 1.0,
+      "title": "Contentversion"
+     },
+     "accessScope": {
+      "$ref": "#/components/schemas/IndexScope"
+     }
+    },
+    "additionalProperties": false,
+    "type": "object",
+    "required": [
+     "aiJobId",
+     "documentDomain",
+     "contentVersion",
+     "accessScope"
+    ],
+    "title": "IndexRequest"
+   },
+   "IndexScope": {
+    "properties": {
+     "companyId": {
+      "anyOf": [
+       {
+        "type": "string",
+        "pattern": "^[A-Za-z0-9_-]{1,128}$"
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "title": "Companyid"
+     },
+     "noticeVersionId": {
+      "anyOf": [
+       {
+        "type": "string",
+        "pattern": "^[A-Za-z0-9_-]{1,128}$"
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "title": "Noticeversionid"
+     }
+    },
+    "additionalProperties": false,
+    "type": "object",
+    "title": "IndexScope"
+   },
+   "JobError": {
+    "properties": {
+     "code": {
+      "type": "string",
+      "title": "Code"
+     },
+     "message": {
+      "type": "string",
+      "title": "Message"
+     },
+     "stage": {
+      "anyOf": [
+       {
+        "type": "string"
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "title": "Stage"
+     },
+     "retryable": {
+      "type": "boolean",
+      "title": "Retryable"
+     },
+     "details": {
+      "additionalProperties": true,
+      "type": "object",
+      "title": "Details"
+     }
+    },
+    "type": "object",
+    "required": [
+     "code",
+     "message",
+     "stage",
+     "retryable",
+     "details"
+    ],
+    "title": "JobError"
+   },
+   "JobStatusBody": {
+    "properties": {
+     "serviceJobId": {
+      "type": "string",
+      "title": "Servicejobid"
+     },
+     "aiJobId": {
+      "type": "string",
+      "title": "Aijobid"
+     },
+     "attemptNo": {
+      "type": "integer",
+      "title": "Attemptno"
+     },
+     "documentDomain": {
+      "type": "string",
+      "enum": [
+       "NOTICE",
+       "COMPANY"
+      ],
+      "title": "Documentdomain"
+     },
+     "documentId": {
+      "type": "string",
+      "title": "Documentid"
+     },
+     "contentVersion": {
+      "type": "integer",
+      "title": "Contentversion"
+     },
+     "noticeVersionId": {
+      "anyOf": [
+       {
+        "type": "string"
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "title": "Noticeversionid"
+     },
+     "status": {
+      "type": "string",
+      "enum": [
+       "QUEUED",
+       "PROCESSING",
+       "SUCCEEDED",
+       "FAILED",
+       "CANCELLED"
+      ],
+      "title": "Status"
+     },
+     "stage": {
+      "anyOf": [
+       {
+        "type": "string",
+        "enum": [
+         "DOWNLOADING",
+         "VALIDATING",
+         "PARSING",
+         "SEGMENTING",
+         "WRITING_RESULT"
+        ]
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "title": "Stage"
+     },
+     "progress": {
+      "anyOf": [
+       {
+        "additionalProperties": true,
+        "type": "object"
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "title": "Progress",
+      "description": "참고값. 완료 예측 아님"
+     },
+     "resultAvailable": {
+      "type": "boolean",
+      "title": "Resultavailable"
+     },
+     "parseResultId": {
+      "anyOf": [
+       {
+        "type": "string"
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "title": "Parseresultid"
+     },
+     "resultContentSha256": {
+      "anyOf": [
+       {
+        "type": "string"
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "title": "Resultcontentsha256"
+     },
+     "documentStatus": {
+      "anyOf": [
+       {
+        "type": "string",
+        "enum": [
+         "PARSED",
+         "PARTIAL",
+         "NO_TEXT",
+         "UNSUPPORTED_FORMAT",
+         "PARSE_FAILED"
+        ]
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "title": "Documentstatus"
+     },
+     "resultExpiresAt": {
+      "anyOf": [
+       {
+        "type": "string"
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "title": "Resultexpiresat"
+     },
+     "resultExpired": {
+      "type": "boolean",
+      "title": "Resultexpired"
+     },
+     "latestAttemptNo": {
+      "type": "integer",
+      "title": "Latestattemptno",
+      "description": "이 문서·내용 버전에 AI가 받은 가장 큰 attemptNo"
+     },
+     "cancelRequested": {
+      "type": "boolean",
+      "title": "Cancelrequested"
+     },
+     "error": {
+      "anyOf": [
+       {
+        "$ref": "#/components/schemas/JobError"
+       },
+       {
+        "type": "null"
+       }
+      ]
+     },
+     "pipelineVersion": {
+      "type": "string",
+      "title": "Pipelineversion"
+     },
+     "updatedAt": {
+      "type": "string",
+      "title": "Updatedat"
+     }
+    },
+    "additionalProperties": false,
+    "type": "object",
+    "required": [
+     "serviceJobId",
+     "aiJobId",
+     "attemptNo",
+     "documentDomain",
+     "documentId",
+     "contentVersion",
+     "noticeVersionId",
+     "status",
+     "stage",
+     "progress",
+     "resultAvailable",
+     "parseResultId",
+     "resultContentSha256",
+     "documentStatus",
+     "resultExpiresAt",
+     "resultExpired",
+     "latestAttemptNo",
+     "cancelRequested",
+     "error",
+     "pipelineVersion",
+     "updatedAt"
+    ],
+    "title": "JobStatusBody"
+   },
+   "NoticeContextsRequest": {
+    "properties": {
+     "noticeVersionId": {
+      "type": "string",
+      "maxLength": 128,
+      "minLength": 1,
+      "pattern": "^[A-Za-z0-9_-]+$",
+      "title": "Noticeversionid"
+     },
+     "query": {
+      "type": "string",
+      "maxLength": 2000,
+      "minLength": 1,
+      "title": "Query"
+     },
+     "sections": {
+      "items": {
+       "$ref": "#/components/schemas/Section"
+      },
+      "type": "array",
+      "maxItems": 2048,
+      "title": "Sections"
+     },
+     "topK": {
+      "type": "integer",
+      "maximum": 4.0,
+      "minimum": 1.0,
+      "title": "Topk",
+      "default": 4
+     }
+    },
+    "additionalProperties": false,
+    "type": "object",
+    "required": [
+     "noticeVersionId",
+     "query"
+    ],
+    "title": "NoticeContextsRequest"
+   },
+   "NoticeWarmRequest": {
+    "properties": {
+     "noticeVersionId": {
+      "type": "string",
+      "maxLength": 128,
+      "minLength": 1,
+      "pattern": "^[A-Za-z0-9_-]+$",
+      "title": "Noticeversionid"
+     },
+     "sections": {
+      "items": {
+       "$ref": "#/components/schemas/Section"
+      },
+      "type": "array",
+      "maxItems": 2048,
+      "title": "Sections"
+     }
+    },
+    "additionalProperties": false,
+    "type": "object",
+    "required": [
+     "noticeVersionId"
+    ],
+    "title": "NoticeWarmRequest",
+    "description": "Sections the BE would send for this notice version; embedded ahead of the first chat question."
+   },
+   "Options": {
+    "properties": {
+     "scorer": {
+      "type": "string",
+      "enum": [
+       "BM25_ONLY",
+       "CROSS_ENCODER"
+      ],
+      "title": "Scorer",
+      "description": "required; BM25_ONLY is an explicit baseline, never a silent fallback"
+     },
+     "topK": {
+      "type": "integer",
+      "maximum": 50.0,
+      "minimum": 1.0,
+      "title": "Topk",
+      "default": 5
+     },
+     "returnAllScores": {
+      "type": "boolean",
+      "title": "Returnallscores",
+      "default": false
+     },
+     "firstStage": {
+      "type": "string",
+      "enum": [
+       "AUTO",
+       "NONE"
+      ],
+      "title": "Firststage",
+      "description": "AUTO: BM25 narrows to directRerankMax before the model; NONE: refuse instead",
+      "default": "AUTO"
+     },
+     "directRerankMax": {
+      "anyOf": [
+       {
+        "type": "integer",
+        "minimum": 1.0
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "title": "Directrerankmax",
+      "description": "may lower the server cap, never raise it"
+     },
+     "maxCandidates": {
+      "anyOf": [
+       {
+        "type": "integer",
+        "minimum": 1.0
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "title": "Maxcandidates",
+      "description": "may lower the server cap, never raise it"
+     },
+     "timeoutMs": {
+      "anyOf": [
+       {
+        "type": "integer",
+        "minimum": 100.0
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "title": "Timeoutms",
+      "description": "may lower the server cap, never raise it"
+     }
+    },
+    "additionalProperties": false,
+    "type": "object",
+    "required": [
+     "scorer"
+    ],
+    "title": "Options"
+   },
+   "ParseResultEnvelope": {
+    "properties": {
+     "resultEnvelopeVersion": {
+      "type": "string",
+      "const": "parse-api-result-0.1",
+      "title": "Resultenvelopeversion"
+     },
+     "serviceJobId": {
+      "type": "string",
+      "title": "Servicejobid"
+     },
+     "attemptNo": {
+      "type": "integer",
+      "title": "Attemptno"
+     },
+     "aiJobId": {
+      "type": "string",
+      "title": "Aijobid"
+     },
+     "documentDomain": {
+      "type": "string",
+      "enum": [
+       "NOTICE",
+       "COMPANY"
+      ],
+      "title": "Documentdomain"
+     },
+     "documentId": {
+      "type": "string",
+      "title": "Documentid"
+     },
+     "contentVersion": {
+      "type": "integer",
+      "title": "Contentversion"
+     },
+     "noticeVersionId": {
+      "anyOf": [
+       {
+        "type": "string"
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "title": "Noticeversionid"
+     },
+     "accessScope": {
+      "$ref": "#/components/schemas/AccessScope-Output"
+     },
+     "file": {
+      "$ref": "#/components/schemas/ResultFile"
+     },
+     "parseIdentitySha256": {
+      "type": "string",
+      "pattern": "^[0-9a-f]{64}$",
+      "title": "Parseidentitysha256",
+      "description": "파일 해시·파서·라이브러리·구간화·요청 출력의 지문. 같으면 같은 입력·설정"
+     },
+     "parsedDocument": {
+      "$ref": "#/components/schemas/ParsedDocument"
+     },
+     "createdAt": {
+      "type": "string",
+      "title": "Createdat"
+     },
+     "humanReview": {
+      "type": "string",
+      "const": "PENDING",
+      "title": "Humanreview"
+     },
+     "resultContentSha256": {
+      "type": "string",
+      "pattern": "^[0-9a-f]{64}$",
+      "title": "Resultcontentsha256",
+      "description": "이 필드를 뺀 봉투의 JCS SHA-256"
+     }
+    },
+    "additionalProperties": false,
+    "type": "object",
+    "required": [
+     "resultEnvelopeVersion",
+     "serviceJobId",
+     "attemptNo",
+     "aiJobId",
+     "documentDomain",
+     "documentId",
+     "contentVersion",
+     "noticeVersionId",
+     "accessScope",
+     "file",
+     "parseIdentitySha256",
+     "parsedDocument",
+     "createdAt",
+     "humanReview",
+     "resultContentSha256"
+    ],
+    "title": "ParseResultEnvelope"
+   },
+   "ParsedDocument": {
+    "properties": {
+     "parseSchemaVersion": {
+      "type": "string",
+      "const": "parse-local-0.1",
+      "title": "Parseschemaversion"
+     },
+     "parseResultId": {
+      "type": "string",
+      "pattern": "^prs-[0-9a-f]{32}$",
+      "title": "Parseresultid"
+     },
+     "documentId": {
+      "type": "string",
+      "title": "Documentid"
+     },
+     "contentVersion": {
+      "type": "integer",
+      "minimum": 1.0,
+      "title": "Contentversion"
+     },
+     "documentDomain": {
+      "type": "string",
+      "enum": [
+       "NOTICE",
+       "COMPANY"
+      ],
+      "title": "Documentdomain"
+     },
+     "fileSha256": {
+      "type": "string",
+      "pattern": "^[0-9a-f]{64}$",
+      "title": "Filesha256"
+     },
+     "documentStatus": {
+      "type": "string",
+      "enum": [
+       "PARSED",
+       "PARTIAL",
+       "NO_TEXT",
+       "UNSUPPORTED_FORMAT",
+       "PARSE_FAILED"
+      ],
+      "title": "Documentstatus"
+     },
+     "versions": {
+      "$ref": "#/components/schemas/Versions"
+     },
+     "coverage": {
+      "$ref": "#/components/schemas/Coverage"
+     },
+     "blocks": {
+      "items": {
+       "$ref": "#/components/schemas/Block"
+      },
+      "type": "array",
+      "title": "Blocks"
+     },
+     "units": {
+      "items": {
+       "$ref": "#/components/schemas/Unit"
+      },
+      "type": "array",
+      "title": "Units"
+     },
+     "blocksSha256": {
+      "anyOf": [
+       {
+        "type": "string",
+        "pattern": "^[0-9a-f]{64}$"
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "title": "Blockssha256"
+     },
+     "warnings": {
+      "items": {
+       "$ref": "#/components/schemas/Warning_"
+      },
+      "type": "array",
+      "title": "Warnings"
+     },
+     "extensions": {
+      "additionalProperties": true,
+      "type": "object",
+      "title": "Extensions",
+      "description": "parseApi namespace: format·processingUnits·segmentation·scan·ocr·error"
+     }
+    },
+    "additionalProperties": false,
+    "type": "object",
+    "required": [
+     "parseSchemaVersion",
+     "parseResultId",
+     "documentId",
+     "contentVersion",
+     "documentDomain",
+     "fileSha256",
+     "documentStatus",
+     "versions",
+     "coverage",
+     "blocks",
+     "units",
+     "blocksSha256",
+     "warnings",
+     "extensions"
+    ],
+    "title": "ParsedDocument"
+   },
+   "PostprocessRequest": {
+    "properties": {
+     "requestId": {
+      "type": "string",
+      "maxLength": 200,
+      "minLength": 1,
+      "title": "Requestid"
+     },
+     "postprocessSchemaMajor": {
+      "type": "integer",
+      "title": "Postprocessschemamajor"
+     },
+     "noticeVersionId": {
+      "anyOf": [
+       {
+        "type": "string",
+        "maxLength": 200
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "title": "Noticeversionid",
+      "description": "echoed, not interpreted"
+     },
+     "structuringAttemptId": {
+      "anyOf": [
+       {
+        "type": "string",
+        "maxLength": 200
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "title": "Structuringattemptid",
+      "description": "BE attempt id, echoed, not interpreted"
+     },
+     "extraction": {
+      "$ref": "#/components/schemas/Extraction"
+     },
+     "requestedAreas": {
+      "items": {
+       "type": "string",
+       "enum": [
+        "O",
+        "E",
+        "T",
+        "V",
+        "S",
+        "D"
+       ]
+      },
+      "type": "array",
+      "minItems": 1,
+      "title": "Requestedareas"
+     },
+     "sourceScope": {
+      "type": "string",
+      "enum": [
+       "FULL",
+       "REFERENCED_ONLY"
+      ],
+      "title": "Sourcescope"
+     },
+     "sourceManifest": {
+      "$ref": "#/components/schemas/SourceManifest"
+     },
+     "blocks": {
+      "items": {
+       "$ref": "#/components/schemas/SourceBlock"
+      },
+      "type": "array",
+      "maxItems": 20000,
+      "title": "Blocks"
+     },
+     "sourceContext": {
+      "anyOf": [
+       {
+        "additionalProperties": true,
+        "type": "object"
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "title": "Sourcecontext",
+      "description": "Optional source-context-1 quality/table metadata; FULL source only, hash/reference checked"
+     },
+     "promptUnits": {
+      "anyOf": [
+       {
+        "items": {
+         "$ref": "#/components/schemas/PromptUnit"
+        },
+        "type": "array",
+        "maxItems": 20000
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "title": "Promptunits",
+      "description": "required for REFERENCED_ONLY; optional for FULL (then compared with the rebuilt units)"
+     },
+     "stages": {
+      "$ref": "#/components/schemas/Stages",
+      "default": {
+       "stage1": {
+        "reason": "NOT_CALLED_YET",
+        "status": "NOT_EXECUTED"
+       },
+       "stage2": {
+        "reason": "NOT_CALLED_YET",
+        "status": "NOT_EXECUTED"
+       }
+      }
+     },
+     "requestedInputs": {
+      "anyOf": [
+       {
+        "items": {
+         "$ref": "#/components/schemas/RequestedInput"
+        },
+        "type": "array",
+        "maxItems": 100,
+        "minItems": 1
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "title": "Requestedinputs"
+     }
+    },
+    "additionalProperties": false,
+    "type": "object",
+    "required": [
+     "requestId",
+     "postprocessSchemaMajor",
+     "extraction",
+     "requestedAreas",
+     "sourceScope",
+     "sourceManifest"
+    ],
+    "title": "PostprocessRequest"
+   },
+   "ProfileItem": {
+    "properties": {
+     "itemId": {
+      "type": "string",
+      "pattern": "^[A-Za-z0-9_-]{1,128}$",
+      "title": "Itemid"
+     },
+     "category": {
+      "type": "string",
+      "maxLength": 100,
+      "title": "Category"
+     },
+     "text": {
+      "type": "string",
+      "maxLength": 2000,
+      "minLength": 1,
+      "title": "Text"
+     },
+     "sourceType": {
+      "type": "string",
+      "maxLength": 100,
+      "title": "Sourcetype"
+     }
+    },
+    "additionalProperties": false,
+    "type": "object",
+    "required": [
+     "itemId",
+     "category",
+     "text",
+     "sourceType"
+    ],
+    "title": "ProfileItem"
+   },
+   "ProfileRevision": {
+    "properties": {
+     "revisionId": {
+      "anyOf": [
+       {
+        "type": "string"
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "title": "Revisionid"
+     },
+     "profileVersion": {
+      "anyOf": [
+       {
+        "type": "integer"
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "title": "Profileversion"
+     },
+     "profileHash": {
+      "anyOf": [
+       {
+        "type": "string"
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "title": "Profilehash"
+     }
+    },
+    "additionalProperties": false,
+    "type": "object",
+    "title": "ProfileRevision"
+   },
+   "ProfileSnapshot": {
+    "properties": {
+     "profileVersion": {
+      "type": "integer",
+      "minimum": 1.0,
+      "title": "Profileversion"
+     },
+     "items": {
+      "items": {
+       "$ref": "#/components/schemas/ProfileItem"
+      },
+      "type": "array",
+      "maxItems": 100,
+      "title": "Items"
+     }
+    },
+    "additionalProperties": false,
+    "type": "object",
+    "required": [
+     "profileVersion"
+    ],
+    "title": "ProfileSnapshot"
+   },
+   "Project": {
+    "properties": {
+     "id": {
+      "type": "string",
+      "format": "uuid",
+      "title": "Id"
+     },
+     "title": {
+      "type": "string",
+      "maxLength": 2000,
+      "minLength": 1,
+      "title": "Title"
+     },
+     "description": {
+      "anyOf": [
+       {
+        "type": "string",
+        "maxLength": 30000
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "title": "Description"
+     },
+     "sourceType": {
+      "type": "string",
+      "maxLength": 100,
+      "minLength": 1,
+      "title": "Sourcetype"
+     },
+     "companyEvidenceIds": {
+      "items": {
+       "type": "string",
+       "format": "uuid"
+      },
+      "type": "array",
+      "maxItems": 200,
+      "title": "Companyevidenceids"
+     }
+    },
+    "additionalProperties": false,
+    "type": "object",
+    "required": [
+     "id",
+     "title",
+     "sourceType",
+     "companyEvidenceIds"
+    ],
+    "title": "Project"
+   },
+   "ProjectionRequest": {
+    "properties": {
+     "title": {
+      "type": "string",
+      "maxLength": 500,
+      "minLength": 1,
+      "title": "Title"
+     },
+     "noticeVersionId": {
+      "anyOf": [
+       {
+        "type": "string",
+        "maxLength": 200
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "title": "Noticeversionid"
+     },
+     "parseResults": {
+      "items": {
+       "additionalProperties": true,
+       "type": "object"
+      },
+      "type": "array",
+      "maxItems": 50,
+      "minItems": 1,
+      "title": "Parseresults",
+      "description": "파싱 결과 봉투(parse-api-result-0.1) 또는 ParsedDocument, BE 문서 순서"
+     }
+    },
+    "additionalProperties": false,
+    "type": "object",
+    "required": [
+     "title",
+     "parseResults"
+    ],
+    "title": "ProjectionRequest"
+   },
+   "PromptUnit": {
+    "properties": {
+     "n": {
+      "type": "integer",
+      "minimum": 0.0,
+      "title": "N"
+     },
+     "unitKey": {
+      "type": "string",
+      "maxLength": 200,
+      "minLength": 1,
+      "title": "Unitkey"
+     },
+     "documentId": {
+      "type": "string",
+      "title": "Documentid"
+     },
+     "page": {
+      "anyOf": [
+       {
+        "type": "integer"
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "title": "Page"
+     },
+     "blockIds": {
+      "items": {
+       "type": "string"
+      },
+      "type": "array",
+      "minItems": 1,
+      "title": "Blockids"
+     }
+    },
+    "additionalProperties": false,
+    "type": "object",
+    "required": [
+     "n",
+     "unitKey",
+     "documentId",
+     "blockIds"
+    ],
+    "title": "PromptUnit",
+    "description": "One numbered unit [n] of the stage-1 input (seg-v2). Text is rebuilt from blocks, never sent twice."
+   },
+   "Query": {
+    "properties": {
+     "queryId": {
+      "type": "string",
+      "maxLength": 200,
+      "minLength": 1,
+      "title": "Queryid"
+     },
+     "text": {
+      "type": "string",
+      "maxLength": 4000,
+      "minLength": 1,
+      "title": "Text"
+     },
+     "textSha256": {
+      "type": "string",
+      "pattern": "^[0-9a-f]{64}$",
+      "title": "Textsha256"
+     },
+     "source": {
+      "anyOf": [
+       {
+        "$ref": "#/components/schemas/QuerySource"
+       },
+       {
+        "type": "null"
+       }
+      ]
+     }
+    },
+    "additionalProperties": false,
+    "type": "object",
+    "required": [
+     "queryId",
+     "text",
+     "textSha256"
+    ],
+    "title": "Query"
+   },
+   "QuerySource": {
+    "properties": {
+     "documentId": {
+      "anyOf": [
+       {
+        "type": "string"
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "title": "Documentid"
+     },
+     "contentVersion": {
+      "anyOf": [
+       {
+        "type": "integer"
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "title": "Contentversion"
+     },
+     "spanKeys": {
+      "items": {
+       "type": "string"
+      },
+      "type": "array",
+      "title": "Spankeys"
+     },
+     "taskItemId": {
+      "anyOf": [
+       {
+        "type": "string"
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "title": "Taskitemid"
+     }
+    },
+    "additionalProperties": false,
+    "type": "object",
+    "title": "QuerySource"
+   },
+   "Request": {
+    "properties": {
+     "requestId": {
+      "type": "string",
+      "maxLength": 200,
+      "minLength": 1,
+      "title": "Requestid"
+     },
+     "schemaVersion": {
+      "type": "string",
+      "enum": [
+       "task-match-1.0",
+       "task-match-1.1",
+       "task-match-1.2"
+      ],
+      "title": "Schemaversion"
+     },
+     "fixedInput": {
+      "$ref": "#/components/schemas/FixedInput"
+     },
+     "model": {
+      "type": "string",
+      "maxLength": 200,
+      "minLength": 1,
+      "title": "Model"
+     },
+     "modelRequestSha256": {
+      "anyOf": [
+       {
+        "type": "string",
+        "pattern": "^[0-9a-f]{64}$"
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "title": "Modelrequestsha256"
+     },
+     "modelResponse": {
+      "anyOf": [
+       {
+        "additionalProperties": true,
+        "type": "object"
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "title": "Modelresponse"
+     }
+    },
+    "additionalProperties": false,
+    "type": "object",
+    "required": [
+     "requestId",
+     "schemaVersion",
+     "fixedInput",
+     "model"
+    ],
+    "title": "Request"
+   },
+   "RequestedInput": {
+    "properties": {
+     "inputKey": {
+      "type": "string",
+      "maxLength": 200,
+      "minLength": 1,
+      "title": "Inputkey"
+     },
+     "inputKind": {
+      "type": "string",
+      "enum": [
+       "DOCUMENT",
+       "BODY",
+       "API_COMPONENT"
+      ],
+      "title": "Inputkind"
+     },
+     "documentId": {
+      "anyOf": [
+       {
+        "type": "string",
+        "maxLength": 200,
+        "minLength": 1
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "title": "Documentid"
+     },
+     "contentVersion": {
+      "anyOf": [
+       {
+        "type": "integer",
+        "minimum": 0.0
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "title": "Contentversion"
+     },
+     "parseResultId": {
+      "anyOf": [
+       {
+        "type": "string",
+        "maxLength": 200,
+        "minLength": 1
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "title": "Parseresultid"
+     },
+     "contentFingerprint": {
+      "type": "string",
+      "pattern": "^[0-9a-f]{64}$",
+      "title": "Contentfingerprint"
+     },
+     "requiredAreas": {
+      "items": {
+       "type": "string",
+       "enum": [
+        "O",
+        "E",
+        "T",
+        "V",
+        "S",
+        "D"
+       ]
+      },
+      "type": "array",
+      "maxItems": 6,
+      "title": "Requiredareas"
+     },
+     "scopeVersion": {
+      "type": "string",
+      "const": "ALL_PARSED_BLOCKS/v1",
+      "title": "Scopeversion"
+     }
+    },
+    "additionalProperties": false,
+    "type": "object",
+    "required": [
+     "inputKey",
+     "inputKind",
+     "contentFingerprint",
+     "scopeVersion"
+    ],
+    "title": "RequestedInput"
+   },
+   "RerankRequest": {
+    "properties": {
+     "requestId": {
+      "type": "string",
+      "maxLength": 200,
+      "minLength": 1,
+      "title": "Requestid"
+     },
+     "rerankSchemaMajor": {
+      "type": "integer",
+      "title": "Rerankschemamajor"
+     },
+     "purpose": {
+      "type": "string",
+      "const": "TASK_EVIDENCE",
+      "title": "Purpose"
+     },
+     "accessScope": {
+      "$ref": "#/components/schemas/notice_ai__evidence_api__rerank_models__AccessScope"
+     },
+     "profileRevision": {
+      "anyOf": [
+       {
+        "$ref": "#/components/schemas/ProfileRevision"
+       },
+       {
+        "type": "null"
+       }
+      ]
+     },
+     "queries": {
+      "items": {
+       "$ref": "#/components/schemas/Query"
+      },
+      "type": "array",
+      "minItems": 1,
+      "title": "Queries"
+     },
+     "candidates": {
+      "items": {
+       "$ref": "#/components/schemas/Candidate"
+      },
+      "type": "array",
+      "title": "Candidates"
+     },
+     "options": {
+      "$ref": "#/components/schemas/Options"
+     }
+    },
+    "additionalProperties": false,
+    "type": "object",
+    "required": [
+     "requestId",
+     "rerankSchemaMajor",
+     "purpose",
+     "accessScope",
+     "queries",
+     "options"
+    ],
+    "title": "RerankRequest"
+   },
+   "ResultFile": {
+    "properties": {
+     "sha256": {
+      "type": "string",
+      "title": "Sha256"
+     },
+     "sizeBytes": {
+      "type": "integer",
+      "title": "Sizebytes"
+     },
+     "declaredFormat": {
+      "type": "string",
+      "enum": [
+       "PDF",
+       "HWP",
+       "HWPX",
+       "DOCX",
+       "PNG",
+       "JPG",
+       "JPEG",
+       "OTHER"
+      ],
+      "title": "Declaredformat"
+     },
+     "detectedFormat": {
+      "anyOf": [
+       {
+        "type": "string"
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "title": "Detectedformat"
+     }
+    },
+    "additionalProperties": false,
+    "type": "object",
+    "required": [
+     "sha256",
+     "sizeBytes",
+     "declaredFormat",
+     "detectedFormat"
+    ],
+    "title": "ResultFile"
+   },
+   "SearchRequest": {
+    "properties": {
+     "query": {
+      "type": "string",
+      "maxLength": 2000,
+      "minLength": 1,
+      "title": "Query"
+     },
+     "companyId": {
+      "type": "string",
+      "pattern": "^[A-Za-z0-9_-]{1,128}$",
+      "title": "Companyid"
+     },
+     "dataBasis": {
+      "type": "string",
+      "enum": [
+       "COMPANY_SHARED",
+       "PUBLIC_ONLY"
+      ],
+      "title": "Databasis"
+     },
+     "noticeId": {
+      "anyOf": [
+       {
+        "type": "string",
+        "pattern": "^[A-Za-z0-9_-]{1,128}$"
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "title": "Noticeid"
+     },
+     "noticeVersionId": {
+      "anyOf": [
+       {
+        "type": "string",
+        "pattern": "^[A-Za-z0-9_-]{1,128}$"
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "title": "Noticeversionid"
+     },
+     "allowedResources": {
+      "$ref": "#/components/schemas/AllowedResources"
+     },
+     "companyProfileSnapshot": {
+      "anyOf": [
+       {
+        "$ref": "#/components/schemas/ProfileSnapshot"
+       },
+       {
+        "type": "null"
+       }
+      ]
+     },
+     "topK": {
+      "type": "integer",
+      "maximum": 20.0,
+      "minimum": 1.0,
+      "title": "Topk",
+      "default": 8
+     }
+    },
+    "additionalProperties": false,
+    "type": "object",
+    "required": [
+     "query",
+     "companyId",
+     "dataBasis",
+     "allowedResources"
+    ],
+    "title": "SearchRequest"
+   },
+   "Section": {
+    "properties": {
+     "evidenceId": {
+      "type": "string",
+      "maxLength": 128,
+      "minLength": 1,
+      "pattern": "^[A-Za-z0-9:_-]+$",
+      "title": "Evidenceid"
+     },
+     "documentId": {
+      "type": "string",
+      "maxLength": 128,
+      "minLength": 1,
+      "pattern": "^[A-Za-z0-9_-]+$",
+      "title": "Documentid"
+     },
+     "version": {
+      "type": "string",
+      "maxLength": 128,
+      "minLength": 1,
+      "title": "Version"
+     },
+     "text": {
+      "type": "string",
+      "maxLength": 6000,
+      "minLength": 1,
+      "title": "Text"
+     }
+    },
+    "additionalProperties": false,
+    "type": "object",
+    "required": [
+     "evidenceId",
+     "documentId",
+     "version",
+     "text"
+    ],
+    "title": "Section"
+   },
+   "SourceBlock": {
+    "properties": {
+     "blockId": {
+      "type": "string",
+      "maxLength": 300,
+      "minLength": 1,
+      "title": "Blockid"
+     },
+     "documentId": {
+      "type": "string",
+      "maxLength": 200,
+      "minLength": 1,
+      "title": "Documentid"
+     },
+     "location": {
+      "additionalProperties": true,
+      "type": "object",
+      "title": "Location"
+     },
+     "text": {
+      "type": "string",
+      "title": "Text"
+     },
+     "textSha256": {
+      "type": "string",
+      "pattern": "^[0-9a-f]{64}$",
+      "title": "Textsha256"
+     },
+     "order": {
+      "anyOf": [
+       {
+        "type": "integer",
+        "minimum": 1.0
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "title": "Order"
+     },
+     "spanKey": {
+      "anyOf": [
+       {
+        "type": "string"
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "title": "Spankey"
+     },
+     "contentVersion": {
+      "anyOf": [
+       {
+        "type": "integer"
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "title": "Contentversion"
+     },
+     "parseResultId": {
+      "anyOf": [
+       {
+        "type": "string"
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "title": "Parseresultid"
+     }
+    },
+    "type": "object",
+    "required": [
+     "blockId",
+     "documentId",
+     "location",
+     "text",
+     "textSha256"
+    ],
+    "title": "SourceBlock",
+    "description": "A ParsedDocument block. Extra ParsedDocument fields (order, kind, tableId, ...) are accepted and ignored."
+   },
+   "SourceDocument": {
+    "properties": {
+     "documentId": {
+      "type": "string",
+      "maxLength": 200,
+      "minLength": 1,
+      "title": "Documentid"
+     },
+     "contentVersion": {
+      "type": "integer",
+      "minimum": 0.0,
+      "title": "Contentversion"
+     },
+     "parseResultId": {
+      "type": "string",
+      "maxLength": 200,
+      "minLength": 1,
+      "title": "Parseresultid"
+     },
+     "format": {
+      "type": "string",
+      "maxLength": 20,
+      "minLength": 1,
+      "title": "Format",
+      "description": "PDF, HWPX, DOCX, ... as recorded by the parser"
+     },
+     "fileSha256": {
+      "anyOf": [
+       {
+        "type": "string",
+        "pattern": "^[0-9a-f]{64}$"
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "title": "Filesha256"
+     },
+     "parserVersion": {
+      "anyOf": [
+       {
+        "type": "string",
+        "maxLength": 200
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "title": "Parserversion"
+     },
+     "documentStatus": {
+      "type": "string",
+      "enum": [
+       "PARSED",
+       "PARTIAL",
+       "NO_TEXT",
+       "UNSUPPORTED_FORMAT",
+       "PARSE_FAILED"
+      ],
+      "title": "Documentstatus"
+     },
+     "blocksSha256": {
+      "anyOf": [
+       {
+        "type": "string",
+        "pattern": "^[0-9a-f]{64}$"
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "title": "Blockssha256",
+      "description": "ingest._blocks_sha over ordered [blockId, location, text]"
+     },
+     "blockCount": {
+      "type": "integer",
+      "minimum": 0.0,
+      "title": "Blockcount"
+     }
+    },
+    "additionalProperties": false,
+    "type": "object",
+    "required": [
+     "documentId",
+     "contentVersion",
+     "parseResultId",
+     "format",
+     "documentStatus",
+     "blockCount"
+    ],
+    "title": "SourceDocument",
+    "description": "One ParsedDocument (parse-local-0.1) as the BE stored it. Fields keep the common contract's names."
+   },
+   "SourceManifest": {
+    "properties": {
+     "title": {
+      "type": "string",
+      "maxLength": 500,
+      "minLength": 1,
+      "title": "Title",
+      "description": "notice title placed first in the stage-1 input"
+     },
+     "documents": {
+      "items": {
+       "$ref": "#/components/schemas/SourceDocument"
+      },
+      "type": "array",
+      "maxItems": 50,
+      "minItems": 1,
+      "title": "Documents"
+     },
+     "inputManifestSha256": {
+      "anyOf": [
+       {
+        "type": "string",
+        "pattern": "^[0-9a-f]{64}$"
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "title": "Inputmanifestsha256",
+      "description": "optional; when sent it must equal notice_ai.ingest.input_manifest over title+documents"
+     }
+    },
+    "additionalProperties": false,
+    "type": "object",
+    "required": [
+     "title",
+     "documents"
+    ],
+    "title": "SourceManifest"
+   },
+   "StageInput": {
+    "properties": {
+     "status": {
+      "type": "string",
+      "enum": [
+       "RESPONDED",
+       "FAILED",
+       "NOT_EXECUTED"
+      ],
+      "title": "Status"
+     },
+     "reason": {
+      "anyOf": [
+       {
+        "type": "string",
+        "enum": [
+         "NOT_CALLED_YET",
+         "BUDGET_BLOCKED",
+         "CANCELLED",
+         "CALL_FAILED",
+         "TIMEOUT",
+         "HTTP_ERROR"
+        ]
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "title": "Reason"
+     },
+     "requestSha256": {
+      "anyOf": [
+       {
+        "type": "string",
+        "pattern": "^[0-9a-f]{64}$"
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "title": "Requestsha256",
+      "description": "notice_ai.util.sha256_json of the exact request body sent"
+     },
+     "response": {
+      "anyOf": [
+       {
+        "additionalProperties": true,
+        "type": "object"
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "title": "Response",
+      "description": "raw Responses API object as received"
+     }
+    },
+    "additionalProperties": false,
+    "type": "object",
+    "required": [
+     "status"
+    ],
+    "title": "StageInput",
+    "description": "RESPONDED: GMS answered (any response status). FAILED: the BE call failed without a usable response.\nNOT_EXECUTED: the BE did not call (not yet, budget blocked, cancelled)."
+   },
+   "Stages": {
+    "properties": {
+     "stage1": {
+      "$ref": "#/components/schemas/StageInput",
+      "default": {
+       "status": "NOT_EXECUTED",
+       "reason": "NOT_CALLED_YET"
+      }
+     },
+     "stage2": {
+      "$ref": "#/components/schemas/StageInput",
+      "default": {
+       "status": "NOT_EXECUTED",
+       "reason": "NOT_CALLED_YET"
+      }
+     }
+    },
+    "additionalProperties": false,
+    "type": "object",
+    "title": "Stages"
+   },
+   "Task": {
+    "properties": {
+     "id": {
+      "type": "string",
+      "format": "uuid",
+      "title": "Id"
+     },
+     "text": {
+      "type": "string",
+      "maxLength": 20000,
+      "minLength": 1,
+      "title": "Text"
+     },
+     "noticeEvidenceIds": {
+      "items": {
+       "type": "string",
+       "format": "uuid"
+      },
+      "type": "array",
+      "maxItems": 200,
+      "title": "Noticeevidenceids"
+     },
+     "evidenceSource": {
+      "anyOf": [
+       {
+        "type": "string",
+        "enum": [
+         "ADOPTED_013",
+         "EXTRACTION_CITATION"
+        ]
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "title": "Evidencesource"
+     }
+    },
+    "additionalProperties": false,
+    "type": "object",
+    "required": [
+     "id",
+     "text",
+     "noticeEvidenceIds"
+    ],
+    "title": "Task"
+   },
+   "Unit": {
+    "properties": {
+     "unitId": {
+      "type": "string",
+      "title": "Unitid"
+     },
+     "n": {
+      "type": "integer",
+      "minimum": 0.0,
+      "title": "N"
+     },
+     "page": {
+      "anyOf": [
+       {
+        "type": "integer"
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "title": "Page"
+     },
+     "blockIds": {
+      "items": {
+       "type": "string"
+      },
+      "type": "array",
+      "minItems": 1,
+      "title": "Blockids"
+     },
+     "charCount": {
+      "type": "integer",
+      "minimum": 0.0,
+      "title": "Charcount"
+     },
+     "text": {
+      "type": "string",
+      "title": "Text"
+     }
+    },
+    "additionalProperties": false,
+    "type": "object",
+    "required": [
+     "unitId",
+     "n",
+     "page",
+     "blockIds",
+     "charCount",
+     "text"
+    ],
+    "title": "Unit"
+   },
+   "ValidationError": {
+    "properties": {
+     "loc": {
+      "items": {
+       "anyOf": [
+        {
+         "type": "string"
+        },
+        {
+         "type": "integer"
+        }
+       ]
+      },
+      "type": "array",
+      "title": "Location"
+     },
+     "msg": {
+      "type": "string",
+      "title": "Message"
+     },
+     "type": {
+      "type": "string",
+      "title": "Error Type"
+     },
+     "input": {
+      "title": "Input"
+     },
+     "ctx": {
+      "type": "object",
+      "title": "Context"
+     }
+    },
+    "type": "object",
+    "required": [
+     "loc",
+     "msg",
+     "type"
+    ],
+    "title": "ValidationError"
+   },
+   "Versions": {
+    "properties": {
+     "pipelineVersion": {
+      "type": "string",
+      "title": "Pipelineversion"
+     },
+     "parserVersion": {
+      "anyOf": [
+       {
+        "type": "string"
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "title": "Parserversion"
+     },
+     "segmentationVersion": {
+      "anyOf": [
+       {
+        "type": "string"
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "title": "Segmentationversion"
+     },
+     "ocrEngineVersion": {
+      "anyOf": [
+       {
+        "type": "string"
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "title": "Ocrengineversion"
+     }
+    },
+    "additionalProperties": false,
+    "type": "object",
+    "required": [
+     "pipelineVersion",
+     "parserVersion",
+     "segmentationVersion",
+     "ocrEngineVersion"
+    ],
+    "title": "Versions"
+   },
+   "Warning_": {
+    "properties": {
+     "code": {
+      "type": "string",
+      "title": "Code"
+     },
+     "units": {
+      "items": {
+       "type": "string"
+      },
+      "type": "array",
+      "title": "Units"
+     },
+     "message": {
+      "type": "string",
+      "title": "Message"
+     }
+    },
+    "additionalProperties": false,
+    "type": "object",
+    "required": [
+     "code",
+     "units",
+     "message"
+    ],
+    "title": "Warning_"
+   },
+   "notice_ai__evidence_api__rerank_models__AccessScope": {
+    "properties": {
+     "companyId": {
+      "type": "string",
+      "maxLength": 200,
+      "minLength": 1,
+      "title": "Companyid"
+     },
+     "dataBasis": {
+      "type": "string",
+      "enum": [
+       "COMPANY_SHARED",
+       "PUBLIC_ONLY"
+      ],
+      "title": "Databasis"
+     },
+     "noticeVersionId": {
+      "anyOf": [
+       {
+        "type": "string",
+        "maxLength": 200
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "title": "Noticeversionid"
+     }
+    },
+    "additionalProperties": false,
+    "type": "object",
+    "required": [
+     "companyId",
+     "dataBasis"
+    ],
+    "title": "AccessScope"
+   },
+   "notice_ai__parse_api__models__AccessScope": {
+    "properties": {
+     "companyId": {
+      "anyOf": [
+       {
+        "type": "string",
+        "pattern": "^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$"
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "title": "Companyid"
+     },
+     "noticeVersionId": {
+      "anyOf": [
+       {
+        "type": "string",
+        "pattern": "^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$"
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "title": "Noticeversionid"
+     }
+    },
+    "additionalProperties": false,
+    "type": "object",
+    "title": "AccessScope"
+   }
+  }
+ }
+}

@@ -1,0 +1,155 @@
+{
+  "requestId": "ce-syn-c1",
+  "extractionSchemaMajor": 1,
+  "target": {
+    "companyId": "company-synthetic-001",
+    "documentId": "doc-secure-synthetic",
+    "contentVersion": 1,
+    "parseResultId": "prs-307efe5ae3180e30cad792d4c83646ab",
+    "fileSha256": "9b2211129cb84037690fd1a764215cd85a019c3542a270c58a567264cdda636f",
+    "documentType": "PROJECT_EVIDENCE"
+  },
+  "requestedCandidateTypes": [
+    "PROJECT"
+  ],
+  "versions": {
+    "fieldSetVersion": "company-fields-local-0.2",
+    "promptVersion": "company-extract-ko-0.4-completion-validity1",
+    "profileFieldsVersion": "2026-11-05.v6"
+  },
+  "parsedDocument": {
+    "parseSchemaVersion": "parse-local-0.1",
+    "parseResultId": "prs-307efe5ae3180e30cad792d4c83646ab",
+    "documentId": "doc-secure-synthetic",
+    "contentVersion": 1,
+    "documentDomain": "COMPANY",
+    "fileSha256": "9b2211129cb84037690fd1a764215cd85a019c3542a270c58a567264cdda636f",
+    "documentStatus": "PARSED",
+    "versions": {
+      "pipelineVersion": "synthetic",
+      "parserVersion": "synthetic",
+      "segmentationVersion": "seg-v2",
+      "ocrEngineVersion": null
+    },
+    "coverage": {
+      "state": "COMPLETE",
+      "processedUnits": [
+        "page:1"
+      ],
+      "missingUnits": [],
+      "reasons": []
+    },
+    "blocks": [
+      {
+        "blockId": "SYN-b0",
+        "documentId": "doc-secure-synthetic",
+        "order": 1,
+        "kind": "TEXT",
+        "locationKind": "PDF_BLOCK",
+        "location": {
+          "page": 1,
+          "block": 0,
+          "bbox": [
+            0.0,
+            0.0,
+            1.0,
+            1.0
+          ]
+        },
+        "text": "실적증명서",
+        "textSha256": "228c1e7a8d5998b8c2ef0c5a208e10a2cb82b5bd365854f39d6c7c8a82965f4b",
+        "spanKey": "SYN-b0@20763a3d23b9",
+        "normalizedText": "실적증명서"
+      },
+      {
+        "blockId": "SYN-b1",
+        "documentId": "doc-secure-synthetic",
+        "order": 2,
+        "kind": "TEXT",
+        "locationKind": "PDF_BLOCK",
+        "location": {
+          "page": 1,
+          "block": 1,
+          "bbox": [
+            0.0,
+            0.0,
+            1.0,
+            1.0
+          ]
+        },
+        "text": "사업명: 가상 구축",
+        "textSha256": "5e859cd34a4cfa63260000237e25e52c4e8870d50a557c4fc5cbfcadd6cd8761",
+        "spanKey": "SYN-b1@20763a3d23b9",
+        "normalizedText": "사업명: 가상 구축"
+      },
+      {
+        "blockId": "SYN-b2",
+        "documentId": "doc-secure-synthetic",
+        "order": 3,
+        "kind": "TEXT",
+        "locationKind": "PDF_BLOCK",
+        "location": {
+          "page": 1,
+          "block": 2,
+          "bbox": [
+            0.0,
+            0.0,
+            1.0,
+            1.0
+          ]
+        },
+        "text": "수행상태: 준공",
+        "textSha256": "fa8110684a4139671ab97ae9849694e9b8ad4aaebcfbf8bbadb2dcaf6e99e793",
+        "spanKey": "SYN-b2@20763a3d23b9",
+        "normalizedText": "수행상태: 준공"
+      },
+      {
+        "blockId": "SYN-b3",
+        "documentId": "doc-secure-synthetic",
+        "order": 4,
+        "kind": "TEXT",
+        "locationKind": "PDF_BLOCK",
+        "location": {
+          "page": 1,
+          "block": 3,
+          "bbox": [
+            0.0,
+            0.0,
+            1.0,
+            1.0
+          ]
+        },
+        "text": "완료일: 2025. 8. 31.",
+        "textSha256": "8bc846446eead3df01b02d79ef20090a8f075593b143ec3eea1bf06456b54a73",
+        "spanKey": "SYN-b3@20763a3d23b9",
+        "normalizedText": "완료일: 2025. 8. 31."
+      }
+    ],
+    "units": [
+      {
+        "unitId": "doc-secure-synthetic-u0",
+        "n": 0,
+        "page": 1,
+        "blockIds": [
+          "SYN-b0",
+          "SYN-b1",
+          "SYN-b2",
+          "SYN-b3"
+        ],
+        "charCount": 43,
+        "text": "실적증명서\n사업명: 가상 구축\n수행상태: 준공\n완료일: 2025. 8. 31."
+      }
+    ],
+    "blocksSha256": "20763a3d23b962afa7ef7cb23bae02740e69edbbf6241faa12baa4bbe39955b8",
+    "warnings": [],
+    "extensions": {
+      "parseApi": {
+        "format": {
+          "detected": "PDF"
+        }
+      },
+      "synthetic": true
+    }
+  },
+  "options": {}
+}

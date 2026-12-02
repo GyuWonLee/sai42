@@ -1,0 +1,277 @@
+{
+  "jacksonVersion": "3.1.5",
+  "javaVersion": "21.0.12",
+  "scope": "Java canonical serialization only; no PG16 verification",
+  "vectors": [
+    {
+      "key_omitted_sha256": "4664dc53551e2c00ae75349e25938f1c741727b62e4443c2ca2b5b1f0e32a2ef",
+      "key_omitted_text": "{\"planId\":\"00000000-0000-4000-8000-000000000001\",\"planVersion\":\"plan-v1\",\"analysisId\":\"00000000-0000-4000-8000-000000000002\",\"inputHash\":\"aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa\",\"classificationRequestId\":\"00000000-0000-4000-8000-000000000003\",\"fixedVersions\":{\"profileRevisionId\":\"00000000-0000-4000-8000-000000000006\",\"profileVersion\":1,\"profileHash\":\"ffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffff\",\"noticeVersionId\":\"00000000-0000-4000-8000-000000000007\",\"noticeVersionNo\":1,\"adoptionGeneration\":null,\"noticeInputHash\":\"opaque-be2-input\",\"structureVersion\":\"notice-structure/v1\",\"canonicalHash\":\"opaque-be2-canonical\"},\"manifestChecksum\":\"bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb\",\"rubricVersion\":\"rubric-v1\",\"eligibility\":{\"summary\":\"SATISFIED\",\"judgments\":{\"00000000-0000-4000-8000-000000000004\":null},\"reviewRequired\":false},\"officialItems\":[{\"criterionId\":\"00000000-0000-4000-8000-000000000005\",\"maxScore\":20,\"method\":\"QUALITATIVE\",\"rubricId\":\"rubric-v1\",\"allowedEvidence\":[],\"evaluable\":true}],\"bonusItems\":[],\"deferredItems\":[{\"itemRef\":\"review\",\"kind\":\"GATE_REVIEW\",\"reason\":\"POLICY_REVIEW\"}],\"status\":\"READY_WITH_DEFERRED\"}",
+      "name": "INTEGER_ASCII",
+      "plan_canonical_text": "{\"planId\":\"00000000-0000-4000-8000-000000000001\",\"planVersion\":\"plan-v1\",\"planHash\":null,\"analysisId\":\"00000000-0000-4000-8000-000000000002\",\"inputHash\":\"aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa\",\"classificationRequestId\":\"00000000-0000-4000-8000-000000000003\",\"fixedVersions\":{\"profileRevisionId\":\"00000000-0000-4000-8000-000000000006\",\"profileVersion\":1,\"profileHash\":\"ffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffff\",\"noticeVersionId\":\"00000000-0000-4000-8000-000000000007\",\"noticeVersionNo\":1,\"adoptionGeneration\":null,\"noticeInputHash\":\"opaque-be2-input\",\"structureVersion\":\"notice-structure/v1\",\"canonicalHash\":\"opaque-be2-canonical\"},\"manifestChecksum\":\"bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb\",\"rubricVersion\":\"rubric-v1\",\"eligibility\":{\"summary\":\"SATISFIED\",\"judgments\":{\"00000000-0000-4000-8000-000000000004\":null},\"reviewRequired\":false},\"officialItems\":[{\"criterionId\":\"00000000-0000-4000-8000-000000000005\",\"maxScore\":20,\"method\":\"QUALITATIVE\",\"rubricId\":\"rubric-v1\",\"allowedEvidence\":[],\"evaluable\":true}],\"bonusItems\":[],\"deferredItems\":[{\"itemRef\":\"review\",\"kind\":\"GATE_REVIEW\",\"reason\":\"POLICY_REVIEW\"}],\"status\":\"READY_WITH_DEFERRED\"}",
+      "plan_hash": "7e09214ccb49d5b5fb90ae4661fe80041a89ba86791bb680dc746a496fefa232",
+      "plan_json": {
+        "planId": "00000000-0000-4000-8000-000000000001",
+        "planVersion": "plan-v1",
+        "planHash": "7e09214ccb49d5b5fb90ae4661fe80041a89ba86791bb680dc746a496fefa232",
+        "analysisId": "00000000-0000-4000-8000-000000000002",
+        "inputHash": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+        "classificationRequestId": "00000000-0000-4000-8000-000000000003",
+        "fixedVersions": {
+          "profileRevisionId": "00000000-0000-4000-8000-000000000006",
+          "profileVersion": 1,
+          "profileHash": "ffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffff",
+          "noticeVersionId": "00000000-0000-4000-8000-000000000007",
+          "noticeVersionNo": 1,
+          "adoptionGeneration": null,
+          "noticeInputHash": "opaque-be2-input",
+          "structureVersion": "notice-structure/v1",
+          "canonicalHash": "opaque-be2-canonical"
+        },
+        "manifestChecksum": "bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb",
+        "rubricVersion": "rubric-v1",
+        "eligibility": {
+          "summary": "SATISFIED",
+          "judgments": {
+            "00000000-0000-4000-8000-000000000004": null
+          },
+          "reviewRequired": false
+        },
+        "officialItems": [
+          {
+            "criterionId": "00000000-0000-4000-8000-000000000005",
+            "maxScore": 20,
+            "method": "QUALITATIVE",
+            "rubricId": "rubric-v1",
+            "allowedEvidence": [],
+            "evaluable": true
+          }
+        ],
+        "bonusItems": [],
+        "deferredItems": [
+          {
+            "itemRef": "review",
+            "kind": "GATE_REVIEW",
+            "reason": "POLICY_REVIEW"
+          }
+        ],
+        "status": "READY_WITH_DEFERRED"
+      }
+    },
+    {
+      "key_omitted_sha256": "d22a9320dce739b021ef83b8830deb48a7c9767d738b0429120d128571cad983",
+      "key_omitted_text": "{\"planId\":\"00000000-0000-4000-8000-000000000001\",\"planVersion\":\"plan-v1\",\"analysisId\":\"00000000-0000-4000-8000-000000000002\",\"inputHash\":\"aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa\",\"classificationRequestId\":\"00000000-0000-4000-8000-000000000003\",\"fixedVersions\":{\"profileRevisionId\":\"00000000-0000-4000-8000-000000000006\",\"profileVersion\":1,\"profileHash\":\"ffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffff\",\"noticeVersionId\":\"00000000-0000-4000-8000-000000000007\",\"noticeVersionNo\":1,\"adoptionGeneration\":null,\"noticeInputHash\":\"opaque-be2-input\",\"structureVersion\":\"notice-structure/v1\",\"canonicalHash\":\"opaque-be2-canonical\"},\"manifestChecksum\":\"bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb\",\"rubricVersion\":\"rubric-v1\",\"eligibility\":{\"summary\":\"SATISFIED\",\"judgments\":{\"00000000-0000-4000-8000-000000000004\":null},\"reviewRequired\":false},\"officialItems\":[{\"criterionId\":\"00000000-0000-4000-8000-000000000005\",\"maxScore\":20.00,\"method\":\"QUALITATIVE\",\"rubricId\":\"rubric-v1\",\"allowedEvidence\":[],\"evaluable\":true}],\"bonusItems\":[],\"deferredItems\":[{\"itemRef\":\"review\",\"kind\":\"GATE_REVIEW\",\"reason\":\"POLICY_REVIEW\"}],\"status\":\"READY_WITH_DEFERRED\"}",
+      "name": "DECIMAL_SCALE",
+      "plan_canonical_text": "{\"planId\":\"00000000-0000-4000-8000-000000000001\",\"planVersion\":\"plan-v1\",\"planHash\":null,\"analysisId\":\"00000000-0000-4000-8000-000000000002\",\"inputHash\":\"aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa\",\"classificationRequestId\":\"00000000-0000-4000-8000-000000000003\",\"fixedVersions\":{\"profileRevisionId\":\"00000000-0000-4000-8000-000000000006\",\"profileVersion\":1,\"profileHash\":\"ffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffff\",\"noticeVersionId\":\"00000000-0000-4000-8000-000000000007\",\"noticeVersionNo\":1,\"adoptionGeneration\":null,\"noticeInputHash\":\"opaque-be2-input\",\"structureVersion\":\"notice-structure/v1\",\"canonicalHash\":\"opaque-be2-canonical\"},\"manifestChecksum\":\"bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb\",\"rubricVersion\":\"rubric-v1\",\"eligibility\":{\"summary\":\"SATISFIED\",\"judgments\":{\"00000000-0000-4000-8000-000000000004\":null},\"reviewRequired\":false},\"officialItems\":[{\"criterionId\":\"00000000-0000-4000-8000-000000000005\",\"maxScore\":20.00,\"method\":\"QUALITATIVE\",\"rubricId\":\"rubric-v1\",\"allowedEvidence\":[],\"evaluable\":true}],\"bonusItems\":[],\"deferredItems\":[{\"itemRef\":\"review\",\"kind\":\"GATE_REVIEW\",\"reason\":\"POLICY_REVIEW\"}],\"status\":\"READY_WITH_DEFERRED\"}",
+      "plan_hash": "420ea1e6ec1902acf66e413838586f074cf5bdf148345facdd3b41702ef15866",
+      "plan_json": {
+        "planId": "00000000-0000-4000-8000-000000000001",
+        "planVersion": "plan-v1",
+        "planHash": "420ea1e6ec1902acf66e413838586f074cf5bdf148345facdd3b41702ef15866",
+        "analysisId": "00000000-0000-4000-8000-000000000002",
+        "inputHash": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+        "classificationRequestId": "00000000-0000-4000-8000-000000000003",
+        "fixedVersions": {
+          "profileRevisionId": "00000000-0000-4000-8000-000000000006",
+          "profileVersion": 1,
+          "profileHash": "ffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffff",
+          "noticeVersionId": "00000000-0000-4000-8000-000000000007",
+          "noticeVersionNo": 1,
+          "adoptionGeneration": null,
+          "noticeInputHash": "opaque-be2-input",
+          "structureVersion": "notice-structure/v1",
+          "canonicalHash": "opaque-be2-canonical"
+        },
+        "manifestChecksum": "bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb",
+        "rubricVersion": "rubric-v1",
+        "eligibility": {
+          "summary": "SATISFIED",
+          "judgments": {
+            "00000000-0000-4000-8000-000000000004": null
+          },
+          "reviewRequired": false
+        },
+        "officialItems": [
+          {
+            "criterionId": "00000000-0000-4000-8000-000000000005",
+            "maxScore": 20.0,
+            "method": "QUALITATIVE",
+            "rubricId": "rubric-v1",
+            "allowedEvidence": [],
+            "evaluable": true
+          }
+        ],
+        "bonusItems": [],
+        "deferredItems": [
+          {
+            "itemRef": "review",
+            "kind": "GATE_REVIEW",
+            "reason": "POLICY_REVIEW"
+          }
+        ],
+        "status": "READY_WITH_DEFERRED"
+      }
+    },
+    {
+      "key_omitted_sha256": "0a7f710d60975e4c3a7e8ce79adf71237b25fb61ec423952a65d1fcca22e01c0",
+      "key_omitted_text": "{\"planId\":\"00000000-0000-4000-8000-000000000001\",\"planVersion\":\"plan-v1\",\"analysisId\":\"00000000-0000-4000-8000-000000000002\",\"inputHash\":\"aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa\",\"classificationRequestId\":\"00000000-0000-4000-8000-000000000003\",\"fixedVersions\":{\"profileRevisionId\":\"00000000-0000-4000-8000-000000000006\",\"profileVersion\":1,\"profileHash\":\"ffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffff\",\"noticeVersionId\":\"00000000-0000-4000-8000-000000000007\",\"noticeVersionNo\":1,\"adoptionGeneration\":null,\"noticeInputHash\":\"opaque-be2-input\",\"structureVersion\":\"notice-structure/v1\",\"canonicalHash\":\"opaque-be2-canonical\"},\"manifestChecksum\":\"bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb\",\"rubricVersion\":\"rubric-v1\",\"eligibility\":{\"summary\":\"SATISFIED\",\"judgments\":{\"00000000-0000-4000-8000-000000000004\":null},\"reviewRequired\":false},\"officialItems\":[{\"criterionId\":\"00000000-0000-4000-8000-000000000005\",\"maxScore\":1E+2,\"method\":\"QUALITATIVE\",\"rubricId\":\"rubric-v1\",\"allowedEvidence\":[],\"evaluable\":true}],\"bonusItems\":[],\"deferredItems\":[{\"itemRef\":\"review\",\"kind\":\"GATE_REVIEW\",\"reason\":\"POLICY_REVIEW\"}],\"status\":\"READY_WITH_DEFERRED\"}",
+      "name": "EXPONENT",
+      "plan_canonical_text": "{\"planId\":\"00000000-0000-4000-8000-000000000001\",\"planVersion\":\"plan-v1\",\"planHash\":null,\"analysisId\":\"00000000-0000-4000-8000-000000000002\",\"inputHash\":\"aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa\",\"classificationRequestId\":\"00000000-0000-4000-8000-000000000003\",\"fixedVersions\":{\"profileRevisionId\":\"00000000-0000-4000-8000-000000000006\",\"profileVersion\":1,\"profileHash\":\"ffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffff\",\"noticeVersionId\":\"00000000-0000-4000-8000-000000000007\",\"noticeVersionNo\":1,\"adoptionGeneration\":null,\"noticeInputHash\":\"opaque-be2-input\",\"structureVersion\":\"notice-structure/v1\",\"canonicalHash\":\"opaque-be2-canonical\"},\"manifestChecksum\":\"bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb\",\"rubricVersion\":\"rubric-v1\",\"eligibility\":{\"summary\":\"SATISFIED\",\"judgments\":{\"00000000-0000-4000-8000-000000000004\":null},\"reviewRequired\":false},\"officialItems\":[{\"criterionId\":\"00000000-0000-4000-8000-000000000005\",\"maxScore\":1E+2,\"method\":\"QUALITATIVE\",\"rubricId\":\"rubric-v1\",\"allowedEvidence\":[],\"evaluable\":true}],\"bonusItems\":[],\"deferredItems\":[{\"itemRef\":\"review\",\"kind\":\"GATE_REVIEW\",\"reason\":\"POLICY_REVIEW\"}],\"status\":\"READY_WITH_DEFERRED\"}",
+      "plan_hash": "a731d5cd43ae8f13ba639e85e0afbbff3237508459755201fdb159daafbae015",
+      "plan_json": {
+        "planId": "00000000-0000-4000-8000-000000000001",
+        "planVersion": "plan-v1",
+        "planHash": "a731d5cd43ae8f13ba639e85e0afbbff3237508459755201fdb159daafbae015",
+        "analysisId": "00000000-0000-4000-8000-000000000002",
+        "inputHash": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+        "classificationRequestId": "00000000-0000-4000-8000-000000000003",
+        "fixedVersions": {
+          "profileRevisionId": "00000000-0000-4000-8000-000000000006",
+          "profileVersion": 1,
+          "profileHash": "ffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffff",
+          "noticeVersionId": "00000000-0000-4000-8000-000000000007",
+          "noticeVersionNo": 1,
+          "adoptionGeneration": null,
+          "noticeInputHash": "opaque-be2-input",
+          "structureVersion": "notice-structure/v1",
+          "canonicalHash": "opaque-be2-canonical"
+        },
+        "manifestChecksum": "bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb",
+        "rubricVersion": "rubric-v1",
+        "eligibility": {
+          "summary": "SATISFIED",
+          "judgments": {
+            "00000000-0000-4000-8000-000000000004": null
+          },
+          "reviewRequired": false
+        },
+        "officialItems": [
+          {
+            "criterionId": "00000000-0000-4000-8000-000000000005",
+            "maxScore": 100.0,
+            "method": "QUALITATIVE",
+            "rubricId": "rubric-v1",
+            "allowedEvidence": [],
+            "evaluable": true
+          }
+        ],
+        "bonusItems": [],
+        "deferredItems": [
+          {
+            "itemRef": "review",
+            "kind": "GATE_REVIEW",
+            "reason": "POLICY_REVIEW"
+          }
+        ],
+        "status": "READY_WITH_DEFERRED"
+      }
+    },
+    {
+      "key_omitted_sha256": "3fb8e2b65c6bda43b9730b322fe78815e19d365a5ffbc8a8239458e37f4593da",
+      "key_omitted_text": "{\"planId\":\"00000000-0000-4000-8000-000000000001\",\"planVersion\":\"plan-v1\",\"analysisId\":\"00000000-0000-4000-8000-000000000002\",\"inputHash\":\"aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa\",\"classificationRequestId\":\"00000000-0000-4000-8000-000000000003\",\"fixedVersions\":{\"profileRevisionId\":\"00000000-0000-4000-8000-000000000006\",\"profileVersion\":1,\"profileHash\":\"ffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffff\",\"noticeVersionId\":\"00000000-0000-4000-8000-000000000007\",\"noticeVersionNo\":1,\"adoptionGeneration\":null,\"noticeInputHash\":\"opaque-be2-input\",\"structureVersion\":\"notice-structure/v1\",\"canonicalHash\":\"opaque-be2-canonical\"},\"manifestChecksum\":\"bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb\",\"rubricVersion\":\"rubric-v1\",\"eligibility\":{\"summary\":\"SATISFIED\",\"judgments\":{\"00000000-0000-4000-8000-000000000004\":null},\"reviewRequired\":false},\"officialItems\":[{\"criterionId\":\"00000000-0000-4000-8000-000000000005\",\"maxScore\":0.7000,\"method\":\"QUALITATIVE\",\"rubricId\":\"rubric-v1\",\"allowedEvidence\":[],\"evaluable\":true}],\"bonusItems\":[],\"deferredItems\":[{\"itemRef\":\"review\",\"kind\":\"GATE_REVIEW\",\"reason\":\"정책_검토_é\\n\\\"quoted\\\"\"}],\"status\":\"READY_WITH_DEFERRED\"}",
+      "name": "UNICODE_NFC",
+      "plan_canonical_text": "{\"planId\":\"00000000-0000-4000-8000-000000000001\",\"planVersion\":\"plan-v1\",\"planHash\":null,\"analysisId\":\"00000000-0000-4000-8000-000000000002\",\"inputHash\":\"aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa\",\"classificationRequestId\":\"00000000-0000-4000-8000-000000000003\",\"fixedVersions\":{\"profileRevisionId\":\"00000000-0000-4000-8000-000000000006\",\"profileVersion\":1,\"profileHash\":\"ffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffff\",\"noticeVersionId\":\"00000000-0000-4000-8000-000000000007\",\"noticeVersionNo\":1,\"adoptionGeneration\":null,\"noticeInputHash\":\"opaque-be2-input\",\"structureVersion\":\"notice-structure/v1\",\"canonicalHash\":\"opaque-be2-canonical\"},\"manifestChecksum\":\"bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb\",\"rubricVersion\":\"rubric-v1\",\"eligibility\":{\"summary\":\"SATISFIED\",\"judgments\":{\"00000000-0000-4000-8000-000000000004\":null},\"reviewRequired\":false},\"officialItems\":[{\"criterionId\":\"00000000-0000-4000-8000-000000000005\",\"maxScore\":0.7000,\"method\":\"QUALITATIVE\",\"rubricId\":\"rubric-v1\",\"allowedEvidence\":[],\"evaluable\":true}],\"bonusItems\":[],\"deferredItems\":[{\"itemRef\":\"review\",\"kind\":\"GATE_REVIEW\",\"reason\":\"정책_검토_é\\n\\\"quoted\\\"\"}],\"status\":\"READY_WITH_DEFERRED\"}",
+      "plan_hash": "34b3ffc9b766d6c2358e3692940dc7503ac0d8c733c1d0de61184e821d964d29",
+      "plan_json": {
+        "planId": "00000000-0000-4000-8000-000000000001",
+        "planVersion": "plan-v1",
+        "planHash": "34b3ffc9b766d6c2358e3692940dc7503ac0d8c733c1d0de61184e821d964d29",
+        "analysisId": "00000000-0000-4000-8000-000000000002",
+        "inputHash": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+        "classificationRequestId": "00000000-0000-4000-8000-000000000003",
+        "fixedVersions": {
+          "profileRevisionId": "00000000-0000-4000-8000-000000000006",
+          "profileVersion": 1,
+          "profileHash": "ffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffff",
+          "noticeVersionId": "00000000-0000-4000-8000-000000000007",
+          "noticeVersionNo": 1,
+          "adoptionGeneration": null,
+          "noticeInputHash": "opaque-be2-input",
+          "structureVersion": "notice-structure/v1",
+          "canonicalHash": "opaque-be2-canonical"
+        },
+        "manifestChecksum": "bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb",
+        "rubricVersion": "rubric-v1",
+        "eligibility": {
+          "summary": "SATISFIED",
+          "judgments": {
+            "00000000-0000-4000-8000-000000000004": null
+          },
+          "reviewRequired": false
+        },
+        "officialItems": [
+          {
+            "criterionId": "00000000-0000-4000-8000-000000000005",
+            "maxScore": 0.7,
+            "method": "QUALITATIVE",
+            "rubricId": "rubric-v1",
+            "allowedEvidence": [],
+            "evaluable": true
+          }
+        ],
+        "bonusItems": [],
+        "deferredItems": [
+          {
+            "itemRef": "review",
+            "kind": "GATE_REVIEW",
+            "reason": "정책_검토_é\n\"quoted\""
+          }
+        ],
+        "status": "READY_WITH_DEFERRED"
+      }
+    },
+    {
+      "key_omitted_sha256": "a291eaa8ec48bc98aa808db8d095f07f5290390170820e63670c550083391bc6",
+      "key_omitted_text": "{\"planId\":\"00000000-0000-4000-8000-000000000001\",\"planVersion\":\"plan-v1\",\"analysisId\":\"00000000-0000-4000-8000-000000000002\",\"inputHash\":\"aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa\",\"classificationRequestId\":\"00000000-0000-4000-8000-000000000003\",\"fixedVersions\":{\"profileRevisionId\":\"00000000-0000-4000-8000-000000000006\",\"profileVersion\":1,\"profileHash\":\"ffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffff\",\"noticeVersionId\":\"00000000-0000-4000-8000-000000000007\",\"noticeVersionNo\":1,\"adoptionGeneration\":null,\"noticeInputHash\":\"opaque-be2-input\",\"structureVersion\":\"notice-structure/v1\",\"canonicalHash\":\"opaque-be2-canonical\"},\"manifestChecksum\":\"bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb\",\"rubricVersion\":\"rubric-v1\",\"eligibility\":{\"summary\":\"SATISFIED\",\"judgments\":{\"00000000-0000-4000-8000-000000000004\":null},\"reviewRequired\":false},\"officialItems\":[{\"criterionId\":\"00000000-0000-4000-8000-000000000005\",\"maxScore\":0.7000,\"method\":\"QUALITATIVE\",\"rubricId\":\"rubric-v1\",\"allowedEvidence\":[],\"evaluable\":true}],\"bonusItems\":[],\"deferredItems\":[{\"itemRef\":\"review\",\"kind\":\"GATE_REVIEW\",\"reason\":\"정책_검토_é\\n\\\"quoted\\\"\"}],\"status\":\"READY_WITH_DEFERRED\"}",
+      "name": "UNICODE_NFD",
+      "plan_canonical_text": "{\"planId\":\"00000000-0000-4000-8000-000000000001\",\"planVersion\":\"plan-v1\",\"planHash\":null,\"analysisId\":\"00000000-0000-4000-8000-000000000002\",\"inputHash\":\"aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa\",\"classificationRequestId\":\"00000000-0000-4000-8000-000000000003\",\"fixedVersions\":{\"profileRevisionId\":\"00000000-0000-4000-8000-000000000006\",\"profileVersion\":1,\"profileHash\":\"ffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffff\",\"noticeVersionId\":\"00000000-0000-4000-8000-000000000007\",\"noticeVersionNo\":1,\"adoptionGeneration\":null,\"noticeInputHash\":\"opaque-be2-input\",\"structureVersion\":\"notice-structure/v1\",\"canonicalHash\":\"opaque-be2-canonical\"},\"manifestChecksum\":\"bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb\",\"rubricVersion\":\"rubric-v1\",\"eligibility\":{\"summary\":\"SATISFIED\",\"judgments\":{\"00000000-0000-4000-8000-000000000004\":null},\"reviewRequired\":false},\"officialItems\":[{\"criterionId\":\"00000000-0000-4000-8000-000000000005\",\"maxScore\":0.7000,\"method\":\"QUALITATIVE\",\"rubricId\":\"rubric-v1\",\"allowedEvidence\":[],\"evaluable\":true}],\"bonusItems\":[],\"deferredItems\":[{\"itemRef\":\"review\",\"kind\":\"GATE_REVIEW\",\"reason\":\"정책_검토_é\\n\\\"quoted\\\"\"}],\"status\":\"READY_WITH_DEFERRED\"}",
+      "plan_hash": "0d63c294e7da93619426d294f0186ce63475da08be6080df0d858a098dd7fcaf",
+      "plan_json": {
+        "planId": "00000000-0000-4000-8000-000000000001",
+        "planVersion": "plan-v1",
+        "planHash": "0d63c294e7da93619426d294f0186ce63475da08be6080df0d858a098dd7fcaf",
+        "analysisId": "00000000-0000-4000-8000-000000000002",
+        "inputHash": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+        "classificationRequestId": "00000000-0000-4000-8000-000000000003",
+        "fixedVersions": {
+          "profileRevisionId": "00000000-0000-4000-8000-000000000006",
+          "profileVersion": 1,
+          "profileHash": "ffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffff",
+          "noticeVersionId": "00000000-0000-4000-8000-000000000007",
+          "noticeVersionNo": 1,
+          "adoptionGeneration": null,
+          "noticeInputHash": "opaque-be2-input",
+          "structureVersion": "notice-structure/v1",
+          "canonicalHash": "opaque-be2-canonical"
+        },
+        "manifestChecksum": "bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb",
+        "rubricVersion": "rubric-v1",
+        "eligibility": {
+          "summary": "SATISFIED",
+          "judgments": {
+            "00000000-0000-4000-8000-000000000004": null
+          },
+          "reviewRequired": false
+        },
+        "officialItems": [
+          {
+            "criterionId": "00000000-0000-4000-8000-000000000005",
+            "maxScore": 0.7,
+            "method": "QUALITATIVE",
+            "rubricId": "rubric-v1",
+            "allowedEvidence": [],
+            "evaluable": true
+          }
+        ],
+        "bonusItems": [],
+        "deferredItems": [
+          {
+            "itemRef": "review",
+            "kind": "GATE_REVIEW",
+            "reason": "정책_검토_é\n\"quoted\""
+          }
+        ],
+        "status": "READY_WITH_DEFERRED"
+      }
+    }
+  ]
+}

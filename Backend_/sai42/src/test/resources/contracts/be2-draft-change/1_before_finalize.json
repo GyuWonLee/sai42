@@ -1,0 +1,261 @@
+{
+  "ids" : {
+    "noticeId" : "01a1b618-132d-739f-920e-8899e657436e",
+    "noticeV1" : "01a1b618-133b-7052-ba92-a01e88bfb99c",
+    "noticeV2(DRAFT→FINALIZED)" : "01a1b618-1341-7639-bc41-127b27f22370",
+    "applicationUnitId" : "01a1b618-133e-7cc2-9481-38a54c4ace95",
+    "unitV1(parent=noticeV1)" : "01a1b618-133f-7bbb-90a1-5febece01506"
+  },
+  "notice.port" : {
+    "publishedVersionId" : "01a1b618-133b-7052-ba92-a01e88bfb99c",
+    "draftVersionId" : "01a1b618-1341-7639-bc41-127b27f22370",
+    "fields" : [ {
+      "itemId" : "title",
+      "label" : "공고명",
+      "before" : "용역",
+      "after" : "용역(정정)"
+    }, {
+      "itemId" : "amount/ESTIMATED_PRICE",
+      "label" : "추정 가격",
+      "before" : "1000",
+      "after" : "1200"
+    }, {
+      "itemId" : "organization/DEMAND_AGENCY",
+      "label" : "수요 기관",
+      "before" : {
+        "code" : "B001",
+        "name" : "수요기관"
+      },
+      "after" : {
+        "code" : "B002",
+        "name" : "수요기관"
+      }
+    }, {
+      "itemId" : "organization/NOTICE_AGENCY",
+      "label" : "공고 기관",
+      "before" : {
+        "code" : "1230000",
+        "name" : "조달청"
+      },
+      "after" : {
+        "code" : "1230000",
+        "name" : "조달청(본청)"
+      }
+    } ],
+    "documents" : [ {
+      "change" : "REPLACED",
+      "sourceDocumentKey" : "ntceSpecDocUrl1",
+      "role" : "SPECIFICATION_ATTACHMENT",
+      "beforeHash" : "h-spec1",
+      "afterHash" : "h-spec1-new"
+    }, {
+      "change" : "REMOVED",
+      "sourceDocumentKey" : "ntceSpecDocUrl2",
+      "role" : "SPECIFICATION_ATTACHMENT",
+      "beforeHash" : "h-spec2",
+      "afterHash" : null
+    }, {
+      "change" : "ADDED",
+      "sourceDocumentKey" : "ntceSpecDocUrl3",
+      "role" : "SPECIFICATION_ATTACHMENT",
+      "beforeHash" : null,
+      "afterHash" : "h-spec3"
+    } ],
+    "documentsComparable" : true
+  },
+  "notice.service" : {
+    "noticeId" : "01a1b618-132d-739f-920e-8899e657436e",
+    "publishedVersionId" : "01a1b618-133b-7052-ba92-a01e88bfb99c",
+    "comparedBaseVersionId" : "01a1b618-133b-7052-ba92-a01e88bfb99c",
+    "draftVersionId" : "01a1b618-1341-7639-bc41-127b27f22370",
+    "fields" : [ {
+      "itemId" : "title",
+      "label" : "공고명",
+      "before" : "용역",
+      "after" : "용역(정정)"
+    }, {
+      "itemId" : "amount/ESTIMATED_PRICE",
+      "label" : "추정 가격",
+      "before" : "1000",
+      "after" : "1200"
+    }, {
+      "itemId" : "organization/DEMAND_AGENCY",
+      "label" : "수요 기관",
+      "before" : "수요기관 (B001)",
+      "after" : "수요기관 (B002)"
+    }, {
+      "itemId" : "organization/NOTICE_AGENCY",
+      "label" : "공고 기관",
+      "before" : "조달청 (1230000)",
+      "after" : "조달청(본청) (1230000)"
+    } ],
+    "documents" : [ {
+      "change" : "REPLACED",
+      "sourceDocumentKey" : "ntceSpecDocUrl1",
+      "role" : "SPECIFICATION_ATTACHMENT",
+      "beforeHash" : "h-spec1",
+      "afterHash" : "h-spec1-new"
+    }, {
+      "change" : "REMOVED",
+      "sourceDocumentKey" : "ntceSpecDocUrl2",
+      "role" : "SPECIFICATION_ATTACHMENT",
+      "beforeHash" : "h-spec2",
+      "afterHash" : null
+    }, {
+      "change" : "ADDED",
+      "sourceDocumentKey" : "ntceSpecDocUrl3",
+      "role" : "SPECIFICATION_ATTACHMENT",
+      "beforeHash" : null,
+      "afterHash" : "h-spec3"
+    } ],
+    "documentsComparable" : true,
+    "organizations" : {
+      "organization/NOTICE_AGENCY" : {
+        "before" : {
+          "code" : "1230000",
+          "name" : "조달청"
+        },
+        "after" : {
+          "code" : "1230000",
+          "name" : "조달청(본청)"
+        }
+      },
+      "organization/DEMAND_AGENCY" : {
+        "before" : {
+          "code" : "B001",
+          "name" : "수요기관"
+        },
+        "after" : {
+          "code" : "B002",
+          "name" : "수요기관"
+        }
+      }
+    }
+  },
+  "unit.port" : {
+    "publishedVersionId" : "01a1b618-133f-7bbb-90a1-5febece01506",
+    "draftVersionId" : "01a1b618-1341-7639-bc41-127b27f22370",
+    "fields" : [ {
+      "itemId" : "title",
+      "label" : "공고명",
+      "before" : "용역",
+      "after" : "용역(정정)"
+    }, {
+      "itemId" : "amount/ESTIMATED_PRICE",
+      "label" : "추정 가격",
+      "before" : "1000",
+      "after" : "1200"
+    }, {
+      "itemId" : "organization/DEMAND_AGENCY",
+      "label" : "수요 기관",
+      "before" : {
+        "code" : "B001",
+        "name" : "수요기관"
+      },
+      "after" : {
+        "code" : "B002",
+        "name" : "수요기관"
+      }
+    }, {
+      "itemId" : "organization/NOTICE_AGENCY",
+      "label" : "공고 기관",
+      "before" : {
+        "code" : "1230000",
+        "name" : "조달청"
+      },
+      "after" : {
+        "code" : "1230000",
+        "name" : "조달청(본청)"
+      }
+    } ],
+    "documents" : [ {
+      "change" : "REPLACED",
+      "sourceDocumentKey" : "ntceSpecDocUrl1",
+      "role" : "SPECIFICATION_ATTACHMENT",
+      "beforeHash" : "h-spec1",
+      "afterHash" : "h-spec1-new"
+    }, {
+      "change" : "REMOVED",
+      "sourceDocumentKey" : "ntceSpecDocUrl2",
+      "role" : "SPECIFICATION_ATTACHMENT",
+      "beforeHash" : "h-spec2",
+      "afterHash" : null
+    }, {
+      "change" : "ADDED",
+      "sourceDocumentKey" : "ntceSpecDocUrl3",
+      "role" : "SPECIFICATION_ATTACHMENT",
+      "beforeHash" : null,
+      "afterHash" : "h-spec3"
+    } ],
+    "documentsComparable" : true
+  },
+  "unit.service" : {
+    "noticeId" : "01a1b618-133e-7cc2-9481-38a54c4ace95",
+    "publishedVersionId" : "01a1b618-133f-7bbb-90a1-5febece01506",
+    "comparedBaseVersionId" : "01a1b618-133b-7052-ba92-a01e88bfb99c",
+    "draftVersionId" : "01a1b618-1341-7639-bc41-127b27f22370",
+    "fields" : [ {
+      "itemId" : "title",
+      "label" : "공고명",
+      "before" : "용역",
+      "after" : "용역(정정)"
+    }, {
+      "itemId" : "amount/ESTIMATED_PRICE",
+      "label" : "추정 가격",
+      "before" : "1000",
+      "after" : "1200"
+    }, {
+      "itemId" : "organization/DEMAND_AGENCY",
+      "label" : "수요 기관",
+      "before" : "수요기관 (B001)",
+      "after" : "수요기관 (B002)"
+    }, {
+      "itemId" : "organization/NOTICE_AGENCY",
+      "label" : "공고 기관",
+      "before" : "조달청 (1230000)",
+      "after" : "조달청(본청) (1230000)"
+    } ],
+    "documents" : [ {
+      "change" : "REPLACED",
+      "sourceDocumentKey" : "ntceSpecDocUrl1",
+      "role" : "SPECIFICATION_ATTACHMENT",
+      "beforeHash" : "h-spec1",
+      "afterHash" : "h-spec1-new"
+    }, {
+      "change" : "REMOVED",
+      "sourceDocumentKey" : "ntceSpecDocUrl2",
+      "role" : "SPECIFICATION_ATTACHMENT",
+      "beforeHash" : "h-spec2",
+      "afterHash" : null
+    }, {
+      "change" : "ADDED",
+      "sourceDocumentKey" : "ntceSpecDocUrl3",
+      "role" : "SPECIFICATION_ATTACHMENT",
+      "beforeHash" : null,
+      "afterHash" : "h-spec3"
+    } ],
+    "documentsComparable" : true,
+    "organizations" : {
+      "organization/NOTICE_AGENCY" : {
+        "before" : {
+          "code" : "1230000",
+          "name" : "조달청"
+        },
+        "after" : {
+          "code" : "1230000",
+          "name" : "조달청(본청)"
+        }
+      },
+      "organization/DEMAND_AGENCY" : {
+        "before" : {
+          "code" : "B001",
+          "name" : "수요기관"
+        },
+        "after" : {
+          "code" : "B002",
+          "name" : "수요기관"
+        }
+      }
+    }
+  }
+}

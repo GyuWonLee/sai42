@@ -1,0 +1,4 @@
+# git diff --name-only b77f105^1 b77f105 (first parent = backend before the merge)
+docs/사이42_API명세서_2026-11-02.md
+docs/사이42_기능명세서_2026-11-02.md
+docs/사이42_통합ERD_최종v4_2026-11-02.md

@@ -1,0 +1,155 @@
+[
+  {
+    "page": "https://www.seongnam.go.kr/index",
+    "name": "성남시",
+    "url": "https://www.seongnam.go.kr/humanframe/theme/global/assets/images/common/logo.svg",
+    "id": "seongnam",
+    "downloadedAt": "2026-10-22",
+    "sha256": "D6079D012E95BE9A1D8851461FDA766C43ACEFA009B339B16ECAB9494BD0BE72",
+    "file": "seongnam.svg"
+  },
+  {
+    "page": "https://www.moleg.go.kr/",
+    "name": "법제처",
+    "url": "https://www.moleg.go.kr/_kor/img/layout/logo.png",
+    "id": "moleg",
+    "downloadedAt": "2026-10-22",
+    "sha256": "A471C728AC25208804C413638E70E1F8BE71D24E8490D4B9429428378BB6D788",
+    "file": "moleg.png"
+  },
+  {
+    "page": "https://www.ssis.or.kr/index.do",
+    "name": "한국사회보장정보원",
+    "url": "https://www.ssis.or.kr/images/renew3/common/logo.svg",
+    "id": "ssis",
+    "downloadedAt": "2026-10-22",
+    "sha256": "38A34133581C100D7801F845A310C87893744E289356AAD5731FCC64175F205F",
+    "file": "ssis.svg"
+  },
+  {
+    "page": "https://www.gg.go.kr/",
+    "name": "경기도",
+    "url": "https://www.gg.go.kr/site/gg/common/img/img-header-logo_v20260629_1.png",
+    "id": "gyeonggi",
+    "downloadedAt": "2026-10-22",
+    "sha256": "F683EB41F4374E1BDD4E0759E6ABAD7372D6EE14BE6309881971B740BCEAC682",
+    "file": "gyeonggi.png"
+  },
+  {
+    "page": "https://www.nia.or.kr/site/nia_kor/main.do",
+    "name": "한국지능정보사회진흥원",
+    "url": "https://www.nia.or.kr/img/nia_kor/nia_logo01.png",
+    "id": "nia",
+    "downloadedAt": "2026-10-22",
+    "sha256": "FEFA14FCAC3F0DD7E73DD7DB2AA2C8658DB44CB31CA7B0FA305B9CD6824B3FE9",
+    "file": "nia.png"
+  },
+  {
+    "page": "https://www.nhis.or.kr/",
+    "name": "국민건강보험공단",
+    "url": "https://www.nhis.or.kr/_res/nhis/nhis/img/images/logo.png",
+    "id": "nhis",
+    "downloadedAt": "2026-10-22",
+    "sha256": "71CF9CC5F8EFFEE5D3675944A442066CF00E34E62E6350DC3B5E8411A534C814",
+    "file": "nhis.png"
+  },
+  {
+    "page": "https://www.daejeon.go.kr/",
+    "name": "대전광역시",
+    "url": "https://www.daejeon.go.kr/images/drh/layout/common/logo_2024.png",
+    "id": "daejeon",
+    "downloadedAt": "2026-10-22",
+    "sha256": "0306567869C6962606AF00B8A627B58799E03BD52E2475A79CD9FA2BE5E8DA0A",
+    "file": "daejeon.png"
+  },
+  {
+    "page": "https://www.keris.or.kr/main/main.do",
+    "name": "한국교육학술정보원",
+    "url": "https://www.keris.or.kr/images/web/main/layout/logo.png",
+    "id": "keris",
+    "downloadedAt": "2026-10-22",
+    "sha256": "F92B18CBA447632F91C9372692C517809B92A684A6BC9697A5F7E9C8A33040E5",
+    "file": "keris.png"
+  },
+  {
+    "page": "https://www.mois.go.kr/frt/a01/frtMain.do",
+    "name": "행정안전부",
+    "url": "https://www.mois.go.kr/frt2022/main/img/common/logo.png",
+    "id": "mois",
+    "downloadedAt": "2026-10-22",
+    "sha256": "5C5566FA5CE109A6F21924A4FE0DD79FCFEA4DFBC7710B904D74A758D984170F",
+    "file": "mois.png"
+  },
+  {
+    "page": "https://www.busanpa.com/kor/Main.do",
+    "name": "부산항만공사",
+    "url": "https://www.busanpa.com/images/kor/assets/img/common/svg/logo.svg",
+    "id": "bpa",
+    "downloadedAt": "2026-10-22",
+    "sha256": "15C813FC1ADD331E529A03C9C042D20DCA43F3EA065DFBEF3B456172852873A2",
+    "file": "bpa.svg"
+  },
+  {
+    "page": "https://www.pps.go.kr/kor/index.do",
+    "name": "조달청",
+    "url": "https://www.pps.go.kr/resource/site/kor/img/layout/logo.png",
+    "id": "pps",
+    "downloadedAt": "2026-10-22",
+    "sha256": "7C72AEF353FCAC90E7383C3ED7C42DAFC3130A79C20796B7DEAF8FDB82BEE888",
+    "file": "pps.png"
+  },
+  {
+    "page": "https://www.kcisa.kr/",
+    "name": "한국문화정보원",
+    "url": "https://www.kcisa.kr/_img/web/pc/logo.png",
+    "id": "kcisa",
+    "downloadedAt": "2026-10-22",
+    "sha256": "7C56CE5C9D12779528D408D3C8E98569A5306703597AC508BEB14E7600177ED6",
+    "file": "kcisa.png"
+  },
+  {
+    "page": "https://www.dapa.go.kr/dapa/index.do",
+    "name": "방위사업청",
+    "url": "https://www.dapa.go.kr/_pub/images/common/logo-black.svg",
+    "id": "dapa",
+    "downloadedAt": "2026-10-22",
+    "sha256": "65B2FACBC336B558CF484B8552DD570AEF592B03B158778A2D3434E47C35CF88",
+    "file": "dapa.svg"
+  },
+  {
+    "page": "https://www.gwto.or.kr/www/index.do",
+    "name": "강원관광재단",
+    "url": "https://www.gwto.or.kr/site/www/images/common/logo.png",
+    "id": "gwto",
+    "downloadedAt": "2026-10-22",
+    "sha256": "02300B39DC164669E3D421471A82DD7E6CB8141812E227B181F7FB09C8A41E18",
+    "file": "gwto.png"
+  },
+  {
+    "page": "https://www.seoul.go.kr/",
+    "name": "서울특별시",
+    "url": "https://www.seoul.go.kr/res_newseoul/images/common/logo-seoul.png",
+    "id": "seoul",
+    "downloadedAt": "2026-10-22",
+    "sha256": "95E4958563DAB23F25EDDC902BF66C21A50215BB02C3DC5443AF9DB0F1907872",
+    "file": "seoul.png"
+  },
+  {
+    "id": "busan",
+    "name": "부산광역시",
+    "url": "https://www.busan.go.kr/humanframe/theme/busan22/assets/img/newCommon/logo.png",
+    "page": "https://www.busan.go.kr/index",
+    "file": "busan.png",
+    "sha256": "dd56eed3f74e107477ab26fe2e5b6255c61e20227279fd0c855af8f9bf436f88",
+    "downloadedAt": "2026-10-22"
+  },
+  {
+    "id": "molit",
+    "name": "국토교통부",
+    "url": "https://stat.molit.go.kr/portal/resources/images/common/logo-footer.png",
+    "page": "https://stat.molit.go.kr/portal/main/portalMain.do",
+    "file": "molit.png",
+    "sha256": "138d1c7e05e4817f653a907035c9955a46b457c0c90bf9e5fa735402a950fa17",
+    "downloadedAt": "2026-10-22"
+  }
+]

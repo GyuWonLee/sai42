@@ -1,0 +1,16 @@
+.prep-checklist .prep-doc-row { position: relative; cursor: pointer; }
+.prep-checklist .prep-doc-row:has(.prep-doc-input:disabled) { cursor: default; }
+.prep-doc-input { position: absolute; top: 12px; left: 3px; z-index: 1; width: 24px; height: 24px; margin: 0; opacity: 0; cursor: inherit; }
+.prep-doc-input:focus-visible + .prep-doc-state { outline: 2px solid var(--color-indigo); outline-offset: 3px; }
+.prep-doc-lock { display: inline-flex; margin-left: 8px; color: var(--color-muted); vertical-align: -2px; }
+.prep-checklist .prep-doc-row:has(.prep-doc-input:enabled):hover { background: color-mix(in srgb, var(--color-indigo-soft) 45%, transparent); }
+.prep-checklist.is-compact { margin-top: 24px; }
+.prep-checklist.is-compact > header { padding-bottom: 12px; border-color: var(--color-line); }
+.prep-checklist.is-compact > header h3 { font-size: 14px; font-weight: 650; }
+.prep-checklist.is-compact .prep-doc-row { grid-template-columns: 22px minmax(0, 1fr); row-gap: 4px; column-gap: 10px; padding-block: 13px; }
+.prep-checklist.is-compact .prep-doc-name { font-size: 14px; font-weight: 550; line-height: 1.5; }
+.prep-checklist.is-compact .prep-check-from { grid-column: 2; text-align: left; font-size: 11px; line-height: 1.5; }
+.prep-checklist.is-compact .prep-tag { font-size: 10px; }
+/* 11-09: 이 서류로 쓰는 자료 이름(누르면 원본). 서류 이름 아래 작게, 마우스를 올리면 밑줄 */
+.prep-doc-file { display: block; max-width: 100%; margin-top: 2px; overflow-wrap: anywhere; color: var(--color-muted); font-size: 13px; font-weight: 400; text-align: left; text-underline-offset: 2px; }
+.prep-doc-file:hover { color: var(--color-ink); text-decoration: underline; }

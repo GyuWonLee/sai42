@@ -1,0 +1,31 @@
+{
+  "schemaVersion": "task-match-1.2",
+  "promptVersion": "task-match-prompt-1.2-secure1",
+  "supportedHttpSchemas": [
+    "task-match-1.1",
+    "task-match-1.2"
+  ],
+  "defaultBeConsumerSchema": "task-match-1.2",
+  "legacyHttpGeneration": "BLOCKED",
+  "transmissionPolicyVersion": "transmission-ko-1.0",
+  "modelRequestNumbers": "INTEGER_ONLY_NO_FLOAT_OR_EXPONENT",
+  "modelCalls": 0,
+  "callPolicy": "BE_LEDGER_ONLY_NO_AI_SEND_OR_RETRY",
+  "wireSerialization": "UTF8_SORT_CODEPOINT_KEYS_NO_WHITESPACE_NO_BOM",
+  "wireRequestSha256": "SHA256_OF_EXACT_MODEL_REQUEST_BYTES",
+  "modelRequestSha256": "EXISTING_AI_CANONICAL_JSON_SHA256",
+  "areaTaskEvidenceState": {
+    "ADOPTED_013": {
+      "evidenceSource": "ADOPTED_013",
+      "evidenceFallbackReason": null
+    },
+    "ADOPTION_HAS_NO_013": {
+      "evidenceSource": "EXTRACTION_CITATION",
+      "evidenceFallbackReason": "ADOPTION_HAS_NO_013"
+    }
+  },
+  "areaSignalOwner": "BE2_AREA_TO_BE3_FIXED_INPUT_NOT_AI_INFERRED",
+  "emptyTaskEvidence": "HOLD_BEFORE_PREPARE",
+  "aggregateOwner": "BE3",
+  "weightsUsed": false
+}

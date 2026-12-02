@@ -1,0 +1,34 @@
+{
+  "name": "14_push_backend_unprotected",
+  "description": "Backend push while ref not protected (AI + BE)",
+  "variables": {
+    "CI_PIPELINE_SOURCE": "push",
+    "CI_COMMIT_BRANCH": "backend",
+    "CI_COMMIT_REF_PROTECTED": "false",
+    "SAI42_CD_ENABLED": "true"
+  },
+  "changedFilesFrom": [
+    "ai_runtime_only.txt",
+    "be_es_89aaad3.txt"
+  ],
+  "expected": {
+    "current": {
+      "pipeline": true,
+      "jobs": [
+        "ai_required_checks",
+        "package_backend",
+        "test_backend",
+        "validate_deploy_config"
+      ]
+    },
+    "baseline": {
+      "pipeline": true,
+      "jobs": [
+        "package_backend",
+        "test_backend",
+        "validate_deploy_config"
+      ]
+    }
+  },
+  "source": "real git diff"
+}

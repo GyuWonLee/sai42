@@ -1,0 +1,56 @@
+[Unit]
+Description=SAI42 internal parsing and postprocessing API
+After=network-online.target
+Wants=network-online.target
+StartLimitIntervalSec=120
+StartLimitBurst=3
+
+[Service]
+Type=simple
+User=sai42-ai
+Group=sai42-ai
+WorkingDirectory=/opt/sai42-ai/current/ai-lab
+EnvironmentFile=/etc/sai42-ai/runtime.env
+Environment=PYTHONDONTWRITEBYTECODE=1
+Environment=PYTHONUNBUFFERED=1
+Environment=HF_HUB_OFFLINE=1
+Environment=TRANSFORMERS_OFFLINE=1
+Environment=XDG_CACHE_HOME=/var/cache/sai42-ai
+Environment=HF_HOME=/var/cache/sai42-ai/huggingface
+Environment=TORCH_HOME=/var/cache/sai42-ai/torch
+Environment=OMP_NUM_THREADS=2
+Environment=MKL_NUM_THREADS=2
+Environment=CHAT_PAID_ENABLED=false
+Environment=CHAT_DEV_FAKE=false
+StateDirectory=sai42-ai
+StateDirectoryMode=0700
+CacheDirectory=sai42-ai
+CacheDirectoryMode=0700
+UMask=0077
+ExecStartPre=/opt/sai42-ai/current/.venv-api/bin/python -B -m notice_ai.integration_api.deployment --config /etc/sai42-ai/runtime.json --prepare-dirs --check --probe
+ExecStart=/opt/sai42-ai/current/.venv-api/bin/python -B -m notice_ai.integration_api.deployment --config /etc/sai42-ai/runtime.json
+Restart=on-failure
+RestartSec=5
+TimeoutStartSec=180
+TimeoutStopSec=30
+KillMode=control-group
+MemoryMax=8G
+CPUQuota=200%
+TasksMax=256
+NoNewPrivileges=true
+PrivateTmp=true
+PrivateDevices=true
+ProtectSystem=strict
+ProtectHome=true
+ProtectKernelTunables=true
+ProtectKernelModules=true
+ProtectControlGroups=true
+RestrictSUIDSGID=true
+RestrictAddressFamilies=AF_UNIX AF_INET AF_INET6
+ReadWritePaths=/var/lib/sai42-ai /var/cache/sai42-ai
+StandardOutput=journal
+StandardError=journal
+SyslogIdentifier=sai42-ai
+
+[Install]
+WantedBy=multi-user.target

@@ -1,0 +1,3203 @@
+{
+  "fixtureSchemaVersion": "be3-eligibility-synthetic/v1",
+  "sourceCommit": "36f5d246508cb4f8f3d68059b12ed64503829cf7",
+  "profile": "v5.1",
+  "postprocessSchemaVersion": "postprocess/v3",
+  "dictionaryVersion": "2026-11-05.v6",
+  "synthetic": true,
+  "dbStored": false,
+  "javaJudgesExecuted": false,
+  "humanReviewed": false,
+  "paidCalls": 0,
+  "caseCount": 15,
+  "scenarioCount": 26,
+  "limitations": [
+    "AI labels remain drafts; no recommendation quality claim",
+    "Scenario outputs are source-derived expectations and require BE3 execution",
+    "reviewReasons belong to finalNode, not predicate_json: BE2 mapper does not put them into predicate_json",
+    "required_value_json_text=\"null\" is a JSON representation; actual mapper emits null for null values, not the string \"null\"",
+    "PERFORMANCE_NOT_MET is COMPANY_INFO_REQUIRED, not automatically PARTICIPATION_RESTRICTED",
+    "lookback.unit=YEAR is supported; unsupported-unit-year tests comparison.unit=YEAR"
+  ],
+  "cases": [
+    {
+      "id": "performance-money-window",
+      "synthetic": true,
+      "schemaMajor": 3,
+      "profile": "v5.1",
+      "sourceCommit": "36f5d246508cb4f8f3d68059b12ed64503829cf7",
+      "rowOrigin": "SYNTHETIC_BE2_MAPPING_NOT_DATABASE_READ",
+      "predicate_json": {
+        "ruleType": "PARTICIPATION_ELIGIBILITY",
+        "modelRuleType": "PARTICIPATION_ELIGIBILITY",
+        "conditionSource": "MODEL_PARAPHRASE",
+        "referenceTime": "공고일 기준 최근 3년",
+        "comparison": {
+          "subject": "PERFORMANCE",
+          "operator": "GTE",
+          "unit": "KRW",
+          "target": "유사 사업 실적",
+          "sourceQuote": "공고일 기준 최근 3년 이내 완료한 유사 사업 실적 5억 원 이상(부가세 포함, 단일 실적).",
+          "referenceTime": "공고일 기준 최근 3년",
+          "targetCode": null,
+          "dictionaryVersion": null,
+          "referenceBasis": "NOTICE_DATE",
+          "referenceDate": null,
+          "lookback": {
+            "amount": 3,
+            "unit": "YEAR"
+          },
+          "performanceDateBasis": "COMPLETION",
+          "vatBasis": "INCLUDED",
+          "jointPerformance": "NOT_SPECIFIED",
+          "performanceAggregation": "SINGLE_RECORD",
+          "jointPerformanceCondition": null
+        }
+      },
+      "required_value_json": 500000000,
+      "predicate_json_text": "{\"ruleType\":\"PARTICIPATION_ELIGIBILITY\",\"modelRuleType\":\"PARTICIPATION_ELIGIBILITY\",\"conditionSource\":\"MODEL_PARAPHRASE\",\"referenceTime\":\"공고일 기준 최근 3년\",\"comparison\":{\"subject\":\"PERFORMANCE\",\"operator\":\"GTE\",\"unit\":\"KRW\",\"target\":\"유사 사업 실적\",\"sourceQuote\":\"공고일 기준 최근 3년 이내 완료한 유사 사업 실적 5억 원 이상(부가세 포함, 단일 실적).\",\"referenceTime\":\"공고일 기준 최근 3년\",\"targetCode\":null,\"dictionaryVersion\":null,\"referenceBasis\":\"NOTICE_DATE\",\"referenceDate\":null,\"lookback\":{\"amount\":3,\"unit\":\"YEAR\"},\"performanceDateBasis\":\"COMPLETION\",\"vatBasis\":\"INCLUDED\",\"jointPerformance\":\"NOT_SPECIFIED\",\"performanceAggregation\":\"SINGLE_RECORD\",\"jointPerformanceCondition\":null}}",
+      "required_value_json_text": "500000000",
+      "finalNodePath": "/eligibilityTree/tree/nodes/0",
+      "finalNode": {
+        "id": "n1",
+        "kind": "CONDITION",
+        "op": null,
+        "children": [],
+        "condition": "유사 사업 실적",
+        "subjectRole": "ANY",
+        "subjectRoleSource": "MODEL",
+        "appliesWhen": null,
+        "appliesWhenSource": null,
+        "referenceTime": "공고일 기준 최근 3년",
+        "rejectedReferenceTime": null,
+        "basisDate": null,
+        "sourceBlockIds": [
+          "SYNA-p2-b3"
+        ],
+        "modelReviewRequired": false,
+        "modelRuleType": "PARTICIPATION_ELIGIBILITY",
+        "issues": [],
+        "effectiveAppliesWhen": null,
+        "applicationScope": "ALL",
+        "reviewRequired": true,
+        "ruleType": "PARTICIPATION_ELIGIBILITY",
+        "ruleTypeSource": "MODEL",
+        "conditionSource": "MODEL_PARAPHRASE",
+        "evidenceKeys": [
+          "SYNA-p2-b3@f54b5a0b5ac9"
+        ],
+        "equivalentEvidenceKeys": [],
+        "comparison": {
+          "subject": "PERFORMANCE",
+          "operator": "GTE",
+          "unit": "KRW",
+          "target": "유사 사업 실적",
+          "sourceQuote": "공고일 기준 최근 3년 이내 완료한 유사 사업 실적 5억 원 이상(부가세 포함, 단일 실적).",
+          "referenceTime": "공고일 기준 최근 3년",
+          "targetCode": null,
+          "dictionaryVersion": null,
+          "referenceBasis": "NOTICE_DATE",
+          "referenceDate": null,
+          "lookback": {
+            "amount": 3,
+            "unit": "YEAR"
+          },
+          "performanceDateBasis": "COMPLETION",
+          "vatBasis": "INCLUDED",
+          "jointPerformance": "NOT_SPECIFIED",
+          "performanceAggregation": "SINGLE_RECORD",
+          "jointPerformanceCondition": null
+        },
+        "requiredValue": 500000000,
+        "reviewReasons": [
+          "STRUCTURED_SOURCE_ONLY"
+        ]
+      },
+      "sourceSpans": [
+        {
+          "evidenceKey": "SYNA-p2-b3@f54b5a0b5ac9",
+          "evidence": {
+            "evidenceKey": "SYNA-p2-b3@f54b5a0b5ac9",
+            "spanKey": "SYNA-p2-b3@f54b5a0b5ac9",
+            "documentId": "SYNA",
+            "contentVersion": 1,
+            "parseResultId": "prs-SYNA-1",
+            "blockId": "SYNA-p2-b3",
+            "location": {
+              "page": 2,
+              "block": 3,
+              "bbox": [
+                0,
+                0,
+                1,
+                1
+              ]
+            },
+            "displayQuote": "공고일 기준 최근 3년 이내 완료한 유사 사업 실적 5억 원 이상(부가세 포함, 단일 실적).",
+            "displayQuoteSha256": "aa15e4d707fae8b4467f1ffed523f89a327c41d207d490365b4c39f69200c01c",
+            "quoteSource": "SOURCE_BLOCK_HASH_ONLY",
+            "quoteSha256": "aa15e4d707fae8b4467f1ffed523f89a327c41d207d490365b4c39f69200c01c",
+            "alsoAppearsAt": []
+          },
+          "quote": "공고일 기준 최근 3년 이내 완료한 유사 사업 실적 5억 원 이상(부가세 포함, 단일 실적).",
+          "block": {
+            "blockId": "SYNA-p2-b3",
+            "documentId": "SYNA",
+            "order": 7,
+            "kind": "TEXT",
+            "location": {
+              "page": 2,
+              "block": 3,
+              "bbox": [
+                0,
+                0,
+                1,
+                1
+              ]
+            },
+            "text": "공고일 기준 최근 3년 이내 완료한 유사 사업 실적 5억 원 이상(부가세 포함, 단일 실적).",
+            "textSha256": "aa15e4d707fae8b4467f1ffed523f89a327c41d207d490365b4c39f69200c01c",
+            "spanKey": "SYNA-p2-b3@f54b5a0b5ac9"
+          },
+          "source": "SYNTHETIC_REQUEST_BLOCK"
+        }
+      ],
+      "expectedRequirementKo": "공고일 기준 최근 3년 내 완료한 단일 실적 5억 원 이상(부가세 포함).",
+      "expectedInterpretation": {
+        "supported": true,
+        "unsupportedReason": null
+      },
+      "scenarios": [
+        {
+          "id": "met",
+          "company": {
+            "performanceRecords": [
+              {
+                "recordId": "00000000-0000-0000-0000-000000000001",
+                "type": "PROCUREMENT_CONTRACT",
+                "title": "합성 유사 사업 실적",
+                "agencyName": "합성 발주기관",
+                "amount": 660000000,
+                "currency": "KRW",
+                "startDate": null,
+                "endDate": null,
+                "sourceType": "USER_SUPPLEMENT",
+                "verificationStatus": "MEMBER_CONFIRMED",
+                "partyRole": "SOLE",
+                "shareRate": null,
+                "amountScope": "COMPANY_SHARE",
+                "amountBasis": "SOURCE_STATED",
+                "amountSourceType": "SYNTHETIC_SOURCE",
+                "amountBasisAt": "2026-11-12T00:00:00Z",
+                "evidenceIds": [],
+                "linkStatus": null,
+                "completeness": null,
+                "periodStatus": null,
+                "amountComposition": null,
+                "contractDate": "2024-01-01",
+                "completionStatus": "COMPLETED",
+                "completedDate": "2025-11-12"
+              }
+            ],
+            "certifications": [],
+            "companySize": null,
+            "sizeMemberInput": false,
+            "dataBasis": "COMPANY_SHARED"
+          },
+          "noticeDates": {
+            "noticePublishedAt": "2026-11-12T00:00:00Z",
+            "originalNoticePublishedAt": "2026-11-12T00:00:00Z",
+            "registrationDeadlineAt": "2026-11-19T09:00:00Z",
+            "bidDeadlineAt": "2026-11-20T01:00:00Z"
+          },
+          "expected": {
+            "status": "SATISFIED",
+            "reasonCode": "PERFORMANCE_MET",
+            "referenceDate": "2026-11-12",
+            "endReferenceDate": null,
+            "windowStart": "2023-11-12",
+            "interpretationKo": null
+          },
+          "verification": "SOURCE_DERIVED_EXPECTATION_NOT_JAVA_EXECUTED"
+        },
+        {
+          "id": "below",
+          "company": {
+            "performanceRecords": [
+              {
+                "recordId": "00000000-0000-0000-0000-000000000001",
+                "type": "PROCUREMENT_CONTRACT",
+                "title": "합성 유사 사업 실적",
+                "agencyName": "합성 발주기관",
+                "amount": 100000000,
+                "currency": "KRW",
+                "startDate": null,
+                "endDate": null,
+                "sourceType": "USER_SUPPLEMENT",
+                "verificationStatus": "MEMBER_CONFIRMED",
+                "partyRole": "SOLE",
+                "shareRate": null,
+                "amountScope": "COMPANY_SHARE",
+                "amountBasis": "SOURCE_STATED",
+                "amountSourceType": "SYNTHETIC_SOURCE",
+                "amountBasisAt": "2026-11-12T00:00:00Z",
+                "evidenceIds": [],
+                "linkStatus": null,
+                "completeness": null,
+                "periodStatus": null,
+                "amountComposition": null,
+                "contractDate": "2024-01-01",
+                "completionStatus": "COMPLETED",
+                "completedDate": "2025-11-12"
+              }
+            ],
+            "certifications": [],
+            "companySize": null,
+            "sizeMemberInput": false,
+            "dataBasis": "COMPANY_SHARED"
+          },
+          "noticeDates": {
+            "noticePublishedAt": "2026-11-12T00:00:00Z",
+            "originalNoticePublishedAt": "2026-11-12T00:00:00Z",
+            "registrationDeadlineAt": "2026-11-19T09:00:00Z",
+            "bidDeadlineAt": "2026-11-20T01:00:00Z"
+          },
+          "expected": {
+            "status": "COMPANY_INFO_REQUIRED",
+            "reasonCode": "PERFORMANCE_NOT_MET",
+            "referenceDate": "2026-11-12",
+            "endReferenceDate": null,
+            "windowStart": "2023-11-12",
+            "interpretationKo": "기록상 미달이지만 참가 제한으로 단정하지 않는다."
+          },
+          "verification": "SOURCE_DERIVED_EXPECTATION_NOT_JAVA_EXECUTED"
+        }
+      ],
+      "expectationStatus": "SOURCE_DERIVED_NOT_JAVA_EXECUTED_NOT_HUMAN_GOLD",
+      "finalResultId": "5bcffccd-c87c-59fa-9768-191327ed0fa8",
+      "finalContentSha256": "80eeeac67e97cff7fa46f5566b227967ded45352843c04a0a8bd30e7d7ab5d27"
+    },
+    {
+      "id": "performance-count-window",
+      "synthetic": true,
+      "schemaMajor": 3,
+      "profile": "v5.1",
+      "sourceCommit": "36f5d246508cb4f8f3d68059b12ed64503829cf7",
+      "rowOrigin": "SYNTHETIC_BE2_MAPPING_NOT_DATABASE_READ",
+      "predicate_json": {
+        "ruleType": "PARTICIPATION_ELIGIBILITY",
+        "modelRuleType": "PARTICIPATION_ELIGIBILITY",
+        "conditionSource": "MODEL_PARAPHRASE",
+        "referenceTime": "공고일 기준 최근 3년",
+        "comparison": {
+          "subject": "PERFORMANCE",
+          "operator": "GTE",
+          "unit": "COUNT",
+          "target": "유사 사업 실적",
+          "sourceQuote": "공고일 기준 최근 3년 이내 완료한 유사 사업 실적 2건 이상.",
+          "referenceTime": "공고일 기준 최근 3년",
+          "targetCode": null,
+          "dictionaryVersion": null,
+          "referenceBasis": "NOTICE_DATE",
+          "referenceDate": null,
+          "lookback": {
+            "amount": 3,
+            "unit": "YEAR"
+          },
+          "performanceDateBasis": "COMPLETION",
+          "vatBasis": null,
+          "jointPerformance": "NOT_SPECIFIED",
+          "performanceAggregation": null,
+          "jointPerformanceCondition": null
+        }
+      },
+      "required_value_json": 2,
+      "predicate_json_text": "{\"ruleType\":\"PARTICIPATION_ELIGIBILITY\",\"modelRuleType\":\"PARTICIPATION_ELIGIBILITY\",\"conditionSource\":\"MODEL_PARAPHRASE\",\"referenceTime\":\"공고일 기준 최근 3년\",\"comparison\":{\"subject\":\"PERFORMANCE\",\"operator\":\"GTE\",\"unit\":\"COUNT\",\"target\":\"유사 사업 실적\",\"sourceQuote\":\"공고일 기준 최근 3년 이내 완료한 유사 사업 실적 2건 이상.\",\"referenceTime\":\"공고일 기준 최근 3년\",\"targetCode\":null,\"dictionaryVersion\":null,\"referenceBasis\":\"NOTICE_DATE\",\"referenceDate\":null,\"lookback\":{\"amount\":3,\"unit\":\"YEAR\"},\"performanceDateBasis\":\"COMPLETION\",\"vatBasis\":null,\"jointPerformance\":\"NOT_SPECIFIED\",\"performanceAggregation\":null,\"jointPerformanceCondition\":null}}",
+      "required_value_json_text": "2",
+      "finalNodePath": "/eligibilityTree/tree/nodes/0",
+      "finalNode": {
+        "id": "n1",
+        "kind": "CONDITION",
+        "op": null,
+        "children": [],
+        "condition": "유사 사업 실적",
+        "subjectRole": "ANY",
+        "subjectRoleSource": "MODEL",
+        "appliesWhen": null,
+        "appliesWhenSource": null,
+        "referenceTime": "공고일 기준 최근 3년",
+        "rejectedReferenceTime": null,
+        "basisDate": null,
+        "sourceBlockIds": [
+          "SYNA-p2-b3"
+        ],
+        "modelReviewRequired": false,
+        "modelRuleType": "PARTICIPATION_ELIGIBILITY",
+        "issues": [],
+        "effectiveAppliesWhen": null,
+        "applicationScope": "ALL",
+        "reviewRequired": true,
+        "ruleType": "PARTICIPATION_ELIGIBILITY",
+        "ruleTypeSource": "MODEL",
+        "conditionSource": "MODEL_PARAPHRASE",
+        "evidenceKeys": [
+          "SYNA-p2-b3@8cf734b7202b"
+        ],
+        "equivalentEvidenceKeys": [],
+        "comparison": {
+          "subject": "PERFORMANCE",
+          "operator": "GTE",
+          "unit": "COUNT",
+          "target": "유사 사업 실적",
+          "sourceQuote": "공고일 기준 최근 3년 이내 완료한 유사 사업 실적 2건 이상.",
+          "referenceTime": "공고일 기준 최근 3년",
+          "targetCode": null,
+          "dictionaryVersion": null,
+          "referenceBasis": "NOTICE_DATE",
+          "referenceDate": null,
+          "lookback": {
+            "amount": 3,
+            "unit": "YEAR"
+          },
+          "performanceDateBasis": "COMPLETION",
+          "vatBasis": null,
+          "jointPerformance": "NOT_SPECIFIED",
+          "performanceAggregation": null,
+          "jointPerformanceCondition": null
+        },
+        "requiredValue": 2,
+        "reviewReasons": [
+          "STRUCTURED_SOURCE_ONLY"
+        ]
+      },
+      "sourceSpans": [
+        {
+          "evidenceKey": "SYNA-p2-b3@8cf734b7202b",
+          "evidence": {
+            "evidenceKey": "SYNA-p2-b3@8cf734b7202b",
+            "spanKey": "SYNA-p2-b3@8cf734b7202b",
+            "documentId": "SYNA",
+            "contentVersion": 1,
+            "parseResultId": "prs-SYNA-1",
+            "blockId": "SYNA-p2-b3",
+            "location": {
+              "page": 2,
+              "block": 3,
+              "bbox": [
+                0,
+                0,
+                1,
+                1
+              ]
+            },
+            "displayQuote": "공고일 기준 최근 3년 이내 완료한 유사 사업 실적 2건 이상.",
+            "displayQuoteSha256": "8c6adda626077125eba2e5520f788695d31d9b9a5a0f11ebe170d33a56e7dbe9",
+            "quoteSource": "SOURCE_BLOCK_HASH_ONLY",
+            "quoteSha256": "8c6adda626077125eba2e5520f788695d31d9b9a5a0f11ebe170d33a56e7dbe9",
+            "alsoAppearsAt": []
+          },
+          "quote": "공고일 기준 최근 3년 이내 완료한 유사 사업 실적 2건 이상.",
+          "block": {
+            "blockId": "SYNA-p2-b3",
+            "documentId": "SYNA",
+            "order": 7,
+            "kind": "TEXT",
+            "location": {
+              "page": 2,
+              "block": 3,
+              "bbox": [
+                0,
+                0,
+                1,
+                1
+              ]
+            },
+            "text": "공고일 기준 최근 3년 이내 완료한 유사 사업 실적 2건 이상.",
+            "textSha256": "8c6adda626077125eba2e5520f788695d31d9b9a5a0f11ebe170d33a56e7dbe9",
+            "spanKey": "SYNA-p2-b3@8cf734b7202b"
+          },
+          "source": "SYNTHETIC_REQUEST_BLOCK"
+        }
+      ],
+      "expectedRequirementKo": "최근 3년 내 완료한 유사 사업 실적이 2건 이상이어야 한다.",
+      "expectedInterpretation": {
+        "supported": true,
+        "unsupportedReason": null
+      },
+      "scenarios": [
+        {
+          "id": "met",
+          "company": {
+            "performanceRecords": [
+              {
+                "recordId": "00000000-0000-0000-0000-000000000001",
+                "type": "PROCUREMENT_CONTRACT",
+                "title": "합성 유사 사업 실적",
+                "agencyName": "합성 발주기관",
+                "amount": 660000000,
+                "currency": "KRW",
+                "startDate": null,
+                "endDate": null,
+                "sourceType": "USER_SUPPLEMENT",
+                "verificationStatus": "MEMBER_CONFIRMED",
+                "partyRole": "SOLE",
+                "shareRate": null,
+                "amountScope": "COMPANY_SHARE",
+                "amountBasis": "SOURCE_STATED",
+                "amountSourceType": "SYNTHETIC_SOURCE",
+                "amountBasisAt": "2026-11-12T00:00:00Z",
+                "evidenceIds": [],
+                "linkStatus": null,
+                "completeness": null,
+                "periodStatus": null,
+                "amountComposition": null,
+                "contractDate": "2024-01-01",
+                "completionStatus": "COMPLETED",
+                "completedDate": "2025-11-12"
+              },
+              {
+                "recordId": "00000000-0000-0000-0000-000000000002",
+                "type": "PROCUREMENT_CONTRACT",
+                "title": "합성 유사 사업 실적",
+                "agencyName": "합성 발주기관",
+                "amount": 660000000,
+                "currency": "KRW",
+                "startDate": null,
+                "endDate": null,
+                "sourceType": "USER_SUPPLEMENT",
+                "verificationStatus": "MEMBER_CONFIRMED",
+                "partyRole": "SOLE",
+                "shareRate": null,
+                "amountScope": "COMPANY_SHARE",
+                "amountBasis": "SOURCE_STATED",
+                "amountSourceType": "SYNTHETIC_SOURCE",
+                "amountBasisAt": "2026-11-12T00:00:00Z",
+                "evidenceIds": [],
+                "linkStatus": null,
+                "completeness": null,
+                "periodStatus": null,
+                "amountComposition": null,
+                "contractDate": "2024-01-01",
+                "completionStatus": "COMPLETED",
+                "completedDate": "2024-01-01"
+              }
+            ],
+            "certifications": [],
+            "companySize": null,
+            "sizeMemberInput": false,
+            "dataBasis": "COMPANY_SHARED"
+          },
+          "noticeDates": {
+            "noticePublishedAt": "2026-11-12T00:00:00Z",
+            "originalNoticePublishedAt": "2026-11-12T00:00:00Z",
+            "registrationDeadlineAt": "2026-11-19T09:00:00Z",
+            "bidDeadlineAt": "2026-11-20T01:00:00Z"
+          },
+          "expected": {
+            "status": "SATISFIED",
+            "reasonCode": "PERFORMANCE_MET",
+            "referenceDate": "2026-11-12",
+            "endReferenceDate": null,
+            "windowStart": "2023-11-12",
+            "interpretationKo": null
+          },
+          "verification": "SOURCE_DERIVED_EXPECTATION_NOT_JAVA_EXECUTED"
+        },
+        {
+          "id": "below",
+          "company": {
+            "performanceRecords": [
+              {
+                "recordId": "00000000-0000-0000-0000-000000000001",
+                "type": "PROCUREMENT_CONTRACT",
+                "title": "합성 유사 사업 실적",
+                "agencyName": "합성 발주기관",
+                "amount": 660000000,
+                "currency": "KRW",
+                "startDate": null,
+                "endDate": null,
+                "sourceType": "USER_SUPPLEMENT",
+                "verificationStatus": "MEMBER_CONFIRMED",
+                "partyRole": "SOLE",
+                "shareRate": null,
+                "amountScope": "COMPANY_SHARE",
+                "amountBasis": "SOURCE_STATED",
+                "amountSourceType": "SYNTHETIC_SOURCE",
+                "amountBasisAt": "2026-11-12T00:00:00Z",
+                "evidenceIds": [],
+                "linkStatus": null,
+                "completeness": null,
+                "periodStatus": null,
+                "amountComposition": null,
+                "contractDate": "2024-01-01",
+                "completionStatus": "COMPLETED",
+                "completedDate": "2025-11-12"
+              }
+            ],
+            "certifications": [],
+            "companySize": null,
+            "sizeMemberInput": false,
+            "dataBasis": "COMPANY_SHARED"
+          },
+          "noticeDates": {
+            "noticePublishedAt": "2026-11-12T00:00:00Z",
+            "originalNoticePublishedAt": "2026-11-12T00:00:00Z",
+            "registrationDeadlineAt": "2026-11-19T09:00:00Z",
+            "bidDeadlineAt": "2026-11-20T01:00:00Z"
+          },
+          "expected": {
+            "status": "COMPANY_INFO_REQUIRED",
+            "reasonCode": "PERFORMANCE_NOT_MET",
+            "referenceDate": "2026-11-12",
+            "endReferenceDate": null,
+            "windowStart": "2023-11-12",
+            "interpretationKo": null
+          },
+          "verification": "SOURCE_DERIVED_EXPECTATION_NOT_JAVA_EXECUTED"
+        }
+      ],
+      "expectationStatus": "SOURCE_DERIVED_NOT_JAVA_EXECUTED_NOT_HUMAN_GOLD",
+      "finalResultId": "268b6a13-532f-53cc-bcc2-ececa141cad6",
+      "finalContentSha256": "8bf89ee6c0e8fcf7b899f2547724cc76ac12ed951ee2c154ceeb48518b8da89b"
+    },
+    {
+      "id": "performance-period-not-specified",
+      "synthetic": true,
+      "schemaMajor": 3,
+      "profile": "v5.1",
+      "sourceCommit": "36f5d246508cb4f8f3d68059b12ed64503829cf7",
+      "rowOrigin": "SYNTHETIC_BE2_MAPPING_NOT_DATABASE_READ",
+      "predicate_json": {
+        "ruleType": "PARTICIPATION_ELIGIBILITY",
+        "modelRuleType": "PARTICIPATION_ELIGIBILITY",
+        "conditionSource": "MODEL_PARAPHRASE",
+        "comparison": {
+          "subject": "PERFORMANCE",
+          "operator": "GTE",
+          "unit": "COUNT",
+          "target": "유사 사업 실적",
+          "sourceQuote": "유사 사업 실적 1건 이상.",
+          "referenceTime": null,
+          "targetCode": null,
+          "dictionaryVersion": null,
+          "referenceBasis": "NOT_SPECIFIED",
+          "referenceDate": null,
+          "lookback": null,
+          "performanceDateBasis": "NOT_SPECIFIED",
+          "vatBasis": null,
+          "jointPerformance": "NOT_SPECIFIED",
+          "performanceAggregation": null,
+          "jointPerformanceCondition": null
+        }
+      },
+      "required_value_json": 1,
+      "predicate_json_text": "{\"ruleType\":\"PARTICIPATION_ELIGIBILITY\",\"modelRuleType\":\"PARTICIPATION_ELIGIBILITY\",\"conditionSource\":\"MODEL_PARAPHRASE\",\"comparison\":{\"subject\":\"PERFORMANCE\",\"operator\":\"GTE\",\"unit\":\"COUNT\",\"target\":\"유사 사업 실적\",\"sourceQuote\":\"유사 사업 실적 1건 이상.\",\"referenceTime\":null,\"targetCode\":null,\"dictionaryVersion\":null,\"referenceBasis\":\"NOT_SPECIFIED\",\"referenceDate\":null,\"lookback\":null,\"performanceDateBasis\":\"NOT_SPECIFIED\",\"vatBasis\":null,\"jointPerformance\":\"NOT_SPECIFIED\",\"performanceAggregation\":null,\"jointPerformanceCondition\":null}}",
+      "required_value_json_text": "1",
+      "finalNodePath": "/eligibilityTree/tree/nodes/0",
+      "finalNode": {
+        "id": "n1",
+        "kind": "CONDITION",
+        "op": null,
+        "children": [],
+        "condition": "유사 사업 실적",
+        "subjectRole": "ANY",
+        "subjectRoleSource": "MODEL",
+        "appliesWhen": null,
+        "appliesWhenSource": null,
+        "referenceTime": null,
+        "rejectedReferenceTime": null,
+        "basisDate": null,
+        "sourceBlockIds": [
+          "SYNA-p2-b3"
+        ],
+        "modelReviewRequired": false,
+        "modelRuleType": "PARTICIPATION_ELIGIBILITY",
+        "issues": [],
+        "effectiveAppliesWhen": null,
+        "applicationScope": "ALL",
+        "reviewRequired": true,
+        "ruleType": "PARTICIPATION_ELIGIBILITY",
+        "ruleTypeSource": "MODEL",
+        "conditionSource": "MODEL_PARAPHRASE",
+        "evidenceKeys": [
+          "SYNA-p2-b3@c07ce18beec1"
+        ],
+        "equivalentEvidenceKeys": [],
+        "comparison": {
+          "subject": "PERFORMANCE",
+          "operator": "GTE",
+          "unit": "COUNT",
+          "target": "유사 사업 실적",
+          "sourceQuote": "유사 사업 실적 1건 이상.",
+          "referenceTime": null,
+          "targetCode": null,
+          "dictionaryVersion": null,
+          "referenceBasis": "NOT_SPECIFIED",
+          "referenceDate": null,
+          "lookback": null,
+          "performanceDateBasis": "NOT_SPECIFIED",
+          "vatBasis": null,
+          "jointPerformance": "NOT_SPECIFIED",
+          "performanceAggregation": null,
+          "jointPerformanceCondition": null
+        },
+        "requiredValue": 1,
+        "reviewReasons": [
+          "STRUCTURED_SOURCE_ONLY"
+        ]
+      },
+      "sourceSpans": [
+        {
+          "evidenceKey": "SYNA-p2-b3@c07ce18beec1",
+          "evidence": {
+            "evidenceKey": "SYNA-p2-b3@c07ce18beec1",
+            "spanKey": "SYNA-p2-b3@c07ce18beec1",
+            "documentId": "SYNA",
+            "contentVersion": 1,
+            "parseResultId": "prs-SYNA-1",
+            "blockId": "SYNA-p2-b3",
+            "location": {
+              "page": 2,
+              "block": 3,
+              "bbox": [
+                0,
+                0,
+                1,
+                1
+              ]
+            },
+            "displayQuote": "유사 사업 실적 1건 이상.",
+            "displayQuoteSha256": "a7e76816186fccce561edcb0611934c1c8cdd9e74a2e9170b90ac75b676ca3dc",
+            "quoteSource": "SOURCE_BLOCK_HASH_ONLY",
+            "quoteSha256": "a7e76816186fccce561edcb0611934c1c8cdd9e74a2e9170b90ac75b676ca3dc",
+            "alsoAppearsAt": []
+          },
+          "quote": "유사 사업 실적 1건 이상.",
+          "block": {
+            "blockId": "SYNA-p2-b3",
+            "documentId": "SYNA",
+            "order": 7,
+            "kind": "TEXT",
+            "location": {
+              "page": 2,
+              "block": 3,
+              "bbox": [
+                0,
+                0,
+                1,
+                1
+              ]
+            },
+            "text": "유사 사업 실적 1건 이상.",
+            "textSha256": "a7e76816186fccce561edcb0611934c1c8cdd9e74a2e9170b90ac75b676ca3dc",
+            "spanKey": "SYNA-p2-b3@c07ce18beec1"
+          },
+          "source": "SYNTHETIC_REQUEST_BLOCK"
+        }
+      ],
+      "expectedRequirementKo": "기간·기준일·완료 기준 명시 없음. 공고일/완료 기준 기본값과 기간 하한 없음 적용.",
+      "expectedInterpretation": {
+        "supported": true,
+        "unsupportedReason": null
+      },
+      "scenarios": [
+        {
+          "id": "old-completed-accepted",
+          "company": {
+            "performanceRecords": [
+              {
+                "recordId": "00000000-0000-0000-0000-000000000001",
+                "type": "PROCUREMENT_CONTRACT",
+                "title": "합성 유사 사업 실적",
+                "agencyName": "합성 발주기관",
+                "amount": 660000000,
+                "currency": "KRW",
+                "startDate": null,
+                "endDate": null,
+                "sourceType": "USER_SUPPLEMENT",
+                "verificationStatus": "MEMBER_CONFIRMED",
+                "partyRole": "SOLE",
+                "shareRate": null,
+                "amountScope": "COMPANY_SHARE",
+                "amountBasis": "SOURCE_STATED",
+                "amountSourceType": "SYNTHETIC_SOURCE",
+                "amountBasisAt": "2026-11-12T00:00:00Z",
+                "evidenceIds": [],
+                "linkStatus": null,
+                "completeness": null,
+                "periodStatus": null,
+                "amountComposition": null,
+                "contractDate": "2024-01-01",
+                "completionStatus": "COMPLETED",
+                "completedDate": "2020-01-01"
+              }
+            ],
+            "certifications": [],
+            "companySize": null,
+            "sizeMemberInput": false,
+            "dataBasis": "COMPANY_SHARED"
+          },
+          "noticeDates": {
+            "noticePublishedAt": "2026-11-12T00:00:00Z",
+            "originalNoticePublishedAt": "2026-11-12T00:00:00Z",
+            "registrationDeadlineAt": "2026-11-19T09:00:00Z",
+            "bidDeadlineAt": "2026-11-20T01:00:00Z"
+          },
+          "expected": {
+            "status": "SATISFIED",
+            "reasonCode": "PERFORMANCE_MET",
+            "referenceDate": "2026-11-12",
+            "endReferenceDate": null,
+            "windowStart": null,
+            "interpretationKo": null
+          },
+          "verification": "SOURCE_DERIVED_EXPECTATION_NOT_JAVA_EXECUTED"
+        },
+        {
+          "id": "notice-date-missing",
+          "company": {
+            "performanceRecords": [
+              {
+                "recordId": "00000000-0000-0000-0000-000000000001",
+                "type": "PROCUREMENT_CONTRACT",
+                "title": "합성 유사 사업 실적",
+                "agencyName": "합성 발주기관",
+                "amount": 660000000,
+                "currency": "KRW",
+                "startDate": null,
+                "endDate": null,
+                "sourceType": "USER_SUPPLEMENT",
+                "verificationStatus": "MEMBER_CONFIRMED",
+                "partyRole": "SOLE",
+                "shareRate": null,
+                "amountScope": "COMPANY_SHARE",
+                "amountBasis": "SOURCE_STATED",
+                "amountSourceType": "SYNTHETIC_SOURCE",
+                "amountBasisAt": "2026-11-12T00:00:00Z",
+                "evidenceIds": [],
+                "linkStatus": null,
+                "completeness": null,
+                "periodStatus": null,
+                "amountComposition": null,
+                "contractDate": "2024-01-01",
+                "completionStatus": "COMPLETED",
+                "completedDate": "2025-11-12"
+              }
+            ],
+            "certifications": [],
+            "companySize": null,
+            "sizeMemberInput": false,
+            "dataBasis": "COMPANY_SHARED"
+          },
+          "noticeDates": {
+            "noticePublishedAt": null,
+            "originalNoticePublishedAt": null,
+            "registrationDeadlineAt": null,
+            "bidDeadlineAt": null
+          },
+          "expected": {
+            "status": "SOURCE_REVIEW_REQUIRED",
+            "reasonCode": "REFERENCE_DATE_UNKNOWN",
+            "referenceDate": null,
+            "endReferenceDate": null,
+            "windowStart": null,
+            "interpretationKo": null
+          },
+          "verification": "SOURCE_DERIVED_EXPECTATION_NOT_JAVA_EXECUTED"
+        }
+      ],
+      "expectationStatus": "SOURCE_DERIVED_NOT_JAVA_EXECUTED_NOT_HUMAN_GOLD",
+      "finalResultId": "820116e6-e860-51ff-a039-56af21bfc37b",
+      "finalContentSha256": "8268cb54c1367f3c853000fb4b4da09d719fa154a9b455996f0d27eaf6001ded"
+    },
+    {
+      "id": "performance-joint-conditional",
+      "synthetic": true,
+      "schemaMajor": 3,
+      "profile": "v5.1",
+      "sourceCommit": "36f5d246508cb4f8f3d68059b12ed64503829cf7",
+      "rowOrigin": "SYNTHETIC_BE2_MAPPING_NOT_DATABASE_READ",
+      "predicate_json": {
+        "ruleType": "PARTICIPATION_ELIGIBILITY",
+        "modelRuleType": "PARTICIPATION_ELIGIBILITY",
+        "conditionSource": "MODEL_PARAPHRASE",
+        "referenceTime": "공고일 기준 최근 3년",
+        "comparison": {
+          "subject": "PERFORMANCE",
+          "operator": "GTE",
+          "unit": "KRW",
+          "target": "유사 사업 실적",
+          "sourceQuote": "공고일 기준 최근 3년 이내 완료한 유사 사업 실적 5억 원 이상(부가세 포함, 단일 실적). 공동실적은 해당 업체 지분만 인정한다.",
+          "referenceTime": "공고일 기준 최근 3년",
+          "targetCode": null,
+          "dictionaryVersion": null,
+          "referenceBasis": "NOTICE_DATE",
+          "referenceDate": null,
+          "lookback": {
+            "amount": 3,
+            "unit": "YEAR"
+          },
+          "performanceDateBasis": "COMPLETION",
+          "vatBasis": "INCLUDED",
+          "jointPerformance": "CONDITIONAL",
+          "performanceAggregation": "SINGLE_RECORD",
+          "jointPerformanceCondition": {
+            "text": "공동실적은 해당 업체 지분만 인정한다.",
+            "evidenceKeys": [
+              "SYNA-p2-b3@cf89dd563eac"
+            ]
+          }
+        }
+      },
+      "required_value_json": 500000000,
+      "predicate_json_text": "{\"ruleType\":\"PARTICIPATION_ELIGIBILITY\",\"modelRuleType\":\"PARTICIPATION_ELIGIBILITY\",\"conditionSource\":\"MODEL_PARAPHRASE\",\"referenceTime\":\"공고일 기준 최근 3년\",\"comparison\":{\"subject\":\"PERFORMANCE\",\"operator\":\"GTE\",\"unit\":\"KRW\",\"target\":\"유사 사업 실적\",\"sourceQuote\":\"공고일 기준 최근 3년 이내 완료한 유사 사업 실적 5억 원 이상(부가세 포함, 단일 실적). 공동실적은 해당 업체 지분만 인정한다.\",\"referenceTime\":\"공고일 기준 최근 3년\",\"targetCode\":null,\"dictionaryVersion\":null,\"referenceBasis\":\"NOTICE_DATE\",\"referenceDate\":null,\"lookback\":{\"amount\":3,\"unit\":\"YEAR\"},\"performanceDateBasis\":\"COMPLETION\",\"vatBasis\":\"INCLUDED\",\"jointPerformance\":\"CONDITIONAL\",\"performanceAggregation\":\"SINGLE_RECORD\",\"jointPerformanceCondition\":{\"text\":\"공동실적은 해당 업체 지분만 인정한다.\",\"evidenceKeys\":[\"SYNA-p2-b3@cf89dd563eac\"]}}}",
+      "required_value_json_text": "500000000",
+      "finalNodePath": "/eligibilityTree/tree/nodes/0",
+      "finalNode": {
+        "id": "n1",
+        "kind": "CONDITION",
+        "op": null,
+        "children": [],
+        "condition": "유사 사업 실적",
+        "subjectRole": "ANY",
+        "subjectRoleSource": "MODEL",
+        "appliesWhen": null,
+        "appliesWhenSource": null,
+        "referenceTime": "공고일 기준 최근 3년",
+        "rejectedReferenceTime": null,
+        "basisDate": null,
+        "sourceBlockIds": [
+          "SYNA-p2-b3"
+        ],
+        "modelReviewRequired": false,
+        "modelRuleType": "PARTICIPATION_ELIGIBILITY",
+        "issues": [],
+        "effectiveAppliesWhen": null,
+        "applicationScope": "ALL",
+        "reviewRequired": true,
+        "ruleType": "PARTICIPATION_ELIGIBILITY",
+        "ruleTypeSource": "MODEL",
+        "conditionSource": "MODEL_PARAPHRASE",
+        "evidenceKeys": [
+          "SYNA-p2-b3@cf89dd563eac"
+        ],
+        "equivalentEvidenceKeys": [],
+        "comparison": {
+          "subject": "PERFORMANCE",
+          "operator": "GTE",
+          "unit": "KRW",
+          "target": "유사 사업 실적",
+          "sourceQuote": "공고일 기준 최근 3년 이내 완료한 유사 사업 실적 5억 원 이상(부가세 포함, 단일 실적). 공동실적은 해당 업체 지분만 인정한다.",
+          "referenceTime": "공고일 기준 최근 3년",
+          "targetCode": null,
+          "dictionaryVersion": null,
+          "referenceBasis": "NOTICE_DATE",
+          "referenceDate": null,
+          "lookback": {
+            "amount": 3,
+            "unit": "YEAR"
+          },
+          "performanceDateBasis": "COMPLETION",
+          "vatBasis": "INCLUDED",
+          "jointPerformance": "CONDITIONAL",
+          "performanceAggregation": "SINGLE_RECORD",
+          "jointPerformanceCondition": {
+            "text": "공동실적은 해당 업체 지분만 인정한다.",
+            "evidenceKeys": [
+              "SYNA-p2-b3@cf89dd563eac"
+            ]
+          }
+        },
+        "requiredValue": 500000000,
+        "reviewReasons": [
+          "STRUCTURED_SOURCE_ONLY"
+        ]
+      },
+      "sourceSpans": [
+        {
+          "evidenceKey": "SYNA-p2-b3@cf89dd563eac",
+          "evidence": {
+            "evidenceKey": "SYNA-p2-b3@cf89dd563eac",
+            "spanKey": "SYNA-p2-b3@cf89dd563eac",
+            "documentId": "SYNA",
+            "contentVersion": 1,
+            "parseResultId": "prs-SYNA-1",
+            "blockId": "SYNA-p2-b3",
+            "location": {
+              "page": 2,
+              "block": 3,
+              "bbox": [
+                0,
+                0,
+                1,
+                1
+              ]
+            },
+            "displayQuote": "공고일 기준 최근 3년 이내 완료한 유사 사업 실적 5억 원 이상(부가세 포함, 단일 실적). 공동실적은 해당 업체 지분만 인정한다.",
+            "displayQuoteSha256": "1ca944afd194c1718d3327c546dd21fcdb6b1991444683c0648bfbfeba6c2517",
+            "quoteSource": "SOURCE_BLOCK_HASH_ONLY",
+            "quoteSha256": "1ca944afd194c1718d3327c546dd21fcdb6b1991444683c0648bfbfeba6c2517",
+            "alsoAppearsAt": []
+          },
+          "quote": "공고일 기준 최근 3년 이내 완료한 유사 사업 실적 5억 원 이상(부가세 포함, 단일 실적). 공동실적은 해당 업체 지분만 인정한다.",
+          "block": {
+            "blockId": "SYNA-p2-b3",
+            "documentId": "SYNA",
+            "order": 7,
+            "kind": "TEXT",
+            "location": {
+              "page": 2,
+              "block": 3,
+              "bbox": [
+                0,
+                0,
+                1,
+                1
+              ]
+            },
+            "text": "공고일 기준 최근 3년 이내 완료한 유사 사업 실적 5억 원 이상(부가세 포함, 단일 실적). 공동실적은 해당 업체 지분만 인정한다.",
+            "textSha256": "1ca944afd194c1718d3327c546dd21fcdb6b1991444683c0648bfbfeba6c2517",
+            "spanKey": "SYNA-p2-b3@cf89dd563eac"
+          },
+          "source": "SYNTHETIC_REQUEST_BLOCK"
+        }
+      ],
+      "expectedRequirementKo": "공동실적은 업체 지분만 인정한다는 원문 조건을 보존한다. 현 BE3는 공동 참여 실적을 인정 불명으로 처리한다.",
+      "expectedInterpretation": {
+        "supported": true,
+        "unsupportedReason": null
+      },
+      "scenarios": [
+        {
+          "id": "joint-uncertain",
+          "company": {
+            "performanceRecords": [
+              {
+                "recordId": "00000000-0000-0000-0000-000000000001",
+                "type": "PROCUREMENT_CONTRACT",
+                "title": "합성 유사 사업 실적",
+                "agencyName": "합성 발주기관",
+                "amount": 660000000,
+                "currency": "KRW",
+                "startDate": null,
+                "endDate": null,
+                "sourceType": "USER_SUPPLEMENT",
+                "verificationStatus": "MEMBER_CONFIRMED",
+                "partyRole": "JOINT_MEMBER",
+                "shareRate": null,
+                "amountScope": "COMPANY_SHARE",
+                "amountBasis": "SOURCE_STATED",
+                "amountSourceType": "SYNTHETIC_SOURCE",
+                "amountBasisAt": "2026-11-12T00:00:00Z",
+                "evidenceIds": [],
+                "linkStatus": null,
+                "completeness": null,
+                "periodStatus": null,
+                "amountComposition": null,
+                "contractDate": "2024-01-01",
+                "completionStatus": "COMPLETED",
+                "completedDate": "2025-11-12"
+              }
+            ],
+            "certifications": [],
+            "companySize": null,
+            "sizeMemberInput": false,
+            "dataBasis": "COMPANY_SHARED"
+          },
+          "noticeDates": {
+            "noticePublishedAt": "2026-11-12T00:00:00Z",
+            "originalNoticePublishedAt": "2026-11-12T00:00:00Z",
+            "registrationDeadlineAt": "2026-11-19T09:00:00Z",
+            "bidDeadlineAt": "2026-11-20T01:00:00Z"
+          },
+          "expected": {
+            "status": "COMPANY_INFO_REQUIRED",
+            "reasonCode": "PERFORMANCE_UNDETERMINED",
+            "referenceDate": "2026-11-12",
+            "endReferenceDate": null,
+            "windowStart": "2023-11-12",
+            "interpretationKo": null
+          },
+          "verification": "SOURCE_DERIVED_EXPECTATION_NOT_JAVA_EXECUTED"
+        },
+        {
+          "id": "sole-met",
+          "company": {
+            "performanceRecords": [
+              {
+                "recordId": "00000000-0000-0000-0000-000000000001",
+                "type": "PROCUREMENT_CONTRACT",
+                "title": "합성 유사 사업 실적",
+                "agencyName": "합성 발주기관",
+                "amount": 660000000,
+                "currency": "KRW",
+                "startDate": null,
+                "endDate": null,
+                "sourceType": "USER_SUPPLEMENT",
+                "verificationStatus": "MEMBER_CONFIRMED",
+                "partyRole": "SOLE",
+                "shareRate": null,
+                "amountScope": "COMPANY_SHARE",
+                "amountBasis": "SOURCE_STATED",
+                "amountSourceType": "SYNTHETIC_SOURCE",
+                "amountBasisAt": "2026-11-12T00:00:00Z",
+                "evidenceIds": [],
+                "linkStatus": null,
+                "completeness": null,
+                "periodStatus": null,
+                "amountComposition": null,
+                "contractDate": "2024-01-01",
+                "completionStatus": "COMPLETED",
+                "completedDate": "2025-11-12"
+              }
+            ],
+            "certifications": [],
+            "companySize": null,
+            "sizeMemberInput": false,
+            "dataBasis": "COMPANY_SHARED"
+          },
+          "noticeDates": {
+            "noticePublishedAt": "2026-11-12T00:00:00Z",
+            "originalNoticePublishedAt": "2026-11-12T00:00:00Z",
+            "registrationDeadlineAt": "2026-11-19T09:00:00Z",
+            "bidDeadlineAt": "2026-11-20T01:00:00Z"
+          },
+          "expected": {
+            "status": "SATISFIED",
+            "reasonCode": "PERFORMANCE_MET",
+            "referenceDate": "2026-11-12",
+            "endReferenceDate": null,
+            "windowStart": "2023-11-12",
+            "interpretationKo": null
+          },
+          "verification": "SOURCE_DERIVED_EXPECTATION_NOT_JAVA_EXECUTED"
+        }
+      ],
+      "expectationStatus": "SOURCE_DERIVED_NOT_JAVA_EXECUTED_NOT_HUMAN_GOLD",
+      "finalResultId": "ed8e1511-1038-52d7-8af6-f758d5b9294b",
+      "finalContentSha256": "f8df2fa7c6a5d730ed530a0bd49033458b5bc241cf92eb9f510b5f38b9e46ba3"
+    },
+    {
+      "id": "performance-joint-downgraded-other",
+      "synthetic": true,
+      "schemaMajor": 3,
+      "profile": "v5.1",
+      "sourceCommit": "36f5d246508cb4f8f3d68059b12ed64503829cf7",
+      "rowOrigin": "SYNTHETIC_BE2_MAPPING_NOT_DATABASE_READ",
+      "predicate_json": {
+        "ruleType": "PARTICIPATION_ELIGIBILITY",
+        "modelRuleType": "PARTICIPATION_ELIGIBILITY",
+        "conditionSource": "MODEL_PARAPHRASE",
+        "referenceTime": "공고일 기준 최근 3년",
+        "comparison": {
+          "subject": "PERFORMANCE",
+          "operator": "GTE",
+          "unit": "KRW",
+          "target": "유사 사업 실적",
+          "sourceQuote": "공고일 기준 최근 3년 이내 완료한 유사 사업 실적 5억 원 이상(부가세 포함, 단일 실적). 공동실적은 해당 업체 지분만 인정한다.",
+          "referenceTime": "공고일 기준 최근 3년",
+          "targetCode": null,
+          "dictionaryVersion": null,
+          "referenceBasis": "NOTICE_DATE",
+          "referenceDate": null,
+          "lookback": {
+            "amount": 3,
+            "unit": "YEAR"
+          },
+          "performanceDateBasis": "COMPLETION",
+          "vatBasis": "INCLUDED",
+          "jointPerformance": "OTHER",
+          "performanceAggregation": "SINGLE_RECORD",
+          "jointPerformanceCondition": null
+        }
+      },
+      "required_value_json": 500000000,
+      "predicate_json_text": "{\"ruleType\":\"PARTICIPATION_ELIGIBILITY\",\"modelRuleType\":\"PARTICIPATION_ELIGIBILITY\",\"conditionSource\":\"MODEL_PARAPHRASE\",\"referenceTime\":\"공고일 기준 최근 3년\",\"comparison\":{\"subject\":\"PERFORMANCE\",\"operator\":\"GTE\",\"unit\":\"KRW\",\"target\":\"유사 사업 실적\",\"sourceQuote\":\"공고일 기준 최근 3년 이내 완료한 유사 사업 실적 5억 원 이상(부가세 포함, 단일 실적). 공동실적은 해당 업체 지분만 인정한다.\",\"referenceTime\":\"공고일 기준 최근 3년\",\"targetCode\":null,\"dictionaryVersion\":null,\"referenceBasis\":\"NOTICE_DATE\",\"referenceDate\":null,\"lookback\":{\"amount\":3,\"unit\":\"YEAR\"},\"performanceDateBasis\":\"COMPLETION\",\"vatBasis\":\"INCLUDED\",\"jointPerformance\":\"OTHER\",\"performanceAggregation\":\"SINGLE_RECORD\",\"jointPerformanceCondition\":null}}",
+      "required_value_json_text": "500000000",
+      "finalNodePath": "/eligibilityTree/tree/nodes/0",
+      "finalNode": {
+        "id": "n1",
+        "kind": "CONDITION",
+        "op": null,
+        "children": [],
+        "condition": "유사 사업 실적",
+        "subjectRole": "ANY",
+        "subjectRoleSource": "MODEL",
+        "appliesWhen": null,
+        "appliesWhenSource": null,
+        "referenceTime": "공고일 기준 최근 3년",
+        "rejectedReferenceTime": null,
+        "basisDate": null,
+        "sourceBlockIds": [
+          "SYNA-p2-b3"
+        ],
+        "modelReviewRequired": false,
+        "modelRuleType": "PARTICIPATION_ELIGIBILITY",
+        "issues": [],
+        "effectiveAppliesWhen": null,
+        "applicationScope": "ALL",
+        "reviewRequired": true,
+        "ruleType": "PARTICIPATION_ELIGIBILITY",
+        "ruleTypeSource": "MODEL",
+        "conditionSource": "MODEL_PARAPHRASE",
+        "evidenceKeys": [
+          "SYNA-p2-b3@cf89dd563eac"
+        ],
+        "equivalentEvidenceKeys": [],
+        "reviewReasons": [
+          "JOINT_PERFORMANCE_CONDITION_DOWNGRADED_JOINT_PERFORMANCE_CONDITION_MISSING",
+          "COMPARISON_OTHER"
+        ],
+        "comparison": {
+          "subject": "PERFORMANCE",
+          "operator": "GTE",
+          "unit": "KRW",
+          "target": "유사 사업 실적",
+          "sourceQuote": "공고일 기준 최근 3년 이내 완료한 유사 사업 실적 5억 원 이상(부가세 포함, 단일 실적). 공동실적은 해당 업체 지분만 인정한다.",
+          "referenceTime": "공고일 기준 최근 3년",
+          "targetCode": null,
+          "dictionaryVersion": null,
+          "referenceBasis": "NOTICE_DATE",
+          "referenceDate": null,
+          "lookback": {
+            "amount": 3,
+            "unit": "YEAR"
+          },
+          "performanceDateBasis": "COMPLETION",
+          "vatBasis": "INCLUDED",
+          "jointPerformance": "OTHER",
+          "performanceAggregation": "SINGLE_RECORD",
+          "jointPerformanceCondition": null
+        },
+        "requiredValue": 500000000
+      },
+      "sourceSpans": [
+        {
+          "evidenceKey": "SYNA-p2-b3@cf89dd563eac",
+          "evidence": {
+            "evidenceKey": "SYNA-p2-b3@cf89dd563eac",
+            "spanKey": "SYNA-p2-b3@cf89dd563eac",
+            "documentId": "SYNA",
+            "contentVersion": 1,
+            "parseResultId": "prs-SYNA-1",
+            "blockId": "SYNA-p2-b3",
+            "location": {
+              "page": 2,
+              "block": 3,
+              "bbox": [
+                0,
+                0,
+                1,
+                1
+              ]
+            },
+            "displayQuote": "공고일 기준 최근 3년 이내 완료한 유사 사업 실적 5억 원 이상(부가세 포함, 단일 실적). 공동실적은 해당 업체 지분만 인정한다.",
+            "displayQuoteSha256": "1ca944afd194c1718d3327c546dd21fcdb6b1991444683c0648bfbfeba6c2517",
+            "quoteSource": "SOURCE_BLOCK_HASH_ONLY",
+            "quoteSha256": "1ca944afd194c1718d3327c546dd21fcdb6b1991444683c0648bfbfeba6c2517",
+            "alsoAppearsAt": []
+          },
+          "quote": "공고일 기준 최근 3년 이내 완료한 유사 사업 실적 5억 원 이상(부가세 포함, 단일 실적). 공동실적은 해당 업체 지분만 인정한다.",
+          "block": {
+            "blockId": "SYNA-p2-b3",
+            "documentId": "SYNA",
+            "order": 7,
+            "kind": "TEXT",
+            "location": {
+              "page": 2,
+              "block": 3,
+              "bbox": [
+                0,
+                0,
+                1,
+                1
+              ]
+            },
+            "text": "공고일 기준 최근 3년 이내 완료한 유사 사업 실적 5억 원 이상(부가세 포함, 단일 실적). 공동실적은 해당 업체 지분만 인정한다.",
+            "textSha256": "1ca944afd194c1718d3327c546dd21fcdb6b1991444683c0648bfbfeba6c2517",
+            "spanKey": "SYNA-p2-b3@cf89dd563eac"
+          },
+          "source": "SYNTHETIC_REQUEST_BLOCK"
+        }
+      ],
+      "expectedRequirementKo": "모델 응답은 CONDITIONAL이나 조건이 누락되어 실제 v5.1 후처리가 OTHER/null로 내린다.",
+      "expectedInterpretation": {
+        "supported": false,
+        "unsupportedReason": "JOINT_PERFORMANCE_UNSUPPORTED"
+      },
+      "scenarios": [
+        {
+          "id": "unsupported",
+          "company": {
+            "performanceRecords": [],
+            "certifications": [],
+            "companySize": null,
+            "sizeMemberInput": false,
+            "dataBasis": "COMPANY_SHARED"
+          },
+          "noticeDates": {
+            "noticePublishedAt": "2026-11-12T00:00:00Z",
+            "originalNoticePublishedAt": "2026-11-12T00:00:00Z",
+            "registrationDeadlineAt": "2026-11-19T09:00:00Z",
+            "bidDeadlineAt": "2026-11-20T01:00:00Z"
+          },
+          "expected": {
+            "status": "SOURCE_REVIEW_REQUIRED",
+            "reasonCode": "COMPARISON_UNSUPPORTED",
+            "referenceDate": null,
+            "endReferenceDate": null,
+            "windowStart": null,
+            "interpretationKo": "JOINT_PERFORMANCE_UNSUPPORTED"
+          },
+          "verification": "SOURCE_DERIVED_EXPECTATION_NOT_JAVA_EXECUTED"
+        }
+      ],
+      "expectationStatus": "SOURCE_DERIVED_NOT_JAVA_EXECUTED_NOT_HUMAN_GOLD",
+      "finalResultId": "ed198d94-269d-54bb-a41d-236e37a3c4c5",
+      "finalContentSha256": "6ca513dea7ee8dd6723c7af93db0a2552ee3b89b61d4cb065a4df5f823a14b27"
+    },
+    {
+      "id": "certification-reference-not-specified",
+      "synthetic": true,
+      "schemaMajor": 3,
+      "profile": "v5.1",
+      "sourceCommit": "36f5d246508cb4f8f3d68059b12ed64503829cf7",
+      "rowOrigin": "SYNTHETIC_BE2_MAPPING_NOT_DATABASE_READ",
+      "predicate_json": {
+        "ruleType": "PARTICIPATION_ELIGIBILITY",
+        "modelRuleType": "PARTICIPATION_ELIGIBILITY",
+        "conditionSource": "MODEL_PARAPHRASE",
+        "comparison": {
+          "subject": "CERTIFICATION",
+          "operator": "EXISTS",
+          "unit": null,
+          "target": "정보보호 관리체계 인증",
+          "sourceQuote": "정보보호 관리체계 인증 보유.",
+          "referenceTime": null,
+          "targetCode": "ISMS",
+          "dictionaryVersion": "2026-11-05.v6",
+          "referenceBasis": "NOT_SPECIFIED",
+          "referenceDate": null,
+          "lookback": null,
+          "performanceDateBasis": null,
+          "vatBasis": null,
+          "jointPerformance": null,
+          "performanceAggregation": null,
+          "jointPerformanceCondition": null
+        }
+      },
+      "required_value_json": null,
+      "predicate_json_text": "{\"ruleType\":\"PARTICIPATION_ELIGIBILITY\",\"modelRuleType\":\"PARTICIPATION_ELIGIBILITY\",\"conditionSource\":\"MODEL_PARAPHRASE\",\"comparison\":{\"subject\":\"CERTIFICATION\",\"operator\":\"EXISTS\",\"unit\":null,\"target\":\"정보보호 관리체계 인증\",\"sourceQuote\":\"정보보호 관리체계 인증 보유.\",\"referenceTime\":null,\"targetCode\":\"ISMS\",\"dictionaryVersion\":\"2026-11-05.v6\",\"referenceBasis\":\"NOT_SPECIFIED\",\"referenceDate\":null,\"lookback\":null,\"performanceDateBasis\":null,\"vatBasis\":null,\"jointPerformance\":null,\"performanceAggregation\":null,\"jointPerformanceCondition\":null}}",
+      "required_value_json_text": "null",
+      "finalNodePath": "/eligibilityTree/tree/nodes/0",
+      "finalNode": {
+        "id": "n1",
+        "kind": "CONDITION",
+        "op": null,
+        "children": [],
+        "condition": "정보보호 관리체계 인증",
+        "subjectRole": "ANY",
+        "subjectRoleSource": "MODEL",
+        "appliesWhen": null,
+        "appliesWhenSource": null,
+        "referenceTime": null,
+        "rejectedReferenceTime": null,
+        "basisDate": null,
+        "sourceBlockIds": [
+          "SYNA-p2-b3"
+        ],
+        "modelReviewRequired": false,
+        "modelRuleType": "PARTICIPATION_ELIGIBILITY",
+        "issues": [],
+        "effectiveAppliesWhen": null,
+        "applicationScope": "ALL",
+        "reviewRequired": true,
+        "ruleType": "PARTICIPATION_ELIGIBILITY",
+        "ruleTypeSource": "MODEL",
+        "conditionSource": "MODEL_PARAPHRASE",
+        "evidenceKeys": [
+          "SYNA-p2-b3@0df12e32cfa1"
+        ],
+        "equivalentEvidenceKeys": [],
+        "comparison": {
+          "subject": "CERTIFICATION",
+          "operator": "EXISTS",
+          "unit": null,
+          "target": "정보보호 관리체계 인증",
+          "sourceQuote": "정보보호 관리체계 인증 보유.",
+          "referenceTime": null,
+          "targetCode": "ISMS",
+          "dictionaryVersion": "2026-11-05.v6",
+          "referenceBasis": "NOT_SPECIFIED",
+          "referenceDate": null,
+          "lookback": null,
+          "performanceDateBasis": null,
+          "vatBasis": null,
+          "jointPerformance": null,
+          "performanceAggregation": null,
+          "jointPerformanceCondition": null
+        },
+        "requiredValue": null,
+        "reviewReasons": [
+          "STRUCTURED_SOURCE_ONLY"
+        ]
+      },
+      "sourceSpans": [
+        {
+          "evidenceKey": "SYNA-p2-b3@0df12e32cfa1",
+          "evidence": {
+            "evidenceKey": "SYNA-p2-b3@0df12e32cfa1",
+            "spanKey": "SYNA-p2-b3@0df12e32cfa1",
+            "documentId": "SYNA",
+            "contentVersion": 1,
+            "parseResultId": "prs-SYNA-1",
+            "blockId": "SYNA-p2-b3",
+            "location": {
+              "page": 2,
+              "block": 3,
+              "bbox": [
+                0,
+                0,
+                1,
+                1
+              ]
+            },
+            "displayQuote": "정보보호 관리체계 인증 보유.",
+            "displayQuoteSha256": "8ae33ff46ae25f3cea45a293c57e34754989e99f16dee0756f7567321611b3c2",
+            "quoteSource": "SOURCE_BLOCK_HASH_ONLY",
+            "quoteSha256": "8ae33ff46ae25f3cea45a293c57e34754989e99f16dee0756f7567321611b3c2",
+            "alsoAppearsAt": []
+          },
+          "quote": "정보보호 관리체계 인증 보유.",
+          "block": {
+            "blockId": "SYNA-p2-b3",
+            "documentId": "SYNA",
+            "order": 7,
+            "kind": "TEXT",
+            "location": {
+              "page": 2,
+              "block": 3,
+              "bbox": [
+                0,
+                0,
+                1,
+                1
+              ]
+            },
+            "text": "정보보호 관리체계 인증 보유.",
+            "textSha256": "8ae33ff46ae25f3cea45a293c57e34754989e99f16dee0756f7567321611b3c2",
+            "spanKey": "SYNA-p2-b3@0df12e32cfa1"
+          },
+          "source": "SYNTHETIC_REQUEST_BLOCK"
+        }
+      ],
+      "expectedRequirementKo": "ISMS 보유. 시작 기준은 등록 마감, 끝 기준은 입찰 마감으로 기본값 적용.",
+      "expectedInterpretation": {
+        "supported": true,
+        "unsupportedReason": null
+      },
+      "scenarios": [
+        {
+          "id": "valid",
+          "company": {
+            "performanceRecords": [],
+            "certifications": [
+              {
+                "code": "ISMS",
+                "issueDate": "2025-01-01",
+                "validFrom": null,
+                "validUntil": "2027-12-31",
+                "noExpiry": false,
+                "memberInput": false
+              }
+            ],
+            "companySize": null,
+            "sizeMemberInput": false,
+            "dataBasis": "COMPANY_SHARED"
+          },
+          "noticeDates": {
+            "noticePublishedAt": "2026-11-12T00:00:00Z",
+            "originalNoticePublishedAt": "2026-11-12T00:00:00Z",
+            "registrationDeadlineAt": "2026-11-19T09:00:00Z",
+            "bidDeadlineAt": "2026-11-20T01:00:00Z"
+          },
+          "expected": {
+            "status": "SATISFIED",
+            "reasonCode": "CERTIFICATION_VALID_AT_REFERENCE",
+            "referenceDate": "2026-11-19",
+            "endReferenceDate": "2026-11-20",
+            "windowStart": null,
+            "interpretationKo": null
+          },
+          "verification": "SOURCE_DERIVED_EXPECTATION_NOT_JAVA_EXECUTED"
+        },
+        {
+          "id": "expires-between-deadlines",
+          "company": {
+            "performanceRecords": [],
+            "certifications": [
+              {
+                "code": "ISMS",
+                "issueDate": "2025-01-01",
+                "validFrom": null,
+                "validUntil": "2026-11-19",
+                "noExpiry": false,
+                "memberInput": false
+              }
+            ],
+            "companySize": null,
+            "sizeMemberInput": false,
+            "dataBasis": "COMPANY_SHARED"
+          },
+          "noticeDates": {
+            "noticePublishedAt": "2026-11-12T00:00:00Z",
+            "originalNoticePublishedAt": "2026-11-12T00:00:00Z",
+            "registrationDeadlineAt": "2026-11-19T09:00:00Z",
+            "bidDeadlineAt": "2026-11-20T01:00:00Z"
+          },
+          "expected": {
+            "status": "ACTION_REQUIRED",
+            "reasonCode": "CERTIFICATION_NOT_VALID_AT_REFERENCE",
+            "referenceDate": "2026-11-19",
+            "endReferenceDate": "2026-11-20",
+            "windowStart": null,
+            "interpretationKo": null
+          },
+          "verification": "SOURCE_DERIVED_EXPECTATION_NOT_JAVA_EXECUTED"
+        },
+        {
+          "id": "not-found",
+          "company": {
+            "performanceRecords": [],
+            "certifications": [],
+            "companySize": null,
+            "sizeMemberInput": false,
+            "dataBasis": "COMPANY_SHARED"
+          },
+          "noticeDates": {
+            "noticePublishedAt": "2026-11-12T00:00:00Z",
+            "originalNoticePublishedAt": "2026-11-12T00:00:00Z",
+            "registrationDeadlineAt": "2026-11-19T09:00:00Z",
+            "bidDeadlineAt": "2026-11-20T01:00:00Z"
+          },
+          "expected": {
+            "status": "COMPANY_INFO_REQUIRED",
+            "reasonCode": "CERTIFICATION_NOT_FOUND",
+            "referenceDate": "2026-11-19",
+            "endReferenceDate": "2026-11-20",
+            "windowStart": null,
+            "interpretationKo": null
+          },
+          "verification": "SOURCE_DERIVED_EXPECTATION_NOT_JAVA_EXECUTED"
+        },
+        {
+          "id": "validity-missing",
+          "company": {
+            "performanceRecords": [],
+            "certifications": [
+              {
+                "code": "ISMS",
+                "issueDate": null,
+                "validFrom": null,
+                "validUntil": "2027-12-31",
+                "noExpiry": false,
+                "memberInput": false
+              }
+            ],
+            "companySize": null,
+            "sizeMemberInput": false,
+            "dataBasis": "COMPANY_SHARED"
+          },
+          "noticeDates": {
+            "noticePublishedAt": "2026-11-12T00:00:00Z",
+            "originalNoticePublishedAt": "2026-11-12T00:00:00Z",
+            "registrationDeadlineAt": "2026-11-19T09:00:00Z",
+            "bidDeadlineAt": "2026-11-20T01:00:00Z"
+          },
+          "expected": {
+            "status": "COMPANY_INFO_REQUIRED",
+            "reasonCode": "CERTIFICATION_VALIDITY_UNKNOWN",
+            "referenceDate": "2026-11-19",
+            "endReferenceDate": "2026-11-20",
+            "windowStart": null,
+            "interpretationKo": null
+          },
+          "verification": "SOURCE_DERIVED_EXPECTATION_NOT_JAVA_EXECUTED"
+        },
+        {
+          "id": "public-only-excludes-member",
+          "company": {
+            "performanceRecords": [],
+            "certifications": [
+              {
+                "code": "ISMS",
+                "issueDate": "2025-01-01",
+                "validFrom": null,
+                "validUntil": "2027-12-31",
+                "noExpiry": false,
+                "memberInput": true
+              }
+            ],
+            "companySize": null,
+            "sizeMemberInput": false,
+            "dataBasis": "PUBLIC_ONLY"
+          },
+          "noticeDates": {
+            "noticePublishedAt": "2026-11-12T00:00:00Z",
+            "originalNoticePublishedAt": "2026-11-12T00:00:00Z",
+            "registrationDeadlineAt": "2026-11-19T09:00:00Z",
+            "bidDeadlineAt": "2026-11-20T01:00:00Z"
+          },
+          "expected": {
+            "status": "COMPANY_INFO_REQUIRED",
+            "reasonCode": "CERTIFICATION_NOT_FOUND",
+            "referenceDate": "2026-11-19",
+            "endReferenceDate": "2026-11-20",
+            "windowStart": null,
+            "interpretationKo": null
+          },
+          "verification": "SOURCE_DERIVED_EXPECTATION_NOT_JAVA_EXECUTED"
+        }
+      ],
+      "expectationStatus": "SOURCE_DERIVED_NOT_JAVA_EXECUTED_NOT_HUMAN_GOLD",
+      "finalResultId": "a6235549-24e9-549a-9b59-7d481ae72f61",
+      "finalContentSha256": "ae38fb5054c8ae8066b3f3d1d29aff9ecf092fbcace6f6bc4716d9ff8faba985"
+    },
+    {
+      "id": "certification-reference-explicit",
+      "synthetic": true,
+      "schemaMajor": 3,
+      "profile": "v5.1",
+      "sourceCommit": "36f5d246508cb4f8f3d68059b12ed64503829cf7",
+      "rowOrigin": "SYNTHETIC_BE2_MAPPING_NOT_DATABASE_READ",
+      "predicate_json": {
+        "ruleType": "PARTICIPATION_ELIGIBILITY",
+        "modelRuleType": "PARTICIPATION_ELIGIBILITY",
+        "conditionSource": "MODEL_PARAPHRASE",
+        "referenceTime": "2026-11-20",
+        "comparison": {
+          "subject": "CERTIFICATION",
+          "operator": "EXISTS",
+          "unit": null,
+          "target": "정보보호 관리체계 인증",
+          "sourceQuote": "2026-11-20 기준 유효한 정보보호 관리체계 인증 보유.",
+          "referenceTime": "2026-11-20",
+          "targetCode": "ISMS",
+          "dictionaryVersion": "2026-11-05.v6",
+          "referenceBasis": "EXPLICIT_DATE",
+          "referenceDate": "2026-11-20",
+          "lookback": null,
+          "performanceDateBasis": null,
+          "vatBasis": null,
+          "jointPerformance": null,
+          "performanceAggregation": null,
+          "jointPerformanceCondition": null
+        }
+      },
+      "required_value_json": null,
+      "predicate_json_text": "{\"ruleType\":\"PARTICIPATION_ELIGIBILITY\",\"modelRuleType\":\"PARTICIPATION_ELIGIBILITY\",\"conditionSource\":\"MODEL_PARAPHRASE\",\"referenceTime\":\"2026-11-20\",\"comparison\":{\"subject\":\"CERTIFICATION\",\"operator\":\"EXISTS\",\"unit\":null,\"target\":\"정보보호 관리체계 인증\",\"sourceQuote\":\"2026-11-20 기준 유효한 정보보호 관리체계 인증 보유.\",\"referenceTime\":\"2026-11-20\",\"targetCode\":\"ISMS\",\"dictionaryVersion\":\"2026-11-05.v6\",\"referenceBasis\":\"EXPLICIT_DATE\",\"referenceDate\":\"2026-11-20\",\"lookback\":null,\"performanceDateBasis\":null,\"vatBasis\":null,\"jointPerformance\":null,\"performanceAggregation\":null,\"jointPerformanceCondition\":null}}",
+      "required_value_json_text": "null",
+      "finalNodePath": "/eligibilityTree/tree/nodes/0",
+      "finalNode": {
+        "id": "n1",
+        "kind": "CONDITION",
+        "op": null,
+        "children": [],
+        "condition": "정보보호 관리체계 인증",
+        "subjectRole": "ANY",
+        "subjectRoleSource": "MODEL",
+        "appliesWhen": null,
+        "appliesWhenSource": null,
+        "referenceTime": "2026-11-20",
+        "rejectedReferenceTime": null,
+        "basisDate": "2026-11-20",
+        "sourceBlockIds": [
+          "SYNA-p2-b3"
+        ],
+        "modelReviewRequired": false,
+        "modelRuleType": "PARTICIPATION_ELIGIBILITY",
+        "issues": [],
+        "effectiveAppliesWhen": null,
+        "applicationScope": "ALL",
+        "reviewRequired": true,
+        "ruleType": "PARTICIPATION_ELIGIBILITY",
+        "ruleTypeSource": "MODEL",
+        "conditionSource": "MODEL_PARAPHRASE",
+        "evidenceKeys": [
+          "SYNA-p2-b3@96333181e3c2"
+        ],
+        "equivalentEvidenceKeys": [],
+        "comparison": {
+          "subject": "CERTIFICATION",
+          "operator": "EXISTS",
+          "unit": null,
+          "target": "정보보호 관리체계 인증",
+          "sourceQuote": "2026-11-20 기준 유효한 정보보호 관리체계 인증 보유.",
+          "referenceTime": "2026-11-20",
+          "targetCode": "ISMS",
+          "dictionaryVersion": "2026-11-05.v6",
+          "referenceBasis": "EXPLICIT_DATE",
+          "referenceDate": "2026-11-20",
+          "lookback": null,
+          "performanceDateBasis": null,
+          "vatBasis": null,
+          "jointPerformance": null,
+          "performanceAggregation": null,
+          "jointPerformanceCondition": null
+        },
+        "requiredValue": null,
+        "reviewReasons": [
+          "STRUCTURED_SOURCE_ONLY"
+        ]
+      },
+      "sourceSpans": [
+        {
+          "evidenceKey": "SYNA-p2-b3@96333181e3c2",
+          "evidence": {
+            "evidenceKey": "SYNA-p2-b3@96333181e3c2",
+            "spanKey": "SYNA-p2-b3@96333181e3c2",
+            "documentId": "SYNA",
+            "contentVersion": 1,
+            "parseResultId": "prs-SYNA-1",
+            "blockId": "SYNA-p2-b3",
+            "location": {
+              "page": 2,
+              "block": 3,
+              "bbox": [
+                0,
+                0,
+                1,
+                1
+              ]
+            },
+            "displayQuote": "2026-11-20 기준 유효한 정보보호 관리체계 인증 보유.",
+            "displayQuoteSha256": "591446cc1fb33228a268964fffb41cf429062deaef8a05fb732b1b1b0cc19751",
+            "quoteSource": "SOURCE_BLOCK_HASH_ONLY",
+            "quoteSha256": "591446cc1fb33228a268964fffb41cf429062deaef8a05fb732b1b1b0cc19751",
+            "alsoAppearsAt": []
+          },
+          "quote": "2026-11-20 기준 유효한 정보보호 관리체계 인증 보유.",
+          "block": {
+            "blockId": "SYNA-p2-b3",
+            "documentId": "SYNA",
+            "order": 7,
+            "kind": "TEXT",
+            "location": {
+              "page": 2,
+              "block": 3,
+              "bbox": [
+                0,
+                0,
+                1,
+                1
+              ]
+            },
+            "text": "2026-11-20 기준 유효한 정보보호 관리체계 인증 보유.",
+            "textSha256": "591446cc1fb33228a268964fffb41cf429062deaef8a05fb732b1b1b0cc19751",
+            "spanKey": "SYNA-p2-b3@96333181e3c2"
+          },
+          "source": "SYNTHETIC_REQUEST_BLOCK"
+        }
+      ],
+      "expectedRequirementKo": "2026-11-20 당일 유효한 ISMS를 보유해야 한다.",
+      "expectedInterpretation": {
+        "supported": true,
+        "unsupportedReason": null
+      },
+      "scenarios": [
+        {
+          "id": "valid",
+          "company": {
+            "performanceRecords": [],
+            "certifications": [
+              {
+                "code": "ISMS",
+                "issueDate": "2025-01-01",
+                "validFrom": null,
+                "validUntil": "2027-12-31",
+                "noExpiry": false,
+                "memberInput": false
+              }
+            ],
+            "companySize": null,
+            "sizeMemberInput": false,
+            "dataBasis": "COMPANY_SHARED"
+          },
+          "noticeDates": {
+            "noticePublishedAt": "2026-11-12T00:00:00Z",
+            "originalNoticePublishedAt": "2026-11-12T00:00:00Z",
+            "registrationDeadlineAt": "2026-11-19T09:00:00Z",
+            "bidDeadlineAt": "2026-11-20T01:00:00Z"
+          },
+          "expected": {
+            "status": "SATISFIED",
+            "reasonCode": "CERTIFICATION_VALID_AT_REFERENCE",
+            "referenceDate": "2026-11-20",
+            "endReferenceDate": "2026-11-20",
+            "windowStart": null,
+            "interpretationKo": null
+          },
+          "verification": "SOURCE_DERIVED_EXPECTATION_NOT_JAVA_EXECUTED"
+        }
+      ],
+      "expectationStatus": "SOURCE_DERIVED_NOT_JAVA_EXECUTED_NOT_HUMAN_GOLD",
+      "finalResultId": "8d63576b-b9b8-5d02-8962-6d7a29498286",
+      "finalContentSha256": "61ad4bd72780b4e2ecf22d493d680a2595cbdfbc5daeb7a204e577dc99116208"
+    },
+    {
+      "id": "certification-other",
+      "synthetic": true,
+      "schemaMajor": 3,
+      "profile": "v5.1",
+      "sourceCommit": "36f5d246508cb4f8f3d68059b12ed64503829cf7",
+      "rowOrigin": "SYNTHETIC_BE2_MAPPING_NOT_DATABASE_READ",
+      "predicate_json": {
+        "ruleType": "PARTICIPATION_ELIGIBILITY",
+        "modelRuleType": "PARTICIPATION_ELIGIBILITY",
+        "conditionSource": "MODEL_PARAPHRASE",
+        "comparison": {
+          "subject": "CERTIFICATION",
+          "operator": "EXISTS",
+          "unit": null,
+          "target": "합성특수 인증",
+          "sourceQuote": "합성특수 인증 보유.",
+          "referenceTime": null,
+          "targetCode": "OTHER",
+          "dictionaryVersion": "2026-11-05.v6",
+          "referenceBasis": "NOT_SPECIFIED",
+          "referenceDate": null,
+          "lookback": null,
+          "performanceDateBasis": null,
+          "vatBasis": null,
+          "jointPerformance": null,
+          "performanceAggregation": null,
+          "jointPerformanceCondition": null
+        }
+      },
+      "required_value_json": null,
+      "predicate_json_text": "{\"ruleType\":\"PARTICIPATION_ELIGIBILITY\",\"modelRuleType\":\"PARTICIPATION_ELIGIBILITY\",\"conditionSource\":\"MODEL_PARAPHRASE\",\"comparison\":{\"subject\":\"CERTIFICATION\",\"operator\":\"EXISTS\",\"unit\":null,\"target\":\"합성특수 인증\",\"sourceQuote\":\"합성특수 인증 보유.\",\"referenceTime\":null,\"targetCode\":\"OTHER\",\"dictionaryVersion\":\"2026-11-05.v6\",\"referenceBasis\":\"NOT_SPECIFIED\",\"referenceDate\":null,\"lookback\":null,\"performanceDateBasis\":null,\"vatBasis\":null,\"jointPerformance\":null,\"performanceAggregation\":null,\"jointPerformanceCondition\":null}}",
+      "required_value_json_text": "null",
+      "finalNodePath": "/eligibilityTree/tree/nodes/0",
+      "finalNode": {
+        "id": "n1",
+        "kind": "CONDITION",
+        "op": null,
+        "children": [],
+        "condition": "합성특수 인증",
+        "subjectRole": "ANY",
+        "subjectRoleSource": "MODEL",
+        "appliesWhen": null,
+        "appliesWhenSource": null,
+        "referenceTime": null,
+        "rejectedReferenceTime": null,
+        "basisDate": null,
+        "sourceBlockIds": [
+          "SYNA-p2-b3"
+        ],
+        "modelReviewRequired": false,
+        "modelRuleType": "PARTICIPATION_ELIGIBILITY",
+        "issues": [],
+        "effectiveAppliesWhen": null,
+        "applicationScope": "ALL",
+        "reviewRequired": true,
+        "ruleType": "PARTICIPATION_ELIGIBILITY",
+        "ruleTypeSource": "MODEL",
+        "conditionSource": "MODEL_PARAPHRASE",
+        "evidenceKeys": [
+          "SYNA-p2-b3@76ac45bd4115"
+        ],
+        "equivalentEvidenceKeys": [],
+        "comparison": {
+          "subject": "CERTIFICATION",
+          "operator": "EXISTS",
+          "unit": null,
+          "target": "합성특수 인증",
+          "sourceQuote": "합성특수 인증 보유.",
+          "referenceTime": null,
+          "targetCode": "OTHER",
+          "dictionaryVersion": "2026-11-05.v6",
+          "referenceBasis": "NOT_SPECIFIED",
+          "referenceDate": null,
+          "lookback": null,
+          "performanceDateBasis": null,
+          "vatBasis": null,
+          "jointPerformance": null,
+          "performanceAggregation": null,
+          "jointPerformanceCondition": null
+        },
+        "requiredValue": null,
+        "reviewReasons": [
+          "COMPARISON_OTHER"
+        ]
+      },
+      "sourceSpans": [
+        {
+          "evidenceKey": "SYNA-p2-b3@76ac45bd4115",
+          "evidence": {
+            "evidenceKey": "SYNA-p2-b3@76ac45bd4115",
+            "spanKey": "SYNA-p2-b3@76ac45bd4115",
+            "documentId": "SYNA",
+            "contentVersion": 1,
+            "parseResultId": "prs-SYNA-1",
+            "blockId": "SYNA-p2-b3",
+            "location": {
+              "page": 2,
+              "block": 3,
+              "bbox": [
+                0,
+                0,
+                1,
+                1
+              ]
+            },
+            "displayQuote": "합성특수 인증 보유.",
+            "displayQuoteSha256": "3edd5210aade2d13a577d0681123fc45cc04347ea6886a539a5d92b65f752aca",
+            "quoteSource": "SOURCE_BLOCK_HASH_ONLY",
+            "quoteSha256": "3edd5210aade2d13a577d0681123fc45cc04347ea6886a539a5d92b65f752aca",
+            "alsoAppearsAt": []
+          },
+          "quote": "합성특수 인증 보유.",
+          "block": {
+            "blockId": "SYNA-p2-b3",
+            "documentId": "SYNA",
+            "order": 7,
+            "kind": "TEXT",
+            "location": {
+              "page": 2,
+              "block": 3,
+              "bbox": [
+                0,
+                0,
+                1,
+                1
+              ]
+            },
+            "text": "합성특수 인증 보유.",
+            "textSha256": "3edd5210aade2d13a577d0681123fc45cc04347ea6886a539a5d92b65f752aca",
+            "spanKey": "SYNA-p2-b3@76ac45bd4115"
+          },
+          "source": "SYNTHETIC_REQUEST_BLOCK"
+        }
+      ],
+      "expectedRequirementKo": "사전 밖 인증은 OTHER를 보존하고 자동 보유 판정을 하지 않는다.",
+      "expectedInterpretation": {
+        "supported": true,
+        "unsupportedReason": null
+      },
+      "scenarios": [
+        {
+          "id": "unsupported",
+          "company": {
+            "performanceRecords": [],
+            "certifications": [],
+            "companySize": null,
+            "sizeMemberInput": false,
+            "dataBasis": "COMPANY_SHARED"
+          },
+          "noticeDates": {
+            "noticePublishedAt": "2026-11-12T00:00:00Z",
+            "originalNoticePublishedAt": "2026-11-12T00:00:00Z",
+            "registrationDeadlineAt": "2026-11-19T09:00:00Z",
+            "bidDeadlineAt": "2026-11-20T01:00:00Z"
+          },
+          "expected": {
+            "status": "SOURCE_REVIEW_REQUIRED",
+            "reasonCode": "COMPARISON_UNSUPPORTED",
+            "referenceDate": null,
+            "endReferenceDate": null,
+            "windowStart": null,
+            "interpretationKo": "CERTIFICATION_TARGET_UNSUPPORTED:OTHER"
+          },
+          "verification": "SOURCE_DERIVED_EXPECTATION_NOT_JAVA_EXECUTED"
+        }
+      ],
+      "expectationStatus": "SOURCE_DERIVED_NOT_JAVA_EXECUTED_NOT_HUMAN_GOLD",
+      "finalResultId": "4eba6883-9794-519a-99d4-9d508a9ba41a",
+      "finalContentSha256": "b0ae6d76ac9264578ac3922f03be34cc197fe74fc989fcb2baaf582454054eac"
+    },
+    {
+      "id": "size-small_medium",
+      "synthetic": true,
+      "schemaMajor": 3,
+      "profile": "v5.1",
+      "sourceCommit": "36f5d246508cb4f8f3d68059b12ed64503829cf7",
+      "rowOrigin": "SYNTHETIC_BE2_MAPPING_NOT_DATABASE_READ",
+      "predicate_json": {
+        "ruleType": "PARTICIPATION_ELIGIBILITY",
+        "modelRuleType": "PARTICIPATION_ELIGIBILITY",
+        "conditionSource": "MODEL_PARAPHRASE",
+        "comparison": {
+          "subject": "COMPANY_SIZE",
+          "operator": "EXISTS",
+          "unit": null,
+          "target": "중소기업",
+          "sourceQuote": "중소기업 기업이어야 한다.",
+          "referenceTime": null,
+          "targetCode": "SMALL_MEDIUM",
+          "dictionaryVersion": null,
+          "referenceBasis": "NOT_SPECIFIED",
+          "referenceDate": null,
+          "lookback": null,
+          "performanceDateBasis": null,
+          "vatBasis": null,
+          "jointPerformance": null,
+          "performanceAggregation": null,
+          "jointPerformanceCondition": null
+        }
+      },
+      "required_value_json": null,
+      "predicate_json_text": "{\"ruleType\":\"PARTICIPATION_ELIGIBILITY\",\"modelRuleType\":\"PARTICIPATION_ELIGIBILITY\",\"conditionSource\":\"MODEL_PARAPHRASE\",\"comparison\":{\"subject\":\"COMPANY_SIZE\",\"operator\":\"EXISTS\",\"unit\":null,\"target\":\"중소기업\",\"sourceQuote\":\"중소기업 기업이어야 한다.\",\"referenceTime\":null,\"targetCode\":\"SMALL_MEDIUM\",\"dictionaryVersion\":null,\"referenceBasis\":\"NOT_SPECIFIED\",\"referenceDate\":null,\"lookback\":null,\"performanceDateBasis\":null,\"vatBasis\":null,\"jointPerformance\":null,\"performanceAggregation\":null,\"jointPerformanceCondition\":null}}",
+      "required_value_json_text": "null",
+      "finalNodePath": "/eligibilityTree/tree/nodes/0",
+      "finalNode": {
+        "id": "n1",
+        "kind": "CONDITION",
+        "op": null,
+        "children": [],
+        "condition": "중소기업",
+        "subjectRole": "ANY",
+        "subjectRoleSource": "MODEL",
+        "appliesWhen": null,
+        "appliesWhenSource": null,
+        "referenceTime": null,
+        "rejectedReferenceTime": null,
+        "basisDate": null,
+        "sourceBlockIds": [
+          "SYNA-p2-b3"
+        ],
+        "modelReviewRequired": false,
+        "modelRuleType": "PARTICIPATION_ELIGIBILITY",
+        "issues": [],
+        "effectiveAppliesWhen": null,
+        "applicationScope": "ALL",
+        "reviewRequired": true,
+        "ruleType": "PARTICIPATION_ELIGIBILITY",
+        "ruleTypeSource": "MODEL",
+        "conditionSource": "MODEL_PARAPHRASE",
+        "evidenceKeys": [
+          "SYNA-p2-b3@f21463773961"
+        ],
+        "equivalentEvidenceKeys": [],
+        "comparison": {
+          "subject": "COMPANY_SIZE",
+          "operator": "EXISTS",
+          "unit": null,
+          "target": "중소기업",
+          "sourceQuote": "중소기업 기업이어야 한다.",
+          "referenceTime": null,
+          "targetCode": "SMALL_MEDIUM",
+          "dictionaryVersion": null,
+          "referenceBasis": "NOT_SPECIFIED",
+          "referenceDate": null,
+          "lookback": null,
+          "performanceDateBasis": null,
+          "vatBasis": null,
+          "jointPerformance": null,
+          "performanceAggregation": null,
+          "jointPerformanceCondition": null
+        },
+        "requiredValue": null,
+        "reviewReasons": [
+          "STRUCTURED_SOURCE_ONLY"
+        ]
+      },
+      "sourceSpans": [
+        {
+          "evidenceKey": "SYNA-p2-b3@f21463773961",
+          "evidence": {
+            "evidenceKey": "SYNA-p2-b3@f21463773961",
+            "spanKey": "SYNA-p2-b3@f21463773961",
+            "documentId": "SYNA",
+            "contentVersion": 1,
+            "parseResultId": "prs-SYNA-1",
+            "blockId": "SYNA-p2-b3",
+            "location": {
+              "page": 2,
+              "block": 3,
+              "bbox": [
+                0,
+                0,
+                1,
+                1
+              ]
+            },
+            "displayQuote": "중소기업 기업이어야 한다.",
+            "displayQuoteSha256": "cdaae4170195282199f66762ac029f35ab00b1065e79cecba9a662fcb0ccbf82",
+            "quoteSource": "SOURCE_BLOCK_HASH_ONLY",
+            "quoteSha256": "cdaae4170195282199f66762ac029f35ab00b1065e79cecba9a662fcb0ccbf82",
+            "alsoAppearsAt": []
+          },
+          "quote": "중소기업 기업이어야 한다.",
+          "block": {
+            "blockId": "SYNA-p2-b3",
+            "documentId": "SYNA",
+            "order": 7,
+            "kind": "TEXT",
+            "location": {
+              "page": 2,
+              "block": 3,
+              "bbox": [
+                0,
+                0,
+                1,
+                1
+              ]
+            },
+            "text": "중소기업 기업이어야 한다.",
+            "textSha256": "cdaae4170195282199f66762ac029f35ab00b1065e79cecba9a662fcb0ccbf82",
+            "spanKey": "SYNA-p2-b3@f21463773961"
+          },
+          "source": "SYNTHETIC_REQUEST_BLOCK"
+        }
+      ],
+      "expectedRequirementKo": "중소기업 규모 조건이며 requiredValue는 null이다.",
+      "expectedInterpretation": {
+        "supported": true,
+        "unsupportedReason": null
+      },
+      "scenarios": [
+        {
+          "id": "eligible",
+          "company": {
+            "performanceRecords": [],
+            "certifications": [],
+            "companySize": "MICRO",
+            "sizeMemberInput": false,
+            "dataBasis": "COMPANY_SHARED"
+          },
+          "noticeDates": {
+            "noticePublishedAt": "2026-11-12T00:00:00Z",
+            "originalNoticePublishedAt": "2026-11-12T00:00:00Z",
+            "registrationDeadlineAt": "2026-11-19T09:00:00Z",
+            "bidDeadlineAt": "2026-11-20T01:00:00Z"
+          },
+          "expected": {
+            "status": "SATISFIED",
+            "reasonCode": "COMPANY_SIZE_ELIGIBLE",
+            "referenceDate": "2026-11-19",
+            "endReferenceDate": null,
+            "windowStart": null,
+            "interpretationKo": null
+          },
+          "verification": "SOURCE_DERIVED_EXPECTATION_NOT_JAVA_EXECUTED"
+        },
+        {
+          "id": "public-large",
+          "company": {
+            "performanceRecords": [],
+            "certifications": [],
+            "companySize": "LARGE",
+            "sizeMemberInput": false,
+            "dataBasis": "COMPANY_SHARED"
+          },
+          "noticeDates": {
+            "noticePublishedAt": "2026-11-12T00:00:00Z",
+            "originalNoticePublishedAt": "2026-11-12T00:00:00Z",
+            "registrationDeadlineAt": "2026-11-19T09:00:00Z",
+            "bidDeadlineAt": "2026-11-20T01:00:00Z"
+          },
+          "expected": {
+            "status": "PARTICIPATION_RESTRICTED",
+            "reasonCode": "COMPANY_SIZE_NOT_ELIGIBLE",
+            "referenceDate": "2026-11-19",
+            "endReferenceDate": null,
+            "windowStart": null,
+            "interpretationKo": null
+          },
+          "verification": "SOURCE_DERIVED_EXPECTATION_NOT_JAVA_EXECUTED"
+        },
+        {
+          "id": "member-large",
+          "company": {
+            "performanceRecords": [],
+            "certifications": [],
+            "companySize": "LARGE",
+            "sizeMemberInput": true,
+            "dataBasis": "COMPANY_SHARED"
+          },
+          "noticeDates": {
+            "noticePublishedAt": "2026-11-12T00:00:00Z",
+            "originalNoticePublishedAt": "2026-11-12T00:00:00Z",
+            "registrationDeadlineAt": "2026-11-19T09:00:00Z",
+            "bidDeadlineAt": "2026-11-20T01:00:00Z"
+          },
+          "expected": {
+            "status": "COMPANY_INFO_REQUIRED",
+            "reasonCode": "COMPANY_SIZE_NOT_ELIGIBLE_BY_MEMBER_INPUT",
+            "referenceDate": "2026-11-19",
+            "endReferenceDate": null,
+            "windowStart": null,
+            "interpretationKo": null
+          },
+          "verification": "SOURCE_DERIVED_EXPECTATION_NOT_JAVA_EXECUTED"
+        }
+      ],
+      "expectationStatus": "SOURCE_DERIVED_NOT_JAVA_EXECUTED_NOT_HUMAN_GOLD",
+      "finalResultId": "c602a075-595a-5538-b2c9-f88b1ff7c432",
+      "finalContentSha256": "f5ed52dd23ad0be028da60d1f958bbba93cf994d3a614ab651b6965ad4a60d89"
+    },
+    {
+      "id": "size-small",
+      "synthetic": true,
+      "schemaMajor": 3,
+      "profile": "v5.1",
+      "sourceCommit": "36f5d246508cb4f8f3d68059b12ed64503829cf7",
+      "rowOrigin": "SYNTHETIC_BE2_MAPPING_NOT_DATABASE_READ",
+      "predicate_json": {
+        "ruleType": "PARTICIPATION_ELIGIBILITY",
+        "modelRuleType": "PARTICIPATION_ELIGIBILITY",
+        "conditionSource": "MODEL_PARAPHRASE",
+        "comparison": {
+          "subject": "COMPANY_SIZE",
+          "operator": "EXISTS",
+          "unit": null,
+          "target": "소기업",
+          "sourceQuote": "소기업 기업이어야 한다.",
+          "referenceTime": null,
+          "targetCode": "SMALL",
+          "dictionaryVersion": null,
+          "referenceBasis": "NOT_SPECIFIED",
+          "referenceDate": null,
+          "lookback": null,
+          "performanceDateBasis": null,
+          "vatBasis": null,
+          "jointPerformance": null,
+          "performanceAggregation": null,
+          "jointPerformanceCondition": null
+        }
+      },
+      "required_value_json": null,
+      "predicate_json_text": "{\"ruleType\":\"PARTICIPATION_ELIGIBILITY\",\"modelRuleType\":\"PARTICIPATION_ELIGIBILITY\",\"conditionSource\":\"MODEL_PARAPHRASE\",\"comparison\":{\"subject\":\"COMPANY_SIZE\",\"operator\":\"EXISTS\",\"unit\":null,\"target\":\"소기업\",\"sourceQuote\":\"소기업 기업이어야 한다.\",\"referenceTime\":null,\"targetCode\":\"SMALL\",\"dictionaryVersion\":null,\"referenceBasis\":\"NOT_SPECIFIED\",\"referenceDate\":null,\"lookback\":null,\"performanceDateBasis\":null,\"vatBasis\":null,\"jointPerformance\":null,\"performanceAggregation\":null,\"jointPerformanceCondition\":null}}",
+      "required_value_json_text": "null",
+      "finalNodePath": "/eligibilityTree/tree/nodes/0",
+      "finalNode": {
+        "id": "n1",
+        "kind": "CONDITION",
+        "op": null,
+        "children": [],
+        "condition": "소기업",
+        "subjectRole": "ANY",
+        "subjectRoleSource": "MODEL",
+        "appliesWhen": null,
+        "appliesWhenSource": null,
+        "referenceTime": null,
+        "rejectedReferenceTime": null,
+        "basisDate": null,
+        "sourceBlockIds": [
+          "SYNA-p2-b3"
+        ],
+        "modelReviewRequired": false,
+        "modelRuleType": "PARTICIPATION_ELIGIBILITY",
+        "issues": [],
+        "effectiveAppliesWhen": null,
+        "applicationScope": "ALL",
+        "reviewRequired": true,
+        "ruleType": "PARTICIPATION_ELIGIBILITY",
+        "ruleTypeSource": "MODEL",
+        "conditionSource": "MODEL_PARAPHRASE",
+        "evidenceKeys": [
+          "SYNA-p2-b3@7724b20e3363"
+        ],
+        "equivalentEvidenceKeys": [],
+        "comparison": {
+          "subject": "COMPANY_SIZE",
+          "operator": "EXISTS",
+          "unit": null,
+          "target": "소기업",
+          "sourceQuote": "소기업 기업이어야 한다.",
+          "referenceTime": null,
+          "targetCode": "SMALL",
+          "dictionaryVersion": null,
+          "referenceBasis": "NOT_SPECIFIED",
+          "referenceDate": null,
+          "lookback": null,
+          "performanceDateBasis": null,
+          "vatBasis": null,
+          "jointPerformance": null,
+          "performanceAggregation": null,
+          "jointPerformanceCondition": null
+        },
+        "requiredValue": null,
+        "reviewReasons": [
+          "STRUCTURED_SOURCE_ONLY"
+        ]
+      },
+      "sourceSpans": [
+        {
+          "evidenceKey": "SYNA-p2-b3@7724b20e3363",
+          "evidence": {
+            "evidenceKey": "SYNA-p2-b3@7724b20e3363",
+            "spanKey": "SYNA-p2-b3@7724b20e3363",
+            "documentId": "SYNA",
+            "contentVersion": 1,
+            "parseResultId": "prs-SYNA-1",
+            "blockId": "SYNA-p2-b3",
+            "location": {
+              "page": 2,
+              "block": 3,
+              "bbox": [
+                0,
+                0,
+                1,
+                1
+              ]
+            },
+            "displayQuote": "소기업 기업이어야 한다.",
+            "displayQuoteSha256": "7abcf41aed7a516ce169a86ab001d1a1872859571af8fa3897e0c6a8b76e1243",
+            "quoteSource": "SOURCE_BLOCK_HASH_ONLY",
+            "quoteSha256": "7abcf41aed7a516ce169a86ab001d1a1872859571af8fa3897e0c6a8b76e1243",
+            "alsoAppearsAt": []
+          },
+          "quote": "소기업 기업이어야 한다.",
+          "block": {
+            "blockId": "SYNA-p2-b3",
+            "documentId": "SYNA",
+            "order": 7,
+            "kind": "TEXT",
+            "location": {
+              "page": 2,
+              "block": 3,
+              "bbox": [
+                0,
+                0,
+                1,
+                1
+              ]
+            },
+            "text": "소기업 기업이어야 한다.",
+            "textSha256": "7abcf41aed7a516ce169a86ab001d1a1872859571af8fa3897e0c6a8b76e1243",
+            "spanKey": "SYNA-p2-b3@7724b20e3363"
+          },
+          "source": "SYNTHETIC_REQUEST_BLOCK"
+        }
+      ],
+      "expectedRequirementKo": "소기업 규모 조건이며 requiredValue는 null이다.",
+      "expectedInterpretation": {
+        "supported": true,
+        "unsupportedReason": null
+      },
+      "scenarios": [
+        {
+          "id": "eligible",
+          "company": {
+            "performanceRecords": [],
+            "certifications": [],
+            "companySize": "MICRO",
+            "sizeMemberInput": false,
+            "dataBasis": "COMPANY_SHARED"
+          },
+          "noticeDates": {
+            "noticePublishedAt": "2026-11-12T00:00:00Z",
+            "originalNoticePublishedAt": "2026-11-12T00:00:00Z",
+            "registrationDeadlineAt": "2026-11-19T09:00:00Z",
+            "bidDeadlineAt": "2026-11-20T01:00:00Z"
+          },
+          "expected": {
+            "status": "SATISFIED",
+            "reasonCode": "COMPANY_SIZE_ELIGIBLE",
+            "referenceDate": "2026-11-19",
+            "endReferenceDate": null,
+            "windowStart": null,
+            "interpretationKo": null
+          },
+          "verification": "SOURCE_DERIVED_EXPECTATION_NOT_JAVA_EXECUTED"
+        },
+        {
+          "id": "broad-size-only",
+          "company": {
+            "performanceRecords": [],
+            "certifications": [],
+            "companySize": "SMALL_MEDIUM",
+            "sizeMemberInput": false,
+            "dataBasis": "COMPANY_SHARED"
+          },
+          "noticeDates": {
+            "noticePublishedAt": "2026-11-12T00:00:00Z",
+            "originalNoticePublishedAt": "2026-11-12T00:00:00Z",
+            "registrationDeadlineAt": "2026-11-19T09:00:00Z",
+            "bidDeadlineAt": "2026-11-20T01:00:00Z"
+          },
+          "expected": {
+            "status": "COMPANY_INFO_REQUIRED",
+            "reasonCode": "COMPANY_SIZE_DETAIL_REQUIRED",
+            "referenceDate": "2026-11-19",
+            "endReferenceDate": null,
+            "windowStart": null,
+            "interpretationKo": null
+          },
+          "verification": "SOURCE_DERIVED_EXPECTATION_NOT_JAVA_EXECUTED"
+        }
+      ],
+      "expectationStatus": "SOURCE_DERIVED_NOT_JAVA_EXECUTED_NOT_HUMAN_GOLD",
+      "finalResultId": "7614cfa7-3d98-53e5-a1e6-68233eae3044",
+      "finalContentSha256": "bc574070e7bda2cf6fb4360efe8bb41eb40f151b568926c8ed2da81976149e43"
+    },
+    {
+      "id": "unsupported-in",
+      "synthetic": true,
+      "schemaMajor": 3,
+      "profile": "v5.1",
+      "sourceCommit": "36f5d246508cb4f8f3d68059b12ed64503829cf7",
+      "rowOrigin": "SYNTHETIC_BE2_MAPPING_NOT_DATABASE_READ",
+      "predicate_json": {
+        "ruleType": "PARTICIPATION_ELIGIBILITY",
+        "modelRuleType": "PARTICIPATION_ELIGIBILITY",
+        "conditionSource": "MODEL_PARAPHRASE",
+        "comparison": {
+          "subject": "PERFORMANCE",
+          "operator": "IN",
+          "unit": "COUNT",
+          "target": "유사 사업 실적",
+          "sourceQuote": "유사 사업 실적은 1건 또는 2건이어야 한다.",
+          "referenceTime": null,
+          "targetCode": null,
+          "dictionaryVersion": null,
+          "referenceBasis": "NOT_SPECIFIED",
+          "referenceDate": null,
+          "lookback": null,
+          "performanceDateBasis": "NOT_SPECIFIED",
+          "vatBasis": null,
+          "jointPerformance": "NOT_SPECIFIED",
+          "performanceAggregation": null,
+          "jointPerformanceCondition": null
+        }
+      },
+      "required_value_json": [
+        1,
+        2
+      ],
+      "predicate_json_text": "{\"ruleType\":\"PARTICIPATION_ELIGIBILITY\",\"modelRuleType\":\"PARTICIPATION_ELIGIBILITY\",\"conditionSource\":\"MODEL_PARAPHRASE\",\"comparison\":{\"subject\":\"PERFORMANCE\",\"operator\":\"IN\",\"unit\":\"COUNT\",\"target\":\"유사 사업 실적\",\"sourceQuote\":\"유사 사업 실적은 1건 또는 2건이어야 한다.\",\"referenceTime\":null,\"targetCode\":null,\"dictionaryVersion\":null,\"referenceBasis\":\"NOT_SPECIFIED\",\"referenceDate\":null,\"lookback\":null,\"performanceDateBasis\":\"NOT_SPECIFIED\",\"vatBasis\":null,\"jointPerformance\":\"NOT_SPECIFIED\",\"performanceAggregation\":null,\"jointPerformanceCondition\":null}}",
+      "required_value_json_text": "[1,2]",
+      "finalNodePath": "/eligibilityTree/tree/nodes/0",
+      "finalNode": {
+        "id": "n1",
+        "kind": "CONDITION",
+        "op": null,
+        "children": [],
+        "condition": "유사 사업 실적",
+        "subjectRole": "ANY",
+        "subjectRoleSource": "MODEL",
+        "appliesWhen": null,
+        "appliesWhenSource": null,
+        "referenceTime": null,
+        "rejectedReferenceTime": null,
+        "basisDate": null,
+        "sourceBlockIds": [
+          "SYNA-p2-b3"
+        ],
+        "modelReviewRequired": false,
+        "modelRuleType": "PARTICIPATION_ELIGIBILITY",
+        "issues": [],
+        "effectiveAppliesWhen": null,
+        "applicationScope": "ALL",
+        "reviewRequired": true,
+        "ruleType": "PARTICIPATION_ELIGIBILITY",
+        "ruleTypeSource": "MODEL",
+        "conditionSource": "MODEL_PARAPHRASE",
+        "evidenceKeys": [
+          "SYNA-p2-b3@060acd38b376"
+        ],
+        "equivalentEvidenceKeys": [],
+        "comparison": {
+          "subject": "PERFORMANCE",
+          "operator": "IN",
+          "unit": "COUNT",
+          "target": "유사 사업 실적",
+          "sourceQuote": "유사 사업 실적은 1건 또는 2건이어야 한다.",
+          "referenceTime": null,
+          "targetCode": null,
+          "dictionaryVersion": null,
+          "referenceBasis": "NOT_SPECIFIED",
+          "referenceDate": null,
+          "lookback": null,
+          "performanceDateBasis": "NOT_SPECIFIED",
+          "vatBasis": null,
+          "jointPerformance": "NOT_SPECIFIED",
+          "performanceAggregation": null,
+          "jointPerformanceCondition": null
+        },
+        "requiredValue": [
+          1,
+          2
+        ],
+        "reviewReasons": [
+          "STRUCTURED_SOURCE_ONLY"
+        ]
+      },
+      "sourceSpans": [
+        {
+          "evidenceKey": "SYNA-p2-b3@060acd38b376",
+          "evidence": {
+            "evidenceKey": "SYNA-p2-b3@060acd38b376",
+            "spanKey": "SYNA-p2-b3@060acd38b376",
+            "documentId": "SYNA",
+            "contentVersion": 1,
+            "parseResultId": "prs-SYNA-1",
+            "blockId": "SYNA-p2-b3",
+            "location": {
+              "page": 2,
+              "block": 3,
+              "bbox": [
+                0,
+                0,
+                1,
+                1
+              ]
+            },
+            "displayQuote": "유사 사업 실적은 1건 또는 2건이어야 한다.",
+            "displayQuoteSha256": "6faef436e49fdf60ffeae3a699b0d5fad9f0ec1d7fd4e065d6a7546397c70946",
+            "quoteSource": "SOURCE_BLOCK_HASH_ONLY",
+            "quoteSha256": "6faef436e49fdf60ffeae3a699b0d5fad9f0ec1d7fd4e065d6a7546397c70946",
+            "alsoAppearsAt": []
+          },
+          "quote": "유사 사업 실적은 1건 또는 2건이어야 한다.",
+          "block": {
+            "blockId": "SYNA-p2-b3",
+            "documentId": "SYNA",
+            "order": 7,
+            "kind": "TEXT",
+            "location": {
+              "page": 2,
+              "block": 3,
+              "bbox": [
+                0,
+                0,
+                1,
+                1
+              ]
+            },
+            "text": "유사 사업 실적은 1건 또는 2건이어야 한다.",
+            "textSha256": "6faef436e49fdf60ffeae3a699b0d5fad9f0ec1d7fd4e065d6a7546397c70946",
+            "spanKey": "SYNA-p2-b3@060acd38b376"
+          },
+          "source": "SYNTHETIC_REQUEST_BLOCK"
+        }
+      ],
+      "expectedRequirementKo": "AI 계약에는 유효하지만 현 BE3 비교 해석 범위 밖인 IN/COUNT 조건.",
+      "expectedInterpretation": {
+        "supported": false,
+        "unsupportedReason": "OPERATOR_UNSUPPORTED:IN"
+      },
+      "scenarios": [
+        {
+          "id": "unsupported",
+          "company": {
+            "performanceRecords": [],
+            "certifications": [],
+            "companySize": null,
+            "sizeMemberInput": false,
+            "dataBasis": "COMPANY_SHARED"
+          },
+          "noticeDates": {
+            "noticePublishedAt": "2026-11-12T00:00:00Z",
+            "originalNoticePublishedAt": "2026-11-12T00:00:00Z",
+            "registrationDeadlineAt": "2026-11-19T09:00:00Z",
+            "bidDeadlineAt": "2026-11-20T01:00:00Z"
+          },
+          "expected": {
+            "status": "SOURCE_REVIEW_REQUIRED",
+            "reasonCode": "COMPARISON_UNSUPPORTED",
+            "referenceDate": null,
+            "endReferenceDate": null,
+            "windowStart": null,
+            "interpretationKo": "OPERATOR_UNSUPPORTED:IN"
+          },
+          "verification": "SOURCE_DERIVED_EXPECTATION_NOT_JAVA_EXECUTED"
+        }
+      ],
+      "expectationStatus": "SOURCE_DERIVED_NOT_JAVA_EXECUTED_NOT_HUMAN_GOLD",
+      "finalResultId": "cbe5e41d-a43c-5492-9a99-6b3ec2c5605b",
+      "finalContentSha256": "45a1332f657b39c1e01001a59b3874f30dd947ee7ce0a22082577f9784d62c9e"
+    },
+    {
+      "id": "unsupported-not-exists",
+      "synthetic": true,
+      "schemaMajor": 3,
+      "profile": "v5.1",
+      "sourceCommit": "36f5d246508cb4f8f3d68059b12ed64503829cf7",
+      "rowOrigin": "SYNTHETIC_BE2_MAPPING_NOT_DATABASE_READ",
+      "predicate_json": {
+        "ruleType": "PARTICIPATION_ELIGIBILITY",
+        "modelRuleType": "PARTICIPATION_ELIGIBILITY",
+        "conditionSource": "MODEL_PARAPHRASE",
+        "comparison": {
+          "subject": "PERFORMANCE",
+          "operator": "NOT_EXISTS",
+          "unit": "COUNT",
+          "target": "유사 사업 실적",
+          "sourceQuote": "유사 사업 실적이 없어야 한다.",
+          "referenceTime": null,
+          "targetCode": null,
+          "dictionaryVersion": null,
+          "referenceBasis": "NOT_SPECIFIED",
+          "referenceDate": null,
+          "lookback": null,
+          "performanceDateBasis": "NOT_SPECIFIED",
+          "vatBasis": null,
+          "jointPerformance": "NOT_SPECIFIED",
+          "performanceAggregation": null,
+          "jointPerformanceCondition": null
+        }
+      },
+      "required_value_json": null,
+      "predicate_json_text": "{\"ruleType\":\"PARTICIPATION_ELIGIBILITY\",\"modelRuleType\":\"PARTICIPATION_ELIGIBILITY\",\"conditionSource\":\"MODEL_PARAPHRASE\",\"comparison\":{\"subject\":\"PERFORMANCE\",\"operator\":\"NOT_EXISTS\",\"unit\":\"COUNT\",\"target\":\"유사 사업 실적\",\"sourceQuote\":\"유사 사업 실적이 없어야 한다.\",\"referenceTime\":null,\"targetCode\":null,\"dictionaryVersion\":null,\"referenceBasis\":\"NOT_SPECIFIED\",\"referenceDate\":null,\"lookback\":null,\"performanceDateBasis\":\"NOT_SPECIFIED\",\"vatBasis\":null,\"jointPerformance\":\"NOT_SPECIFIED\",\"performanceAggregation\":null,\"jointPerformanceCondition\":null}}",
+      "required_value_json_text": "null",
+      "finalNodePath": "/eligibilityTree/tree/nodes/0",
+      "finalNode": {
+        "id": "n1",
+        "kind": "CONDITION",
+        "op": null,
+        "children": [],
+        "condition": "유사 사업 실적",
+        "subjectRole": "ANY",
+        "subjectRoleSource": "MODEL",
+        "appliesWhen": null,
+        "appliesWhenSource": null,
+        "referenceTime": null,
+        "rejectedReferenceTime": null,
+        "basisDate": null,
+        "sourceBlockIds": [
+          "SYNA-p2-b3"
+        ],
+        "modelReviewRequired": false,
+        "modelRuleType": "PARTICIPATION_ELIGIBILITY",
+        "issues": [],
+        "effectiveAppliesWhen": null,
+        "applicationScope": "ALL",
+        "reviewRequired": true,
+        "ruleType": "PARTICIPATION_ELIGIBILITY",
+        "ruleTypeSource": "MODEL",
+        "conditionSource": "MODEL_PARAPHRASE",
+        "evidenceKeys": [
+          "SYNA-p2-b3@aaf5c0f7492a"
+        ],
+        "equivalentEvidenceKeys": [],
+        "comparison": {
+          "subject": "PERFORMANCE",
+          "operator": "NOT_EXISTS",
+          "unit": "COUNT",
+          "target": "유사 사업 실적",
+          "sourceQuote": "유사 사업 실적이 없어야 한다.",
+          "referenceTime": null,
+          "targetCode": null,
+          "dictionaryVersion": null,
+          "referenceBasis": "NOT_SPECIFIED",
+          "referenceDate": null,
+          "lookback": null,
+          "performanceDateBasis": "NOT_SPECIFIED",
+          "vatBasis": null,
+          "jointPerformance": "NOT_SPECIFIED",
+          "performanceAggregation": null,
+          "jointPerformanceCondition": null
+        },
+        "requiredValue": null,
+        "reviewReasons": [
+          "STRUCTURED_SOURCE_ONLY"
+        ]
+      },
+      "sourceSpans": [
+        {
+          "evidenceKey": "SYNA-p2-b3@aaf5c0f7492a",
+          "evidence": {
+            "evidenceKey": "SYNA-p2-b3@aaf5c0f7492a",
+            "spanKey": "SYNA-p2-b3@aaf5c0f7492a",
+            "documentId": "SYNA",
+            "contentVersion": 1,
+            "parseResultId": "prs-SYNA-1",
+            "blockId": "SYNA-p2-b3",
+            "location": {
+              "page": 2,
+              "block": 3,
+              "bbox": [
+                0,
+                0,
+                1,
+                1
+              ]
+            },
+            "displayQuote": "유사 사업 실적이 없어야 한다.",
+            "displayQuoteSha256": "32a399357f39600184e26ae01780b77341c6f8f1c706ba05fbc8e6c1847d1016",
+            "quoteSource": "SOURCE_BLOCK_HASH_ONLY",
+            "quoteSha256": "32a399357f39600184e26ae01780b77341c6f8f1c706ba05fbc8e6c1847d1016",
+            "alsoAppearsAt": []
+          },
+          "quote": "유사 사업 실적이 없어야 한다.",
+          "block": {
+            "blockId": "SYNA-p2-b3",
+            "documentId": "SYNA",
+            "order": 7,
+            "kind": "TEXT",
+            "location": {
+              "page": 2,
+              "block": 3,
+              "bbox": [
+                0,
+                0,
+                1,
+                1
+              ]
+            },
+            "text": "유사 사업 실적이 없어야 한다.",
+            "textSha256": "32a399357f39600184e26ae01780b77341c6f8f1c706ba05fbc8e6c1847d1016",
+            "spanKey": "SYNA-p2-b3@aaf5c0f7492a"
+          },
+          "source": "SYNTHETIC_REQUEST_BLOCK"
+        }
+      ],
+      "expectedRequirementKo": "AI 계약에는 유효하지만 현 BE3 비교 해석 범위 밖인 NOT_EXISTS/COUNT 조건.",
+      "expectedInterpretation": {
+        "supported": false,
+        "unsupportedReason": "OPERATOR_UNSUPPORTED:NOT_EXISTS"
+      },
+      "scenarios": [
+        {
+          "id": "unsupported",
+          "company": {
+            "performanceRecords": [],
+            "certifications": [],
+            "companySize": null,
+            "sizeMemberInput": false,
+            "dataBasis": "COMPANY_SHARED"
+          },
+          "noticeDates": {
+            "noticePublishedAt": "2026-11-12T00:00:00Z",
+            "originalNoticePublishedAt": "2026-11-12T00:00:00Z",
+            "registrationDeadlineAt": "2026-11-19T09:00:00Z",
+            "bidDeadlineAt": "2026-11-20T01:00:00Z"
+          },
+          "expected": {
+            "status": "SOURCE_REVIEW_REQUIRED",
+            "reasonCode": "COMPARISON_UNSUPPORTED",
+            "referenceDate": null,
+            "endReferenceDate": null,
+            "windowStart": null,
+            "interpretationKo": "OPERATOR_UNSUPPORTED:NOT_EXISTS"
+          },
+          "verification": "SOURCE_DERIVED_EXPECTATION_NOT_JAVA_EXECUTED"
+        }
+      ],
+      "expectationStatus": "SOURCE_DERIVED_NOT_JAVA_EXECUTED_NOT_HUMAN_GOLD",
+      "finalResultId": "0a5ec7a7-eb9d-5e8f-8616-d4a8110f7b62",
+      "finalContentSha256": "51fe5aa5c9abf9c4e25ac58973c3878196df94eadd053e59e78d9c1935c14c3d"
+    },
+    {
+      "id": "unsupported-between",
+      "synthetic": true,
+      "schemaMajor": 3,
+      "profile": "v5.1",
+      "sourceCommit": "36f5d246508cb4f8f3d68059b12ed64503829cf7",
+      "rowOrigin": "SYNTHETIC_BE2_MAPPING_NOT_DATABASE_READ",
+      "predicate_json": {
+        "ruleType": "PARTICIPATION_ELIGIBILITY",
+        "modelRuleType": "PARTICIPATION_ELIGIBILITY",
+        "conditionSource": "MODEL_PARAPHRASE",
+        "comparison": {
+          "subject": "PERFORMANCE",
+          "operator": "BETWEEN",
+          "unit": "COUNT",
+          "target": "유사 사업 실적",
+          "sourceQuote": "유사 사업 실적은 1건에서 3건 사이여야 한다.",
+          "referenceTime": null,
+          "targetCode": null,
+          "dictionaryVersion": null,
+          "referenceBasis": "NOT_SPECIFIED",
+          "referenceDate": null,
+          "lookback": null,
+          "performanceDateBasis": "NOT_SPECIFIED",
+          "vatBasis": null,
+          "jointPerformance": "NOT_SPECIFIED",
+          "performanceAggregation": null,
+          "jointPerformanceCondition": null
+        }
+      },
+      "required_value_json": {
+        "from": 1,
+        "to": 3
+      },
+      "predicate_json_text": "{\"ruleType\":\"PARTICIPATION_ELIGIBILITY\",\"modelRuleType\":\"PARTICIPATION_ELIGIBILITY\",\"conditionSource\":\"MODEL_PARAPHRASE\",\"comparison\":{\"subject\":\"PERFORMANCE\",\"operator\":\"BETWEEN\",\"unit\":\"COUNT\",\"target\":\"유사 사업 실적\",\"sourceQuote\":\"유사 사업 실적은 1건에서 3건 사이여야 한다.\",\"referenceTime\":null,\"targetCode\":null,\"dictionaryVersion\":null,\"referenceBasis\":\"NOT_SPECIFIED\",\"referenceDate\":null,\"lookback\":null,\"performanceDateBasis\":\"NOT_SPECIFIED\",\"vatBasis\":null,\"jointPerformance\":\"NOT_SPECIFIED\",\"performanceAggregation\":null,\"jointPerformanceCondition\":null}}",
+      "required_value_json_text": "{\"from\":1,\"to\":3}",
+      "finalNodePath": "/eligibilityTree/tree/nodes/0",
+      "finalNode": {
+        "id": "n1",
+        "kind": "CONDITION",
+        "op": null,
+        "children": [],
+        "condition": "유사 사업 실적",
+        "subjectRole": "ANY",
+        "subjectRoleSource": "MODEL",
+        "appliesWhen": null,
+        "appliesWhenSource": null,
+        "referenceTime": null,
+        "rejectedReferenceTime": null,
+        "basisDate": null,
+        "sourceBlockIds": [
+          "SYNA-p2-b3"
+        ],
+        "modelReviewRequired": false,
+        "modelRuleType": "PARTICIPATION_ELIGIBILITY",
+        "issues": [],
+        "effectiveAppliesWhen": null,
+        "applicationScope": "ALL",
+        "reviewRequired": true,
+        "ruleType": "PARTICIPATION_ELIGIBILITY",
+        "ruleTypeSource": "MODEL",
+        "conditionSource": "MODEL_PARAPHRASE",
+        "evidenceKeys": [
+          "SYNA-p2-b3@84939869cfef"
+        ],
+        "equivalentEvidenceKeys": [],
+        "comparison": {
+          "subject": "PERFORMANCE",
+          "operator": "BETWEEN",
+          "unit": "COUNT",
+          "target": "유사 사업 실적",
+          "sourceQuote": "유사 사업 실적은 1건에서 3건 사이여야 한다.",
+          "referenceTime": null,
+          "targetCode": null,
+          "dictionaryVersion": null,
+          "referenceBasis": "NOT_SPECIFIED",
+          "referenceDate": null,
+          "lookback": null,
+          "performanceDateBasis": "NOT_SPECIFIED",
+          "vatBasis": null,
+          "jointPerformance": "NOT_SPECIFIED",
+          "performanceAggregation": null,
+          "jointPerformanceCondition": null
+        },
+        "requiredValue": {
+          "from": 1,
+          "to": 3
+        },
+        "reviewReasons": [
+          "STRUCTURED_SOURCE_ONLY"
+        ]
+      },
+      "sourceSpans": [
+        {
+          "evidenceKey": "SYNA-p2-b3@84939869cfef",
+          "evidence": {
+            "evidenceKey": "SYNA-p2-b3@84939869cfef",
+            "spanKey": "SYNA-p2-b3@84939869cfef",
+            "documentId": "SYNA",
+            "contentVersion": 1,
+            "parseResultId": "prs-SYNA-1",
+            "blockId": "SYNA-p2-b3",
+            "location": {
+              "page": 2,
+              "block": 3,
+              "bbox": [
+                0,
+                0,
+                1,
+                1
+              ]
+            },
+            "displayQuote": "유사 사업 실적은 1건에서 3건 사이여야 한다.",
+            "displayQuoteSha256": "5603cd1b89fe81779f5125a27354c5fee73e5991fc988037fbb50ac703bee213",
+            "quoteSource": "SOURCE_BLOCK_HASH_ONLY",
+            "quoteSha256": "5603cd1b89fe81779f5125a27354c5fee73e5991fc988037fbb50ac703bee213",
+            "alsoAppearsAt": []
+          },
+          "quote": "유사 사업 실적은 1건에서 3건 사이여야 한다.",
+          "block": {
+            "blockId": "SYNA-p2-b3",
+            "documentId": "SYNA",
+            "order": 7,
+            "kind": "TEXT",
+            "location": {
+              "page": 2,
+              "block": 3,
+              "bbox": [
+                0,
+                0,
+                1,
+                1
+              ]
+            },
+            "text": "유사 사업 실적은 1건에서 3건 사이여야 한다.",
+            "textSha256": "5603cd1b89fe81779f5125a27354c5fee73e5991fc988037fbb50ac703bee213",
+            "spanKey": "SYNA-p2-b3@84939869cfef"
+          },
+          "source": "SYNTHETIC_REQUEST_BLOCK"
+        }
+      ],
+      "expectedRequirementKo": "AI 계약에는 유효하지만 현 BE3 비교 해석 범위 밖인 BETWEEN/COUNT 조건.",
+      "expectedInterpretation": {
+        "supported": false,
+        "unsupportedReason": "OPERATOR_UNSUPPORTED:BETWEEN"
+      },
+      "scenarios": [
+        {
+          "id": "unsupported",
+          "company": {
+            "performanceRecords": [],
+            "certifications": [],
+            "companySize": null,
+            "sizeMemberInput": false,
+            "dataBasis": "COMPANY_SHARED"
+          },
+          "noticeDates": {
+            "noticePublishedAt": "2026-11-12T00:00:00Z",
+            "originalNoticePublishedAt": "2026-11-12T00:00:00Z",
+            "registrationDeadlineAt": "2026-11-19T09:00:00Z",
+            "bidDeadlineAt": "2026-11-20T01:00:00Z"
+          },
+          "expected": {
+            "status": "SOURCE_REVIEW_REQUIRED",
+            "reasonCode": "COMPARISON_UNSUPPORTED",
+            "referenceDate": null,
+            "endReferenceDate": null,
+            "windowStart": null,
+            "interpretationKo": "OPERATOR_UNSUPPORTED:BETWEEN"
+          },
+          "verification": "SOURCE_DERIVED_EXPECTATION_NOT_JAVA_EXECUTED"
+        }
+      ],
+      "expectationStatus": "SOURCE_DERIVED_NOT_JAVA_EXECUTED_NOT_HUMAN_GOLD",
+      "finalResultId": "652bf0ac-4766-555a-b04b-c2d131f767d3",
+      "finalContentSha256": "fb18d427b863a474da6f15689ab66e170a547d8ec2d070dcd555bacc95c3f3da"
+    },
+    {
+      "id": "unsupported-unit-year",
+      "synthetic": true,
+      "schemaMajor": 3,
+      "profile": "v5.1",
+      "sourceCommit": "36f5d246508cb4f8f3d68059b12ed64503829cf7",
+      "rowOrigin": "SYNTHETIC_BE2_MAPPING_NOT_DATABASE_READ",
+      "predicate_json": {
+        "ruleType": "PARTICIPATION_ELIGIBILITY",
+        "modelRuleType": "PARTICIPATION_ELIGIBILITY",
+        "conditionSource": "MODEL_PARAPHRASE",
+        "comparison": {
+          "subject": "PERFORMANCE",
+          "operator": "GTE",
+          "unit": "YEAR",
+          "target": "유사 사업 실적",
+          "sourceQuote": "유사 사업 실적 기간 3년 이상.",
+          "referenceTime": null,
+          "targetCode": null,
+          "dictionaryVersion": null,
+          "referenceBasis": "NOT_SPECIFIED",
+          "referenceDate": null,
+          "lookback": null,
+          "performanceDateBasis": "NOT_SPECIFIED",
+          "vatBasis": null,
+          "jointPerformance": "NOT_SPECIFIED",
+          "performanceAggregation": null,
+          "jointPerformanceCondition": null
+        }
+      },
+      "required_value_json": 3,
+      "predicate_json_text": "{\"ruleType\":\"PARTICIPATION_ELIGIBILITY\",\"modelRuleType\":\"PARTICIPATION_ELIGIBILITY\",\"conditionSource\":\"MODEL_PARAPHRASE\",\"comparison\":{\"subject\":\"PERFORMANCE\",\"operator\":\"GTE\",\"unit\":\"YEAR\",\"target\":\"유사 사업 실적\",\"sourceQuote\":\"유사 사업 실적 기간 3년 이상.\",\"referenceTime\":null,\"targetCode\":null,\"dictionaryVersion\":null,\"referenceBasis\":\"NOT_SPECIFIED\",\"referenceDate\":null,\"lookback\":null,\"performanceDateBasis\":\"NOT_SPECIFIED\",\"vatBasis\":null,\"jointPerformance\":\"NOT_SPECIFIED\",\"performanceAggregation\":null,\"jointPerformanceCondition\":null}}",
+      "required_value_json_text": "3",
+      "finalNodePath": "/eligibilityTree/tree/nodes/0",
+      "finalNode": {
+        "id": "n1",
+        "kind": "CONDITION",
+        "op": null,
+        "children": [],
+        "condition": "유사 사업 실적",
+        "subjectRole": "ANY",
+        "subjectRoleSource": "MODEL",
+        "appliesWhen": null,
+        "appliesWhenSource": null,
+        "referenceTime": null,
+        "rejectedReferenceTime": null,
+        "basisDate": null,
+        "sourceBlockIds": [
+          "SYNA-p2-b3"
+        ],
+        "modelReviewRequired": false,
+        "modelRuleType": "PARTICIPATION_ELIGIBILITY",
+        "issues": [],
+        "effectiveAppliesWhen": null,
+        "applicationScope": "ALL",
+        "reviewRequired": true,
+        "ruleType": "PARTICIPATION_ELIGIBILITY",
+        "ruleTypeSource": "MODEL",
+        "conditionSource": "MODEL_PARAPHRASE",
+        "evidenceKeys": [
+          "SYNA-p2-b3@c1c3217a358f"
+        ],
+        "equivalentEvidenceKeys": [],
+        "comparison": {
+          "subject": "PERFORMANCE",
+          "operator": "GTE",
+          "unit": "YEAR",
+          "target": "유사 사업 실적",
+          "sourceQuote": "유사 사업 실적 기간 3년 이상.",
+          "referenceTime": null,
+          "targetCode": null,
+          "dictionaryVersion": null,
+          "referenceBasis": "NOT_SPECIFIED",
+          "referenceDate": null,
+          "lookback": null,
+          "performanceDateBasis": "NOT_SPECIFIED",
+          "vatBasis": null,
+          "jointPerformance": "NOT_SPECIFIED",
+          "performanceAggregation": null,
+          "jointPerformanceCondition": null
+        },
+        "requiredValue": 3,
+        "reviewReasons": [
+          "STRUCTURED_SOURCE_ONLY"
+        ]
+      },
+      "sourceSpans": [
+        {
+          "evidenceKey": "SYNA-p2-b3@c1c3217a358f",
+          "evidence": {
+            "evidenceKey": "SYNA-p2-b3@c1c3217a358f",
+            "spanKey": "SYNA-p2-b3@c1c3217a358f",
+            "documentId": "SYNA",
+            "contentVersion": 1,
+            "parseResultId": "prs-SYNA-1",
+            "blockId": "SYNA-p2-b3",
+            "location": {
+              "page": 2,
+              "block": 3,
+              "bbox": [
+                0,
+                0,
+                1,
+                1
+              ]
+            },
+            "displayQuote": "유사 사업 실적 기간 3년 이상.",
+            "displayQuoteSha256": "0604b3b2510011a66cb0c5d7db723ed54b9000062253e03d2f33acb0e0ade022",
+            "quoteSource": "SOURCE_BLOCK_HASH_ONLY",
+            "quoteSha256": "0604b3b2510011a66cb0c5d7db723ed54b9000062253e03d2f33acb0e0ade022",
+            "alsoAppearsAt": []
+          },
+          "quote": "유사 사업 실적 기간 3년 이상.",
+          "block": {
+            "blockId": "SYNA-p2-b3",
+            "documentId": "SYNA",
+            "order": 7,
+            "kind": "TEXT",
+            "location": {
+              "page": 2,
+              "block": 3,
+              "bbox": [
+                0,
+                0,
+                1,
+                1
+              ]
+            },
+            "text": "유사 사업 실적 기간 3년 이상.",
+            "textSha256": "0604b3b2510011a66cb0c5d7db723ed54b9000062253e03d2f33acb0e0ade022",
+            "spanKey": "SYNA-p2-b3@c1c3217a358f"
+          },
+          "source": "SYNTHETIC_REQUEST_BLOCK"
+        }
+      ],
+      "expectedRequirementKo": "AI 계약에는 유효하지만 현 BE3 비교 해석 범위 밖인 GTE/YEAR 조건.",
+      "expectedInterpretation": {
+        "supported": false,
+        "unsupportedReason": "PERFORMANCE_UNIT_OR_OPERATOR_UNSUPPORTED"
+      },
+      "scenarios": [
+        {
+          "id": "unsupported",
+          "company": {
+            "performanceRecords": [],
+            "certifications": [],
+            "companySize": null,
+            "sizeMemberInput": false,
+            "dataBasis": "COMPANY_SHARED"
+          },
+          "noticeDates": {
+            "noticePublishedAt": "2026-11-12T00:00:00Z",
+            "originalNoticePublishedAt": "2026-11-12T00:00:00Z",
+            "registrationDeadlineAt": "2026-11-19T09:00:00Z",
+            "bidDeadlineAt": "2026-11-20T01:00:00Z"
+          },
+          "expected": {
+            "status": "SOURCE_REVIEW_REQUIRED",
+            "reasonCode": "COMPARISON_UNSUPPORTED",
+            "referenceDate": null,
+            "endReferenceDate": null,
+            "windowStart": null,
+            "interpretationKo": "PERFORMANCE_UNIT_OR_OPERATOR_UNSUPPORTED"
+          },
+          "verification": "SOURCE_DERIVED_EXPECTATION_NOT_JAVA_EXECUTED"
+        }
+      ],
+      "expectationStatus": "SOURCE_DERIVED_NOT_JAVA_EXECUTED_NOT_HUMAN_GOLD",
+      "finalResultId": "8fcd471a-a627-5e6b-9099-fb09eb7ff0e6",
+      "finalContentSha256": "42968cd3a24b7608a214b60825ebdc1758f1e0db8cacd4252eef659c4d97014c"
+    },
+    {
+      "id": "unsupported-unit-person",
+      "synthetic": true,
+      "schemaMajor": 3,
+      "profile": "v5.1",
+      "sourceCommit": "36f5d246508cb4f8f3d68059b12ed64503829cf7",
+      "rowOrigin": "SYNTHETIC_BE2_MAPPING_NOT_DATABASE_READ",
+      "predicate_json": {
+        "ruleType": "PARTICIPATION_ELIGIBILITY",
+        "modelRuleType": "PARTICIPATION_ELIGIBILITY",
+        "conditionSource": "MODEL_PARAPHRASE",
+        "comparison": {
+          "subject": "PERFORMANCE",
+          "operator": "GTE",
+          "unit": "PERSON",
+          "target": "유사 사업 실적",
+          "sourceQuote": "유사 사업 실적 수행 인원 3명 이상.",
+          "referenceTime": null,
+          "targetCode": null,
+          "dictionaryVersion": null,
+          "referenceBasis": "NOT_SPECIFIED",
+          "referenceDate": null,
+          "lookback": null,
+          "performanceDateBasis": "NOT_SPECIFIED",
+          "vatBasis": null,
+          "jointPerformance": "NOT_SPECIFIED",
+          "performanceAggregation": null,
+          "jointPerformanceCondition": null
+        }
+      },
+      "required_value_json": 3,
+      "predicate_json_text": "{\"ruleType\":\"PARTICIPATION_ELIGIBILITY\",\"modelRuleType\":\"PARTICIPATION_ELIGIBILITY\",\"conditionSource\":\"MODEL_PARAPHRASE\",\"comparison\":{\"subject\":\"PERFORMANCE\",\"operator\":\"GTE\",\"unit\":\"PERSON\",\"target\":\"유사 사업 실적\",\"sourceQuote\":\"유사 사업 실적 수행 인원 3명 이상.\",\"referenceTime\":null,\"targetCode\":null,\"dictionaryVersion\":null,\"referenceBasis\":\"NOT_SPECIFIED\",\"referenceDate\":null,\"lookback\":null,\"performanceDateBasis\":\"NOT_SPECIFIED\",\"vatBasis\":null,\"jointPerformance\":\"NOT_SPECIFIED\",\"performanceAggregation\":null,\"jointPerformanceCondition\":null}}",
+      "required_value_json_text": "3",
+      "finalNodePath": "/eligibilityTree/tree/nodes/0",
+      "finalNode": {
+        "id": "n1",
+        "kind": "CONDITION",
+        "op": null,
+        "children": [],
+        "condition": "유사 사업 실적",
+        "subjectRole": "ANY",
+        "subjectRoleSource": "MODEL",
+        "appliesWhen": null,
+        "appliesWhenSource": null,
+        "referenceTime": null,
+        "rejectedReferenceTime": null,
+        "basisDate": null,
+        "sourceBlockIds": [
+          "SYNA-p2-b3"
+        ],
+        "modelReviewRequired": false,
+        "modelRuleType": "PARTICIPATION_ELIGIBILITY",
+        "issues": [],
+        "effectiveAppliesWhen": null,
+        "applicationScope": "ALL",
+        "reviewRequired": true,
+        "ruleType": "PARTICIPATION_ELIGIBILITY",
+        "ruleTypeSource": "MODEL",
+        "conditionSource": "MODEL_PARAPHRASE",
+        "evidenceKeys": [
+          "SYNA-p2-b3@1620b2344854"
+        ],
+        "equivalentEvidenceKeys": [],
+        "comparison": {
+          "subject": "PERFORMANCE",
+          "operator": "GTE",
+          "unit": "PERSON",
+          "target": "유사 사업 실적",
+          "sourceQuote": "유사 사업 실적 수행 인원 3명 이상.",
+          "referenceTime": null,
+          "targetCode": null,
+          "dictionaryVersion": null,
+          "referenceBasis": "NOT_SPECIFIED",
+          "referenceDate": null,
+          "lookback": null,
+          "performanceDateBasis": "NOT_SPECIFIED",
+          "vatBasis": null,
+          "jointPerformance": "NOT_SPECIFIED",
+          "performanceAggregation": null,
+          "jointPerformanceCondition": null
+        },
+        "requiredValue": 3,
+        "reviewReasons": [
+          "STRUCTURED_SOURCE_ONLY"
+        ]
+      },
+      "sourceSpans": [
+        {
+          "evidenceKey": "SYNA-p2-b3@1620b2344854",
+          "evidence": {
+            "evidenceKey": "SYNA-p2-b3@1620b2344854",
+            "spanKey": "SYNA-p2-b3@1620b2344854",
+            "documentId": "SYNA",
+            "contentVersion": 1,
+            "parseResultId": "prs-SYNA-1",
+            "blockId": "SYNA-p2-b3",
+            "location": {
+              "page": 2,
+              "block": 3,
+              "bbox": [
+                0,
+                0,
+                1,
+                1
+              ]
+            },
+            "displayQuote": "유사 사업 실적 수행 인원 3명 이상.",
+            "displayQuoteSha256": "63109c942cbec9a1b7a0ad0373f0da18fd9c458153d1867d7413dfd7154bfbf6",
+            "quoteSource": "SOURCE_BLOCK_HASH_ONLY",
+            "quoteSha256": "63109c942cbec9a1b7a0ad0373f0da18fd9c458153d1867d7413dfd7154bfbf6",
+            "alsoAppearsAt": []
+          },
+          "quote": "유사 사업 실적 수행 인원 3명 이상.",
+          "block": {
+            "blockId": "SYNA-p2-b3",
+            "documentId": "SYNA",
+            "order": 7,
+            "kind": "TEXT",
+            "location": {
+              "page": 2,
+              "block": 3,
+              "bbox": [
+                0,
+                0,
+                1,
+                1
+              ]
+            },
+            "text": "유사 사업 실적 수행 인원 3명 이상.",
+            "textSha256": "63109c942cbec9a1b7a0ad0373f0da18fd9c458153d1867d7413dfd7154bfbf6",
+            "spanKey": "SYNA-p2-b3@1620b2344854"
+          },
+          "source": "SYNTHETIC_REQUEST_BLOCK"
+        }
+      ],
+      "expectedRequirementKo": "AI 계약에는 유효하지만 현 BE3 비교 해석 범위 밖인 GTE/PERSON 조건.",
+      "expectedInterpretation": {
+        "supported": false,
+        "unsupportedReason": "PERFORMANCE_UNIT_OR_OPERATOR_UNSUPPORTED"
+      },
+      "scenarios": [
+        {
+          "id": "unsupported",
+          "company": {
+            "performanceRecords": [],
+            "certifications": [],
+            "companySize": null,
+            "sizeMemberInput": false,
+            "dataBasis": "COMPANY_SHARED"
+          },
+          "noticeDates": {
+            "noticePublishedAt": "2026-11-12T00:00:00Z",
+            "originalNoticePublishedAt": "2026-11-12T00:00:00Z",
+            "registrationDeadlineAt": "2026-11-19T09:00:00Z",
+            "bidDeadlineAt": "2026-11-20T01:00:00Z"
+          },
+          "expected": {
+            "status": "SOURCE_REVIEW_REQUIRED",
+            "reasonCode": "COMPARISON_UNSUPPORTED",
+            "referenceDate": null,
+            "endReferenceDate": null,
+            "windowStart": null,
+            "interpretationKo": "PERFORMANCE_UNIT_OR_OPERATOR_UNSUPPORTED"
+          },
+          "verification": "SOURCE_DERIVED_EXPECTATION_NOT_JAVA_EXECUTED"
+        }
+      ],
+      "expectationStatus": "SOURCE_DERIVED_NOT_JAVA_EXECUTED_NOT_HUMAN_GOLD",
+      "finalResultId": "ec0cf110-2302-5903-a88f-f6e37b9b744e",
+      "finalContentSha256": "25107c8f087104c33cb89879d2146a129596d7c8182cde0c09acdb72ce6d7967"
+    }
+  ]
+}

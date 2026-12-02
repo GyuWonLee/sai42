@@ -1,0 +1,26 @@
+{
+  "status": "AI_LOCAL_SELF_VALIDATION_COMPLETE_BE_PG16_PENDING",
+  "testsRun": 55,
+  "passed": 55,
+  "failures": 0,
+  "errors": 0,
+  "skipped": 0,
+  "schemaAndWire": [
+    {
+      "source": "ADOPTED_013",
+      "wireRequestSha256": "a765884fd054a54b2dd66e245321fea9c659d846ba0b1f9d1d83b923ec77eb8e",
+      "prepareFinishEqual": true
+    },
+    {
+      "source": "EXTRACTION_CITATION",
+      "wireRequestSha256": "ac859432ce5b751b200af4c088763f43a6bd240139f05d95854409c250e136d4",
+      "prepareFinishEqual": true
+    }
+  ],
+  "baseline11PrepareFinishExactlyEqual": true,
+  "baselineFilesUnchanged": 162,
+  "sourceFilesChanged": 4,
+  "externalCalls": 0,
+  "databaseRuns": 0,
+  "scope": "SYNTHETIC_OFFLINE_TESTCLIENT_NOT_BE_PG16_OR_QUALITY_VALIDATION"
+}

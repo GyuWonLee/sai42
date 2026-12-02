@@ -1,0 +1,14 @@
+# git diff --name-only 810c567^1 810c567 (first parent = backend before the merge)
+.gitlab-ci.yml
+infra/prod/Migrate.java
+infra/prod/README.md
+infra/prod/S3Smoke.java
+infra/prod/after-migration-grants.sql
+infra/prod/cd/Dockerfile.ops
+infra/prod/cd/Dockerfile.runtime
+infra/prod/cd/receive.py
+infra/prod/cd/tests/test_receive.py
+infra/prod/ci_known_hosts
+infra/prod/compose.yaml
+infra/prod/deploy-ci.sh
+infra/prod/nginx.conf

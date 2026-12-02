@@ -1,0 +1,44 @@
+{
+  "ids" : {
+    "noticeId" : "01a1b618-132d-739f-920e-8899e657436e",
+    "noticeV1" : "01a1b618-133b-7052-ba92-a01e88bfb99c",
+    "noticeV2(DRAFT→FINALIZED)" : "01a1b618-1341-7639-bc41-127b27f22370",
+    "applicationUnitId" : "01a1b618-133e-7cc2-9481-38a54c4ace95",
+    "unitV1(parent=noticeV1)" : "01a1b618-133f-7bbb-90a1-5febece01506",
+    "unitV2(parent=noticeV2)" : "01a1b618-13b0-7a27-b072-1e20b6db59bb"
+  },
+  "notice.port" : {
+    "publishedVersionId" : "01a1b618-1341-7639-bc41-127b27f22370",
+    "draftVersionId" : null,
+    "fields" : [ ],
+    "documents" : [ ],
+    "documentsComparable" : true
+  },
+  "notice.service" : {
+    "noticeId" : "01a1b618-132d-739f-920e-8899e657436e",
+    "publishedVersionId" : "01a1b618-1341-7639-bc41-127b27f22370",
+    "comparedBaseVersionId" : "01a1b618-1341-7639-bc41-127b27f22370",
+    "draftVersionId" : null,
+    "fields" : [ ],
+    "documents" : [ ],
+    "documentsComparable" : true,
+    "organizations" : { }
+  },
+  "unit.port" : {
+    "publishedVersionId" : "01a1b618-13b0-7a27-b072-1e20b6db59bb",
+    "draftVersionId" : null,
+    "fields" : [ ],
+    "documents" : [ ],
+    "documentsComparable" : true
+  },
+  "unit.service" : {
+    "noticeId" : "01a1b618-133e-7cc2-9481-38a54c4ace95",
+    "publishedVersionId" : "01a1b618-13b0-7a27-b072-1e20b6db59bb",
+    "comparedBaseVersionId" : "01a1b618-1341-7639-bc41-127b27f22370",
+    "draftVersionId" : null,
+    "fields" : [ ],
+    "documents" : [ ],
+    "documentsComparable" : true,
+    "organizations" : { }
+  }
+}

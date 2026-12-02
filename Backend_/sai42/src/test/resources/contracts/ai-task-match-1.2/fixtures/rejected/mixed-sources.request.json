@@ -1,0 +1,43 @@
+{
+  "requestId": "synthetic-evidence-323",
+  "schemaVersion": "task-match-1.2",
+  "model": "synthetic-model",
+  "fixedInput": {
+    "companyId": "00000000-0000-0000-0000-000000000001",
+    "dataBasis": "COMPANY_SHARED",
+    "profileRevisionId": "00000000-0000-0000-0000-000000000002",
+    "companyProfileVersion": 1,
+    "noticeVersionId": "00000000-0000-0000-0000-000000000003",
+    "companyComparisonCompleted": true,
+    "tasks": [
+      {
+        "id": "00000000-0000-0000-0000-000000000004",
+        "text": "합성 데이터 수집 과업",
+        "noticeEvidenceIds": [
+          "00000000-0000-0000-0000-000000000005"
+        ],
+        "evidenceSource": "ADOPTED_013"
+      },
+      {
+        "id": "00000000-0000-0000-0000-000000000008",
+        "text": "합성 데이터 검증 과업",
+        "noticeEvidenceIds": [
+          "00000000-0000-0000-0000-000000000009"
+        ],
+        "evidenceSource": "EXTRACTION_CITATION"
+      }
+    ],
+    "projects": [
+      {
+        "id": "00000000-0000-0000-0000-000000000006",
+        "title": "합성 사업",
+        "description": "합성 데이터 수집 수행",
+        "sourceType": "SYNTHETIC",
+        "companyEvidenceIds": [
+          "00000000-0000-0000-0000-000000000007"
+        ]
+      }
+    ],
+    "evidenceFallbackReason": null
+  }
+}

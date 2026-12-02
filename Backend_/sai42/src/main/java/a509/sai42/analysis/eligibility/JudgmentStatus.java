@@ -1,0 +1,4 @@
+package a509.sai42.analysis.eligibility;
+public enum JudgmentStatus {
+    SATISFIED, ACTION_REQUIRED, COMPANY_INFO_REQUIRED, SOURCE_REVIEW_REQUIRED, PARTICIPATION_RESTRICTED
+}

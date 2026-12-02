@@ -1,0 +1,5 @@
+# Versioned calculation rules are hashed as bytes; keep checkout/archive bytes stable.
+Backend_/sai42/src/main/resources/analysis-rules/*.json text eol=lf
+
+# LLM prompt golden checksums must survive Windows checkout.
+Backend_/sai42/src/main/resources/analysis-prompts/*.md text eol=lf

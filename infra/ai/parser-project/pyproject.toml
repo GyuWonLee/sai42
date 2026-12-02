@@ -1,0 +1,22 @@
+[project]
+name = "sai42-linux-parser-runtime"
+version = "0.0.0"
+requires-python = ">=3.12,<3.13"
+dependencies = [
+  "pymupdf==1.28.2",
+  "lxml==6.1.3",
+  "python-hwpx==6.8.0",
+  "docling==2.140.0",
+  "python-docx==1.2.0",
+  "torch==2.15.0+cpu",
+  "torchvision==0.29.2+cpu",
+]
+
+[[tool.uv.index]]
+name = "pytorch-cpu"
+url = "https://download.pytorch.org/whl/cpu"
+explicit = true
+
+[tool.uv.sources]
+torch = { index = "pytorch-cpu" }
+torchvision = { index = "pytorch-cpu" }

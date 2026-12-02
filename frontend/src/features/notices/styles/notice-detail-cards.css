@@ -1,0 +1,709 @@
+/* Fixed reading screens: tabs move sideways, pages turn vertically within each tab. */
+.workspace-page.notice-card-page { display: flex; flex-direction: column; min-height: 0; max-width: var(--workspace-width, 1152px); padding: min(var(--workspace-top, 32px),24px) var(--workspace-gutter, 32px) 20px; overflow: clip; container: notice-cards / inline-size; }
+.notice-card-page { --notice-accent: var(--color-indigo); --notice-positive: var(--color-teal); --notice-attention: var(--color-amber); --notice-negative: var(--color-hot); }
+.notice-card-page .notice-detail-toolbar { --notice-toolbar-tools-space: 0px; display: flex; flex: 0 0 auto; min-width: 0; min-height: 28px; align-items: center; gap: 16px; margin-bottom: 8px; padding-right: var(--notice-toolbar-tools-space); }
+.notice-context-back { display: flex; flex: 0 0 auto; }
+.notice-detail-toolbar .notice-api-back { gap: 7px; color: var(--color-faint); font-size: 12px; font-weight: 500; white-space: nowrap; }
+.notice-detail-toolbar .notice-api-back:hover { color: var(--color-ink); }
+.notice-detail-toolbar .notice-api-back:focus-visible { outline: 2px solid var(--color-faint); outline-offset: 3px; border-radius: 4px; }
+.notice-context-title { min-width: 0; flex: 1; margin: 0; padding-left: 16px; overflow: hidden; border-left: 1px solid #e2e2e2; color: var(--color-ink); font-size: var(--text-control); font-weight: 600; line-height: 1.5; letter-spacing: -.025em; text-overflow: ellipsis; white-space: nowrap; }
+.notice-context-preview { flex: 0 0 auto; margin-left: auto; color: var(--color-faint); font-size: 10px; font-weight: 400; line-height: 1.5; white-space: nowrap; }
+.notice-card-deck { display: grid; flex: 1; min-height: 0; grid-template-columns: minmax(0, 1fr) 144px; gap: 40px; align-items: stretch; }
+.notice-detail-reading-layout { display: flex; flex: 1; flex-direction: column; min-height: 0; }
+.notice-card-stage { position: relative; min-width: 0; min-height: 0; overflow: hidden; overscroll-behavior: none; touch-action: pinch-zoom; }
+.notice-detail-card { position: absolute; inset: 0; height: 100%; border: 0; border-radius: 0; background: transparent; box-shadow: none; pointer-events: none; transition: visibility 0s var(--notice-card-duration, .78s); }
+.notice-detail-card:not([data-active]) { visibility: hidden; }
+.notice-detail-card[data-active] { pointer-events: auto; transition-delay: 0s; }
+.notice-detail-card:focus { outline: none; }
+.notice-detail-card:focus-visible { outline: 2px solid var(--color-faint); outline-offset: -2px; }
+.notice-card-body { height: 100%; min-height: 0; padding: 4px 0; }
+.notice-page-viewport { height: 100%; min-height: 0; width: 100%; overflow: clip; overscroll-behavior: none; touch-action: pinch-zoom; }
+.notice-reading-slice { width: 100%; overflow: clip; will-change: transform, opacity; }
+.notice-page-flow { display: flow-root; width: 100%; }
+.notice-page-flow .notice-memos textarea { resize: none; }
+.notice-card-page .notice-api-identity { min-height: 30px; }
+.notice-card-page .notice-api-identity .agency-compact > img { height: 30px; max-height: 30px; width: auto; max-width: 160px; object-fit: contain; }
+.notice-api-heading-line { display: flex; justify-content: space-between; align-items: center; gap: 16px; }
+.notice-api-heading-line > .notice-api-identity { flex: 1; min-width: 0; justify-content: flex-start; }
+.notice-header-status { display: inline-flex; flex-shrink: 0; align-items: center; gap: 7px; color: var(--color-muted); font-size: var(--text-label); font-weight: 550; line-height: 1.5; white-space: nowrap; }
+.notice-header-status::before { content: ''; width: 5px; height: 5px; border-radius: 50%; background: currentColor; }
+.notice-header-status[data-state="CANCELLED"] { color: var(--color-red); }
+.notice-header-status[data-state="CLOSED"], .notice-header-status[data-state="UNKNOWN"] { color: var(--color-faint); }
+.notice-card-page .notice-id-line { display: flex; flex-wrap: wrap; justify-content: flex-end; gap: 4px 14px; margin: 0; color: var(--color-faint); font-size: 11px; }
+.notice-card-page .notice-api-header h1 { max-width: 940px; margin-top: 16px; text-align: left; text-wrap: pretty; word-break: keep-all; overflow-wrap: anywhere; }
+.notice-card-page .notice-detail-issuer { display: flex; align-items: center; gap: 10px; color: var(--color-faint); font-size: 12px; }
+.notice-card-page .notice-overview-facts { grid-template-columns: minmax(0, .95fr) minmax(0, 1.2fr) minmax(0, 1fr); gap: 20px; margin-top: 16px; padding: 14px 0; border-block: 1px solid var(--color-line); border-radius: 0; background: transparent; }
+.notice-card-page .notice-overview-facts > div + div { padding-left: 24px; border-left: 1px solid var(--color-line); }
+.notice-card-page .notice-overview-facts dt { margin-bottom: 7px; color: var(--color-muted); font-size: var(--text-label); font-weight: 500; line-height: 1.4; }
+.notice-card-page .notice-overview-facts dd { color: var(--color-ink); line-height: 1.4; }
+.notice-card-page .notice-overview-facts .notice-api-amount > span { font-size: 32px; font-weight: 750; line-height: 1.2; letter-spacing: -.04em; }
+.notice-card-page .notice-overview-facts .notice-api-date,
+.notice-card-page .notice-overview-facts .notice-api-state-value { font-size: var(--text-section); font-weight: 600; }
+.notice-card-page .notice-overview-facts .notice-api-amount.is-missing > span { font-size: 17px; font-weight: 450; color: var(--color-faint); }
+.notice-card-page .notice-overview-facts .is-missing { color: var(--color-faint); font-weight: 450; }
+.notice-card-summary { margin-top: 18px; }
+.notice-card-summary .notice-business-summary { grid-template-columns: minmax(0, 1.05fr) minmax(0, 1fr); gap: 36px; min-height: 0; padding: 0; }
+.notice-card-summary .notice-business-summary.is-single { grid-template-columns: minmax(0, 1fr); }
+.notice-card-summary .notice-business-summary :is(h2, h3) { margin-bottom: 10px; color: var(--color-ink); font-size: var(--text-section); font-weight: 700; line-height: 1.4; letter-spacing: -.025em; }
+.notice-card-summary .notice-purpose { margin: 0; }
+.notice-card-summary .notice-purpose-lead { color: var(--color-ink); font-size: 18px; font-weight: 550; line-height: 1.65; letter-spacing: -.02em; }
+.notice-card-summary .notice-purpose-context { margin-top: 10px; font-size: var(--text-label); line-height: 1.75; }
+.notice-card-summary .notice-summary-tasks { margin: 0; }
+.notice-card-summary .notice-summary-tasks > li { gap: 12px; padding-block: 8px; font-size: var(--text-body); font-weight: 500; line-height: 1.55; }
+.notice-card-summary .notice-summary-tasks > li:first-child { padding-top: 0; }
+.notice-card-summary .notice-summary-tasks > li > span:first-child { flex: 0 0 22px; color: var(--notice-accent); font-size: 12px; font-weight: 600; font-variant-numeric: tabular-nums; line-height: 25.6px; }
+.notice-card-summary .notice-summary-conditions { margin-top: 20px; padding-top: 16px; font-size: 12px; }
+.notice-card-summary .notice-summary-conditions h3 { color: var(--color-ink); font-size: 18px; font-weight: 700; line-height: 1.4; }
+.notice-card-summary .notice-summary-conditions > ul { gap: 8px 20px; font-size: var(--text-caption); }
+.notice-card-summary .notice-api-contract-facts { display: flex; flex-wrap: wrap; gap: 14px 32px; margin-top: 16px; padding-top: 14px; border-top: 1px solid var(--color-line); }
+.notice-api-contract-facts > div { display: flex; align-items: baseline; gap: 12px; }
+.notice-api-contract-facts dt { color: var(--color-faint); font-size: 12px; }
+.notice-api-contract-facts dd { color: var(--color-muted); font-size: var(--text-caption); font-weight: 600; }
+.notice-card-summary .notice-basic-info { margin-top: 28px; }
+.notice-card-summary .notice-basic-info > h2 { margin-bottom: 14px; font-size: var(--text-section); font-weight: 700; line-height: 1.4; }
+.notice-card-summary .notice-basic-panel { border-radius: 10px; }
+.notice-card-summary .notice-basic-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+.notice-card-summary .notice-basic-grid > div { padding: 14px 18px; }
+.notice-card-summary .notice-basic-grid dt { font-size: 12px; }
+.notice-card-summary .notice-basic-grid dd { font-size: var(--text-label); }
+
+.notice-card-heading { display: flex; align-items: baseline; gap: 14px; margin-bottom: 26px; padding-bottom: 20px; border-bottom: 1px solid var(--color-line); }
+.notice-card-heading > span { color: var(--color-faint); font-size: 12px; font-variant-numeric: tabular-nums; }
+.notice-card-page .notice-card-heading h2 { margin: 0; color: var(--color-ink); font-size: var(--text-section); line-height: 1.4; font-weight: 700; letter-spacing: -.025em; }
+.notice-card-content :is(h2,h3) { color: var(--color-muted); }
+.notice-card-content h2 { margin-bottom: 16px; font-size: var(--text-section); font-weight: 700; line-height: 1.4; }
+/* 탭 제목을 없앴으므로(11-10) 팀 메모 소제목은 보인다 */
+.notice-card-content .notice-restrictions { padding: 0; border-top: 0; }
+.notice-card-content .notice-restrictions-heading { margin-bottom: 24px; }
+.notice-card-content .notice-restriction-group { grid-template-columns: 120px minmax(0, 1fr); padding-block: 10px; gap: 16px 26px; }
+.notice-card-content .notice-restriction-join { margin-block: 18px; }
+.notice-card-content .notice-restriction-join::before { flex-basis: 120px; }
+.notice-card-content .notice-restriction-items { gap: 12px 14px; }
+.notice-card-body.notice-api-files { margin-top: 0; }
+.notice-card-content .company-review { margin-top: 0; }
+.notice-card-content .company-review-body { border: 0; border-radius: 0; }
+.notice-card-content .company-review-eligibility { padding: 12px 0; }
+.notice-card-content .company-task-review { padding-inline: 0; }
+.notice-detail-extra { margin-top: 32px; padding-top: 26px; border-top: 1px solid var(--color-line); }
+/* 왼쪽 선은 목차 내용과 상관없이 같은 길이(11-11): 가장 긴 목차(장 이름 4개)도 들어가는 높이로 고정 */
+.notice-card-nav { align-self: start; box-sizing: border-box; min-height: 320px; padding: 12px 0 0 20px; border-left: 1px solid #e8e8e8; }
+.notice-card-nav [role="tablist"] { display: flex; flex-direction: column; gap: 12px; }
+.notice-card-nav-item { position: relative; }
+.notice-card-nav [role="tab"] { display: flex; align-items: center; gap: 11px; min-height: 42px; color: var(--color-muted); font-size: var(--text-label); font-weight: 550; text-align: left; cursor: pointer; transition: color .2s ease; }
+.notice-card-dot { width: 5px; height: 5px; flex: 0 0 5px; border-radius: 50%; background: #d4d4d4; }
+.notice-card-nav [aria-selected="true"] { color: var(--notice-accent); font-weight: 750; }
+.notice-card-nav [aria-selected="true"] .notice-card-dot { background: var(--notice-accent); }
+.notice-reading-pages { display: flex; flex-wrap: wrap; margin-left: 13px; max-width: 96px; }
+.notice-reading-pages button { display: grid; place-items: center; width: 22px; height: 24px; cursor: pointer; }
+.notice-reading-pages button > span { width: 4px; height: 4px; border-radius: 50%; background: #d8d8d8; transition: width .2s ease, background .2s ease; }
+.notice-reading-pages button[aria-current="page"] > span { width: 13px; border-radius: 4px; background: #696969; }
+.notice-card-nav button:hover { color: var(--color-ink); }
+.notice-card-nav button:focus-visible { outline: 2px solid var(--color-faint); outline-offset: 3px; border-radius: 4px; }
+.notice-card-page [id^="detail-"], .notice-card-page #fix { scroll-margin-top: 100px; }
+
+@container notice-cards (width > 950px) {
+  .notice-detail-reading-layout { display: grid; grid-template-columns: minmax(0, 1fr) 144px; grid-template-rows: minmax(0, 1fr) auto; column-gap: 40px; }
+  .notice-detail-reading-layout > .notice-card-deck { display: contents; }
+  .notice-detail-reading-layout .notice-card-nav { grid-area: 1 / 2 / 3 / 3; min-height: 0; max-height: 100%; overflow-y: auto; overscroll-behavior-y: contain; }
+}
+@container notice-cards (max-width: 950px) {
+  .notice-card-deck { grid-template-columns: minmax(0, 1fr); grid-template-rows: 44px minmax(0, 1fr); gap: 8px; }
+  .notice-card-stage { grid-row: 2; }
+  .notice-card-nav { grid-row: 1; min-height: 0; padding: 0 4px; border-left: 0; }
+  .notice-card-nav [role="tablist"] { flex-direction: row; gap: 26px; }
+  .notice-card-nav [role="tab"] { min-height: 30px; }
+  .notice-reading-pages { position: absolute; top: 30px; left: 0; flex-wrap: nowrap; max-width: none; }
+  .notice-reading-pages button { flex-shrink: 0; height: 14px; width: 18px; }
+  .notice-card-page .notice-api-identity { flex-wrap: wrap; gap: 8px; }
+  .notice-card-page .notice-id-line { justify-content: flex-start; }
+}
+@container notice-cards (max-width: 650px) {
+  .notice-card-nav [role="tablist"] { gap: 12px; justify-content: space-between; }
+  .notice-card-nav [role="tab"] { font-size: var(--text-caption); gap: 8px; }
+  .notice-card-summary .notice-business-summary { gap: 20px; }
+  .notice-card-page .notice-overview-facts { gap: 12px; }
+  .notice-card-page .notice-overview-facts > div + div { padding-left: 12px; }
+  .notice-card-page .notice-overview-facts .notice-api-amount > span { font-size: 26px; }
+  .notice-card-page .notice-overview-facts .notice-api-date, .notice-card-page .notice-overview-facts .notice-api-state-value { font-size: var(--text-body); }
+  .notice-card-content .notice-restriction-group { grid-template-columns: minmax(0, 1fr); gap: 8px; }
+  .notice-card-content .notice-restriction-join::before { flex-basis: 24px; }
+}
+@container notice-cards (max-width: 430px) {
+  .notice-card-summary .notice-business-summary { grid-template-columns: minmax(0, 1fr); gap: 20px; }
+  .notice-card-page .notice-overview-facts { grid-template-columns: minmax(0, .85fr) minmax(0, 1.15fr); gap: 12px; }
+  .notice-card-page .notice-overview-facts > div + div { padding-left: 12px; }
+  .notice-card-page .notice-overview-facts > div:last-child { grid-column: 1 / -1; display: flex; align-items: baseline; gap: 12px; padding: 12px 0 0; border-left: 0; border-top: 1px solid var(--color-line); }
+  .notice-card-page .notice-overview-facts > div:last-child dt { margin: 0; }
+  .notice-card-summary .notice-basic-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .notice-card-summary .notice-basic-grid > div:nth-child(n) { border: 0; }
+  .notice-card-summary .notice-basic-grid > div:nth-child(even) { border-left: 1px solid var(--color-line); }
+  .notice-card-summary .notice-basic-grid > div:nth-child(n+3) { border-top: 1px solid var(--color-line); }
+}
+@media (max-width: 639px) {
+  .workspace-page.notice-card-page { padding: var(--workspace-top, 24px) var(--workspace-gutter, 20px) 12px; }
+  .notice-card-page .notice-detail-toolbar { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 6px 12px; margin-bottom: 12px; padding-right: 0; }
+  .notice-context-back { grid-column: 1; grid-row: 1; }
+  .notice-context-preview { grid-column: 2; grid-row: 1; margin-right: var(--notice-toolbar-tools-space); }
+  .notice-context-title { grid-column: 1 / -1; grid-row: 2; display: -webkit-box; padding: 0; border: 0; font-size: var(--text-control); font-weight: 650; white-space: normal; word-break: keep-all; overflow-wrap: anywhere; -webkit-box-orient: vertical; -webkit-line-clamp: 2; }
+  .notice-card-page .notice-api-header h1 { margin-top: 14px; }
+  .notice-card-page .notice-id-line { gap: 4px 10px; font-size: 10px; }
+  .notice-card-page .notice-overview-facts { padding-block: 10px; }
+  .notice-card-page .notice-overview-facts dt { font-size: var(--text-caption); }
+  .notice-card-page .notice-overview-facts .notice-api-amount > span { font-size: 26px; }
+  .notice-header-status { font-size: var(--text-caption); }
+  .notice-card-summary { margin-top: 14px; }
+  .notice-card-summary .notice-purpose-lead { font-size: 17px; }
+  .notice-card-summary .notice-summary-tasks > li { padding-block: 6px; font-size: var(--text-control); line-height: 1.5; }
+  .notice-card-summary .notice-summary-conditions { flex-direction: column; gap: 8px; }
+  .notice-card-page [id^="detail-"], .notice-card-page #fix { scroll-margin-top: 20px; }
+}
+@container notice-cards (max-width: 380px) {
+  .notice-card-summary .notice-basic-grid { grid-template-columns: minmax(0, 1fr); }
+  .notice-card-summary .notice-basic-grid > div:nth-child(n) { border: 0; }
+  .notice-card-summary .notice-basic-grid > div:nth-child(n+2) { border-top: 1px solid var(--color-line); }
+}
+@media (prefers-reduced-motion: reduce) { .notice-detail-card, .notice-card-nav button, .notice-reading-pages button > span { transition: none; } }
+
+/* Keep the existing memo form within the same reading-card treatment. */
+.notice-card-page .notice-memos button { cursor: pointer; }
+.notice-card-page .notice-memos button:disabled { opacity: .45; cursor: not-allowed; }
+.notice-card-page .notice-memos :is(button, textarea):focus-visible { outline: 2px solid var(--color-indigo); outline-offset: 3px; }
+.notice-card-page .notice-memos form { display: grid; gap: 8px; margin-top: 16px; }
+.notice-card-page .notice-memos label { font-size: var(--text-caption); color: var(--color-muted); }
+.notice-card-page .notice-memos textarea { width: 100%; min-height: 92px; padding: 12px; border: 1px solid var(--color-line-strong); border-radius: 8px; font-size: var(--text-label); line-height: 1.7; }
+.notice-card-page .notice-memos form > div { display: flex; justify-content: flex-end; align-items: center; gap: 8px; }
+.notice-card-page .notice-memos form small { margin-right: auto; color: var(--color-muted); font-size: 11px; }
+.notice-card-page .notice-memos ul { margin-top: 24px; }
+.notice-card-page .notice-memos li { padding: 18px 0; border-top: 1px solid var(--color-line); }
+.notice-card-page .notice-memos li header { display: flex; flex-wrap: wrap; gap: 8px 16px; align-items: center; font-size: var(--text-caption); }
+.notice-card-page .notice-memos li p { margin-top: 10px; font-size: var(--text-label); line-height: 1.8; white-space: pre-wrap; overflow-wrap: anywhere; }
+.notice-card-page .notice-memos .workflow-empty { padding: 24px 0; color: var(--color-muted); font-size: var(--text-label); }
+.notice-card-page .notice-api-summary-pending { padding-top: 18px; color: var(--color-muted); font-size: var(--text-label); }
+.notice-card-content .notice-restrictions:first-child { border-top: 0; }
+.notice-card-content .notice-api-files { margin-top: 0; }
+
+/* 장 나누기(11-10): 점 대신 장 이름 · 긴 장은 그 안에서 스크롤 */
+.notice-reading-pages.is-named { display: grid; gap: 2px; max-width: none; margin: 6px 0 4px 13px; }
+.notice-reading-pages.is-named button { display: block; width: auto; height: auto; padding: 2px 0; color: #6e6e6e; font-size: 12px; font-weight: 500; line-height: 1.45; text-align: left; white-space: normal; word-break: keep-all; }
+.notice-reading-pages.is-named button:hover { color: var(--color-ink); }
+.notice-reading-pages.is-named button[aria-current="page"] { color: var(--color-ink); font-weight: 700; }
+.notice-page-viewport[data-tall] { overflow-x: clip; overflow-y: auto; overscroll-behavior: contain; touch-action: pan-y pinch-zoom; }
+.notice-page-viewport { padding-right: 8px; scrollbar-gutter: stable; }
+.notice-card-body { position: relative; }
+@container notice-cards (max-width: 950px) {
+  /* 좁은 화면(11-10): 탭 줄 아래 장 이름 줄이 내용과 붙지 않게 머리 줄을 늘리고 내용과 24px 띄운다(장 이름이 없는 탭도 같은 높이로 두어 탭을 바꿀 때 내용이 들썩이지 않게) */
+  .notice-card-deck { grid-template-rows: 64px minmax(0, 1fr); gap: 24px; }
+  .notice-reading-pages.is-named { top: 36px; display: flex; gap: 12px; margin: 0; overflow-x: auto; }
+  .notice-reading-pages.is-named button { flex-shrink: 0; white-space: nowrap; }
+}
+/* 소제목 하나로(11-10): 장 이름과 같은 소제목은 모두 같은 크기 · 굵기 · 색 */
+.notice-card-page .notice-page-flow .notice-scene-title,
+.notice-card-page .notice-page-flow .notice-original-reference-heading > strong,
+.notice-card-page .notice-page-flow .notice-verdict-label { margin: 0 0 14px; color: #1c1c1c; font-size: 18px; font-weight: 700; letter-spacing: -.02em; line-height: 1.4; }
+.notice-card-page .notice-page-flow .notice-original-reference-heading > strong { margin: 0; }
+/* 팀 메모 수정 · 삭제(11-10): 서버 공고 화면과 같게 내 메모(관리자는 모든 메모)에만 */
+.notice-card-page .notice-memos li > header { display: flex; align-items: baseline; gap: 8px; }
+.notice-memo-actions { display: inline-flex; gap: 10px; margin-left: auto; }
+.notice-memo-actions button, .notice-memo-confirm button, .notice-memo-edit div > button[type="button"] { color: #6b6b6b; font-size: 12px; font-weight: 600; cursor: pointer; }
+.notice-memo-actions button:hover, .notice-memo-confirm button:hover { color: var(--color-ink); text-decoration: underline; text-underline-offset: 3px; }
+.notice-memo-confirm { display: flex; align-items: center; gap: 10px; margin: 6px 0 0; color: var(--color-ink); font-size: 13px; }
+.notice-memo-confirm button:first-of-type { color: var(--color-red); }
+.notice-memo-edit { display: grid; gap: 8px; margin-top: 6px; }
+.notice-memo-edit textarea { width: 100%; padding: 8px 10px; border: 1px solid var(--color-line-strong, #d1d1d1); border-radius: 6px; font: inherit; resize: none; }
+.notice-memo-edit > div { display: flex; justify-content: flex-end; align-items: center; gap: 12px; }
+
+/* 맨 위 공고명 줄 단추(11-11 B안): 저장 · 숨기기는 테두리 없는 아이콘, 참여 준비만 채운 단추 */
+.notice-top-actions { position: relative; display: flex; flex: 0 0 auto; align-items: center; gap: 2px; }
+.notice-top-icon { display: inline-grid; width: 32px; height: 32px; place-items: center; border: 0; border-radius: 6px; background: none; color: var(--color-faint); cursor: pointer; }
+.notice-top-icon:hover:enabled { color: var(--color-ink); }
+.notice-top-icon[aria-pressed="true"] { color: var(--color-ink); }
+.notice-top-icon:disabled, .notice-top-primary:disabled { opacity: .45; cursor: not-allowed; }
+.notice-top-primary { display: inline-flex; height: 32px; align-items: center; margin-left: 8px; padding: 0 12px; border: 0; border-radius: 6px; background: var(--color-ink); color: #fff; font-size: 13px; font-weight: 600; white-space: nowrap; cursor: pointer; }
+.notice-top-primary:hover:enabled { opacity: .88; }
+.notice-top-actions :is(button):focus-visible { outline: 2px solid var(--color-indigo); outline-offset: 2px; }
+.notice-top-actions-extra { position: absolute; top: calc(100% + 6px); right: 0; z-index: 20; display: flex; flex-direction: column; align-items: flex-end; gap: 6px; font-size: 12px; }
+.notice-top-actions-extra:empty { display: none; }
+@media (max-width: 639px) {
+  .notice-card-page .notice-detail-toolbar .notice-top-actions { grid-column: 2; grid-row: 1; }
+  .notice-top-primary-lead { display: none; }
+}
+.notice-top-actions-extra .be2-unit-picker { padding: 10px 12px; border: 1px solid var(--color-line); border-radius: 8px; background: #fff; }
+
+/* 11-11 공고명 옆 판정 · 분석하기: 공고명은 줄여도 판정은 늘 보인다. 그룹 이름은 배지 없이 그룹 색 굵은 글자 */
+.notice-detail-toolbar:has(.notice-context-verdict) .notice-context-title { flex: 0 1 auto; }
+.notice-context-verdict { display: flex; flex: 0 0 auto; align-items: center; margin-right: auto; }
+.notice-top-verdict { display: inline-flex; align-items: center; gap: 6px; color: var(--color-muted); font-size: 13px; font-weight: 700; line-height: 1.5; white-space: nowrap; }
+button.notice-top-verdict:hover { text-decoration: underline; text-underline-offset: 3px; }
+.notice-top-verdict[data-group] { color: var(--tone, var(--color-ink)); }
+.notice-top-verdict.is-busy { color: var(--color-faint); font-weight: 600; }
+@media (max-width: 639px) {
+  .notice-context-verdict { grid-column: 1 / -1; grid-row: 3; margin-right: 0; }
+}
+
+/* 공고 상세 글씨 · 색 정리(11-11): 크기는 24 · 18 · 16 · 13 네 단계, 색은 푸른 기 없는 무채색 하나로 */
+.notice-card-page { --color-ink: #1c1c1c; --color-muted: #6d6d6d; --color-faint: #6e6e6e; } /* 11-12 흐린 글자 대비 3:1 → 5:1 */
+.notice-card-page .notice-detail-card .notice-overview-facts dt { font-size: 13px; }
+.notice-card-page .notice-detail-card .notice-overview-facts dd,
+.notice-card-page .notice-detail-card .notice-overview-facts .notice-api-amount > span,
+.notice-card-page .notice-detail-card .notice-overview-facts .notice-api-date,
+.notice-card-page .notice-detail-card .notice-overview-facts .notice-api-state-value { font-size: 18px; font-weight: 650; line-height: 1.4; letter-spacing: -.02em; white-space: nowrap; }
+.notice-card-page .notice-detail-card .notice-overview-facts .notice-amount-unit { margin-left: 0; font-size: inherit; font-weight: inherit; }
+.notice-card-page .notice-detail-card .notice-overview-facts .is-missing,
+.notice-card-page .notice-detail-card .notice-overview-facts .notice-api-amount.is-missing > span { color: var(--color-faint); font-size: 16px; font-weight: 450; }
+.notice-card-summary .notice-purpose-lead { font-size: 16px; font-weight: 500; }
+.notice-card-summary .notice-summary-tasks > li { display: block; padding-block: 10px; border-top: 1px solid var(--color-line); font-size: 16px; }
+.notice-card-summary .notice-summary-tasks > li:first-child { padding-top: 0; border-top: 0; }
+.notice-card-summary .notice-basic-grid dt { font-size: 13px; }
+.notice-card-summary .notice-basic-grid dd { font-size: 16px; }
+.notice-card-summary .notice-basic-grid > .is-missing dd { color: var(--color-faint); font-weight: 450; }
+.notice-card-page .notice-detail-card .notice-schedule-list li, .notice-card-page .notice-detail-card .notice-schedule-list li :is(span, p) { font-size: 16px; }
+/* 기본 정보(11-11): 상자 없이 '이름 — 값' 한 줄씩. 칸 수와 상관없이 빈칸이 생기지 않게 */
+.notice-card-summary .notice-basic-list { display: grid; margin: 0; }
+.notice-card-summary .notice-basic-list > div { display: grid; grid-template-columns: 112px minmax(0, 1fr); gap: 16px; align-items: baseline; padding: 10px 0; border-top: 1px solid var(--color-line); }
+.notice-card-summary .notice-basic-list > div:first-child { padding-top: 0; border-top: 0; }
+.notice-card-summary .notice-basic-list dt { color: var(--color-muted); font-size: 13px; font-weight: 500; }
+.notice-card-summary .notice-basic-list dd { margin: 0; color: var(--color-ink); font-size: 16px; font-weight: 500; overflow-wrap: anywhere; }
+.notice-card-summary .notice-basic-list > .is-missing dd { color: var(--color-faint); }
+/* 공고 일정(11-11): 기본 정보와 같은 '날짜 — 내용' 목록. 날짜는 한 줄, 위쪽 따로 노는 선은 없앤다 */
+.notice-card-summary #detail-schedule { margin-top: 32px; padding-top: 0; border-top: 0; }
+.notice-card-summary .notice-schedule-list { gap: 0; margin: 0; }
+.notice-card-summary .notice-schedule-list > li { grid-template-columns: 112px minmax(0, 1fr); gap: 16px; align-items: baseline; padding: 10px 0; border-top: 1px solid var(--color-line); line-height: 1.55; }
+.notice-card-summary .notice-schedule-list > li:first-child { padding-top: 0; border-top: 0; }
+.notice-card-page .notice-detail-card .notice-card-summary .notice-schedule-list > li > span { color: var(--color-muted); font-size: 13px; font-weight: 500; white-space: nowrap; font-variant-numeric: tabular-nums; }
+.notice-card-page .notice-detail-card .notice-card-summary .notice-schedule-list > li > .is-urgent { color: var(--color-hot); font-weight: 650; }
+.notice-card-summary .notice-schedule-list > li > p { margin: 0; color: var(--color-ink); font-weight: 500; }
+@container notice-cards (max-width: 650px) {
+  .notice-card-summary .notice-schedule-list > li, .notice-card-summary .notice-basic-list > div { grid-template-columns: 100px minmax(0, 1fr); gap: 12px; }
+}
+/* 참가 조건 탭(11-11): 글씨 24 · 18 · 16 · 13 네 단계, 남색 · 푸른 회색 선 · 회색 머리 띠 없애기 */
+.notice-card-page { --color-navy: #1c1c1c; --color-line: #e5e5e5; }
+.notice-card-page .notice-verdict-score { gap: 0; }
+.notice-card-page .notice-verdict-score > span:first-child { margin-right: 6px; }
+.notice-card-page .notice-detail-card .company-qualification-toggle { font-size: 13px; }
+.notice-card-page .notice-detail-card .company-task-state,
+.notice-card-page .notice-detail-card .notice-evaluation-state { font-size: 13px; font-weight: 600; }
+.notice-card-page .notice-detail-card .notice-evaluation-why,
+.notice-card-page .notice-detail-card .company-task-evidence > .notice-evaluation-why { font-size: 13px; line-height: 1.6; }
+.notice-card-page .notice-detail-card .notice-evaluation-table thead th { padding-block: 0 8px; background: none; border-bottom: 1px solid var(--color-line); font-size: 13px; font-weight: 500; }
+.notice-card-page .notice-detail-card .notice-evaluation-points { color: var(--color-ink); font-size: 18px; font-weight: 650; }
+.notice-card-page .notice-detail-card .notice-evaluation-points > span { margin-left: 1px; font-size: inherit; font-weight: inherit; color: inherit; }
+/* 공고 일정 타임라인(11-11): 날짜 | 점과 잇는 선 | 내용. 지난 일정은 흐리게, 다음 일정은 진하게, 마감은 빨강 */
+.notice-card-summary .notice-timeline > li { position: relative; grid-template-columns: 112px 12px minmax(0, 1fr); gap: 14px; padding: 0 0 18px; border-top: 0; }
+.notice-card-summary .notice-timeline > li:last-child { padding-bottom: 0; }
+.notice-timeline-node { position: relative; align-self: stretch; font-style: normal; }
+.notice-timeline-node::before { content: ""; position: absolute; top: 5px; left: 1px; width: 10px; height: 10px; box-sizing: border-box; border: 2px solid #aeaeae; border-radius: 50%; background: #fff; z-index: 1; }
+.notice-timeline-node::after { content: ""; position: absolute; top: 17px; bottom: -20px; left: 5px; width: 2px; background: var(--color-line); }
+.notice-timeline > li:last-child .notice-timeline-node::after { display: none; }
+.notice-timeline > li[data-state="past"] .notice-timeline-node::before { border-color: #c7c7c7; background: #c7c7c7; }
+.notice-card-summary .notice-timeline > li[data-state="past"] > p,
+.notice-card-page .notice-detail-card .notice-card-summary .notice-timeline > li[data-state="past"] > span { color: var(--color-faint); }
+.notice-timeline > li[data-state="next"] .notice-timeline-node::before { border-color: var(--color-ink); background: var(--color-ink); }
+.notice-card-summary .notice-timeline > li[data-state="next"] > p { font-weight: 650; }
+.notice-timeline > li.is-deadline:not([data-state="past"]) .notice-timeline-node::before { border-color: var(--color-hot); background: var(--color-hot); }
+.notice-timeline-dday { margin-left: 8px; color: var(--color-hot); font-size: 13px; font-style: normal; font-weight: 700; }
+@container notice-cards (max-width: 650px) {
+  .notice-card-summary .notice-timeline > li { grid-template-columns: 96px 12px minmax(0, 1fr); gap: 10px; }
+}
+
+/* 참가 조건 탭 다듬기(11-11): 영역 사이는 공고 요약처럼 32px 여백만, 점수는 판정 이름과 같은 크기, 추천 이유 이름표 */
+.notice-card-page .notice-detail-card .company-review-body > * + * { margin-top: 32px; padding-top: 0; border-top: 0; }
+.notice-card-page .notice-verdict-score { font-size: 13px; color: var(--color-muted); }
+.notice-card-page .notice-verdict-score > b { margin-left: 0; font-size: 24px; font-weight: 700; color: var(--color-ink); }
+.notice-card-page .notice-verdict-score > b + span { color: var(--color-ink); font-size: 16px; font-weight: 600; }
+.notice-card-page .notice-verdict-reason { display: grid; gap: 2px; margin-top: 12px; }
+.notice-verdict-reason-label { color: var(--color-muted); font-size: 13px; font-weight: 500; }
+.company-qualification-result { margin: 0; font-size: 16px; font-weight: 650; }
+.company-qualification-result.is-ready { color: var(--color-green); }
+.company-qualification-result.is-pending { color: var(--color-orange); }
+.company-qualification-result.is-blocked { color: var(--color-red); }
+.company-qualification-result + .company-qualification-list { margin-top: 12px; }
+.notice-card-page .notice-detail-card .notice-evaluation-why { white-space: pre-line; }
+.notice-card-page .notice-detail-card .notice-scene-title .notice-evaluation-group-sum { margin-left: 10px; color: var(--color-muted); font-size: 13px; font-weight: 500; }
+.notice-evaluation-summary { margin: -4px 0 14px; color: var(--color-muted); font-size: 13px; }
+.notice-evaluation-summary strong { color: var(--color-ink); font-weight: 650; }
+.notice-evaluation-summary strong.is-pending { color: var(--color-orange); }
+.notice-card-page .notice-evaluation-table tr.is-neutral :is(th, td) { color: var(--color-faint); }
+.notice-card-page .notice-evaluation-table tr.is-neutral .notice-evaluation-points { color: var(--color-faint); }
+
+/* 11-11: 판정 이름은 소제목(18px)보다 작게, 점수 숫자만 18px. 충족한 조건 펼치기 */
+.notice-card-page .notice-verdict .notice-verdict-name { font-size: 16px; font-weight: 700; line-height: 1.5; }
+.notice-card-page .notice-verdict-score > b { font-size: 18px; }
+.notice-card-page .notice-verdict-head { align-items: baseline; gap: 2px 12px; }
+.notice-card-page .notice-detail-card .company-qualification-toggle { display: inline-flex; align-items: center; gap: 4px; margin-top: 8px; color: var(--color-muted); font-size: 13px; font-weight: 500; cursor: pointer; }
+.notice-card-page .notice-detail-card .company-qualification-toggle:hover { color: var(--color-ink); }
+.notice-card-page .notice-detail-card .company-qualification-toggle[aria-expanded="true"] .company-qualification-chevron { transform: rotate(180deg); }
+.notice-card-page .notice-detail-card .company-qualification-toggle + div .company-qualification-list { margin-top: 8px; }
+.notice-eligibility-heading { display: flex; flex-wrap: wrap; align-items: baseline; justify-content: space-between; gap: 4px 12px; padding-block: 10px 4px; }
+.notice-eligibility-heading strong { font-size: var(--text-body); overflow-wrap: anywhere; }
+.notice-eligibility-heading span { color: var(--notice-verdict-color, var(--color-muted)); font-size: var(--text-label); }
+.notice-eligibility-group > .notice-eligibility-tree { border-inline-start: 1px solid var(--color-line); padding-inline-start: clamp(8px, 1.5vw, 18px); }
+.notice-reference-conditions { margin-block-start: 12px; font-size: var(--text-label); }
+.notice-reference-conditions summary { width: fit-content; cursor: pointer; font-weight: 600; }
+.notice-reference-conditions p { margin-block: 8px; color: var(--color-muted); }
+.notice-reference-conditions ul { list-style: disc; padding-inline-start: 1.4em; }
+.notice-reference-conditions li { margin-block: 4px; overflow-wrap: anywhere; }
+.notice-reference-conditions li + li { margin-block-start: 12px; }
+.notice-reference-conditions li p { margin-block: 2px; }
+.notice-reference-evidence { margin-block-start: 4px; padding-inline-start: 10px; border-inline-start: 2px solid var(--color-line); }
+.notice-reference-evidence > span { color: var(--color-muted); }
+.notice-reference-evidence blockquote { margin: 0; white-space: pre-line; }
+.notice-reference-conditions :is(a, button) { display: inline-block; margin-top: 8px; text-decoration: underline; text-underline-offset: 3px; }
+.notice-card-page .notice-detail-card .company-review-lead > * + * { margin-top: 32px; }
+
+/* 추천 · 참여 자격 두 줄(11-11): 왼쪽 이름(13px 회색) · 오른쪽 답(18px 굵게). 줄 사이 가는 선, 간격은 16px 하나로 */
+.notice-card-page .notice-detail-card .company-review-lead > * + * { margin-top: 0; }
+.review-row { display: grid; grid-template-columns: 112px minmax(0, 1fr); gap: 16px; padding: 16px 0; border-top: 1px solid var(--color-line); }
+.review-row:first-child { padding-top: 0; border-top: 0; }
+.notice-card-page .notice-detail-card .review-row-label { margin: 0; padding-top: 3px; color: var(--color-muted); font-size: 13px; font-weight: 500; line-height: 1.5; }
+.review-row-body { min-width: 0; }
+.review-row-body > * + * { margin-top: 8px; }
+.notice-card-page .review-row .notice-verdict .notice-verdict-name { font-size: 18px; font-weight: 700; line-height: 1.4; }
+.notice-card-page .review-row .notice-verdict-score > b { font-size: 18px; }
+.notice-card-page .review-row .notice-verdict-reason { display: block; margin-top: 6px; color: var(--color-ink); font-size: 16px; font-weight: 400; }
+.notice-card-page .review-row .notice-verdict-reason-label { display: none; }
+.notice-card-page .review-row .company-qualification-result { font-size: 18px; font-weight: 700; line-height: 1.4; }
+.notice-card-page .review-row .company-qualification-result.is-ready { color: var(--color-ink); }
+.notice-card-page .notice-detail-card .review-row .company-qualification-toggle { margin-top: 6px; min-height: 0; padding: 0; color: var(--color-muted); font-size: 13px; text-decoration: underline; text-underline-offset: 3px; }
+.notice-card-page .review-row .company-qualification-list { margin-top: 10px; }
+@container notice-cards (max-width: 650px) {
+  .review-row { grid-template-columns: minmax(0, 1fr); gap: 4px; }
+}
+.notice-card-page .notice-detail-card .company-review-lead > .review-row + .review-row { margin-top: 0; padding-top: 16px; border-top: 1px solid var(--color-line); }
+/* 11-11: 중간 너비에서도 이름 | 답 두 칸 유지(이름 칸만 좁게). 휴대폰 너비에서만 위아래로 쌓는다 */
+@container notice-cards (max-width: 650px) {
+  .review-row { grid-template-columns: 72px minmax(0, 1fr); gap: 12px; }
+}
+@container notice-cards (max-width: 420px) {
+  .review-row { grid-template-columns: minmax(0, 1fr); gap: 4px; }
+}
+.notice-card-page .review-row .notice-verdict, .notice-card-page .review-row .notice-verdict-copy { margin: 0; padding: 0; }
+/* 11-11 되돌림: 추천 결과 · 참여 자격도 공고 요약처럼 18px 소제목. 답은 소제목 바로 아래 16px 굵게, 영역 사이 32px */
+.review-row, .notice-card-page .notice-detail-card .company-review-lead > .review-row + .review-row { display: block; padding: 0; border-top: 0; }
+.notice-card-page .notice-detail-card .company-review-lead > .review-row + .review-row { margin-top: 32px; }
+.notice-card-page .notice-page-flow .review-row > .notice-scene-title { margin-bottom: 8px; }
+.notice-card-page .review-row .notice-verdict .notice-verdict-name { font-size: 16px; }
+.notice-card-page .review-row .notice-verdict-score > b { font-size: 16px; }
+.notice-card-page .review-row .company-qualification-result { font-size: 16px; }
+.notice-card-page .review-row .notice-verdict-reason { margin-top: 4px; }
+
+/* 11-11 A안: 소제목 줄 = 왼쪽 소제목 · 오른쪽 답(16px 굵게). 평가 기준 '합계'와 같은 자리 */
+.notice-card-page .scene-head { display: flex; align-items: baseline; justify-content: space-between; gap: 16px; margin-bottom: 8px; }
+.notice-card-page .notice-page-flow .scene-head > .notice-scene-title { margin: 0; }
+.notice-card-page .scene-answer, .notice-card-page .notice-verdict-answer { flex-shrink: 0; color: var(--color-ink); font-size: 16px; font-weight: 700; text-align: right; }
+.notice-card-page .notice-verdict-answer[data-group] .notice-verdict-answer-group { color: var(--tone, var(--color-ink)); }
+.notice-card-page .scene-answer.is-pending { color: var(--color-orange); }
+.notice-card-page .scene-answer.is-blocked { color: var(--color-red); }
+.notice-card-page .review-row .notice-verdict-reason { margin-top: 0; }
+.notice-card-page .notice-detail-card .company-task-fit { margin: 0 0 12px; color: var(--color-muted); font-size: 13px; }
+
+/* 공고 요약 머리(11-11): 칸 = 추정가격 · 마감(D-n) */
+.notice-card-page .notice-detail-card .notice-overview-facts { grid-template-columns: minmax(0, 1fr) minmax(0, 1.4fr); }
+.notice-card-page .notice-detail-card .notice-overview-facts .notice-api-agency { white-space: normal; word-break: keep-all; }
+.notice-facts-dday, .notice-facts-state { margin-left: 8px; font-size: 13px; font-style: normal; font-weight: 700; }
+.notice-facts-dday { color: var(--color-hot); }
+.notice-facts-state { color: var(--color-muted); }
+/* 사업 목적 · 주요 과업은 위아래로(왼쪽 아래가 비지 않게) */
+.notice-card-summary .notice-business-summary { grid-template-columns: minmax(0, 1fr); gap: 32px; }
+
+/* 전체 요약(11-11): 사업 한 문장(18px) + '이름 | 답' 목록(기본 정보와 같은 줄 모양) */
+.notice-overall { margin-top: 24px; }
+.notice-overall-purpose { margin: 0 0 24px; color: var(--color-ink); font-size: 18px; font-weight: 500; line-height: 1.6; word-break: keep-all; }
+.notice-overall-list { display: grid; margin: 0; }
+.notice-overall-list > div { display: grid; grid-template-columns: 112px minmax(0, 1fr); gap: 16px; align-items: baseline; padding: 12px 0; border-top: 1px solid var(--color-line); }
+.notice-overall-list > div:last-child { border-bottom: 1px solid var(--color-line); }
+.notice-overall-list dt { color: var(--color-muted); font-size: 13px; font-weight: 500; }
+.notice-overall-list dd { margin: 0; min-width: 0; }
+.notice-card-page .notice-overall-list .notice-verdict-answer, .notice-overall-answer { color: var(--color-ink); font-size: 16px; font-weight: 700; }
+.notice-overall-answer.is-pending { color: var(--color-orange); }
+.notice-overall-answer.is-blocked { color: var(--color-red); }
+.notice-overall-note { margin: 4px 0 0; color: var(--color-ink); font-size: 16px; font-weight: 400; line-height: 1.55; }
+.notice-overall-meta { margin-left: 8px; color: var(--color-muted); font-size: 13px; }
+.notice-overall-todos { display: flex; flex-wrap: wrap; gap: 16px; }
+.notice-overall-todos :is(a, button) { color: var(--color-ink); font-size: 14px; font-weight: 600; text-decoration: underline; text-underline-offset: 3px; cursor: pointer; }
+.notice-overall-empty { margin: 0; padding: 12px 0; border-block: 1px solid var(--color-line); color: var(--color-muted); font-size: 16px; }
+.notice-overall-more { margin-top: 12px; color: var(--color-muted); font-size: 13px; font-weight: 500; text-decoration: underline; text-underline-offset: 3px; cursor: pointer; }
+.notice-overall-more:hover, .notice-overall-todos :is(a, button):hover { color: var(--color-ink); }
+.notice-card-summary .notice-rfp-summary .notice-scene-title { margin-bottom: 12px; }
+@container notice-cards (max-width: 650px) {
+  .notice-overall-list > div { grid-template-columns: 72px minmax(0, 1fr); gap: 12px; }
+  .notice-overall-meta { display: block; margin: 2px 0 0; }
+}
+/* 공고 한 줄 소개(11-12): 공고명 바로 아래 */
+.notice-card-page .notice-api-header .notice-api-lead { margin: 8px 0 0; max-width: 46em; color: var(--color-ink); font-size: 16px; font-weight: 400; line-height: 1.6; word-break: keep-all; }
+/* 전체 요약 칸(11-12): 위 금액 · 마감 줄과 같은 모양(이름 13px 위 · 값 18px 아래, 칸 사이 세로선). 시작선 하나 */
+.notice-overall { margin-top: 0; }
+.notice-overall-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 20px; margin: 0; padding: 14px 0; border-bottom: 1px solid var(--color-line); }
+.notice-overall-grid > div { min-width: 0; }
+.notice-overall-grid > div + div { padding-left: 24px; border-left: 1px solid var(--color-line); }
+.notice-overall-grid dt { margin-bottom: 7px; color: var(--color-muted); font-size: 13px; font-weight: 500; line-height: 1.4; }
+.notice-overall-grid dd { margin: 0; }
+.notice-card-page .notice-overall-grid .notice-verdict-answer, .notice-overall-grid .notice-overall-answer { font-size: 18px; font-weight: 650; line-height: 1.4; }
+.notice-overall-grid .notice-overall-meta { display: block; margin: 4px 0 0; }
+.notice-overall-reason { margin: 24px 0 0; color: var(--color-ink); font-size: 18px; font-weight: 500; line-height: 1.6; word-break: keep-all; }
+.notice-overall-todos { margin: 12px 0 0; }
+.notice-card-page .notice-api-header .notice-overview-facts { margin-bottom: 0; }
+@container notice-cards (max-width: 650px) {
+  .notice-overall-grid { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); }
+  .notice-overall-grid > div:nth-child(3) { grid-column: 1 / -1; padding: 12px 0 0; border-left: 0; border-top: 1px solid var(--color-line); }
+}
+/* 전체 요약: 금액 · 마감 줄과 판정 줄을 한 표처럼(같은 3칸 · 세로선 위치 같게, 사이 여백 없이) */
+.notice-card-page .notice-detail-card.is-summary .notice-overview-facts { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+.notice-card-page .notice-detail-card.is-summary .notice-overview-facts > div:nth-child(2) { grid-column: span 2; }
+.notice-card-page .notice-detail-card.is-summary .notice-card-summary:has(> .notice-overall:first-child) { margin-top: 0; }
+@container notice-cards (max-width: 650px) {
+  .notice-card-page .notice-detail-card.is-summary .notice-overview-facts { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); }
+  .notice-card-page .notice-detail-card.is-summary .notice-overview-facts > div:nth-child(2) { grid-column: 1 / -1; }
+}
+/* 11-12: 좁은 화면에서도 추정가격 옆에 마감(아래로 내리지 않음). 날짜가 길면 칸 안에서 줄바꿈 */
+@container notice-cards (max-width: 650px) {
+  .notice-card-page .notice-detail-card .notice-overview-facts > div:last-child,
+  .notice-card-page .notice-detail-card.is-summary .notice-overview-facts > div:nth-child(2) { grid-column: auto; display: block; padding: 0 0 0 12px; border-top: 0; border-left: 1px solid var(--color-line); }
+  .notice-card-page .notice-detail-card .notice-overview-facts > div:last-child dt { margin-bottom: 7px; }
+  .notice-card-page .notice-detail-card .notice-overview-facts .notice-api-date { white-space: normal; }
+}
+@container notice-cards (max-width: 650px) {
+  .notice-overall-grid { gap: 12px; }
+  .notice-overall-grid > div + div { padding-left: 12px; }
+}
+
+/* 전체 요약 결론 먼저(11-12): 판정 24px(그룹 색) + 이유 18px, 아래 근거 네 칸(자격 · 과업 · 금액 · 마감) */
+.notice-overall-verdict { margin: 0 0 24px; }
+.notice-card-page .notice-overall-headline { margin: 0; }
+.notice-card-page .notice-overall-headline .notice-verdict-answer { font-size: 24px; font-weight: 700; line-height: 1.35; }
+.notice-overall-verdict .notice-overall-reason { margin: 6px 0 0; }
+.notice-card-page .notice-detail-card .notice-overall-facts { grid-template-columns: repeat(4, minmax(0, 1fr)); margin-top: 0; }
+.notice-card-page .notice-detail-card .notice-overall-facts.is-notice-only { grid-template-columns: minmax(0, 1fr) minmax(0, 3fr); }
+.notice-card-page .notice-detail-card .notice-overall-facts > div:nth-child(n) { grid-column: auto; display: block; }
+.notice-card-page .notice-detail-card .notice-overall-facts .notice-overall-answer { font-size: 18px; font-weight: 650; line-height: 1.4; }
+.notice-card-page .notice-detail-card .notice-overall-facts .notice-overall-meta { display: block; margin: 4px 0 0; }
+.notice-card-page .notice-detail-card .notice-overall-facts .notice-api-date { white-space: normal; }
+@container notice-cards (max-width: 650px) {
+  .notice-card-page .notice-detail-card .notice-overall-facts { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); row-gap: 12px; }
+  .notice-card-page .notice-detail-card .notice-overall-facts > div:nth-child(3) { padding-left: 0; border-left: 0; }
+  .notice-card-page .notice-overall-headline .notice-verdict-answer { font-size: 20px; }
+}
+/* 11-12 보정: 첫 탭 머리 규칙(.is-summary 3칸)보다 우선. 판정은 소개와 24px 띄움 */
+.notice-card-page .notice-detail-card.is-summary .notice-overall-facts { grid-template-columns: repeat(4, minmax(0, 1fr)); }
+.notice-card-page .notice-detail-card.is-summary .notice-overall-facts.is-notice-only { grid-template-columns: minmax(0, 1fr) minmax(0, 3fr); }
+.notice-card-page .notice-detail-card.is-summary .notice-overall-facts > div:nth-child(n) { grid-column: auto; }
+.notice-card-page .notice-detail-card.is-summary .notice-overall-facts > div:first-child { padding-left: 0; border-left: 0; }
+.notice-card-page .notice-detail-card.is-summary .notice-overall-facts > div + div { padding-left: 24px; border-left: 1px solid var(--color-line); }
+.notice-card-page .notice-overall-facts dd .notice-overall-meta { display: block; margin: 4px 0 0; font-size: 13px; }
+.notice-card-page .notice-detail-card.is-summary .notice-overall { margin-top: 24px; }
+@container notice-cards (max-width: 650px) {
+  .notice-card-page .notice-detail-card.is-summary .notice-overall-facts { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); }
+  .notice-card-page .notice-detail-card.is-summary .notice-overall-facts > div + div { padding-left: 12px; }
+  .notice-card-page .notice-detail-card.is-summary .notice-overall-facts > div:nth-child(3) { padding-left: 0; border-left: 0; }
+}
+.notice-card-page .notice-detail-card.is-summary .notice-overall-facts { border-top: 1px solid var(--color-line); }
+.notice-card-page .notice-detail-card.is-summary .notice-overall-facts .notice-api-date { white-space: nowrap; }
+@container notice-cards (max-width: 650px) {
+  .notice-card-page .notice-detail-card.is-summary .notice-overall-facts .notice-api-date { white-space: normal; }
+}
+.notice-card-page .notice-detail-card .notice-overall-facts dd, .notice-card-page .notice-detail-card .notice-overall-facts dd > span { white-space: normal; word-break: keep-all; }
+/* 전체 요약 칸 누르기(11-12): 칸 전체가 눌림. 평소엔 그대로, 올리면 옅은 배경 · 밑줄 */
+.notice-overall-jump { position: relative; }
+.notice-overall-jump button { display: block; width: 100%; padding: 0; text-align: left; cursor: pointer; }
+.notice-overall-jump button::after { content: ""; position: absolute; inset: -14px -12px -14px 0; border-radius: 6px; }
+.notice-overall-jump + .notice-overall-jump button::after { left: 12px; }
+.notice-overall-jump:hover .notice-overall-answer { text-decoration: underline; text-underline-offset: 4px; }
+/* 마감 칸(11-12): D-n 크게(18px 빨강), 날짜 · 시간 아래 작게(13px 회색) */
+.notice-card-page .notice-detail-card .notice-overview-facts .notice-api-date.is-dday { display: grid; gap: 2px; white-space: normal; }
+.notice-facts-dday-big { color: var(--color-hot); font-size: 18px; font-weight: 700; line-height: 1.4; }
+.notice-card-page .notice-detail-card .notice-overview-facts .notice-facts-date-small { color: var(--color-muted); font-size: 13px; font-weight: 500; line-height: 1.4; }
+/* 11-12: 근거 줄 위아래 선이 같은 굵기로 보이게 — 위쪽 글 줄높이를 정수 px로(소수 위치면 선이 흐리게 번져 굵기가 달라 보임) */
+.notice-card-page .notice-detail-card.is-summary .notice-api-header .notice-api-lead { line-height: 26px; }
+.notice-card-page .notice-detail-card.is-summary .notice-overall-headline .notice-verdict-answer { line-height: 32px; }
+.notice-card-page .notice-detail-card.is-summary .notice-overall-reason { line-height: 28px; }
+.notice-card-page .notice-detail-card.is-summary .notice-overall-facts dt { line-height: 18px; }
+.notice-card-page .notice-detail-card.is-summary .notice-overall-facts :is(.notice-overall-answer, .notice-facts-dday-big, .notice-api-amount > span) { line-height: 25px; }
+.notice-card-page .notice-detail-card.is-summary .notice-overall-facts :is(.notice-overall-meta, .notice-facts-date-small) { line-height: 18px; }
+.notice-card-page .notice-detail-card.is-summary .notice-overall-facts :is(dd, dd > button) { line-height: 25px; }
+/* 11-12: 소개는 회색으로 한 단계 낮추고(판정 이유가 먼저 읽히게), 폭 제한을 풀어 마지막 낱말만 떨어지지 않게 */
+.notice-card-page .notice-detail-card.is-summary .notice-api-header .notice-api-lead { max-width: none; color: var(--color-muted); text-wrap: pretty; }
+/* 취소된 공고(11-12): 분홍 상자 대신 판정 자리에 같은 크기로. 제목만 빨강 */
+.notice-card-page .notice-overall-verdict.is-cancelled .notice-overall-headline { color: var(--color-red); font-size: 24px; font-weight: 700; line-height: 32px; }
+
+/* 전체 요약 상태(11-12): 마감 · 추천 제외는 판정 자리에, 정정 · 범위는 위 짧은 줄로, 공개 정보 기준은 이유 아래 작게 */
+.notice-card-page .notice-overall-verdict:is(.is-closed, .is-excluded) .notice-overall-headline { color: var(--color-muted); font-size: 24px; font-weight: 700; line-height: 32px; }
+.notice-card-page .notice-overall-verdict.is-excluded .notice-overall-headline { color: var(--tone); }
+.notice-overall-notes { display: grid; gap: 4px; margin: 0 0 12px; padding: 0; list-style: none; color: var(--color-orange); font-size: 13px; font-weight: 600; line-height: 20px; }
+.notice-overall-basis { margin: 6px 0 0; color: var(--color-muted); font-size: 13px; line-height: 20px; }
+
+/* 공고 요약(11-12): 사업 목적 폭 제한을 풀어 오른쪽이 비지 않게, 주요 과업 사이 긴 선은 없애고 간격으로만 */
+.notice-card-summary .notice-purpose, .notice-card-summary .notice-purpose-lead { max-width: none; }
+.notice-card-summary .notice-summary-tasks > li { padding-block: 5px; border-top: 0; }
+.notice-card-summary .notice-summary-tasks > li:first-child { padding-top: 0; }
+/* 주요 과업(11-12): 앞에 번호, 줄 사이 회색 선 */
+.notice-card-summary .notice-summary-tasks.is-numbered > li { display: grid; grid-template-columns: 24px minmax(0, 1fr); gap: 8px; align-items: baseline; padding: 11px 0; border-top: 1px solid var(--color-line); }
+.notice-card-summary .notice-summary-tasks.is-numbered > li:first-child { padding-top: 0; border-top: 0; }
+.notice-card-summary .notice-summary-tasks.is-numbered > li:last-child { padding-bottom: 0; }
+.notice-task-no { color: var(--color-faint); font-size: 13px; font-weight: 600; font-variant-numeric: tabular-nums; }
+/* 11-12: 과업 글은 사업 목적과 같은 16px · 500 · 검정 */
+.notice-card-page .notice-card-summary .notice-summary-tasks.is-numbered > li > span:last-child { color: var(--color-ink); font-size: 16px; font-weight: 500; line-height: 26.4px; }
+.notice-card-page .notice-card-summary .notice-summary-tasks.is-numbered > li > .notice-task-no { flex: none; color: var(--color-faint); font-size: 13px; font-weight: 600; line-height: 26.4px; }
+/* 공고 요약 넓은 화면(11-12): 주요 과업 · 기본 정보를 2열로 놓아 오른쪽이 비지 않게. 좁으면 한 줄씩 */
+@container notice-cards (min-width: 651px) {
+  .notice-card-page .notice-card-summary .notice-summary-tasks.is-numbered { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); column-gap: 40px; }
+  .notice-card-page .notice-card-summary .notice-summary-tasks.is-numbered > li { padding: 11px 0; border-top: 1px solid var(--color-line); }
+  .notice-card-page .notice-card-summary .notice-summary-tasks.is-numbered > li:nth-child(-n+2) { padding-top: 0; border-top: 0; }
+  .notice-card-page .notice-card-summary .notice-basic-list { grid-template-columns: repeat(2, minmax(0, 1fr)); column-gap: 40px; }
+  .notice-card-page .notice-card-summary .notice-basic-list > div { padding: 10px 0; border-top: 1px solid var(--color-line); }
+  .notice-card-page .notice-card-summary .notice-basic-list > div:nth-child(-n+2) { padding-top: 0; border-top: 0; }
+}
+/* 마감된 공고(11-12): 눈에 띄게 제목 · 설명 · 마감 칸 상태까지 빨강 */
+.notice-card-page .notice-overall-verdict.is-closed .notice-overall-headline { color: var(--color-red); }
+.notice-card-page .notice-facts-state[data-state="CLOSED"] { color: var(--color-red); }
+/* 11-12: 공고 요약 탭은 위에 머리가 없으니 첫 탭용 위 여백(18px)을 빼고, 영역 사이를 24px로 — 넓은 화면에서 공고 일정까지 첫 장에 들어가게 */
+.notice-card-page .notice-card-summary.is-overview { margin-top: 0; }
+.notice-card-page .notice-card-summary.is-overview > * + * { margin-top: 24px; }
+.notice-card-page .notice-card-summary.is-overview > #detail-schedule { margin-top: 24px; padding-top: 0; }
+/* 11-12: 평가 불가 항목 제외 안내(A안). 점수 옆 보조 글씨 */
+.notice-card-page .notice-verdict-score > .notice-verdict-score-note { margin-left: 8px; font-size: 13px; font-weight: 400; color: var(--color-muted); }
+/* 11-12: 주요 과업 · 기본 정보 목록 모양 완전히 같게 — 회색(번호 · 이름) 13px · 500 · #6d6d71, 검정 16px · 500, 줄 높이 · 글자 간격 · 줄 여백 같게 */
+.notice-card-page .notice-card-summary .notice-summary-tasks.is-numbered > li > .notice-task-no,
+.notice-card-page .notice-card-summary .notice-basic-list dt { color: var(--color-muted); font-size: 13px; font-weight: 500; line-height: 26.4px; letter-spacing: -0.01em; }
+.notice-card-page .notice-card-summary .notice-summary-tasks.is-numbered > li > span:last-child,
+.notice-card-page .notice-card-summary .notice-basic-list dd { color: var(--color-ink); font-size: 16px; font-weight: 500; line-height: 26.4px; letter-spacing: -0.01em; }
+.notice-card-page .notice-card-summary .notice-summary-tasks.is-numbered > li,
+.notice-card-page .notice-card-summary .notice-basic-list > div { padding-block: 10px; }
+.notice-card-page .notice-card-summary .notice-summary-tasks.is-numbered > li:first-child,
+.notice-card-page .notice-card-summary .notice-basic-list > div:first-child { padding-top: 0; }
+@container notice-cards (min-width: 651px) {
+  .notice-card-page .notice-card-summary .notice-summary-tasks.is-numbered > li:nth-child(-n+2),
+  .notice-card-page .notice-card-summary .notice-basic-list > div:nth-child(-n+2) { padding-top: 0; }
+}
+
+/* 11-12 탭 정리 */
+/* 참여 자격 결론: 소제목 아래 16px 굵게 */
+.notice-card-page .notice-detail-card .company-review-eligibility .company-qualification-result { margin: 0; font-size: 16px; font-weight: 700; line-height: 26.4px; }
+/* 과업과 실적 표: 평가 기준 표와 같은 모양(첫 칸 과업 이름 폭만 넓게) */
+.notice-card-page .notice-detail-card .company-task-table thead th:first-child { width: 40%; }
+.notice-card-page .notice-detail-card .company-task-table thead th:nth-child(2) { width: auto; text-align: left; }
+.notice-card-page .notice-detail-card .company-task-table .notice-evaluation-item { color: var(--color-ink); }
+.notice-card-page .notice-detail-card .company-task-fit { margin: 0 0 14px; }
+/* 평가 기준 배점: 항목 이름과 같은 16px */
+.notice-card-page .notice-detail-card .notice-evaluation-points { font-size: 16px; }
+/* 팀 메모: 본문 16px, 이름 · 날짜 · 글자 수 13px 회색, 등록 단추는 맨 위 단추와 같은 검정 · 6px */
+.notice-card-page .notice-memos li > p { margin: 6px 0 0; color: var(--color-ink); font-size: 16px; line-height: 26.4px; white-space: pre-line; }
+.notice-card-page .notice-memos li > header strong { font-size: 13px; font-weight: 700; color: var(--color-ink); }
+.notice-card-page .notice-memos li > header > span:not(.notice-memo-actions) { color: var(--color-muted); font-size: 13px; }
+.notice-card-page .notice-memos .notice-memo-actions button { font-size: 13px; }
+.notice-card-page .notice-memos .notice-memo-new { margin-top: 24px; }
+.notice-card-page .notice-memos .notice-memo-new label { font-size: 13px; color: var(--color-muted); }
+.notice-card-page .notice-memos .notice-memo-new textarea { font-size: 16px; border-radius: 6px; }
+.notice-card-page .notice-memos .notice-memo-new small { font-size: 13px; color: var(--color-muted); }
+.notice-card-page .notice-memos button.ui-btn { background: var(--color-ink); border-color: var(--color-ink); border-radius: 6px; }
+/* 과업 표 상태: 관련 실적 없음은 진하게(확실한 판단), 비교 불가 줄은 이름까지 옅게(아직 모름) */
+.notice-card-page .notice-detail-card .company-task-table .notice-evaluation-state.is-absent { color: var(--color-ink); }
+.notice-card-page .notice-detail-card .company-task-table tr.is-noncomparable .notice-evaluation-item { color: var(--color-muted); }
+/* 과업 표 판정 열(11-12): 평가 기준 배점 열처럼 좁은 한 열 */
+.notice-card-page .notice-detail-card .company-task-table thead th:first-child { width: 34%; }
+.notice-card-page .notice-detail-card .company-task-table thead th:nth-child(2) { width: 120px; text-align: left; }
+.notice-card-page .notice-detail-card .company-task-table .company-task-judge { white-space: nowrap; vertical-align: top; }
+@container notice-cards (max-width: 650px) {
+  .company-task-table, .company-task-table tbody { display: block; }
+  .company-task-table thead { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
+  .company-task-table tbody tr { display: grid; grid-template-columns: minmax(0, 1fr) auto; align-items: baseline; gap: 6px 12px; padding-block: 14px; border-top: 1px solid var(--color-line); }
+  .company-task-table tbody tr > :is(th, td) { display: block; min-width: 0; padding: 0; border: 0; }
+  .company-task-table .notice-evaluation-evidence { grid-column: 1 / -1; }
+}
+/* 팀 메모 입력(11-12): 위에 한 줄로 작게, 누르면 커짐. 목록과 24px 띄움 */
+.notice-card-page .notice-memos .notice-memo-new { margin: 0 0 24px; }
+.notice-card-page .notice-memos .notice-memo-new textarea { min-height: 0; resize: none; }
+.notice-card-page .notice-memos .notice-memo-new:not(.is-open) textarea { height: 44px; padding-block: 10px; overflow: hidden; }
+/* 평가 기준 배점(11-12): 과업 표 판정 열처럼 왼쪽 정렬 */
+.notice-card-page .notice-detail-card .notice-evaluation-table thead th:nth-child(2),
+.notice-card-page .notice-detail-card .notice-evaluation-table .notice-evaluation-points { text-align: left; }
+/* 11-12: 기본 정보 '확인 전'은 다시 옅게(목록 스타일 통일 규칙보다 우선) */
+.notice-card-page .notice-card-summary .notice-basic-list > .is-missing dd { color: var(--color-faint); }
+
+/* 팀 메모(11-12): 세 줄까지만, 더 보기 */
+.notice-card-page .notice-memos li > p.is-clamped { display: -webkit-box; overflow: hidden; -webkit-box-orient: vertical; -webkit-line-clamp: 3; }
+.notice-memo-expand, .notice-memo-more { margin-top: 4px; padding: 0; color: var(--color-muted); font-size: 13px; font-weight: 600; text-decoration: underline; text-underline-offset: 3px; cursor: pointer; }
+.notice-memo-more { margin-top: 16px; }
+.notice-memo-expand:hover, .notice-memo-more:hover { color: var(--color-ink); }
+/* 나라장터에서 보기: 다른 링크처럼 검정 밑줄, 화살표 없음 */
+.notice-card-page .notice-original-reference-heading a { color: var(--color-ink); font-weight: 600; text-decoration: underline; text-underline-offset: 3px; }
+.notice-original-reference-note { margin: 8px 0 12px; color: var(--color-muted); font-size: 13px; line-height: 20px; }
+/* 원문·첨부(11-12): 다른 영역처럼 들여쓰기 없이 */
+.notice-card-page .notice-detail-card #notice-panel-files .be2-panel, .notice-card-page #notice-panel-files .be2-panel { padding: 0; border: 0; background: none; }
+.notice-card-page #notice-panel-files .be2-panel + .be2-panel, .notice-card-page #notice-panel-files [data-reading-scene] + [data-reading-scene] { margin-top: 32px; }
+/* 나라장터에서 보기: 소제목 아래 링크 한 줄 */
+.notice-card-page .notice-original-reference { margin: 0; padding: 0; border: 0; background: none; }
+.notice-original-reference-link { color: var(--color-ink); font-size: 16px; font-weight: 600; text-decoration: underline; text-underline-offset: 3px; }
+/* 팀 메모 정렬: 입력칸 아래 작은 글자 단추 둘, 고른 쪽만 검정 굵게 */
+.notice-memo-sort { display: flex; gap: 12px; margin: 0 0 8px; }
+.notice-memo-sort button { padding: 0; color: var(--color-muted); font-size: 13px; font-weight: 500; cursor: pointer; }
+.notice-memo-sort button[aria-pressed="true"] { color: var(--color-ink); font-weight: 700; }
+/* 목차(11-12): 넓은 화면(세로 목차)은 모든 탭 소제목을 늘 보이고, 좁은 화면(가로 탭)은 지금 탭의 장 이름만 */
+.notice-reading-pages.is-pages { display: none; }
+@container notice-cards (max-width: 950px) {
+  .notice-reading-pages.is-sections { display: none !important; }
+  .notice-reading-pages.is-named.is-pages { display: flex; }
+}
+/* 팀 메모 목록 위 줄: 왼쪽 메모 수, 오른쪽 정렬 */
+.notice-memo-toolbar { display: flex; align-items: baseline; justify-content: space-between; gap: 12px; margin: 0 0 4px; color: var(--color-muted); font-size: 13px; }
+.notice-memo-toolbar .notice-memo-sort { margin: 0; }
+/* 판정 상세 위 분석 안내(11-12): 추천 결과 소제목과 붙지 않게 */
+.notice-card-page #notice-panel-restrictions .notice-card-content > .analysis-note, .notice-card-page #notice-panel-restrictions .analysis-note { margin-bottom: 24px; }
+/* 11-12: 소제목 옆에는 내용을 두지 않는다 — 추천 결과 · 과업 적합성 · 평가 기준의 답을 소제목 아래로 */
+.notice-card-page .scene-head { display: grid; justify-content: start; gap: 6px; }
+.notice-card-page .scene-head > .scene-answer, .notice-card-page .scene-head > .notice-verdict-answer { text-align: left; }
+/* 나라장터에서 보기 링크: 예전 푸른 회색 규칙보다 우선(16px · 검정 · 밑줄) */
+.notice-card-page .notice-detail-card .notice-original-reference a.notice-original-reference-link { color: var(--color-ink); font-size: 16px; font-weight: 600; text-decoration: underline; text-underline-offset: 3px; }
+/* 11-12: 누르는 영역이 칸 밖으로 나가 휴대폰에서 가로 넘침이 생기지 않게 */
+.notice-overall-jump button::after { right: 0; }
+.notice-overall-facts { overflow: clip; }
+/* 분석 전 전체 요약(11-12): 문구 아래 분석하기 단추 */
+.notice-overall-empty .notice-overall-analyze { display: flex; margin-top: 12px; }
+/* 팀 메모 입력칸(11-12): 눌러도 크기 그대로(44px), 글자 · 안내 문구가 위아래 가운데 */
+.notice-card-page .notice-memos .notice-memo-new textarea { box-sizing: border-box; height: 44px; min-height: 44px; padding: 10px 12px; font-size: 16px; line-height: 22px; overflow-y: auto; resize: none; }
+.notice-card-page .notice-memos .notice-memo-new.is-open textarea { height: 44px; }
+/* 11-12: 입력칸 높이는 글 길이에 맞춰 스크립트가 정한다(최소 한 줄 44px, 최대 다섯 줄 132px) */
+.notice-card-page .notice-memos .notice-memo-new textarea, .notice-card-page .notice-memos .notice-memo-new.is-open textarea { height: auto; min-height: 44px; max-height: 132px; }
+/* 첨부 파일(11-12): 파일마다 카드 — 흰 바탕 · 1px 테두리 · 8px, 넓으면 두 열. 아이콘은 36px 네모(6px) 안에 */
+.notice-card-page .notice-file-version { display: flex; align-items: center; gap: 6px; margin: 0 0 12px; color: var(--color-muted); font-size: 13px; }
+/* 11-13 공고 버전 고르기: 글자만 보이던 덮어쓰기를 빼고 다른 고르기와 같은 테두리 칸(Dropdown mini 32px) */
+.notice-card-page .notice-file-cards { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px; margin: 0; padding: 0; list-style: none; }
+.notice-card-page .notice-file-cards > li { display: flex; flex-wrap: wrap; align-items: center; gap: 12px 16px; min-width: 0; padding: 16px; border: 1px solid var(--color-line); border-radius: 8px; background: #fff; }
+.notice-card-page .notice-file-cards header { display: flex; flex: 1 1 180px; align-items: center; gap: 12px; min-width: 0; }
+.notice-card-page .notice-file-cards header > div { min-width: 0; }
+.notice-card-page .notice-file-icon { display: inline-flex; flex-shrink: 0; width: 36px; height: 36px; align-items: center; justify-content: center; border: 1px solid var(--color-line); border-radius: 6px; color: var(--color-muted); }
+.notice-card-page .notice-file-name { margin: 0; color: var(--color-ink); font-size: 16px; font-weight: 600; line-height: 1.5; overflow-wrap: anywhere; }
+.notice-card-page .notice-file-desc { margin: 2px 0 0; color: var(--color-muted); font-size: 13px; line-height: 1.5; }
+/* 11-12: 단추는 이름 오른쪽에. 자리가 모자라면 이름 아래로 내려감 */
+.notice-card-page .notice-file-actions { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; margin-left: auto; }
+.notice-card-page .be2-panel .notice-file-actions button { min-height: 32px; padding: 4px 12px; border-radius: 6px; font-size: 13px; }
+.notice-card-page .notice-file-actions a { margin-left: 4px; color: var(--color-ink); font-size: 13px; font-weight: 600; text-decoration: underline; text-underline-offset: 3px; }
+@container notice-cards (max-width: 650px) {
+  .notice-card-page .notice-file-cards { grid-template-columns: minmax(0, 1fr); }
+}
+
+/* 정정 이력(11-12 A안): 차수마다 한 줄 — 왼쪽 날짜, 오른쪽 차수 이름 · 바뀐 항목. 줄 사이 가는 선만 */
+.notice-card-page .notice-change-list { margin: 4px 0 0; padding: 0; list-style: none; }
+.notice-card-page .notice-change { display: grid; grid-template-columns: 136px minmax(0, 1fr); gap: 16px; padding: 16px 0; border-bottom: 1px solid var(--color-line); }
+.notice-card-page .notice-change:first-child { padding-top: 4px; }
+.notice-card-page .notice-change-date { padding-top: 3px; color: var(--color-muted); font-size: 13px; font-variant-numeric: tabular-nums; }
+.notice-card-page .notice-change-head { display: flex; align-items: baseline; gap: 8px; margin: 0; color: var(--color-ink); font-size: 16px; font-weight: 700; }
+.notice-card-page .notice-change-head.is-first { color: var(--color-muted); font-weight: 500; }
+.notice-card-page .notice-change-current { color: var(--color-green); font-size: 13px; font-weight: 700; }
+.notice-card-page .notice-change dl { margin: 8px 0 0; }
+.notice-card-page .notice-change dl > div { display: grid; grid-template-columns: 88px minmax(0, 1fr); gap: 12px; padding: 4px 0; border: 0; font-size: 16px; line-height: 1.5; }
+.notice-card-page .notice-change dt { color: var(--color-muted); font-size: 13px; padding-top: 2px; }
+.notice-card-page .notice-change dd { margin: 0; overflow-wrap: anywhere; }
+.notice-card-page .notice-change s { color: var(--color-faint); }
+.notice-card-page .notice-change b { font-weight: 600; }
+.notice-card-page .notice-change-none { margin: 8px 0 0; color: var(--color-muted); font-size: 13px; }
+@container notice-cards (max-width: 560px) { .notice-card-page .notice-change { grid-template-columns: minmax(0, 1fr); gap: 4px; } }
+/* 팀 메모(11-12): 이름 첫 글자 동그라미 32px, 옆에 이름 · 본문 */
+.notice-card-page .notice-memos li { display: grid; grid-template-columns: 32px minmax(0, 1fr); column-gap: 12px; }
+.notice-card-page .notice-memos li > :not(.notice-memo-avatar) { grid-column: 2; }
+.notice-card-page .notice-memo-avatar { grid-row: 1 / span 4; display: inline-flex; width: 32px; height: 32px; align-items: center; justify-content: center; border: 1px solid #c7c7c7; border-radius: 50%; color: var(--color-ink); font-size: 13px; font-weight: 700; }
+
+/* 평가 기준 배점 막대: 초록 근거 있음 · 노랑 회사 정보 필요 · 옅은 회색 해당 없음 */
+.notice-card-page .notice-detail-card .notice-evaluation-table:not(.company-task-table) thead th:nth-child(2) { width: 150px; }
+.notice-card-page .notice-evaluation-bar { display: block; width: 120px; max-width: 100%; margin-top: 8px; }
+.notice-card-page .notice-evaluation-bar i { display: block; height: 6px; border-radius: 1px; background: var(--color-green); }
+.notice-card-page .notice-evaluation-bar i[data-state=todo] { background: var(--color-yellow); }
+.notice-card-page .notice-evaluation-bar i[data-state=none] { background: #e5e5e5; }

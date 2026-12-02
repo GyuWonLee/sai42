@@ -1,0 +1,268 @@
+{
+  "$defs": {
+    "FixedInput": {
+      "additionalProperties": false,
+      "properties": {
+        "companyId": {
+          "format": "uuid",
+          "title": "Companyid",
+          "type": "string"
+        },
+        "dataBasis": {
+          "enum": [
+            "PUBLIC_ONLY",
+            "COMPANY_SHARED"
+          ],
+          "title": "Databasis",
+          "type": "string"
+        },
+        "profileRevisionId": {
+          "format": "uuid",
+          "title": "Profilerevisionid",
+          "type": "string"
+        },
+        "companyProfileVersion": {
+          "exclusiveMinimum": 0,
+          "title": "Companyprofileversion",
+          "type": "integer"
+        },
+        "noticeVersionId": {
+          "format": "uuid",
+          "title": "Noticeversionid",
+          "type": "string"
+        },
+        "tasks": {
+          "items": {
+            "$ref": "#/$defs/Task"
+          },
+          "maxItems": 200,
+          "minItems": 1,
+          "title": "Tasks",
+          "type": "array"
+        },
+        "projects": {
+          "items": {
+            "$ref": "#/$defs/Project"
+          },
+          "maxItems": 500,
+          "title": "Projects",
+          "type": "array"
+        },
+        "companyComparisonCompleted": {
+          "title": "Companycomparisoncompleted",
+          "type": "boolean"
+        },
+        "evidenceFallbackReason": {
+          "anyOf": [
+            {
+              "const": "ADOPTION_HAS_NO_013",
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Evidencefallbackreason"
+        }
+      },
+      "required": [
+        "companyId",
+        "dataBasis",
+        "profileRevisionId",
+        "companyProfileVersion",
+        "noticeVersionId",
+        "tasks",
+        "projects",
+        "companyComparisonCompleted",
+        "evidenceFallbackReason"
+      ],
+      "title": "FixedInput",
+      "type": "object",
+      "oneOf": [
+        {
+          "properties": {
+            "tasks": {
+              "items": {
+                "properties": {
+                  "evidenceSource": {
+                    "const": "ADOPTED_013"
+                  }
+                }
+              }
+            },
+            "evidenceFallbackReason": {
+              "const": null
+            }
+          }
+        },
+        {
+          "properties": {
+            "tasks": {
+              "items": {
+                "properties": {
+                  "evidenceSource": {
+                    "const": "EXTRACTION_CITATION"
+                  }
+                }
+              }
+            },
+            "evidenceFallbackReason": {
+              "const": "ADOPTION_HAS_NO_013"
+            }
+          }
+        }
+      ]
+    },
+    "Project": {
+      "additionalProperties": false,
+      "properties": {
+        "id": {
+          "format": "uuid",
+          "title": "Id",
+          "type": "string"
+        },
+        "title": {
+          "maxLength": 2000,
+          "minLength": 1,
+          "title": "Title",
+          "type": "string"
+        },
+        "description": {
+          "anyOf": [
+            {
+              "maxLength": 30000,
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Description"
+        },
+        "sourceType": {
+          "maxLength": 100,
+          "minLength": 1,
+          "title": "Sourcetype",
+          "type": "string"
+        },
+        "companyEvidenceIds": {
+          "items": {
+            "format": "uuid",
+            "type": "string"
+          },
+          "maxItems": 200,
+          "title": "Companyevidenceids",
+          "type": "array"
+        }
+      },
+      "required": [
+        "id",
+        "title",
+        "sourceType",
+        "companyEvidenceIds"
+      ],
+      "title": "Project",
+      "type": "object"
+    },
+    "Task": {
+      "additionalProperties": false,
+      "properties": {
+        "id": {
+          "format": "uuid",
+          "title": "Id",
+          "type": "string"
+        },
+        "text": {
+          "maxLength": 20000,
+          "minLength": 1,
+          "title": "Text",
+          "type": "string"
+        },
+        "noticeEvidenceIds": {
+          "items": {
+            "format": "uuid",
+            "type": "string"
+          },
+          "maxItems": 200,
+          "title": "Noticeevidenceids",
+          "type": "array",
+          "minItems": 1,
+          "uniqueItems": true
+        },
+        "evidenceSource": {
+          "type": "string",
+          "enum": [
+            "ADOPTED_013",
+            "EXTRACTION_CITATION"
+          ]
+        }
+      },
+      "required": [
+        "id",
+        "text",
+        "noticeEvidenceIds",
+        "evidenceSource"
+      ],
+      "title": "Task",
+      "type": "object"
+    }
+  },
+  "additionalProperties": false,
+  "properties": {
+    "requestId": {
+      "maxLength": 200,
+      "minLength": 1,
+      "title": "Requestid",
+      "type": "string"
+    },
+    "schemaVersion": {
+      "const": "task-match-1.2"
+    },
+    "fixedInput": {
+      "$ref": "#/$defs/FixedInput"
+    },
+    "model": {
+      "maxLength": 200,
+      "minLength": 1,
+      "title": "Model",
+      "type": "string"
+    },
+    "modelRequestSha256": {
+      "anyOf": [
+        {
+          "pattern": "^[0-9a-f]{64}$",
+          "type": "string"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "default": null,
+      "title": "Modelrequestsha256"
+    },
+    "modelResponse": {
+      "anyOf": [
+        {
+          "additionalProperties": true,
+          "type": "object"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "default": null,
+      "title": "Modelresponse"
+    }
+  },
+  "required": [
+    "requestId",
+    "schemaVersion",
+    "fixedInput",
+    "model"
+  ],
+  "title": "Request",
+  "type": "object",
+  "$schema": "https://json-schema.org/draft/2020-12/schema"
+}

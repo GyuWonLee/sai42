@@ -1,0 +1,18 @@
+# git diff --name-only 89aaad3^1 89aaad3 (first parent = backend before the merge)
+Backend_/sai42/src/main/java/a509/sai42/common/outbox/OutboxDispatcher.java
+Backend_/sai42/src/main/java/a509/sai42/common/outbox/ReanalysisRequest.java
+Backend_/sai42/src/main/java/a509/sai42/common/outbox/ReanalysisRequestGateway.java
+Backend_/sai42/src/main/java/a509/sai42/company/onboarding/CompanyOnboardingService.java
+Backend_/sai42/src/main/java/a509/sai42/company/outbox/CompanyOutboxDispatcher.java
+Backend_/sai42/src/main/java/a509/sai42/company/outbox/CompanyOutboxWriter.java
+Backend_/sai42/src/main/java/a509/sai42/company/outbox/ReanalysisDispatchController.java
+Backend_/sai42/src/main/java/a509/sai42/company/outbox/ReanalysisDispatchService.java
+Backend_/sai42/src/main/java/a509/sai42/company/profile/ProfileChangeOutbox.java
+Backend_/sai42/src/main/resources/application.yml
+Backend_/sai42/src/test/java/a509/sai42/company/outbox/CompanyOutboxDispatcherTest.java
+Backend_/sai42/src/test/java/a509/sai42/company/outbox/ReanalysisDispatchApiTest.java
+Backend_/sai42/src/test/java/a509/sai42/company/profile/ProfileFinalizeWorkerTest.java
+docs/backend/service-rules.md
+docs/사이42_API명세서_2026-10-30.md
+docs/사이42_API명세서_2026-11-02.md
+docs/사이42_통합ERD_최종v4_2026-11-02.md

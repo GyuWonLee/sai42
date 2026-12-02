@@ -1,0 +1,33 @@
+{
+  "name": "03_mr_ai_and_be",
+  "description": "AI + BE in one MR",
+  "variables": {
+    "CI_PIPELINE_SOURCE": "merge_request_event",
+    "CI_MERGE_REQUEST_TARGET_BRANCH_NAME": "backend",
+    "CI_MERGE_REQUEST_SOURCE_BRANCH_NAME": "feature/x"
+  },
+  "changedFilesFrom": [
+    "ai_runtime_only.txt",
+    "be_es_89aaad3.txt"
+  ],
+  "expected": {
+    "current": {
+      "pipeline": true,
+      "jobs": [
+        "ai_required_checks",
+        "package_backend",
+        "test_backend",
+        "validate_deploy_config"
+      ]
+    },
+    "baseline": {
+      "pipeline": true,
+      "jobs": [
+        "package_backend",
+        "test_backend",
+        "validate_deploy_config"
+      ]
+    }
+  },
+  "source": "real git diff"
+}

@@ -1,0 +1,328 @@
+{
+  "extractionSchemaVersion": "company-extraction/v1",
+  "requestId": "ce-syn-c1",
+  "inputSha256": "07f5c59a6da26da2ac2a8465a3da530d744229b5e76ba1781d59991d38a07c8a",
+  "target": {
+    "companyId": "company-synthetic-001",
+    "documentId": "doc-secure-synthetic",
+    "contentVersion": 1,
+    "parseResultId": "prs-307efe5ae3180e30cad792d4c83646ab",
+    "fileSha256": "9b2211129cb84037690fd1a764215cd85a019c3542a270c58a567264cdda636f",
+    "documentType": "PROJECT_EVIDENCE",
+    "blocksSha256": "f7675e2ab812ac97f2b0c67fd946674ad2db6324defe3c4f608a85bf8578b35e"
+  },
+  "versions": {
+    "companyExtractionApiVersion": "company-extraction-api-0.1.0",
+    "extractionSchemaVersion": "company-extraction/v1",
+    "fieldSetVersion": "company-fields-local-0.1",
+    "promptVersion": "company-extract-ko-0.3-secure-structured1",
+    "checksVersion": "company-checks-structured1",
+    "profileFieldsVersion": "2026-11-05.v6",
+    "model": "gpt-6.1-sol",
+    "instructionsSha256": "85709ddc694da4fca0341212bc77ad20deab8e01dee8c14ee021b316c8b1b8a0",
+    "be1Mapping": "LOCAL_DRAFT_NOT_TEAM_AGREED",
+    "transmissionPolicyVersion": "company-structured-ko-1.0",
+    "modelContractVersion": "company-model-request-v1"
+  },
+  "requestedCandidateTypes": [
+    "PROJECT"
+  ],
+  "input": {
+    "documentStatus": "PARSED",
+    "parseCoverageState": "COMPLETE",
+    "parseMissingUnits": [],
+    "blocksSkippedEmpty": 0,
+    "blocksTotal": 14,
+    "blocksSent": 14,
+    "inputChars": 377,
+    "maxInputChars": 30000,
+    "onOverflow": "REJECT",
+    "truncated": false,
+    "truncatedBlockIds": [],
+    "truncatedBlockCount": 0,
+    "inputCoverage": "COMPLETE",
+    "coverageReasons": []
+  },
+  "stage": {
+    "inputStatus": "RESPONDED",
+    "inputReason": null,
+    "requestIdentity": "VERIFIED",
+    "requestSha256": "e8ebdfe67f2d7035703ee519c9f3ef3af5b80c7a6a4ccac8951f1cddddbac2c4",
+    "responseId": "resp_synthetic_company",
+    "responseStatus": "completed",
+    "status": "COMPLETED",
+    "source": "BE_STORED_RESPONSE"
+  },
+  "overallStatus": "COMPLETE",
+  "overallReason": null,
+  "contentCheck": {
+    "status": "NO_REJECTIONS",
+    "rejectedCandidates": 0,
+    "rejectedOutputs": 0,
+    "rejectedFields": 0,
+    "rejectedFieldReasons": {},
+    "unresolvedFields": 0,
+    "reviewReasonCounts": {}
+  },
+  "typeStatuses": {
+    "PROJECT": {
+      "status": "SUCCEEDED",
+      "reason": null,
+      "candidateCount": 1,
+      "rejectedCount": 0
+    },
+    "CERTIFICATION": {
+      "status": "NOT_REQUESTED",
+      "reason": null,
+      "candidateCount": null,
+      "rejectedCount": null
+    }
+  },
+  "fieldCoverage": {
+    "PROJECT": {
+      "projectName": {
+        "EXTRACTED": 1
+      },
+      "client": {
+        "NOT_IN_RESPONSE": 1
+      },
+      "contractorName": {
+        "NOT_IN_RESPONSE": 1
+      },
+      "contractDate": {
+        "NOT_IN_RESPONSE": 1
+      },
+      "periodStart": {
+        "NOT_IN_RESPONSE": 1
+      },
+      "periodEnd": {
+        "NOT_IN_RESPONSE": 1
+      },
+      "totalAmount": {
+        "EXTRACTED": 1
+      },
+      "shareAmount": {
+        "NOT_IN_RESPONSE": 1
+      },
+      "shareRate": {
+        "NOT_IN_RESPONSE": 1
+      },
+      "partyRole": {
+        "NOT_IN_RESPONSE": 1
+      },
+      "performanceStatus": {
+        "NOT_IN_RESPONSE": 1
+      }
+    }
+  },
+  "documentKind": null,
+  "candidates": [
+    {
+      "type": "PROJECT",
+      "status": "AI_DRAFT",
+      "proposalStatus": "PROPOSED",
+      "reviewRequired": true,
+      "userConfirmation": "PENDING",
+      "confidence": null,
+      "fields": {
+        "projectName": {
+          "status": "EXTRACTED",
+          "value": "가상기업 문서관리 구축",
+          "sourceText": "가상기업 문서관리 구축",
+          "evidence": {
+            "spanKey": "SYN-b1@f7675e2ab812",
+            "blockId": "SYN-b1",
+            "blockIndex": 1,
+            "locationKind": "PDF_BLOCK",
+            "location": {
+              "page": 1,
+              "block": 1,
+              "bbox": [
+                0.0,
+                0.0,
+                1.0,
+                1.0
+              ]
+            },
+            "kind": "TEXT",
+            "quote": "사업명: 가상기업 문서관리 구축",
+            "quoteSha256": "fb06492647367711a95c5319994df607e3ef970fdab532fc9a3370a4d85e609b",
+            "match": {
+              "start": 5,
+              "end": 17,
+              "text": "가상기업 문서관리 구축",
+              "in": "PROJECTED_TEXT",
+              "projectedEqualsRaw": true
+            }
+          },
+          "labelContext": "LABEL_FOUND",
+          "reviewReasons": [],
+          "rejectedReason": null,
+          "modelOutput": {
+            "src": 1,
+            "text": "[PII:TEXT_1]"
+          },
+          "fieldCandidateId": "cand-09a593825e09f76a.projectName"
+        },
+        "client": {
+          "status": "NOT_IN_RESPONSE",
+          "value": null,
+          "sourceText": null,
+          "evidence": null,
+          "labelContext": null,
+          "reviewReasons": [],
+          "rejectedReason": null,
+          "modelOutput": null,
+          "fieldCandidateId": "cand-09a593825e09f76a.client"
+        },
+        "contractorName": {
+          "status": "NOT_IN_RESPONSE",
+          "value": null,
+          "sourceText": null,
+          "evidence": null,
+          "labelContext": null,
+          "reviewReasons": [],
+          "rejectedReason": null,
+          "modelOutput": null,
+          "fieldCandidateId": "cand-09a593825e09f76a.contractorName"
+        },
+        "contractDate": {
+          "status": "NOT_IN_RESPONSE",
+          "value": null,
+          "sourceText": null,
+          "evidence": null,
+          "labelContext": null,
+          "reviewReasons": [],
+          "rejectedReason": null,
+          "modelOutput": null,
+          "fieldCandidateId": "cand-09a593825e09f76a.contractDate"
+        },
+        "periodStart": {
+          "status": "NOT_IN_RESPONSE",
+          "value": null,
+          "sourceText": null,
+          "evidence": null,
+          "labelContext": null,
+          "reviewReasons": [],
+          "rejectedReason": null,
+          "modelOutput": null,
+          "fieldCandidateId": "cand-09a593825e09f76a.periodStart"
+        },
+        "periodEnd": {
+          "status": "NOT_IN_RESPONSE",
+          "value": null,
+          "sourceText": null,
+          "evidence": null,
+          "labelContext": null,
+          "reviewReasons": [],
+          "rejectedReason": null,
+          "modelOutput": null,
+          "fieldCandidateId": "cand-09a593825e09f76a.periodEnd"
+        },
+        "totalAmount": {
+          "status": "EXTRACTED",
+          "value": 300000000,
+          "sourceText": "300,000,000원",
+          "evidence": {
+            "spanKey": "SYN-b10@f7675e2ab812",
+            "blockId": "SYN-b10",
+            "blockIndex": 10,
+            "locationKind": "PDF_BLOCK",
+            "location": {
+              "page": 1,
+              "block": 10,
+              "bbox": [
+                0.0,
+                0.0,
+                1.0,
+                1.0
+              ]
+            },
+            "kind": "TEXT",
+            "quote": "계약금액: 300,000,000원",
+            "quoteSha256": "06ab2b47221920430267b260eccb46670faabe9a0f7c0e54dea0d32189a72160",
+            "match": {
+              "start": 6,
+              "end": 18,
+              "text": "300,000,000원",
+              "in": "PROJECTED_TEXT",
+              "projectedEqualsRaw": true
+            }
+          },
+          "labelContext": "LABEL_FOUND",
+          "reviewReasons": [],
+          "rejectedReason": null,
+          "modelOutput": {
+            "src": 10,
+            "text": "300,000,000원"
+          },
+          "currency": "KRW",
+          "fieldCandidateId": "cand-09a593825e09f76a.totalAmount"
+        },
+        "shareAmount": {
+          "status": "NOT_IN_RESPONSE",
+          "value": null,
+          "sourceText": null,
+          "evidence": null,
+          "labelContext": null,
+          "reviewReasons": [],
+          "rejectedReason": null,
+          "modelOutput": null,
+          "fieldCandidateId": "cand-09a593825e09f76a.shareAmount"
+        },
+        "shareRate": {
+          "status": "NOT_IN_RESPONSE",
+          "value": null,
+          "sourceText": null,
+          "evidence": null,
+          "labelContext": null,
+          "reviewReasons": [],
+          "rejectedReason": null,
+          "modelOutput": null,
+          "fieldCandidateId": "cand-09a593825e09f76a.shareRate"
+        },
+        "partyRole": {
+          "status": "NOT_IN_RESPONSE",
+          "value": null,
+          "sourceText": null,
+          "evidence": null,
+          "labelContext": null,
+          "reviewReasons": [],
+          "rejectedReason": null,
+          "modelOutput": null,
+          "fieldCandidateId": "cand-09a593825e09f76a.partyRole"
+        },
+        "performanceStatus": {
+          "status": "NOT_IN_RESPONSE",
+          "value": null,
+          "sourceText": null,
+          "evidence": null,
+          "labelContext": null,
+          "reviewReasons": [],
+          "rejectedReason": null,
+          "modelOutput": null,
+          "fieldCandidateId": "cand-09a593825e09f76a.performanceStatus"
+        }
+      },
+      "reviewReasons": [],
+      "modelReview": [],
+      "unknownFields": [],
+      "candidateId": "cand-09a593825e09f76a"
+    }
+  ],
+  "rejectedOutputs": [],
+  "modelNotFound": [],
+  "modelReview": [],
+  "nextModelRequest": null,
+  "humanReview": "PENDING",
+  "automaticProfileAdoptionAllowed": false,
+  "notes": [
+    "인용문(quote)은 저장된 파싱 결과 블록 원문이며 모델 출력 문장이 아니다. 값은 복원한 원문 부분 문자열에서 읽었다.",
+    "모든 후보는 AI_DRAFT이며 사용자 확인(6.13) 전에는 프로필에 반영하지 않는다.",
+    "confidence는 만들지 않는다. 검증 규칙은 원문 위치·라벨 문맥·형식만 확인하며 의미상 사실을 증명하지 않는다.",
+    "candidateCount 0은 처리한 입력에서 찾지 못했다는 뜻이며 문서에 없다는 증명이 아니다.",
+    "overallStatus는 처리 완전성이다. 거절된 값이 있는지는 contentCheck로 본다."
+  ],
+  "timing": {},
+  "resultContentSha256": "52f436616a0985b52e82b3275d78e926cf75e5026b8f342d21beb83a9eed3213"
+}

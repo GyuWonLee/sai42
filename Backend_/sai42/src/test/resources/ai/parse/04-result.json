@@ -1,0 +1,311 @@
+{
+  "resultEnvelopeVersion": "parse-api-result-0.1",
+  "serviceJobId": "7febabb8-ba3e-481a-8325-e7e3c38a4798",
+  "attemptNo": 1,
+  "aiJobId": "apj-8262594ff6674cdd",
+  "documentDomain": "NOTICE",
+  "documentId": "de1e9dc3-a575-43c2-9be5-a7b68d6296c1",
+  "contentVersion": 1,
+  "noticeVersionId": "07ccb023-e935-4e7e-b39b-c2d90a2557d0",
+  "accessScope": {
+    "noticeVersionId": "07ccb023-e935-4e7e-b39b-c2d90a2557d0"
+  },
+  "file": {
+    "sha256": "21b8bf56e4bb082b749bc4400c8d54b7d27bf41968aba5e8f31546f6b37bed91",
+    "sizeBytes": 2494,
+    "declaredFormat": "PDF",
+    "detectedFormat": "PDF"
+  },
+  "parseIdentitySha256": "f8cdc13123ec94b5e0f13813db9fa92afd39d7cebec91683d56f469cd5bad564",
+  "parsedDocument": {
+    "parseSchemaVersion": "parse-local-0.1",
+    "parseResultId": "prs-d11838d63ecc408184ec2a849044d863",
+    "documentId": "de1e9dc3-a575-43c2-9be5-a7b68d6296c1",
+    "contentVersion": 1,
+    "documentDomain": "NOTICE",
+    "fileSha256": "21b8bf56e4bb082b749bc4400c8d54b7d27bf41968aba5e8f31546f6b37bed91",
+    "documentStatus": "PARSED",
+    "versions": {
+      "pipelineVersion": "integrated-parse-0.1.0",
+      "parserVersion": "pymupdf-blocks-1",
+      "segmentationVersion": "seg-v2",
+      "ocrEngineVersion": null
+    },
+    "coverage": {
+      "state": "COMPLETE",
+      "processedUnits": [
+        "page:1"
+      ],
+      "missingUnits": [],
+      "reasons": []
+    },
+    "blocks": [
+      {
+        "blockId": "de1e9dc3-a575-43c2-9be5-a7b68d6296c1-p1-b1",
+        "documentId": "de1e9dc3-a575-43c2-9be5-a7b68d6296c1",
+        "order": 1,
+        "kind": "TEXT",
+        "locationKind": "PDF_BLOCK",
+        "location": {
+          "page": 1,
+          "block": 1,
+          "bbox": [
+            60.0,
+            69.0,
+            225.0,
+            82.19999694824219
+          ]
+        },
+        "text": "계약실적증명서 (합성 예시)",
+        "textSha256": "a5a2f87b5a5bda356a05994d1e9ca1b7c857e6fccf380581eaa5fa524cd1140d",
+        "spanKey": "de1e9dc3-a575-43c2-9be5-a7b68d6296c1-p1-b1@5dbe498a0444",
+        "normalizedText": "계약실적증명서 (합성 예시)"
+      },
+      {
+        "blockId": "de1e9dc3-a575-43c2-9be5-a7b68d6296c1-p1-b2",
+        "documentId": "de1e9dc3-a575-43c2-9be5-a7b68d6296c1",
+        "order": 2,
+        "kind": "TEXT",
+        "locationKind": "PDF_BLOCK",
+        "location": {
+          "page": 1,
+          "block": 2,
+          "bbox": [
+            60.0,
+            97.0,
+            291.0,
+            110.19999694824219
+          ]
+        },
+        "text": "업체명: 가나다소프트 주식회사 (가상)",
+        "textSha256": "0e5b5a462e7aabf8127f9a2d6718a3fa39f13e68b7fcabc8f663d6d4667f836e",
+        "spanKey": "de1e9dc3-a575-43c2-9be5-a7b68d6296c1-p1-b2@5dbe498a0444",
+        "normalizedText": "업체명: 가나다소프트 주식회사 (가상)"
+      },
+      {
+        "blockId": "de1e9dc3-a575-43c2-9be5-a7b68d6296c1-p1-b3",
+        "documentId": "de1e9dc3-a575-43c2-9be5-a7b68d6296c1",
+        "order": 3,
+        "kind": "TEXT",
+        "locationKind": "PDF_BLOCK",
+        "location": {
+          "page": 1,
+          "block": 3,
+          "bbox": [
+            60.0,
+            125.0,
+            313.0,
+            138.1999969482422
+          ]
+        },
+        "text": "계약명: 합성 공공데이터 수집 시스템 구축",
+        "textSha256": "11a244062358e753e845f75b2118f67a7f7af6c8ff9e0efedbb21bed58ee8448",
+        "spanKey": "de1e9dc3-a575-43c2-9be5-a7b68d6296c1-p1-b3@5dbe498a0444",
+        "normalizedText": "계약명: 합성 공공데이터 수집 시스템 구축"
+      },
+      {
+        "blockId": "de1e9dc3-a575-43c2-9be5-a7b68d6296c1-p1-b4",
+        "documentId": "de1e9dc3-a575-43c2-9be5-a7b68d6296c1",
+        "order": 4,
+        "kind": "TEXT",
+        "locationKind": "PDF_BLOCK",
+        "location": {
+          "page": 1,
+          "block": 4,
+          "bbox": [
+            60.0,
+            153.0,
+            445.0,
+            166.1999969482422
+          ]
+        },
+        "text": "계약기간: 2024. 03. 01. ~ 2024. 12. 31.",
+        "textSha256": "a2f107fc203adc5af3f8fbe98cb25b24eadf31b7a399117c3d12a68e07d6e60b",
+        "spanKey": "de1e9dc3-a575-43c2-9be5-a7b68d6296c1-p1-b4@5dbe498a0444",
+        "normalizedText": "계약기간: 2024. 03. 01. ~ 2024. 12. 31."
+      },
+      {
+        "blockId": "de1e9dc3-a575-43c2-9be5-a7b68d6296c1-p1-b5",
+        "documentId": "de1e9dc3-a575-43c2-9be5-a7b68d6296c1",
+        "order": 5,
+        "kind": "TEXT",
+        "locationKind": "PDF_BLOCK",
+        "location": {
+          "page": 1,
+          "block": 5,
+          "bbox": [
+            60.0,
+            181.0,
+            379.0,
+            194.1999969482422
+          ]
+        },
+        "text": "계약금액: 금 384,500,000원 (부가세 포함)",
+        "textSha256": "ee6178c4be9c4c0b9426266b2410ecb441c0e52d49d0f9d0939fe35d6a69306a",
+        "spanKey": "de1e9dc3-a575-43c2-9be5-a7b68d6296c1-p1-b5@5dbe498a0444",
+        "normalizedText": "계약금액: 금 384,500,000원 (부가세 포함)"
+      },
+      {
+        "blockId": "de1e9dc3-a575-43c2-9be5-a7b68d6296c1-p1-b6",
+        "documentId": "de1e9dc3-a575-43c2-9be5-a7b68d6296c1",
+        "order": 6,
+        "kind": "TEXT",
+        "locationKind": "PDF_BLOCK",
+        "location": {
+          "page": 1,
+          "block": 6,
+          "bbox": [
+            60.0,
+            209.0,
+            269.0,
+            222.1999969482422
+          ]
+        },
+        "text": "지분율: 60% (공동수급 대표사)",
+        "textSha256": "9411df9928d5c7b5901e013644823fcf9b3c10a139292fb4f9963ee321274e85",
+        "spanKey": "de1e9dc3-a575-43c2-9be5-a7b68d6296c1-p1-b6@5dbe498a0444",
+        "normalizedText": "지분율: 60% (공동수급 대표사)"
+      },
+      {
+        "blockId": "de1e9dc3-a575-43c2-9be5-a7b68d6296c1-p1-b7",
+        "documentId": "de1e9dc3-a575-43c2-9be5-a7b68d6296c1",
+        "order": 7,
+        "kind": "TEXT",
+        "locationKind": "PDF_BLOCK",
+        "location": {
+          "page": 1,
+          "block": 7,
+          "bbox": [
+            60.0,
+            237.0,
+            258.0,
+            250.1999969482422
+          ]
+        },
+        "text": "하도급 실적이 아님을 확인합니다.",
+        "textSha256": "4852b1d9f2271c101273c415ea277e76669b4845d31ad3c527752f019372f84f",
+        "spanKey": "de1e9dc3-a575-43c2-9be5-a7b68d6296c1-p1-b7@5dbe498a0444",
+        "normalizedText": "하도급 실적이 아님을 확인합니다."
+      }
+    ],
+    "units": [
+      {
+        "unitId": "seg-v2:5dbe498a0444:0",
+        "n": 0,
+        "page": 1,
+        "blockIds": [
+          "de1e9dc3-a575-43c2-9be5-a7b68d6296c1-p1-b1",
+          "de1e9dc3-a575-43c2-9be5-a7b68d6296c1-p1-b2",
+          "de1e9dc3-a575-43c2-9be5-a7b68d6296c1-p1-b3",
+          "de1e9dc3-a575-43c2-9be5-a7b68d6296c1-p1-b4",
+          "de1e9dc3-a575-43c2-9be5-a7b68d6296c1-p1-b5",
+          "de1e9dc3-a575-43c2-9be5-a7b68d6296c1-p1-b6",
+          "de1e9dc3-a575-43c2-9be5-a7b68d6296c1-p1-b7"
+        ],
+        "charCount": 166,
+        "text": "계약실적증명서 (합성 예시)\n업체명: 가나다소프트 주식회사 (가상)\n계약명: 합성 공공데이터 수집 시스템 구축\n계약기간: 2024. 03. 01. ~ 2024. 12. 31.\n계약금액: 금 384,500,000원 (부가세 포함)\n지분율: 60% (공동수급 대표사)\n하도급 실적이 아님을 확인합니다."
+      }
+    ],
+    "blocksSha256": "5dbe498a0444d280b08a4e65fc99e920afd6ad8741526af41bb20240f0421ad0",
+    "warnings": [
+      {
+        "code": "TABLE_STRUCTURE_NOT_EXTRACTED",
+        "units": [],
+        "message": "PDF 블록은 표 행·열을 복원하지 않습니다. 한 블록에 여러 셀이 섞일 수 있습니다."
+      },
+      {
+        "code": "READING_ORDER_NOT_GUARANTEED",
+        "units": [],
+        "message": "다단·표·글상자 문서의 읽기 순서를 보장하지 않습니다(PyMuPDF 블록 순서)."
+      },
+      {
+        "code": "HEADING_HIERARCHY_NOT_EXTRACTED",
+        "units": [],
+        "message": "제목 계층을 추출하지 않습니다. PDF 블록 kind는 모두 TEXT입니다."
+      }
+    ],
+    "extensions": {
+      "parseApi": {
+        "format": {
+          "declared": "PDF",
+          "declaredNormalized": "PDF",
+          "detected": "PDF"
+        },
+        "parserLibraries": {
+          "pymupdf": "1.28.2",
+          "lxml": "6.1.3",
+          "python-hwpx": "6.8.0",
+          "docling": "2.140.0",
+          "docling-core": "2.105.0",
+          "python-docx": "1.2.0"
+        },
+        "normalizationVersion": "norm-nfc-ws-ctl-2",
+        "ocr": {
+          "status": "NOT_ATTEMPTED",
+          "reason": "OCR_NOT_ENABLED",
+          "mode": "OFF",
+          "unitsThatMayNeedOcr": []
+        },
+        "requestedOutputs": [
+          "BLOCKS",
+          "UNITS"
+        ],
+        "processingUnits": [
+          {
+            "unit": "page:1",
+            "status": "TEXT",
+            "blockCount": 7,
+            "charCount": 160,
+            "imageAreaRatio": 0.0
+          }
+        ],
+        "segmentation": {
+          "state": "DONE",
+          "duplicatePages": [],
+          "excludedBlocks": [],
+          "blockAliases": {},
+          "allSourceBlocksAccountedFor": true
+        },
+        "scan": {
+          "status": "NOT_DETECTED",
+          "pagesWithoutText": [],
+          "pagesWithLargeImages": [],
+          "note": "이미지만 있는 쪽·큰 그림이 있는 쪽은 스캔 '의심'이며 확정이 아닙니다. OCR은 실행하지 않았습니다."
+        },
+        "error": null,
+        "textStats": {
+          "blockCount": 7,
+          "charCount": 160
+        },
+        "locationSpec": {
+          "PDF_BLOCK": "page: 1-based page; block: 1-based index among all PyMuPDF text blocks of the page (empty blocks counted, as ingest); bbox: [x0, y0, x1, y1] PDF points, origin top-left"
+        }
+      },
+      "integration": {
+        "version": "integration-ext-0.1",
+        "textSource": "PDF_TEXT_LAYER",
+        "normalization": {
+          "normalizedText": "norm-nfc-ws-ctl-2",
+          "projectionText": "control-to-space-1"
+        },
+        "coverageDetail": {
+          "unread": [],
+          "partial": [],
+          "criteria": {
+            "imageAreaRatioPartial": 0.3,
+            "replacementCharsPartial": 1,
+            "note": "그림 면적 비율과 U+FFFD 기준만 사용했다. 작은 그림 속 글자·벡터 도형 속 글자는 확인하지 않았다."
+          }
+        },
+        "characters": {
+          "totals": {},
+          "byUnit": {}
+        },
+        "blocks": {}
+      }
+    }
+  },
+  "createdAt": "2026-11-02T02:55:13Z",
+  "humanReview": "PENDING",
+  "resultContentSha256": "a2e2dc1bb922f9ec9716502834537cff6b597910bd06f8955cbf82c6b2ee7c11"
+}

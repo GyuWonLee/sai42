@@ -1,0 +1,145 @@
+{
+  "resultEnvelopeVersion": "parse-api-result-0.1",
+  "serviceJobId": "6e622195-daaf-4cbe-8300-be06e034d7b2",
+  "attemptNo": 1,
+  "aiJobId": "apj-d56842d445544c97",
+  "documentDomain": "NOTICE",
+  "documentId": "4d5cd786-e4a7-4060-aa2d-cb73c2afb7f9",
+  "contentVersion": 1,
+  "noticeVersionId": "0d84665c-beec-48a6-b8f1-f712b25fab1e",
+  "accessScope": {
+    "noticeVersionId": "0d84665c-beec-48a6-b8f1-f712b25fab1e"
+  },
+  "file": {
+    "sha256": "317b32c143692b9939c197f6a5df54f9698df9a4882fe8bf19608968662be4fa",
+    "sizeBytes": 6,
+    "declaredFormat": "PDF",
+    "detectedFormat": "PDF"
+  },
+  "parseIdentitySha256": "2f54762f17f044c0255ed8c01f5e8b751f799b821e583ecdcbec82f8f72e0000",
+  "parsedDocument": {
+    "parseSchemaVersion": "parse-local-0.1",
+    "parseResultId": "prs-dcb546a707d84df3890767929d23b50f",
+    "documentId": "4d5cd786-e4a7-4060-aa2d-cb73c2afb7f9",
+    "contentVersion": 1,
+    "documentDomain": "NOTICE",
+    "fileSha256": "317b32c143692b9939c197f6a5df54f9698df9a4882fe8bf19608968662be4fa",
+    "documentStatus": "PARSED",
+    "versions": {
+      "pipelineVersion": "integrated-parse-0.1.0",
+      "parserVersion": "synthetic-contract",
+      "segmentationVersion": "seg-v2",
+      "ocrEngineVersion": null
+    },
+    "coverage": {
+      "state": "COMPLETE",
+      "processedUnits": [
+        "page:1"
+      ],
+      "missingUnits": [],
+      "reasons": []
+    },
+    "blocks": [
+      {
+        "blockId": "4d5cd786-e4a7-4060-aa2d-cb73c2afb7f9-b1",
+        "documentId": "4d5cd786-e4a7-4060-aa2d-cb73c2afb7f9",
+        "order": 1,
+        "kind": "TEXT",
+        "locationKind": "PDF_BLOCK",
+        "location": {
+          "page": 1,
+          "block": 1,
+          "bbox": [
+            0,
+            0,
+            10,
+            10
+          ]
+        },
+        "text": "synthetic contract paragraph",
+        "textSha256": "f7b2c32e3a512f09a479fdfc6c6da383347048ccdc897beb303bcc337f978e19",
+        "spanKey": "4d5cd786-e4a7-4060-aa2d-cb73c2afb7f9-b1@f49cf86f57b5",
+        "normalizedText": "synthetic contract paragraph"
+      }
+    ],
+    "units": [
+      {
+        "unitId": "seg-v2:f49cf86f57b5:0",
+        "n": 0,
+        "page": 1,
+        "blockIds": [
+          "4d5cd786-e4a7-4060-aa2d-cb73c2afb7f9-b1"
+        ],
+        "charCount": 28,
+        "text": "synthetic contract paragraph"
+      }
+    ],
+    "blocksSha256": "f49cf86f57b50c03ed82b05fab8898105568dbb4f7e76e30df22e3bd239f0a6e",
+    "warnings": [],
+    "extensions": {
+      "parseApi": {
+        "format": {
+          "declared": "PDF",
+          "declaredNormalized": "PDF",
+          "detected": "PDF"
+        },
+        "parserLibraries": {},
+        "normalizationVersion": "norm-nfc-ws-ctl-2",
+        "ocr": {
+          "status": "NOT_ATTEMPTED",
+          "reason": "OCR_NOT_ENABLED",
+          "mode": "OFF",
+          "unitsThatMayNeedOcr": []
+        },
+        "requestedOutputs": [
+          "BLOCKS",
+          "UNITS"
+        ],
+        "processingUnits": [],
+        "segmentation": {
+          "state": "DONE",
+          "duplicatePages": [],
+          "excludedBlocks": [],
+          "blockAliases": {},
+          "allSourceBlocksAccountedFor": true
+        },
+        "scan": {
+          "status": "NOT_CHECKED"
+        },
+        "error": null,
+        "textStats": {
+          "blockCount": 1,
+          "charCount": 28
+        },
+        "locationSpec": {
+          "PDF_BLOCK": "page: 1-based page; block: 1-based index among all PyMuPDF text blocks of the page (empty blocks counted, as ingest); bbox: [x0, y0, x1, y1] PDF points, origin top-left"
+        }
+      },
+      "integration": {
+        "version": "integration-ext-0.1",
+        "textSource": "PDF_TEXT_LAYER",
+        "normalization": {
+          "normalizedText": "norm-nfc-ws-ctl-2",
+          "projectionText": "control-to-space-1"
+        },
+        "coverageDetail": {
+          "unread": [],
+          "partial": [],
+          "criteria": {
+            "imageAreaRatioPartial": 0.3,
+            "replacementCharsPartial": 1,
+            "note": "그림 면적 비율과 U+FFFD 기준만 사용했다. 작은 그림 속 글자·벡터 도형 속 글자는 확인하지 않았다."
+          }
+        },
+        "characters": {
+          "totals": {},
+          "byUnit": {}
+        },
+        "blocks": {}
+      }
+    }
+  },
+  "createdAt": "2026-11-05T01:50:27Z",
+  "humanReview": "PENDING",
+  "resultContentSha256": "b213ade01611d84e603ba3badac6d7ca791fa9b13f1a5979dbba6439ebd6179c"
+}

@@ -1,0 +1,10 @@
+# Optional OCR child environment (task 117). Separate from the API (api.lock.txt), parser (parser.in) and CI
+# (ci.in) environments; nothing here is installed by CI. Direct dependencies of notice_ai.integration_api.ocr.worker:
+rapidocr==3.10.0
+onnxruntime==1.31.1
+pymupdf==1.28.2
+pillow==12.3.0
+numpy==2.5.4
+opencv-python-headless==5.0.0.93
+# Models are NOT packages: the two ONNX files (policy.OCR_MODEL_FILES, SHA256-checked) are given by
+# NOTICE_AI_OCR_MODEL_DIR and never downloaded at runtime.

@@ -1,0 +1,606 @@
+# 공통 설정. 비밀값은 환경 변수로만 받는다.
+# local 프로필만 .env를 읽는다(application-local.yml). dev·prod는 인프라가 주입한 환경 변수를 쓴다.
+spring:
+  application:
+    name: sai42
+  datasource:
+    url: jdbc:postgresql://${DB_HOST}:${DB_PORT:5432}/${DB_NAME}
+    username: ${DB_USERNAME}
+    password: ${DB_PASSWORD}
+  jpa:
+    open-in-view: false
+    hibernate:
+      ddl-auto: validate
+    properties:
+      hibernate:
+        jdbc:
+          time_zone: UTC
+  flyway:
+    enabled: true
+    locations: classpath:db/migration
+    out-of-order: false
+  # 가입 인증 메일(SMTP). 메일 서비스는 미정이며 정해지면 MAIL_*만 채운다. MAIL_HOST가 없으면 발송 시 502
+  mail:
+    host: ${MAIL_HOST:}
+    port: ${MAIL_PORT:587}
+    username: ${MAIL_USERNAME:}
+    password: ${MAIL_PASSWORD:}
+    properties:
+      mail.smtp.auth: true
+      mail.smtp.starttls.enable: true
+      # SMTP가 응답하지 않을 때 요청 스레드가 묶이지 않도록 5초로 제한(ms)
+      mail.smtp.connectiontimeout: 5000
+      mail.smtp.timeout: 5000
+      mail.smtp.writetimeout: 5000
+  data:
+    redis:
+      host: ${REDIS_HOST}
+      port: ${REDIS_PORT:6379}
+      password: ${REDIS_PASSWORD:}
+  jackson:
+    time-zone: UTC
+    # 요청 본문의 정수 칸(Integer·Long)에 소수(0.9, 3.0)가 오면 잘라 받지 않고 거절한다(400 INVALID_REQUEST)
+    deserialization:
+      accept-float-as-int: false
+  servlet:
+    multipart:
+      max-file-size: 20MB
+      max-request-size: 25MB
+  # 예약 작업(@Scheduled) 스레드. 기본 1개면 긴 외부 수집이 프로필 확정·outbox 발송을 막는다.
+  # 개수 = 서로 막으면 안 되는 긴 작업(수집·프로필 확정·outbox 발송) 3 + 짧은 작업(회수·정리) 공용 1.
+  # DB 연결 풀(기본 10)을 API 요청과 나눠 쓰므로 긴 예약 작업이 늘면 같은 기준으로 다시 정한다.
+  # 각 작업은 DB 선점(SKIP LOCKED·lease)이라 동시에 돌아도 안전하고, 같은 작업은 자기 자신과 겹쳐 돌지 않는다.
+  task:
+    scheduling:
+      pool:
+        size: 4
+      thread-name-prefix: sai42-scheduling-
+
+server:
+  shutdown: graceful
+  # Nginx가 덧붙인 X-Forwarded-For를 Tomcat RemoteIpValve로 해석한다. 내부망(사설 IP) 프록시만 신뢰하므로
+  # 클라이언트가 임의로 보낸 X-Forwarded-For 앞부분은 클라이언트 IP로 쓰지 않는다(호출 제한 IP 기준).
+  forward-headers-strategy: native
+
+# 모든 로그 줄에 요청·비동기 작업 ID를 붙인다. 값이 없으면 빈칸으로 남는다.
+logging:
+  pattern:
+    correlation: "[req=%X{requestId:-} job=%X{jobId:-} event=%X{eventId:-} dispatch=%X{dispatchRequestId:-}] "
+
+management:
+  endpoints:
+    web:
+      exposure:
+        include: health
+  # 인프라 기동 판정용(인증 없음, 상세 미노출)
+  # liveness: 컨테이너 재시작 판정, readiness: 배포 성공 판정(DB·Redis 연결 포함)
+  endpoint:
+    health:
+      show-details: never
+      probes:
+        enabled: true
+      group:
+        readiness:
+          include: readinessState,db,redis
+
+sai42:
+  jwt:
+    secret: ${JWT_SECRET}
+    access-token-ttl: 15m
+  # 운영자 계정 초기 생성. 기본은 비어 있음. 운영 비밀 환경 변수로만 넣는다(비밀번호는 BCrypt 해시만):
+  # SAI42_OPERATOR_BOOTSTRAP_0_EMAIL, SAI42_OPERATOR_BOOTSTRAP_0_NAME, SAI42_OPERATOR_BOOTSTRAP_0_PASSWORDHASH
+  # 서버 시작 때 없으면 기업 연결 없는 OPERATOR로 만들고, 있으면 그대로 둔다. 설정에서 빼도 회수하지 않는다.
+  operator:
+    bootstrap: []
+  # 가입 이메일 인증(API 명세 6.1, ERD 11.4)과 로그인 세션(6.21, ERD 11.5). 비밀값이 없으면 기동하지 않는다.
+  auth:
+    email-verification:
+      secret: ${EMAIL_VERIFICATION_SECRET:}
+      code-ttl: 5m
+      resend-cooldown: 60s
+      challenge-ttl: 30m
+      proof-ttl: 10m
+      max-failures: 5
+      # 메일을 보내지 않고 발급 응답에 코드를 담는다. local·test만 켠다. dev·prod에서 켜면 기동 실패
+      expose-dev-code: false
+      # 비밀번호 재설정 메일은 요청 밖(전용 실행기)에서 보낸다. 응답 시간·메일 실패로 가입 여부가 드러나지 않게(API 6.19B)
+      async-mail: true
+      # 인증 메일 발신 주소
+      mail-from: ${MAIL_FROM:sample-9a53795c@example.invalid}
+    session:
+      generation: ${AUTH_SESSION_GENERATION:g1}
+      absolute-ttl: 14d
+      max-sessions: 5
+      cookie-secure: ${REFRESH_COOKIE_SECURE:true}
+      cookie-path: /api/v1/auth
+      cookie-same-site: Lax
+      # 바뀐 직후 이 시간 안에 직전 refresh가 다시 오면(여러 탭 동시 갱신·응답 유실) 세션을 지우지 않고 같은 다음 토큰을 다시 준다
+      refresh-reuse-grace: 20s
+    # 호출 제한(ERD 11.6.2, API 6.1·6.21). 고정 윈도 카운터이며 일 단위는 한국 시각 자정 기준이다.
+    # 대상 식별자는 EMAIL_VERIFICATION_SECRET에서 목적별로 파생한 HMAC으로 Redis 키에 넣는다(원문 미저장).
+    rate-limit:
+      email-send-per-email: { max: 10, window: 1d }
+      email-send-per-ip: { max: 30, window: 1h }
+      email-verify-per-email: { max: 20, window: 10m }
+      email-verify-per-ip: { max: 100, window: 10m }
+      login-per-account: { max: 10, window: 15m }
+      login-per-ip: { max: 100, window: 15m }
+      # 가입 중 기업 확인(국세청·금융위·나라장터 조회 전). 가입 전이라 사용자 대신 challenge 기준
+      company-lookup-per-challenge: { max: 10, window: 1m }
+      company-lookup-per-ip: { max: 60, window: 1m }
+      company-lookup-per-business: { max: 20, window: 1m }
+      # 로그인한 사용자의 현재 비밀번호 확인(비밀번호 변경·탈퇴 공용)
+      password-confirm-per-user: { max: 5, window: 15m }
+  # refresh 쿠키를 쓰므로 FE 출처를 쉼표로 구분해 명시한다.
+  cors:
+    allowed-origins: ${CORS_ALLOWED_ORIGINS:}
+  # 파일 저장소. local 또는 s3. AWS 키는 SDK 기본 자격증명 체인으로 주입한다.
+  file-storage:
+    type: ${FILE_STORAGE_TYPE:local}
+    local-root: ${FILE_STORAGE_LOCAL_ROOT:./storage}
+    signing-secret: ${FILE_SIGNING_SECRET:}
+    signed-url-base: ${FILE_STORAGE_SIGNED_URL_BASE:http://localhost:8080}
+    signed-url-max-ttl: 10m
+    s3:
+      bucket: ${S3_BUCKET:}
+      region: ${AWS_REGION:ap-northeast-2}
+      max-upload-bytes: ${S3_MAX_UPLOAD_BYTES:20971520}
+  # 가입 약관 동의(API 6.2·6.23). true면 지금 적용 중인 필수 약관에 모두 동의해야 가입된다. 약관 본문 마이그레이션과
+  # 화면 반영이 끝난 뒤 운영에서 켠다(false면 보낸 동의만 검사·저장하고 빠져도 막지 않음)
+  policy:
+    consent-required: ${SIGNUP_CONSENT_REQUIRED:false}
+  # 약관에 적은 보유 기간이 지난 기록 파기(145 동의 기록: 탈퇴 후 1년, 141 운영 처리 기록: 1년). 매일 한 번 소유자 함수
+  # fn_be1_purge_expired_retention으로 배치 크기씩 지운다(기간은 함수 안에 고정)
+  retention:
+    purge:
+      enabled: true
+      cron: "0 20 4 * * *"
+      batch-size: 1000
+  # 알림 메일 예약·발송(NTF-002, ERD 147). 기본 꺼짐. 설정(146)을 켜고 수신 동의(145)한 사용자에게만 만든다.
+  # 예약은 서울 06:00~22:00 30분마다, 정정은 최근 correction-window 안의 버전만 알린다
+  notification:
+    delivery:
+      enabled: ${NOTIFICATION_DELIVERY_ENABLED:false}
+      correction-window: 3d
+      digest-top-count: 3
+      # 발송: 1분마다 대기 행을 가져가 같은 사람·같은 종류를 한 통으로 보낸다. 연결·인증 실패만 다시 시도하고,
+      # 보냈는지 모르면(전송 중 오류, 선점 시간 초과) UNKNOWN으로 두고 다시 보내지 않는다
+      send-interval: 1m
+      batch-size: 20
+      lease: 10m
+      max-attempts: 3
+      retry-backoff: 5m
+      retention: 90d
+      # 메일 안 링크. 화면 경로는 FE와 맞춘다
+      frontend-base-url: ${FRONTEND_BASE_URL:}
+      links:
+        notice: /notices/{noticeId}
+        recommendations: /home
+        settings: /settings
+      # 정정 알림은 근무 시간(서울 평일 09:00~18:00)에만 만든다. 밤·주말 정정은 다음 평일 09:00에 보낸다(correction-window 3d 안)
+      correction-hours:
+        start: "09:00"
+        end: "18:00"
+        weekdays-only: true
+  # 마지막 연결 회원이 떠난 기업의 회원 작성 자료 정리(ERD 156). 보관 기간 안에 다시 연결되면 취소, 지나면 정리
+  company:
+    abandonment:
+      retention: 30d
+      interval: 1h
+      lease: 30m
+      retry-backoff: 1h
+      batch-size: 20
+  # 기업 문서 파일 정리(076): 대기 시간이 지난 업로드 예약과 멈추거나 실패한 삭제를 지운다
+  document:
+    upload-cleanup-interval: 10m
+    upload-pending-timeout: 30m
+    # 업로드된 문서 AI 처리(API 9.1·9.2). AI 주소(ai-service.base-url)가 없으면 동작하지 않는다
+    processing:
+      # 작업 주기이자 AI 상태 확인 간격(문서 하나 처리가 보통 5~10초)
+      interval: 2s
+      poll-interval: 2s
+      signed-url-ttl: 5m
+      lease: 2m
+      max-attempts: 3
+      # 값 추출(GMS 호출, API 명세 9.3). GMS 키는 AI 대화와 같이 쓰므로 비용 한도 장치가 생긴 뒤 켠다
+      extraction-enabled: ${DOCUMENT_EXTRACTION_ENABLED:false}
+      # 같은 기업의 같은 파일(내용 해시)의 GMS 호출 수(자동 재시도·다시 처리·지우고 다시 올린 문서 합계). 요청이 가지 않은 연결 실패와 429만 자동으로 다시 부른다
+      max-model-calls: 3
+      retry-backoff: 30s
+      processing-timeout: 15m
+      batch-size: 10
+      # AI 검색 색인 등록(API 명세 9.7). AI 색인 API가 준비되면 켠다
+      index-enabled: ${DOCUMENT_INDEX_ENABLED:false}
+      index-retry-backoff: 5m
+      # 색인 만료(AI 파싱 결과 보관 7일)보다 이만큼 먼저 색인 전용 재파싱으로 갱신한다(077 시도·GMS 없음)
+      index-refresh-before: 1d
+    # 값 추출 GMS 예산(`company` 문서 추출 몫). 단위는 GMS 크레딧. 호출 전 예상 비용을 예약하고 usage로 정산한다.
+    # 단가(prices)가 없는 모델은 부르지 않는다: 잔액·현행 단가를 대조한 뒤 인프라가 넣는다
+    # (예: SAI42_DOCUMENT_GMSBUDGET_PRICES_0_MODEL=gpt-6.1-sol, _0_INPUT=0.02, _0_OUTPUT=0.1, 모델명에 점이 있어 목록으로 받는다).
+    gms-budget:
+      daily-credit-limit: ${GMS_DOCUMENT_DAILY_CREDIT_LIMIT:32000}
+      total-credit-limit: ${GMS_DOCUMENT_TOTAL_CREDIT_LIMIT:320000}
+      # 이 장부 이전에 이미 쓴 크레딧(누적을 0부터 세지 않게)
+      prior-used-credits: ${GMS_DOCUMENT_PRIOR_USED_CREDITS:0}
+      call-credit-limit: 1200
+      document-version-credit-limit: 3600
+      # 입력 토큰 추정(요청 글자 수 × 계수). 한국어를 고려해 1글자 = 1토큰으로 보수적으로 잡는다
+      input-tokens-per-char: 1.0
+      price-version: ${GMS_PRICE_VERSION:unset}
+      prices: []
+    # 원본 보기용 PDF 변환(API 6.12A). 공용 부품은 공고 첨부도 쓴다. 변환기(`tools/document-preview/convert.py`)가 설치된 서버에서만 켠다
+    preview:
+      enabled: ${DOCUMENT_PREVIEW_ENABLED:false}
+      python: ${DOCUMENT_PREVIEW_PYTHON:python3}
+      script: ${DOCUMENT_PREVIEW_SCRIPT:./tools/document-preview/convert.py}
+      work-dir: ${DOCUMENT_PREVIEW_WORK_DIR:./data/document-previews}
+      # 변환기 자체 상한 120초 + 여유. 넘으면 프로세스를 강제 종료한다
+      timeout: 150s
+      max-bytes: 50MB
+      # 서버당 동시 1건. 이만큼 기다려도 자리가 안 나면 BUSY(횟수를 세지 않고 다시)
+      busy-wait: 2s
+      # 변환기 설치·설정 오류(종료 코드 4)면 이 서버가 쉰다. 이 간격마다 convert.py --check로 확인해 통과하면 다시 돈다
+      setup-check-interval: 1m
+      # 쉬는 동안 오류 로그를 다시 남기는 간격
+      setup-alert-interval: 10m
+      # 기업 문서 변환 작업(ERD 157). 업로드 직후 대기에 넣고 주기마다 한 건씩 바꾼다
+      company:
+        interval: 5s
+        lease: 5m
+        max-attempts: 3
+        retry-backoff: 1m,10m
+        # 다른 변환이 자리를 쓰는 중(BUSY)·선점 뒤 설정 오류(SETUP)면 횟수 없이 이만큼 뒤에 다시
+        busy-retry: 5s
+        # HWP 원본 보기를 AI가 보관한 HWPX → 이 변환기로 만든다. 꺼져 있거나 HWPX를 쓸 수 없으면 AI SDK PDF를 쓴다
+        hwpx-enabled: ${DOCUMENT_PREVIEW_HWPX_ENABLED:false}
+  ai-service:
+    base-url: ${AI_SERVICE_BASE_URL:}
+    token: ${AI_SERVICE_TOKEN:}
+  # AI 대화 LLM 호출(API 명세 6.15)은 `conversation` 모듈이 GMS로 직접 한다.
+  gms:
+    api-key: ${GMS_KEY:}
+    base-url: ${GMS_BASE_URL:https://gms.ssafy.io/gmsapi/api.openai.com/v1}
+    chat-model: ${GMS_CHAT_MODEL:}
+  # 대화 제안 질문(GET /conversations/suggested-prompts)의 LLM 문장. 기본 끔 → 규칙 문장만.
+  # 켜면 주소·키·경로는 sai42.analysis.llm(GMS_BASE_URL·GMS_KEY)을 같이 쓴다. 호출 수 상한은 회사·일 단위(ai_chat_budgets).
+  chat:
+    prompt-llm:
+      enabled: ${SAI42_CHAT_PROMPT_LLM_ENABLED:false}
+      model: ${GMS_CHAT_MODEL:gpt-6-luna}
+      timeout: 20s
+      max-output-tokens: 800
+      company-daily-calls: ${SAI42_CHAT_PROMPT_LLM_COMPANY_DAILY_CALLS:20}
+  # 기본 마스킹 목록(SensitiveDataMasker)에 더할 이름
+  logging:
+    mask:
+      additional-query-params: []
+      additional-headers: []
+  # 멱등 키 선점 유지 시간. 업무 트랜잭션(파일 저장 포함) 최대 시간보다 길게 둔다.
+  idempotency:
+    lease: 2m
+    # 보관 기한이 지난 키 정리 주기
+    cleanup-interval: 1h
+  # outbox 발송. lease는 재분석 접수 호출 타임아웃보다 길게 둔다.
+  # 분석 무효화(10.2) 구현이 없으면 근거 삭제를 막는다(운영). 로컬·테스트는 false로 건너뛴다
+  analysis:
+    company-invalidation-gateway:
+      enabled: ${ANALYSIS_COMPANY_INVALIDATION_GATEWAY_ENABLED:false}
+    # 9.6 과업 적합도 AI 내부 호출. 활성화하려면 운영 주소와 내부 토큰을 설정한다.
+    # timeout은 연결·응답 수신을 포함한 호출 한 번의 전체 제한이다(재시도 없음).
+    task-match:
+      enabled: ${BE3_TASK_MATCH_ENABLED:false}
+      base-url: ${BE3_TASK_MATCH_BASE_URL:}
+      internal-token: ${BE3_TASK_MATCH_INTERNAL_TOKEN:}
+      timeout: 30s
+    # BE3 LLM 원장 전용 자동 커밋 연결. 기능 스위치가 켜질 때만 연결을 만든다(파이프라인→worker, 복구→recovery,
+    # 비용 승인→cost-approval). 값이 비어 있으면 켤 때 기동이 실패한다. USERNAME은 확정된 역할 이름이어야 한다.
+    ledger:
+      worker:
+        jdbc-url: ${BE3_LLM_WORKER_JDBC_URL:}
+        username: ${BE3_LLM_WORKER_USERNAME:}
+        password: ${BE3_LLM_WORKER_PASSWORD:}
+        max-pool-size: 2
+      recovery:
+        jdbc-url: ${BE3_LLM_RECOVERY_JDBC_URL:}
+        username: ${BE3_LLM_RECOVERY_USERNAME:}
+        password: ${BE3_LLM_RECOVERY_PASSWORD:}
+        max-pool-size: 1
+      cost-approval:
+        jdbc-url: ${BE3_LLM_COST_APPROVAL_JDBC_URL:}
+        username: ${BE3_LLM_COST_APPROVAL_USERNAME:}
+        password: ${BE3_LLM_COST_APPROVAL_PASSWORD:}
+        max-pool-size: 1
+    invalidation-required: true
+    # LLM 분류·채점은 기본 비활성이다. 활성화하려면 GMS 주소·키·모델을 설정한다.
+    # 유료 자동 재시도 없음. 출력 잘림·거절·형식 오류는 0점이 아니라 호출 실패다.
+    llm:
+      enabled: false
+      # GMS 접속값은 위 sai42.gms와 같은 환경변수(GMS_KEY·GMS_BASE_URL)를 쓴다. base-url은 /v1까지 포함하므로 path에 /v1을 다시 붙이지 않는다.
+      base-url: ${GMS_BASE_URL:https://gms.ssafy.io/gmsapi/api.openai.com/v1}
+      path: /chat/completions
+      api-key: ${GMS_KEY:}
+      # 공급자가 응답에 돌려주는 모델 식별자와 같은 값(날짜 스냅샷 ID 등)을 넣는다. 실행 구성과 응답 모델 버전을 같음으로 대조한다.
+      # 분석 모델은 대화 모델(GMS_CHAT_MODEL)과 별도로 고정하되, 지정이 없으면 대화 모델을 따른다.
+      model: ${GMS_MODEL:${GMS_CHAT_MODEL:}}
+      timeout: 60s
+      max-output-tokens: 4096
+      max-request-chars: 120000
+      max-queries: 20
+      max-candidates-per-query: 20
+      # 분석 입력 모드. true(기본): BE2 채택 구조화 데이터(평가 항목·자격·과업)로 분석한다(이전 동작).
+      # false: 공고 첨부 원문을 GMS가 공고 버전마다 한 번 읽어 뽑은 결과(notice_llm_extractions)로 분석한다.
+      # 이미 만든 분석은 고정한 입력으로 계속 읽으므로 바꿔도 기존 분석·8.2 표시는 그대로다. 원문 추출 모드는 adopted-input을 켜야 한다.
+      # false는 공고마다 GMS 호출(첨부 PDF)이 나가므로 비용 상한·대상 범위를 정한 뒤 환경값으로 켠다.
+      use-parsed-data: ${LLM_RECOMMEND_USE_PARSED_DATA:true}
+      adopted-input:
+        # BE2 채택 모드 1단계 프롬프트: true(기본)면 최신 notice-methods-v3(원문 검토 이슈는 채택 값을 바꿀 때만 보고),
+        # false면 notice-methods-v1(채점 방식만 보충). 이미 만든 분석은 고정한 실행 구성대로 끝난다. 1단계 호출 자체는 enabled로 켠다.
+        scoped-review-enabled: ${SAI42_ANALYSIS_LLM_ADOPTED_INPUT_SCOPED_REVIEW_ENABLED:true}
+  outbox:
+    batch-size: 20
+    lease: 60s
+    backoff-base: 10s
+    backoff-max: 30m
+    # 발송·만료 회수 주기(재분석 접수 연결부가 없으면 발송은 건너뛴다)
+    dispatch-interval: 5s
+    recover-interval: 60s
+  # 공고 버전 최종화 주기 실행(DB-02 F0~F7). 운영값은 BE3 확정 범위 정리 뒤 정한다.
+  # enabled=false(기본)면 스케줄 빈이 없다. 켜면 interval마다 DRAFT 후보를 검사해 조건을 만족한 버전만 FINALIZED로 봉인한다.
+  notice:
+    # READY·채택 변경 이벤트(NOTICE_VERSION_READY·NOTICE_ANALYSIS_INPUT_CHANGED) 발송. BE3 접수가 운영에 들어가 기본 켬(2026-11-06).
+    # 문제가 생기면 NOTICE_READY_DISPATCH_ENABLED=false로 끄면 그 행은 QUEUED로 남고 다른 이벤트는 그대로 나간다.
+    outbox:
+      ready-dispatch-enabled: ${NOTICE_READY_DISPATCH_ENABLED:true}
+    # BE3 추출 후보 ↔ 채택 행 자동 대응(9.6 근거, ExtractionCandidateMappingStore). 꺼져 있으면 대응 결과가 항상 비어 BE3 워커가
+    # 분석마다 유료 1단계 뒤 승인 대기로 멈춘다. BE3가 부를 때만 계산·저장하므로 켜 두는 것 자체로는 부작용이 없다 —
+    # BE3 워커를 여는 배포보다 먼저(늦어도 같은 배포에서) 켠다(BE3 11-12 협의)
+    candidate-mapping:
+      enabled: ${NOTICE_CANDIDATE_MAPPING_ENABLED:false}
+    finalization:
+      enabled: ${NOTICE_FINALIZATION_ENABLED:false}
+      interval: ${NOTICE_FINALIZATION_INTERVAL:10m}
+      batch-size: 100
+      max-per-run: 1000
+    # 신청 단위 A안 이전에 확정된 공고 버전에 단위를 한 번 채운다(139 새로 내지 않음). false(기본)면 빈이 없다. 대상이 없어지면 끈다.
+    # 공고번호 재확인 조회(NTC-001, inqryDiv=2): 마감 전 공고를 공고번호로 다시 받아 정정·취소를 반영한다. false(기본)면 빈이 없다.
+    # 목록 API의 inqryDiv=2는 실호출 미검증 — 켜기 전 1회 실호출로 확인한다(서비스키 필요).
+    recheck:
+      enabled: ${NOTICE_RECHECK_ENABLED:false}
+      interval: ${NOTICE_RECHECK_INTERVAL:6h}
+      min-age: ${NOTICE_RECHECK_MIN_AGE:12h}
+      batch-size: 50
+    application-unit-backfill:
+      enabled: ${NOTICE_APPLICATION_UNIT_BACKFILL_ENABLED:false}
+      interval: ${NOTICE_APPLICATION_UNIT_BACKFILL_INTERVAL:10m}
+      batch-size: 100
+    # 공고 범위·TECH 분류(NTC-002 v1) 도입 전에 확정된 버전을 분류한다(139 안 냄). false(기본)면 빈이 없다. 대상이 없어지면 끈다.
+    # 새 버전은 최종화 TX에서 바로 분류되므로 이 스위치와 무관하다.
+    classification-backfill:
+      enabled: ${NOTICE_CLASSIFICATION_BACKFILL_ENABLED:false}
+      interval: ${NOTICE_CLASSIFICATION_BACKFILL_INTERVAL:10m}
+      batch-size: 200
+    # 제한 조건 저장(2026-11-05) 전에 확정된 버전의 면허 제한·참가 가능 지역·기초금액(017, 11-09) 행 채우기. false(기본)면 빈이 없다.
+    # 켜면 interval마다 원천을 다시 조회해 봉인 해시와 같을 때만 채운다(서비스키 필요). 대상이 없어지면 다시 끈다.
+    restriction-backfill:
+      enabled: ${NOTICE_RESTRICTION_BACKFILL_ENABLED:false}
+      interval: ${NOTICE_RESTRICTION_BACKFILL_INTERVAL:10m}
+      batch-size: 50
+      page-size: 100
+      max-pages: 10
+    # 게시일 고정(2026-11-11) 전에 만든 버전의 003 notice_published_at을 봉인된 목록 원문 bidNtceDt로 채운다(비어 있을 때만, 139 안 냄).
+    # 목록 원문 보관 기한(response-retention, 기본 30d)이 지난 버전은 채울 수 없으므로 일찍 켜야 한다. 대상이 없어지면 끈다.
+    published-at-backfill:
+      enabled: ${NOTICE_PUBLISHED_AT_BACKFILL_ENABLED:false}
+      interval: ${NOTICE_PUBLISHED_AT_BACKFILL_INTERVAL:30m}
+      page-size: 200
+      max-rows: 20000
+    # 공고 취소 반영(102): 취소 공고 수집 시 같은 TX에서 공고·하위 신청 단위 CANCELLED + BE3 sp_invalidate_analyses 호출,
+    # 실패하면 페이지 전체 롤백. false(기본)면 취소 공고는 기록만 한다. 활성화 조건(BE3 11-05): 신청 단위 생성 경로,
+    # 전체 잠금·멱등, BE3 함수 backend 반영·실행 권한, 취소/무효화 원자성·경합 검증. 그전에는 켜지 않는다.
+    cancellation:
+      enabled: ${NOTICE_CANCELLATION_ENABLED:false}
+    # 운영자 공고 버전 수동 검수(MVP 검수 경로). false(기본)면 API가 503. B안 채택·READY 이벤트 경계 확인 뒤 켠다.
+    review:
+      enabled: ${NOTICE_REVIEW_ENABLED:false}
+      # 구조화 자동 채택 뒤 시스템 자동 승인(notice-auto-approve/v1). 켜는 날짜는 7일 전에 BE1(약관 공지)에 알린다.
+      auto-approve:
+        enabled: ${NOTICE_REVIEW_AUTO_APPROVE_ENABLED:false}
+    # 공고 구조화 실행기(191): 회수 → 채택 뒤 품질 처리 → 새 시도(AI 후처리 ↔ GMS 유료 호출 → R → 채택).
+    # AI 스펙 조회(AI_SERVICE_BASE_URL)와 GMS 키(GMS_KEY)가 없으면 켜도 새 시도를 시작하지 않는다. 절차는 실행기 켜기 절차서.
+    # 최초 개방은 지정 DRAFT 한 건. 시간/정책은 운영자가 명시하며 꺼져 있으면 빈을 만들지 않는다.
+    parse:
+      enabled: ${NOTICE_PARSE_ENABLED:false}
+      revision-id: ${NOTICE_PARSE_REVISION_ID:}
+      policy-version: ${NOTICE_PARSE_POLICY_VERSION:}
+      signed-url-ttl: ${NOTICE_PARSE_SIGNED_URL_TTL:}
+      poll-interval: ${NOTICE_PARSE_POLL_INTERVAL:}
+      lease-duration: ${NOTICE_PARSE_LEASE_DURATION:}
+      submit-timeout: ${NOTICE_PARSE_SUBMIT_TIMEOUT:}
+      unconfirmed-timeout: ${NOTICE_PARSE_UNCONFIRMED_TIMEOUT:}
+      interval: ${NOTICE_PARSE_INTERVAL:30s}
+      batch-size: ${NOTICE_PARSE_BATCH_SIZE:1}
+      # 한 번 실행에서 결과를 확인(폴링)할 최대 수(1~50). 0이면 batch-size와 같다. 접수는 천천히 두고 결과만 더 가져올 때 올린다
+      poll-batch-size: ${NOTICE_PARSE_POLL_BATCH_SIZE:0}
+      # 확장자 없는 PDF 신고 오류만 운영자가 새 정책 버전으로 한 번 재접수할 때 명시 ON.
+      retry-format-mismatch: ${NOTICE_PARSE_RETRY_FORMAT_MISMATCH:false}
+      # 이미 확정된 공고(현재 확정 버전)의 문서도 파싱한다(구조화 S1 보류 해소). revision-id 없이 이 모드만 켤 수 있다.
+      # 문서당 최대 max-attempts번, 종료 실패 뒤 retry-backoff 지나 새 시도. 형식 미지원·부분 결과는 다시 보내지 않는다
+      finalized-backfill: ${NOTICE_PARSE_FINALIZED_BACKFILL:false}
+      max-attempts: ${NOTICE_PARSE_MAX_ATTEMPTS:3}
+      retry-backoff: ${NOTICE_PARSE_RETRY_BACKOFF:10m}
+    structuring:
+      # 지정 공고 버전 1건 복구(AI 후처리 장애로 닫힌 시도 재개, 11-12). revision-id가 비면 아무 일도 하지 않는다.
+      # 그 버전은 아래 추출 버전으로 고정해 요청하고 stage1은 새로 보내지 않는다(같은 요청의 보관 응답만 재사용, 없으면 보내지 않고 끝냄).
+      # 새 시도는 운영자 재시도 승인(163)이 있어야 시작된다. 복구가 끝나면 값을 비운다
+      recovery:
+        revision-id: ${NOTICE_STRUCTURING_RECOVERY_REVISION_ID:}
+        profile: ${NOTICE_STRUCTURING_RECOVERY_PROFILE:}
+        schema-version: ${NOTICE_STRUCTURING_RECOVERY_SCHEMA_VERSION:}
+        segmentation-version: ${NOTICE_STRUCTURING_RECOVERY_SEGMENTATION_VERSION:}
+        stage1-prompt-version: ${NOTICE_STRUCTURING_RECOVERY_STAGE1_PROMPT_VERSION:}
+        stage2-prompt-version: ${NOTICE_STRUCTURING_RECOVERY_STAGE2_PROMPT_VERSION:}
+        schema-major: ${NOTICE_STRUCTURING_RECOVERY_SCHEMA_MAJOR:}
+      executor:
+        enabled: ${NOTICE_STRUCTURING_EXECUTOR_ENABLED:false}
+        interval: ${NOTICE_STRUCTURING_EXECUTOR_INTERVAL:1m}
+        batch-size: ${NOTICE_STRUCTURING_EXECUTOR_BATCH_SIZE:5}
+        # 일반 경로 지정 실행(11-12 안 A): 쉼표로 구분한 공고 버전 ID. 값이 있으면 새 시도는 이 버전들만(stage1부터 새로 보내는 v5.1 일반 시도),
+        # 비면 전체 모드: 서비스 범위 안(IN_SERVICE_SCOPE)이고 대표 제출 마감 전인 공고만, 마감 가까운 순(11-14).
+        # 복구 설정(recovery.revision-id)이 있으면 복구가 우선한다. 첫 채택 확인이 끝나면 값을 비운다
+        target-revision-ids: ${NOTICE_STRUCTURING_EXECUTOR_TARGET_REVISION_IDS:}
+        # 전체 모드 하루(한국 시각) 새 시도 상한. 오늘 시작한 구조화 시도(모든 경로)를 센다. 0 이하면 상한 없음. 지정 목록·복구에는 적용 안 함
+        daily-limit: ${NOTICE_STRUCTURING_EXECUTOR_DAILY_LIMIT:20}
+      # 핵심 과업 자동 선정 최소 검사(E, core-task-auto/v3): 짧은 글·서식 조각(별지 머리·서명란·빈 날짜·"귀하")을 과업에서 제외하고
+      # 제목만 다른 같은 본문을 합친다. 켜면 그 뒤 채택부터 적용(이미 채택된 공고는 바뀌지 않음)
+      core-task-min-check:
+        enabled: ${NOTICE_CORE_TASK_MIN_CHECK_ENABLED:false}
+      # 배점 미확인 평가 채택(review-auto/v2 완화, 11-16): 평가 항목은 뽑혔고 배점만 못 읽은(EVALUATION_POINTS_UNPARSED만 남은)
+      # 평가 영역을 채택하고, BE3에는 평가 항목 0건 확정(EMPTY_CONFIRMED, proofRef = S2)으로 넘긴다(BE3 "평가 항목 없음" 경로, 점수 없이 게시).
+      # 켜면 그 뒤 채택부터 적용(이미 보류된 공고는 운영자 재시도 승인으로 다시 돌린다)
+      evaluation-points-unconfirmed:
+        enabled: ${NOTICE_EVALUATION_POINTS_UNCONFIRMED_ENABLED:false}
+      # 159 호출 기록 본문 정리(보관 30일, 매일 03:40 KST). 기본은 실행기 스위치를 따른다(본문은 실행기가 돌아야 생김).
+      call-purge:
+        enabled: ${NOTICE_STRUCTURING_CALL_PURGE_ENABLED:${NOTICE_STRUCTURING_EXECUTOR_ENABLED:false}}
+        cron: ${NOTICE_STRUCTURING_CALL_PURGE_CRON:0 40 3 * * *}
+    # 품질 하향 시 BE3 추천 게시 차단(sp_block_recommendations, 품질 전이와 같은 TX). 켜면 READY 반려·승인 철회도 허용한다.
+    # 권한이 없으면 품질 전이 TX 전체가 롤백되므로, BE3 권한(배포 때 재회수 문제·함수 목록)이 정리되고 재배포 뒤에도
+    # 유지되는 것을 확인하기 전에는 켜지 않는다.
+    quality:
+      block-recommendations-enabled: ${NOTICE_QUALITY_BLOCK_RECOMMENDATIONS_ENABLED:false}
+    # 발주계획·사전규격(NTC-009) 정기 수집(매일 04:00 KST, 서비스키 필요)과 사전규격 첨부 다운로드. false(기본)면 빈이 없다.
+    # 사전규격 첨부 다운로드는 저장기가 공고 첨부 스위치(NOTICE_ATTACHMENT_ENABLED)에 묶여 있어 둘 다 켜야 실제로 받는다.
+    pre-order:
+      collection:
+        enabled: ${NOTICE_PRE_ORDER_COLLECTION_ENABLED:false}
+        cron: ${NOTICE_PRE_ORDER_COLLECTION_CRON:0 0 4 * * *}
+      attachment:
+        enabled: ${NOTICE_PRE_ORDER_ATTACHMENT_ENABLED:false}
+    # 공고 첨부 다운로드 → 007 저장 → 006 연결·버려진 예약 정리(77번). enabled=false(기본)면 빈이 없다.
+    # 켜려면 아래 값을 모두 환경변수로 넣어야 하며 하나라도 비면 기동이 실패한다(운영값 미정 — retention_class는 BE1 결정 대기):
+    # NOTICE_ATTACHMENT_RETENTION_CLASS, _ABANDON_AFTER, _DELETION_RETRY_AFTER, _BATCH_SIZE, _MAX_ATTEMPTS, _RETRY_INTERVAL,
+    # _TEMP_DIRECTORY, _DOWNLOAD_INTERVAL, _CLEANUP_INTERVAL (모두 NOTICE_ATTACHMENT_ 접두어)
+    attachment:
+      enabled: ${NOTICE_ATTACHMENT_ENABLED:false}
+      retention-class: ${NOTICE_ATTACHMENT_RETENTION_CLASS:}
+      abandon-after: ${NOTICE_ATTACHMENT_ABANDON_AFTER:}
+      deletion-retry-after: ${NOTICE_ATTACHMENT_DELETION_RETRY_AFTER:}
+      batch-size: ${NOTICE_ATTACHMENT_BATCH_SIZE:0}
+      max-attempts: ${NOTICE_ATTACHMENT_MAX_ATTEMPTS:0}
+      retry-interval: ${NOTICE_ATTACHMENT_RETRY_INTERVAL:}
+      temp-directory: ${NOTICE_ATTACHMENT_TEMP_DIRECTORY:}
+      download-interval: ${NOTICE_ATTACHMENT_DOWNLOAD_INTERVAL:}
+      cleanup-interval: ${NOTICE_ATTACHMENT_CLEANUP_INTERVAL:}
+    # 공고 첨부 HWP 원본 보기를 AI가 보관한 HWPX → 백엔드 PDF 변환기로 만든다(11-16, 개인 PC SDK 워커 불필요).
+    # AI가 derivedHwpx를 준비했다고 할 때만 쓰고, HWPX를 쓸 수 없으면 AI SDK PDF로 대체한다. 기업 자료함은 DOCUMENT_PREVIEW_HWPX_ENABLED
+    attachment-preview:
+      hwpx-enabled: ${NOTICE_HWP_PREVIEW_HWPX_ENABLED:false}
+  # 기업 외부 API 수집 작업(ERD 047). 외부 호출은 트랜잭션 밖, lease는 출처 한 번 수집보다 길게
+  collection:
+    batch-size: 5
+    lease: 5m
+    max-attempts: 5
+    backoff-base: 30s
+    backoff-max: 30m
+    poll-interval-ms: 5000
+    lease-recovery-interval-ms: 60000
+  # 수집 후 프로필 자동 확정. 마지막 수집 작업이 끝나고 quiet-period가 지나면 확정한다
+  # 공개 정보 정기 갱신(매일 1회). 출처·도메인마다 마지막 성공 수집 뒤 주기(일)가 지나면 다시 수집한다.
+  # 국민연금 사업장은 매월 nps-day 이후 1회(공식 매월 15일 이후 공개 + 이틀 여유). 주기는 ProfileRefreshProperties 기본값
+  profile-refresh:
+    enabled: true
+    cron: "0 30 3 * * *"
+    zone: Asia/Seoul
+    max-companies: 200
+    nps-day: 17
+  profile-finalize:
+    batch-size: 20
+    quiet-period: 10s
+    poll-interval-ms: 10000
+  # 외부 HTTP 호출 공통 타임아웃(RestClient.Builder에 적용)
+  http-client:
+    connect-timeout: 5s
+    read-timeout: 10s
+  external-api:
+    open-data-portal-service-key: ${OPEN_DATA_PORTAL_SERVICE_KEY:}
+    dart-api-key: ${DART_API_KEY:}
+    kipris-api-key: ${KIPRIS_API_KEY:}
+    ntis-api-key: ${NTIS_API_KEY:}
+    # 가입 중 동기 조회(국세청·금융위·나라장터). 가입 응답이 늦지 않도록 공통 HTTP 설정보다 짧게 둔다.
+    lookup:
+      connect-timeout: 2s
+      read-timeout: 3s
+      # 나라장터는 응답 편차가 커서(실측 0.1~9초) 따로 길게 둔다. 금융위로 확인되지 않을 때 부르며 자동 확인 성공 대부분이 여기서 나온다
+      g2b-read-timeout: 10s
+      nts-base-url: https://api.odcloud.kr/api/nts-businessman/v1
+      fsc-base-url: https://apis.data.go.kr/1160100/service/GetCorpBasicInfoService_V2
+      g2b-vendor-base-url: https://apis.data.go.kr/1230000/ao/UsrInfoService02
+      # 기업 프로필 수집 작업(작업자, 사용자가 기다리지 않음)의 읽기 타임아웃. 출처 공통
+      collection-read-timeout: 10s
+      # 국민연금 가입 사업장 조회(수집 작업 전용, 실측 60~90ms)
+      nps-base-url: https://apis.data.go.kr/B552015/NpsBplcInfoInqireServiceV2
+      # 나라장터 낙찰 정보(수집 작업 전용). 한 번에 31일까지만 조회된다(넘으면 오류 07)
+      g2b-award-base-url: https://apis.data.go.kr/1230000/as/ScsbidInfoService
+      # 나라장터 계약 정보(수집 작업 전용). 사업자번호 필터가 동작하지 않아 공고번호로 조회한다
+      g2b-contract-base-url: https://apis.data.go.kr/1230000/ao/CntrctInfoService
+      # NTIS 국가R&D 과제(수집 작업 전용). 호출 서버 IP 등록이 필요하고 응답은 XML이다
+      ntis-base-url: https://www.ntis.go.kr/rndopen/openApi
+      # KIPRIS Plus(수집 작업 전용). 법인 출원인(/openapi/rest)과 등록 특허(/kipo-api/kipi) 경로를 클라이언트가 붙인다. 응답은 XML
+      kipris-base-url: http://plus.kipris.or.kr
+  # 가입 중 자동 소속 확인(API 명세 6.2): 이메일 도메인과 기업 홈페이지 등록 도메인(eTLD+1) 비교
+  affiliation:
+    # 홈페이지 조회 전체 상한. 넘으면 남은 출처를 부르지 않고 그때까지의 결과로 판정한다.
+    lookup-budget: 13s
+    policy-version: etld1-v1
+    # 회사 도메인으로 보지 않는 무료 메일(자동 확인 실패, 가입은 계속)
+    free-email-domains: [naver.com, gmail.com, daum.net, hanmail.net, kakao.com, nate.com, hotmail.com, outlook.com,
+                         live.com, yahoo.com, yahoo.co.kr, icloud.com, me.com, korea.com, dreamwiz.com, empas.com,
+                         paran.com, chol.com, hanafos.com, lycos.co.kr, proton.me, protonmail.com]
+    # 블로그·홈페이지 빌더 등 여러 회사가 함께 쓰는 등록 도메인(일치로 보지 않음)
+    platform-domains: [blogspot.com, tistory.com, naver.com, daum.net, kakao.com, modoo.at, wixsite.com, wix.com,
+                       imweb.me, cafe24.com, cafe24shop.com, sixshop.com, godomall.com, makeshop.co.kr, clickn.co.kr,
+                       aiibook.net, smartstore.naver.com, notion.site, github.io, wordpress.com, weebly.com,
+                       squarespace.com, linktr.ee, instagram.com, facebook.com, youtube.com]
+
+springdoc:
+  api-docs:
+    enabled: false
+  swagger-ui:
+    enabled: false
+
+integration:
+  procurement:
+    # 조달청 나라장터 입찰공고정보서비스(BidPublicInfoService)
+    # 서비스키는 환경변수 OPEN_DATA_PORTAL_SERVICE_KEY(공공데이터포털 일반 인증키, Decoding)로 주입한다.
+    # 값이 없으면 애플리케이션은 기동되지만 호출 시점에 실패한다.
+    bid-notice:
+      # 공고 정기 수집 정책: 매일 한국 시간 새벽 3시(NoticeCollectionScheduler가 소비).
+      # enabled=false(기본)면 스케줄 빈이 없다. 켜려면 NOTICE_COLLECTION_ENABLED=true와 서비스키가 필요하다.
+      # 공통 작업자 SyncJobWorker의 5초 poll은 COMPANY 작업 전용이며, NOTICE 작업은 이 스케줄이 하루 한 번 만들고 그 자리에서 실행한다.
+      collection:
+        enabled: ${NOTICE_COLLECTION_ENABLED:false}
+        cron: ${NOTICE_COLLECTION_CRON:0 0 3 * * *}
+        zone: Asia/Seoul
+        # 실행 시점 직전 조회 기간(초기 정책 24시간). 분 단위 경계 중복은 002 UNIQUE·ON CONFLICT로 흡수한다.
+        window: 24h
+        # 마지막으로 끝까지 관측한 범위 끝부터 이어 받을 때의 최대 보충 기간(cron 누락·최종 실패 공백 자동 보충 상한)
+        max-backfill: 7d
+        # 아래 운영값은 실측 전 임시값이다. page-size 상한은 공식 문서에 없어 실호출로 확인한다.
+        page-size: 100
+        max-pages: 1000
+        lease: 10m
+        max-attempts: 3
+        retry-delay: 10m
+        # 목록 응답 원문 보관 기한(041 retention_until). 최종화 직전 첨부 목록 대조가 원문을 다시 읽으므로
+        # 수집 → 첨부 다운로드 → 최종화가 끝날 때까지는 남아 있어야 한다. 확정 정책 전 임시값.
+        response-retention: ${NOTICE_COLLECTION_RESPONSE_RETENTION:30d}
+      # 운영계정 트래픽(오퍼레이션별 하루 100,000건)은 새 버전 BidPublicInfoService02에 적용돼 있다(2026-11-14 AI 확인).
+      # 옛 버전(/BidPublicInfoService)은 개발계정 한도(하루 1,000건)라 429가 난다. 문제가 생기면 두 값을 옛 주소·빈 접미사로 돌린다
+      base-url: ${G2B_BID_NOTICE_BASE_URL:https://apis.data.go.kr/1230000/ad/BidPublicInfoService02}
+      # URL 경로의 오퍼레이션명 뒤에만 붙인다(getBidPblancListInfoServc → getBidPblancListInfoServc02). 041 기록·입력 해시 이름은 그대로
+      operation-suffix: ${G2B_BID_NOTICE_OPERATION_SUFFIX:02}
+      service-key: ${OPEN_DATA_PORTAL_SERVICE_KEY:}
+      # 아래 두 값은 공식 문서에 명시되지 않은 임시 기본값이다. 운영 전 응답 시간을 측정해 반드시 조정한다.
+      # read-timeout: 2026-10-26 실호출(페이지 1, 5건)이 약 7.8초 걸려 우선 10초로 둔다.
+      connect-timeout: 3s
+      read-timeout: 10s

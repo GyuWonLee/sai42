@@ -1,0 +1,55 @@
+{
+  "previousCommit": "9ed1ce70d6fb33138e1f83f3fc02c3b33289b5b3",
+  "renumberedAfterObservedMax": "202611051820_01",
+  "observedBackend": "0439d64a53044a4c3258a608f405bf75d0506dce",
+  "renumbering": [
+    {
+      "old": "V202611041200_03__create_be3_quality_policies.sql",
+      "new": "V202611052100_03__create_be3_quality_policies.sql"
+    },
+    {
+      "old": "V202611041201_03__create_be3_quality_policy_function.sql",
+      "new": "V202611052101_03__create_be3_quality_policy_function.sql"
+    },
+    {
+      "old": "V202611041202_03__create_be3_context_functions.sql",
+      "new": "V202611052102_03__create_be3_context_functions.sql"
+    },
+    {
+      "old": "V202611041203_03__create_be3_lock_functions.sql",
+      "new": "V202611052103_03__create_be3_lock_functions.sql"
+    },
+    {
+      "old": "V202611041204_03__create_be3_quality_decision_validator.sql",
+      "new": "V202611052104_03__create_be3_quality_decision_validator.sql"
+    },
+    {
+      "old": "V202611041205_03__create_be3_tables.sql",
+      "new": "V202611052105_03__create_be3_tables.sql"
+    },
+    {
+      "old": "V202611041206_03__add_be3_internal_foreign_keys.sql",
+      "new": "V202611052106_03__add_be3_internal_foreign_keys.sql"
+    },
+    {
+      "old": "V202611041207_03__add_be3_external_foreign_keys_phase1.sql",
+      "new": "V202611052107_03__add_be3_external_foreign_keys_phase1.sql"
+    },
+    {
+      "old": "V202611041208_03__create_be3_integrity_functions.sql",
+      "new": "V202611052108_03__create_be3_integrity_functions.sql"
+    },
+    {
+      "old": "V202611041209_03__create_be3_operational_readiness.sql",
+      "new": "V202611052109_03__create_be3_operational_readiness.sql"
+    },
+    {
+      "old": "V202611041210_03__create_be3_reanalysis_acceptance.sql",
+      "new": "V202611052110_03__create_be3_reanalysis_acceptance.sql"
+    },
+    {
+      "old": "V202611041211_03__create_be3_invalidation_workflow.sql",
+      "new": "V202611052111_03__create_be3_invalidation_workflow.sql"
+    }
+  ]
+}

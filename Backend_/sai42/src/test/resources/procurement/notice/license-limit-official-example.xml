@@ -1,0 +1,36 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<response>
+    <header>
+        <resultCode>00</resultCode>
+        <resultMsg>정상</resultMsg>
+    </header>
+    <body>
+        <items>
+            <item>
+                <bidNtceNo>R25BK00934251</bidNtceNo>
+                <bidNtceOrd>000</bidNtceOrd>
+                <lmtGrpNo>2</lmtGrpNo>
+                <lmtSno>2</lmtSno>
+                <lcnsLmtNm>액화석유가스충전사업/4615</lcnsLmtNm>
+                <permsnIndstrytyList></permsnIndstrytyList>
+                <indstrytyMfrcFldList></indstrytyMfrcFldList>
+                <rgstDt>2025-07-01 08:33:52</rgstDt>
+                <bsnsDivNm>물품</bsnsDivNm>
+            </item>
+            <item>
+                <bidNtceNo>R25BK00934251</bidNtceNo>
+                <bidNtceOrd>000</bidNtceOrd>
+                <lmtGrpNo>1</lmtGrpNo>
+                <lmtSno>1</lmtSno>
+                <lcnsLmtNm>액화석유가스판매사업/4617</lcnsLmtNm>
+                <permsnIndstrytyList>[액화석유가스충전사업/4615]</permsnIndstrytyList>
+                <indstrytyMfrcFldList></indstrytyMfrcFldList>
+                <rgstDt>2025-07-01 08:33:52</rgstDt>
+                <bsnsDivNm>물품</bsnsDivNm>
+            </item>
+        </items>
+        <numOfRows>999</numOfRows>
+        <pageNo>1</pageNo>
+        <totalCount>2</totalCount>
+    </body>
+</response>

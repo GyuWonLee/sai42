@@ -1,0 +1,57 @@
+/* 개인정보 처리방침 등 공개 문서. 흰 바탕 · 가는 선 · 회색 바탕 칸 없음 */
+.legal-page { min-height: 100svh; background: #fff; color: var(--color-ink); }
+.legal-header { display: flex; width: min(800px, calc(100% - 32px)); align-items: center; justify-content: space-between; margin: 0 auto; padding: 24px 0; }
+.legal-brand .brand-wordmark { width: 112px; }
+.legal-back { color: var(--color-muted); font-size: 13px; font-weight: 600; text-underline-offset: 3px; }
+.legal-back:hover { color: var(--color-ink); text-decoration: underline; }
+@media (max-width: 639px) {
+  body:has(.dev-tools) .legal-header { padding-top: 56px; }
+}
+.legal-main { width: min(800px, calc(100% - 32px)); margin: 0 auto; padding: 24px 0 48px; }
+
+.legal-body { font-size: 16px; line-height: 1.8; overflow-wrap: anywhere; }
+.legal-body h1 { font-size: 28px; font-weight: 700; line-height: 1.35; letter-spacing: -.03em; }
+/* 제목 바로 아래 시행일 · 처리자 줄 */
+.legal-body h1 + p { margin-top: 16px; padding-bottom: 24px; border-bottom: 1px solid var(--color-line); color: var(--color-muted); font-size: 16px; }
+.legal-body h1 + p strong { color: var(--color-ink); }
+.legal-body h2 { margin-top: 48px; font-size: 18px; font-weight: 700; line-height: 1.5; letter-spacing: -.02em; }
+.legal-body h3 { margin-top: 24px; font-size: 16px; font-weight: 700; }
+.legal-body p, .legal-body ol, .legal-body ul, .legal-body .legal-table { margin-top: 16px; }
+.legal-body h2 + p, .legal-body h2 + ol, .legal-body h2 + ul, .legal-body h2 + .legal-table { margin-top: 12px; }
+.legal-body ol { padding-left: 24px; list-style: decimal; }
+.legal-body ul { padding-left: 20px; list-style: disc; }
+.legal-body li + li { margin-top: 4px; }
+.legal-body li > ul { margin-top: 4px; }
+.legal-body strong { font-weight: 700; }
+.legal-body a { color: var(--color-ink); text-decoration: underline; text-decoration-color: var(--color-line-strong); text-underline-offset: 3px; }
+.legal-body a:hover { text-decoration-color: var(--color-ink); }
+
+/* 표: 좁은 화면에서는 표만 옆으로 밀어 본다(페이지는 넘치지 않게) */
+.legal-table { overflow-x: auto; border-top: 1px solid var(--color-ink); }
+.legal-table:focus-visible { outline: 2px solid var(--color-indigo); outline-offset: 2px; }
+.legal-table table { width: 100%; min-width: 640px; border-collapse: collapse; font-size: 13px; line-height: 1.7; }
+.legal-table th, .legal-table td { padding: 12px 16px 12px 0; border-bottom: 1px solid var(--color-line); text-align: left; vertical-align: top; }
+.legal-table table[data-cols='2'] { min-width: 0; }
+.legal-table thead th { font-weight: 700; white-space: nowrap; }
+.legal-table tbody th { min-width: 120px; font-weight: 600; }
+
+.legal-past-note { margin-bottom: 24px; padding: 12px 16px; border: 1px solid var(--color-line-strong); border-radius: 6px; font-size: 13px; }
+.legal-past-note a { margin-left: 8px; font-weight: 700; text-decoration: underline; text-underline-offset: 3px; }
+.legal-versions { margin-top: 48px; padding-top: 24px; border-top: 1px solid var(--color-line); }
+.legal-versions h2 { font-size: 16px; font-weight: 700; }
+.legal-versions ul { margin-top: 12px; font-size: 13px; }
+.legal-versions a { text-decoration: underline; text-underline-offset: 3px; }
+
+/* '개인정보처리방침' 링크(랜딩 · 로그인 아래, 설정 맨 아래). 법 안내대로 다른 글자보다 굵게 */
+.privacy-link { color: var(--color-ink); font-weight: 700; text-underline-offset: 3px; }
+.privacy-link:hover { text-decoration: underline; }
+.auth-footer .privacy-link { margin-left: 16px; }
+.lj-closing small .privacy-link { color: inherit; }
+
+/* 약관 창(PolicyModal): 창 제목이 이미 있어 문서 제목을 줄이고, 본문은 창 폭에 맞게 한 단계 작게 */
+.policy-modal-body .legal-body { font-size: 15px; }
+.policy-modal-body .legal-body > :first-child { margin-top: 0; }
+.policy-modal-body .legal-body h1 { font-size: 18px; }
+.policy-modal-body .legal-body h1 + p { padding-bottom: 16px; font-size: 14px; }
+.policy-modal-body .legal-body h2 { margin-top: 32px; font-size: 16px; }
+.policy-modal-body .legal-body h3 { font-size: 15px; }

@@ -1,0 +1,284 @@
+{
+  "extractionSchemaVersion": "company-extraction/v1",
+  "requestId": "ce-syn-c3",
+  "inputSha256": "dd97a0b914a6af58297030eaf168f45e7a97626bd93382b0a7e5f2f19f45bc23",
+  "target": {
+    "companyId": "company-synthetic-001",
+    "documentId": "doc-secure-synthetic",
+    "contentVersion": 1,
+    "parseResultId": "prs-307efe5ae3180e30cad792d4c83646ab",
+    "fileSha256": "9b2211129cb84037690fd1a764215cd85a019c3542a270c58a567264cdda636f",
+    "documentType": "CERTIFICATE",
+    "blocksSha256": "0358eb041f1b6a92163dedc1f9bd7b5bdbd0eaeb9b97f93d5e8a6799842208b5"
+  },
+  "versions": {
+    "companyExtractionApiVersion": "company-extraction-api-0.1.0",
+    "extractionSchemaVersion": "company-extraction/v1",
+    "fieldSetVersion": "company-fields-local-0.2",
+    "promptVersion": "company-extract-ko-0.4-completion-validity1",
+    "checksVersion": "company-checks-completion-validity1",
+    "profileFieldsVersion": "2026-11-05.v6",
+    "model": "gpt-6.1-sol",
+    "instructionsSha256": "2c4ac9c02fd32902effb931a5794dd715fdfd9fef61837911431df9f7602e254",
+    "be1Mapping": "LOCAL_DRAFT_NOT_TEAM_AGREED",
+    "transmissionPolicyVersion": "company-structured-ko-1.1",
+    "modelContractVersion": "company-model-request-v1"
+  },
+  "requestedCandidateTypes": [
+    "CERTIFICATION"
+  ],
+  "input": {
+    "documentStatus": "PARSED",
+    "parseCoverageState": "COMPLETE",
+    "parseMissingUnits": [],
+    "blocksSkippedEmpty": 0,
+    "blocksTotal": 3,
+    "blocksSent": 3,
+    "inputChars": 90,
+    "maxInputChars": 30000,
+    "onOverflow": "REJECT",
+    "truncated": false,
+    "truncatedBlockIds": [],
+    "truncatedBlockCount": 0,
+    "inputCoverage": "COMPLETE",
+    "coverageReasons": []
+  },
+  "stage": {
+    "inputStatus": "RESPONDED",
+    "inputReason": null,
+    "requestIdentity": "VERIFIED",
+    "requestSha256": "04aa7e755252143fcc0dd82760cd681f815d524caf9c700206c2318e2df33a6c",
+    "responseId": "resp_synthetic_company",
+    "responseStatus": "completed",
+    "status": "COMPLETED",
+    "source": "BE_STORED_RESPONSE"
+  },
+  "overallStatus": "COMPLETE",
+  "overallReason": null,
+  "contentCheck": {
+    "status": "NO_REJECTIONS",
+    "rejectedCandidates": 0,
+    "rejectedOutputs": 0,
+    "rejectedFields": 0,
+    "rejectedFieldReasons": {},
+    "unresolvedFields": 0,
+    "reviewReasonCounts": {}
+  },
+  "typeStatuses": {
+    "PROJECT": {
+      "status": "NOT_REQUESTED",
+      "reason": null,
+      "candidateCount": null,
+      "rejectedCount": null
+    },
+    "CERTIFICATION": {
+      "status": "SUCCEEDED",
+      "reason": null,
+      "candidateCount": 1,
+      "rejectedCount": 0
+    }
+  },
+  "fieldCoverage": {
+    "CERTIFICATION": {
+      "certificationName": {
+        "NOT_IN_RESPONSE": 1
+      },
+      "certificationNo": {
+        "EXTRACTED": 1
+      },
+      "issuer": {
+        "NOT_IN_RESPONSE": 1
+      },
+      "holderName": {
+        "NOT_IN_RESPONSE": 1
+      },
+      "issueDate": {
+        "NOT_IN_RESPONSE": 1
+      },
+      "validFrom": {
+        "NOT_IN_RESPONSE": 1
+      },
+      "validUntil": {
+        "NOT_IN_RESPONSE": 1
+      }
+    }
+  },
+  "documentKind": null,
+  "candidates": [
+    {
+      "type": "CERTIFICATION",
+      "status": "AI_DRAFT",
+      "proposalStatus": "PROPOSED",
+      "reviewRequired": true,
+      "userConfirmation": "PENDING",
+      "confidence": null,
+      "fields": {
+        "certificationName": {
+          "status": "NOT_IN_RESPONSE",
+          "value": null,
+          "sourceText": null,
+          "evidence": null,
+          "labelContext": null,
+          "reviewReasons": [],
+          "rejectedReason": null,
+          "modelOutput": null,
+          "fieldCandidateId": "cand-b8ea2a9fd89df6e8.certificationName"
+        },
+        "certificationNo": {
+          "status": "EXTRACTED",
+          "value": "ISO-9001",
+          "sourceText": "ISO-9001",
+          "evidence": {
+            "spanKey": "SYN-b1@0358eb041f1b",
+            "blockId": "SYN-b1",
+            "blockIndex": 1,
+            "locationKind": "PDF_BLOCK",
+            "location": {
+              "page": 1,
+              "block": 1,
+              "bbox": [
+                0.0,
+                0.0,
+                1.0,
+                1.0
+              ]
+            },
+            "kind": "TEXT",
+            "quote": "인증번호: ISO-9001",
+            "quoteSha256": "83c55397ef95104f178216fffc86c4b8523cb2616f216c104500388d1f5e38dd",
+            "match": {
+              "start": 6,
+              "end": 14,
+              "text": "ISO-9001",
+              "in": "PROJECTED_TEXT",
+              "projectedEqualsRaw": true
+            }
+          },
+          "labelContext": "LABEL_FOUND",
+          "reviewReasons": [],
+          "rejectedReason": null,
+          "modelOutput": {
+            "text": "ISO-9001",
+            "src": 1
+          },
+          "fieldCandidateId": "cand-b8ea2a9fd89df6e8.certificationNo"
+        },
+        "issuer": {
+          "status": "NOT_IN_RESPONSE",
+          "value": null,
+          "sourceText": null,
+          "evidence": null,
+          "labelContext": null,
+          "reviewReasons": [],
+          "rejectedReason": null,
+          "modelOutput": null,
+          "fieldCandidateId": "cand-b8ea2a9fd89df6e8.issuer"
+        },
+        "holderName": {
+          "status": "NOT_IN_RESPONSE",
+          "value": null,
+          "sourceText": null,
+          "evidence": null,
+          "labelContext": null,
+          "reviewReasons": [],
+          "rejectedReason": null,
+          "modelOutput": null,
+          "fieldCandidateId": "cand-b8ea2a9fd89df6e8.holderName"
+        },
+        "issueDate": {
+          "status": "NOT_IN_RESPONSE",
+          "value": null,
+          "sourceText": null,
+          "evidence": null,
+          "labelContext": null,
+          "reviewReasons": [],
+          "rejectedReason": null,
+          "modelOutput": null,
+          "fieldCandidateId": "cand-b8ea2a9fd89df6e8.issueDate"
+        },
+        "validFrom": {
+          "status": "NOT_IN_RESPONSE",
+          "value": null,
+          "sourceText": null,
+          "evidence": null,
+          "labelContext": null,
+          "reviewReasons": [],
+          "rejectedReason": null,
+          "modelOutput": null,
+          "fieldCandidateId": "cand-b8ea2a9fd89df6e8.validFrom"
+        },
+        "validUntil": {
+          "status": "NOT_IN_RESPONSE",
+          "value": null,
+          "sourceText": null,
+          "evidence": null,
+          "labelContext": null,
+          "reviewReasons": [],
+          "rejectedReason": null,
+          "modelOutput": null,
+          "fieldCandidateId": "cand-b8ea2a9fd89df6e8.validUntil"
+        },
+        "noExpiry": {
+          "status": "EXTRACTED",
+          "value": true,
+          "sourceText": "무기한",
+          "evidence": {
+            "spanKey": "SYN-b2@0358eb041f1b",
+            "blockId": "SYN-b2",
+            "blockIndex": 2,
+            "locationKind": "PDF_BLOCK",
+            "location": {
+              "page": 1,
+              "block": 2,
+              "bbox": [
+                0.0,
+                0.0,
+                1.0,
+                1.0
+              ]
+            },
+            "kind": "TEXT",
+            "quote": "유효기간: 무기한",
+            "quoteSha256": "03a3eb9a248ff9b88b792ce835ec605cf7d411c7f01555f39390d01fa0270c3e",
+            "match": {
+              "start": 6,
+              "end": 9,
+              "text": "무기한",
+              "in": "PROJECTED_TEXT",
+              "projectedEqualsRaw": true
+            }
+          },
+          "labelContext": "LABEL_FOUND",
+          "reviewReasons": [],
+          "rejectedReason": null,
+          "modelOutput": {
+            "text": "무기한",
+            "src": 2
+          },
+          "fieldCandidateId": "cand-b8ea2a9fd89df6e8.noExpiry"
+        }
+      },
+      "reviewReasons": [],
+      "modelReview": [],
+      "unknownFields": [],
+      "candidateId": "cand-b8ea2a9fd89df6e8"
+    }
+  ],
+  "rejectedOutputs": [],
+  "modelNotFound": [],
+  "modelReview": [],
+  "nextModelRequest": null,
+  "humanReview": "PENDING",
+  "automaticProfileAdoptionAllowed": false,
+  "notes": [
+    "인용문(quote)은 저장된 파싱 결과 블록 원문이며 모델 출력 문장이 아니다. 값은 복원한 원문 부분 문자열에서 읽었다.",
+    "모든 후보는 AI_DRAFT이며 사용자 확인(6.13) 전에는 프로필에 반영하지 않는다.",
+    "confidence는 만들지 않는다. 검증 규칙은 원문 위치·라벨 문맥·형식만 확인하며 의미상 사실을 증명하지 않는다.",
+    "candidateCount 0은 처리한 입력에서 찾지 못했다는 뜻이며 문서에 없다는 증명이 아니다.",
+    "overallStatus는 처리 완전성이다. 거절된 값이 있는지는 contentCheck로 본다."
+  ],
+  "timing": {
+    "totalMs": 1.3
+  },
+  "resultContentSha256": "f5d90e83c7bf227e4c714b5a7d862b367eb525ecbd721c1f826ab3d57182f2c4"
+}

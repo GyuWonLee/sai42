@@ -1,0 +1,13 @@
+{
+  "serviceJobId": "7febabb8-ba3e-481a-8325-e7e3c38a4798",
+  "aiJobId": "apj-8262594ff6674cdd",
+  "attemptNo": 1,
+  "documentId": "de1e9dc3-a575-43c2-9be5-a7b68d6296c1",
+  "contentVersion": 1,
+  "noticeVersionId": "07ccb023-e935-4e7e-b39b-c2d90a2557d0",
+  "fileHash": "21b8bf56e4bb082b749bc4400c8d54b7d27bf41968aba5e8f31546f6b37bed91",
+  "status": "QUEUED",
+  "requestDisposition": "CREATED",
+  "requestHash": "9d37c43558293836cf6259424f8f345b12d5d7b140e9c2754774cbe4a9f8d0fe",
+  "pipelineVersion": "integrated-parse-0.1.0"
+}

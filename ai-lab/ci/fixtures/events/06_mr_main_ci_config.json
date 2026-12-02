@@ -1,0 +1,32 @@
+{
+  "name": "06_mr_main_ci_config",
+  "description": "Common CI file .gitlab-ci.yml only: backend checks as before + AI",
+  "variables": {
+    "CI_PIPELINE_SOURCE": "merge_request_event",
+    "CI_MERGE_REQUEST_TARGET_BRANCH_NAME": "backend",
+    "CI_MERGE_REQUEST_SOURCE_BRANCH_NAME": "feature/x"
+  },
+  "changedFiles": [
+    ".gitlab-ci.yml"
+  ],
+  "expected": {
+    "current": {
+      "pipeline": true,
+      "jobs": [
+        "ai_required_checks",
+        "package_backend",
+        "test_backend",
+        "validate_deploy_config"
+      ]
+    },
+    "baseline": {
+      "pipeline": true,
+      "jobs": [
+        "package_backend",
+        "test_backend",
+        "validate_deploy_config"
+      ]
+    }
+  },
+  "source": "hand-written path list"
+}

@@ -1,0 +1,412 @@
+{
+  "synthetic": true,
+  "paidCalls": 0,
+  "beStorageSealingTestedHere": false,
+  "existingCasesReplayedWithSameResultIdAndContentSha256": 16,
+  "additionalCases": 2,
+  "postprocessPairs": 54,
+  "completeForRequestedContract": false,
+  "missingKo": [
+    "공동실적 CONDITIONAL 조건 검사 실패→OTHER 변환 응답은 현 구현에서 제공되지 않음. 실제 결과는 INVALID/tree=null/rejectedTree."
+  ],
+  "explicitOtherIsConversionFixture": false,
+  "source": "output/ai-closeout-392/run-01/v3-wire-final",
+  "cases": [
+    {
+      "case": "cert-ISMS",
+      "phases": [
+        "01-preparing-stage1",
+        "02-preparing-stage2",
+        "03-final"
+      ],
+      "resultId": "96a633cc-592e-579e-9102-c4bb0a0b0ee4",
+      "resultContentSha256": "dbcbe4b139833699475dd079031c84114836a246b4a14d73426e21f0d59cd545",
+      "treeStatus": "REVIEW_REQUIRED",
+      "summaryStatus": "AI_DRAFT",
+      "summaryText": "합성 데이터 플랫폼\n구축 사업 공고",
+      "jointPerformance": [
+        null
+      ],
+      "reviewReasons": [
+        [
+          "STRUCTURED_SOURCE_ONLY"
+        ]
+      ],
+      "sourceFinalUnchanged": true
+    },
+    {
+      "case": "cert-OTHER",
+      "phases": [
+        "01-preparing-stage1",
+        "02-preparing-stage2",
+        "03-final"
+      ],
+      "resultId": "e02a4b7e-ae11-59bc-a1e0-004bef8b5653",
+      "resultContentSha256": "f9653285fa2ffe10ec3c9652c5be41d9a1513bf6d83ab9b12035ccc98d701029",
+      "treeStatus": "REVIEW_REQUIRED",
+      "summaryStatus": "AI_DRAFT",
+      "summaryText": "합성 데이터 플랫폼\n구축 사업 공고",
+      "jointPerformance": [
+        null
+      ],
+      "reviewReasons": [
+        [
+          "COMPARISON_OTHER"
+        ]
+      ],
+      "sourceFinalUnchanged": true
+    },
+    {
+      "case": "joint-missing",
+      "phases": [
+        "01-preparing-stage1",
+        "02-preparing-stage2",
+        "03-final"
+      ],
+      "resultId": "0ac4c757-716d-5a65-a37e-0750a5fddc31",
+      "resultContentSha256": "9de8a68a914c80f354cba3f4fa2e562a42bf595418e93904c3d6d7b21b077ab7",
+      "treeStatus": "INVALID",
+      "summaryStatus": "AI_DRAFT",
+      "summaryText": "합성 데이터 플랫폼\n구축 사업 공고",
+      "jointPerformance": [
+        "CONDITIONAL"
+      ],
+      "reviewReasons": [
+        [
+          "JOINT_PERFORMANCE_CONDITION_MISSING"
+        ]
+      ],
+      "sourceFinalUnchanged": true
+    },
+    {
+      "case": "joint-normal",
+      "phases": [
+        "01-preparing-stage1",
+        "02-preparing-stage2",
+        "03-final"
+      ],
+      "resultId": "81a4f224-10d3-5093-a1e0-716444dfc589",
+      "resultContentSha256": "215b481567dc91a9ea619ab9feec114c19b7b492f38eaccaf5ed1ec638745dab",
+      "treeStatus": "REVIEW_REQUIRED",
+      "summaryStatus": "AI_DRAFT",
+      "summaryText": "합성 데이터 플랫폼\n구축 사업 공고",
+      "jointPerformance": [
+        "CONDITIONAL"
+      ],
+      "reviewReasons": [
+        [
+          "STRUCTURED_SOURCE_ONLY"
+        ]
+      ],
+      "sourceFinalUnchanged": true
+    },
+    {
+      "case": "joint-unverified",
+      "phases": [
+        "01-preparing-stage1",
+        "02-preparing-stage2",
+        "03-final"
+      ],
+      "resultId": "ed335e4f-10db-5508-b555-f7fbf1f138d5",
+      "resultContentSha256": "84bdcb4a99b7bea0207766a7f07c487fb490f979809cc547b271fd49d92eeb4d",
+      "treeStatus": "INVALID",
+      "summaryStatus": "AI_DRAFT",
+      "summaryText": "합성 데이터 플랫폼\n구축 사업 공고",
+      "jointPerformance": [
+        "CONDITIONAL"
+      ],
+      "reviewReasons": [
+        [
+          "JOINT_PERFORMANCE_SOURCE_UNVERIFIED"
+        ]
+      ],
+      "sourceFinalUnchanged": true
+    },
+    {
+      "case": "joint-wrong-evidence",
+      "phases": [
+        "01-preparing-stage1",
+        "02-preparing-stage2",
+        "03-final"
+      ],
+      "resultId": "8b1ecdc0-8fd8-5e80-bf10-91bf30f8783f",
+      "resultContentSha256": "7f4ad23af95f87dbc38de80ecf176a96f7c39af3bb94bbbc4ddda2790ef4b1a9",
+      "treeStatus": "INVALID",
+      "summaryStatus": "AI_DRAFT",
+      "summaryText": "합성 데이터 플랫폼\n구축 사업 공고",
+      "jointPerformance": [
+        "CONDITIONAL"
+      ],
+      "reviewReasons": [
+        [
+          "JOINT_PERFORMANCE_EVIDENCE_INVALID"
+        ]
+      ],
+      "sourceFinalUnchanged": true
+    },
+    {
+      "case": "money-coefficient",
+      "phases": [
+        "01-preparing-stage1",
+        "02-preparing-stage2",
+        "03-final"
+      ],
+      "resultId": "9b69fba7-2609-50af-a74d-7fa7b603041f",
+      "resultContentSha256": "b67006c56afdbfba9225397fdd5cd01816ce139204fbe26d00abff1fc655dd1f",
+      "treeStatus": "REVIEW_REQUIRED",
+      "summaryStatus": "AI_DRAFT",
+      "summaryText": "합성 데이터 플랫폼\n구축 사업 공고",
+      "jointPerformance": [
+        "CONDITIONAL"
+      ],
+      "reviewReasons": [
+        [
+          "STRUCTURED_SOURCE_ONLY"
+        ]
+      ],
+      "sourceFinalUnchanged": true
+    },
+    {
+      "case": "other-period",
+      "phases": [
+        "01-preparing-stage1",
+        "02-preparing-stage2",
+        "03-final"
+      ],
+      "resultId": "d0aff229-7480-5d1c-9e25-64a680a1d797",
+      "resultContentSha256": "cc2f52b6d892b7cd1489d7e226ea42ad13baae27b4f223ead68a71cfbc004335",
+      "treeStatus": "REVIEW_REQUIRED",
+      "summaryStatus": "AI_DRAFT",
+      "summaryText": "합성 데이터 플랫폼\n구축 사업 공고",
+      "jointPerformance": [
+        "CONDITIONAL"
+      ],
+      "reviewReasons": [
+        [
+          "COMPARISON_OTHER"
+        ]
+      ],
+      "sourceFinalUnchanged": true
+    },
+    {
+      "case": "size-MICRO",
+      "phases": [
+        "01-preparing-stage1",
+        "02-preparing-stage2",
+        "03-final"
+      ],
+      "resultId": "43ece400-64c5-568a-ab31-37e09c784e44",
+      "resultContentSha256": "f6daa782dee14c2b2432a923a8bd4dd4a7cf4d9fc025d2f345352a0503d18fd3",
+      "treeStatus": "REVIEW_REQUIRED",
+      "summaryStatus": "AI_DRAFT",
+      "summaryText": "합성 데이터 플랫폼\n구축 사업 공고",
+      "jointPerformance": [
+        null
+      ],
+      "reviewReasons": [
+        [
+          "STRUCTURED_SOURCE_ONLY"
+        ]
+      ],
+      "sourceFinalUnchanged": true
+    },
+    {
+      "case": "size-SMALL",
+      "phases": [
+        "01-preparing-stage1",
+        "02-preparing-stage2",
+        "03-final"
+      ],
+      "resultId": "03634431-9536-5bd6-a2fa-2ed39b20eb2f",
+      "resultContentSha256": "a6997caa65592a4764e9091128f627bb061dbd56bd61c44d6fd0890969a1be63",
+      "treeStatus": "REVIEW_REQUIRED",
+      "summaryStatus": "AI_DRAFT",
+      "summaryText": "합성 데이터 플랫폼\n구축 사업 공고",
+      "jointPerformance": [
+        null
+      ],
+      "reviewReasons": [
+        [
+          "STRUCTURED_SOURCE_ONLY"
+        ]
+      ],
+      "sourceFinalUnchanged": true
+    },
+    {
+      "case": "size-SMALL_MEDIUM",
+      "phases": [
+        "01-preparing-stage1",
+        "02-preparing-stage2",
+        "03-final"
+      ],
+      "resultId": "4f846ef1-2a72-5797-bfb9-0b0839407e63",
+      "resultContentSha256": "87b0fe9d6fac3d31fa99e0c3055479341d9aef2b9db82f6f5670f49e06c53b7f",
+      "treeStatus": "REVIEW_REQUIRED",
+      "summaryStatus": "AI_DRAFT",
+      "summaryText": "합성 데이터 플랫폼\n구축 사업 공고",
+      "jointPerformance": [
+        null
+      ],
+      "reviewReasons": [
+        [
+          "STRUCTURED_SOURCE_ONLY"
+        ]
+      ],
+      "sourceFinalUnchanged": true
+    },
+    {
+      "case": "size-unsupported",
+      "phases": [
+        "01-preparing-stage1",
+        "02-preparing-stage2",
+        "03-final"
+      ],
+      "resultId": "e3782ac2-7a48-5e4e-bb7b-bf2a8c2c58f7",
+      "resultContentSha256": "7bc74ad52797912cf240e2935a13f713aa226981f7dbc8d71f22550688f104f1",
+      "treeStatus": "REVIEW_REQUIRED",
+      "summaryStatus": "AI_DRAFT",
+      "summaryText": "합성 데이터 플랫폼\n구축 사업 공고",
+      "jointPerformance": [
+        null
+      ],
+      "reviewReasons": [
+        [
+          "COMPARISON_OTHER"
+        ]
+      ],
+      "sourceFinalUnchanged": true
+    },
+    {
+      "case": "summary-100",
+      "phases": [
+        "01-preparing-stage1",
+        "02-preparing-stage2",
+        "03-final"
+      ],
+      "resultId": "72a8fbff-f738-5f8a-a189-66960e69f93a",
+      "resultContentSha256": "48ae9d598635fd03812282474bbf2d1382eefcebfa9f61189a00711658ea0783",
+      "treeStatus": "REVIEW_REQUIRED",
+      "summaryStatus": "AI_DRAFT",
+      "summaryText": "가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가",
+      "jointPerformance": [
+        "CONDITIONAL"
+      ],
+      "reviewReasons": [
+        [
+          "STRUCTURED_SOURCE_ONLY"
+        ]
+      ],
+      "sourceFinalUnchanged": true
+    },
+    {
+      "case": "summary-blank",
+      "phases": [
+        "01-preparing-stage1",
+        "02-preparing-stage2",
+        "03-final"
+      ],
+      "resultId": "0de16fd4-be85-5ae8-a10d-301c63d4a68a",
+      "resultContentSha256": "de2ff97fdb832cfa00085c15a92fe83caa0b6125b23d5ee142a17ffa611c65b2",
+      "treeStatus": "REVIEW_REQUIRED",
+      "summaryStatus": "INVALID",
+      "summaryText": null,
+      "jointPerformance": [
+        "CONDITIONAL"
+      ],
+      "reviewReasons": [
+        [
+          "STRUCTURED_SOURCE_ONLY"
+        ]
+      ],
+      "sourceFinalUnchanged": true
+    },
+    {
+      "case": "summary-newline",
+      "phases": [
+        "01-preparing-stage1",
+        "02-preparing-stage2",
+        "03-final"
+      ],
+      "resultId": "81a4f224-10d3-5093-a1e0-716444dfc589",
+      "resultContentSha256": "215b481567dc91a9ea619ab9feec114c19b7b492f38eaccaf5ed1ec638745dab",
+      "treeStatus": "REVIEW_REQUIRED",
+      "summaryStatus": "AI_DRAFT",
+      "summaryText": "합성 데이터 플랫폼\n구축 사업 공고",
+      "jointPerformance": [
+        "CONDITIONAL"
+      ],
+      "reviewReasons": [
+        [
+          "STRUCTURED_SOURCE_ONLY"
+        ]
+      ],
+      "sourceFinalUnchanged": true
+    },
+    {
+      "case": "summary-too-long",
+      "phases": [
+        "01-preparing-stage1",
+        "02-preparing-stage2",
+        "03-final"
+      ],
+      "resultId": "05f756b5-8cd3-56a5-b220-e6b27dd9d900",
+      "resultContentSha256": "cb6de1182bc73c7fc22bc964a8b8b649aba49572f715077230efdd7bf1d72be5",
+      "treeStatus": "REVIEW_REQUIRED",
+      "summaryStatus": "INVALID",
+      "summaryText": null,
+      "jointPerformance": [
+        "CONDITIONAL"
+      ],
+      "reviewReasons": [
+        [
+          "STRUCTURED_SOURCE_ONLY"
+        ]
+      ],
+      "sourceFinalUnchanged": true
+    },
+    {
+      "case": "joint-other-explicit",
+      "phases": [
+        "01-preparing-stage1",
+        "02-preparing-stage2",
+        "03-final"
+      ],
+      "resultId": "e3834c08-3add-55c2-839a-8bddae1650b2",
+      "resultContentSha256": "554cbdee010f417adf7979e61e9fdda97a2fb6f105e82f145ffb5feac7dbecfe",
+      "treeStatus": "REVIEW_REQUIRED",
+      "summaryStatus": "AI_DRAFT",
+      "summaryText": "합성 데이터 플랫폼\n구축 사업 공고",
+      "jointPerformance": [
+        "OTHER"
+      ],
+      "reviewReasons": [
+        [
+          "COMPARISON_OTHER"
+        ]
+      ],
+      "sourceFinalUnchanged": true
+    },
+    {
+      "case": "common-invalid-value-not-in-source",
+      "phases": [
+        "01-preparing-stage1",
+        "02-preparing-stage2",
+        "03-final"
+      ],
+      "resultId": "48b72bfb-9e32-5423-8de9-76cb9dacdf82",
+      "resultContentSha256": "5e1f4e8b3aa4e608e6ddfce9e3696dfda272c844168cce0ccf63da64849e7672",
+      "treeStatus": "INVALID",
+      "summaryStatus": "AI_DRAFT",
+      "summaryText": "합성 데이터 플랫폼\n구축 사업 공고",
+      "jointPerformance": [
+        "CONDITIONAL"
+      ],
+      "reviewReasons": [
+        [
+          "COMPARISON_VALUE_NOT_IN_SOURCE"
+        ]
+      ],
+      "sourceFinalUnchanged": true
+    }
+  ]
+}

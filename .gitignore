@@ -1,0 +1,26 @@
+.idea/
+# Local credentials and private keys
+.env
+.env.*
+!.env.example
+*.pem
+*.key
+
+# Generated local files
+**/__pycache__/
+*.log
+.gradle-ci/
+/infra/ci/config.toml
+/infra/ci/*.token
+
+# BE3 local files
+docs/BE3/
+# Private data and local outputs
+*.dump
+*.pem
+*.key
+node_modules/
+**/dist/
+**/build/
+**/.gradle/
+.venv*/

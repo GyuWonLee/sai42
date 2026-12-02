@@ -1,0 +1,16 @@
+{
+  "설명": "A안 이전 부모 공고 버전 기준 139 NOTICE_VERSION_CREATED 행의 payload_json 형식(테스트 DB, 실제 BE2 NoticeOutboxWriter가 쓴 값). 운영 46행과 같은 모양이며 id는 테스트 값이라 식별 정보가 없다.",
+  "parentAnnouncementRevisionId(003)": "cb0de36d-29e2-4c57-b0d6-9bc1232c1be5",
+  "parentAnnouncementId(002)": "f959c4a4-ac5a-48aa-9dc4-ebaceb9310ca",
+  "rows": [
+    {"data_basis": "COMPANY_SHARED", "event_type": "notice.version.created.v1", "trigger_type": "NOTICE_VERSION_CREATED",
+     "payload_json": {"trigger": "NOTICE_VERSION_CREATED", "companyId": null, "dataBasis": "COMPANY_SHARED", "changeType": "ADDED", "requestedAt": "2026-11-09T07:00:00Z", "sourceVersions": {"noticeVersionId": "cb0de36d-29e2-4c57-b0d6-9bc1232c1be5", "noticeVersionNo": 1, "companyProfileVersion": null}, "changedResource": {"id": "cb0de36d-29e2-4c57-b0d6-9bc1232c1be5", "type": "NOTICE_VERSION", "version": 1}, "affectedNoticeIds": ["f959c4a4-ac5a-48aa-9dc4-ebaceb9310ca"], "dispatchRequestId": "01a1becd-e3aa-755c-82a6-26221d7718a1"}},
+    {"data_basis": "PUBLIC_ONLY", "event_type": "notice.version.created.v1", "trigger_type": "NOTICE_VERSION_CREATED",
+     "payload_json": {"trigger": "NOTICE_VERSION_CREATED", "companyId": null, "dataBasis": "PUBLIC_ONLY", "changeType": "ADDED", "requestedAt": "2026-11-09T07:00:00Z", "sourceVersions": {"noticeVersionId": "cb0de36d-29e2-4c57-b0d6-9bc1232c1be5", "noticeVersionNo": 1, "companyProfileVersion": null}, "changedResource": {"id": "cb0de36d-29e2-4c57-b0d6-9bc1232c1be5", "type": "NOTICE_VERSION", "version": 1}, "affectedNoticeIds": ["f959c4a4-ac5a-48aa-9dc4-ebaceb9310ca"], "dispatchRequestId": "01a1becd-e384-7d7b-8ce7-3365d8a967cf"}}
+  ],
+  "포인트": [
+    "changedResource.id = sourceVersions.noticeVersionId = 부모 공고 003, affectedNoticeIds = [부모 공고 002]",
+    "백필 뒤 BE2 changedNotices(부모 003)는 자식 신청 단위 002 목록을 준다 → affectedNoticeIds(부모)가 그 부분집합이 아니어서 현재 BE3 대상 계산은 INVALID_REQUEST",
+    "백필 전(단위 없음): BE2 !(단위 미준비) 브랜치부터 changedNotices가 빈 목록 대신 ApplicationUnitsNotReadyException(원인 OutboxNotReadyException NOTICE_NOT_FINALIZED)을 던져 대기"
+  ]
+}

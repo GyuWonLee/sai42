@@ -1,0 +1,817 @@
+{
+  "requestId": "pp-syn-1",
+  "postprocessSchemaMajor": 3,
+  "noticeVersionId": "nv-synthetic",
+  "structuringAttemptId": "attempt-synthetic-1",
+  "extraction": {
+    "profile": "v5",
+    "schemaVersion": "notice-structure-0.2",
+    "segmentationVersion": "seg-v2",
+    "stage1PromptVersion": "v5-s1-b8f2f9bc2ff7",
+    "stage2PromptVersion": "v5-s2-883d1c0350e6"
+  },
+  "requestedAreas": [
+    "O",
+    "E",
+    "T",
+    "V",
+    "S",
+    "D"
+  ],
+  "sourceScope": "FULL",
+  "sourceManifest": {
+    "title": "합성 데이터 플랫폼 구축(합성 예시)",
+    "documents": [
+      {
+        "documentId": "SYNA",
+        "contentVersion": 1,
+        "parseResultId": "prs-SYNA-1",
+        "format": "PDF",
+        "fileSha256": "c7e6eff2e027a886912e2f5e4a1b601100de58bce4ab63ff304aafb399aba2af",
+        "parserVersion": "pymupdf-blocks-1",
+        "documentStatus": "PARSED",
+        "blocksSha256": "1ddc94fe53ac5f3c5909d2f4d0e41448ef46c77172d8c31159f69780266331a3",
+        "blockCount": 32
+      },
+      {
+        "documentId": "SYNB",
+        "contentVersion": 1,
+        "parseResultId": "prs-SYNB-1",
+        "format": "HWPX",
+        "fileSha256": "6b29238219575a2c8f9f5b706cae056d49b73d977926bd69d852b3f9a5d854da",
+        "parserVersion": "hwpx-xml-1",
+        "documentStatus": "PARSED",
+        "blocksSha256": "853a996d1e78454bb94bc3e3b7834bf540a48152ec5bee79e8b7e3b8b5faf5cf",
+        "blockCount": 6
+      }
+    ]
+  },
+  "blocks": [
+    {
+      "blockId": "SYNA-p1-b1",
+      "documentId": "SYNA",
+      "order": 1,
+      "kind": "TEXT",
+      "location": {
+        "page": 1,
+        "block": 1,
+        "bbox": [
+          0,
+          0,
+          1,
+          1
+        ]
+      },
+      "text": "1. 사업개요",
+      "textSha256": "74d7182c7dc549713cf9204b7f24ab65534b50c22d2c524877efa41950b2f2b0",
+      "spanKey": "SYNA-p1-b1@1ddc94fe53ac"
+    },
+    {
+      "blockId": "SYNA-p1-b2",
+      "documentId": "SYNA",
+      "order": 2,
+      "kind": "TEXT",
+      "location": {
+        "page": 1,
+        "block": 2,
+        "bbox": [
+          0,
+          0,
+          1,
+          1
+        ]
+      },
+      "text": "가. 사업명: 합성 데이터 플랫폼 구축",
+      "textSha256": "f49f034f17522298ce1d86fd02c080de323de764252718f7c5ece2a9054a14fa",
+      "spanKey": "SYNA-p1-b2@1ddc94fe53ac"
+    },
+    {
+      "blockId": "SYNA-p1-b3",
+      "documentId": "SYNA",
+      "order": 3,
+      "kind": "TEXT",
+      "location": {
+        "page": 1,
+        "block": 3,
+        "bbox": [
+          0,
+          0,
+          1,
+          1
+        ]
+      },
+      "text": "나. 사업기간: 계약일로부터 6개월",
+      "textSha256": "b706db4e128572a63d9bfd12629b37da400200d0e41afe42753fdf45db89895f",
+      "spanKey": "SYNA-p1-b3@1ddc94fe53ac"
+    },
+    {
+      "blockId": "SYNA-p1-b4",
+      "documentId": "SYNA",
+      "order": 4,
+      "kind": "TEXT",
+      "location": {
+        "page": 1,
+        "block": 4,
+        "bbox": [
+          0,
+          0,
+          1,
+          1
+        ]
+      },
+      "text": "- 1 -",
+      "textSha256": "5caa20fc8aca407b7b3304906db065408e3e548e4b44b6ac79607c22b3030ceb",
+      "spanKey": "SYNA-p1-b4@1ddc94fe53ac"
+    },
+    {
+      "blockId": "SYNA-p2-b1",
+      "documentId": "SYNA",
+      "order": 5,
+      "kind": "TEXT",
+      "location": {
+        "page": 2,
+        "block": 1,
+        "bbox": [
+          0,
+          0,
+          1,
+          1
+        ]
+      },
+      "text": "2. 입찰 참가자격",
+      "textSha256": "9a3f931f852221a40f020089f90cac8ca5120d0952112b2236ef3fd116479ebf",
+      "spanKey": "SYNA-p2-b1@1ddc94fe53ac"
+    },
+    {
+      "blockId": "SYNA-p2-b2",
+      "documentId": "SYNA",
+      "order": 6,
+      "kind": "TEXT",
+      "location": {
+        "page": 2,
+        "block": 2,
+        "bbox": [
+          0,
+          0,
+          1,
+          1
+        ]
+      },
+      "text": "가. 「소프트웨어 진흥법」에 따른 소프트웨어사업자로 등록한 자",
+      "textSha256": "453df003bc084745fd6fd0638f8b4ad64c7e28bb94c7fec2cdf2a5b02b3dcc88",
+      "spanKey": "SYNA-p2-b2@1ddc94fe53ac"
+    },
+    {
+      "blockId": "SYNA-p2-b3",
+      "documentId": "SYNA",
+      "order": 7,
+      "kind": "TEXT",
+      "location": {
+        "page": 2,
+        "block": 3,
+        "bbox": [
+          0,
+          0,
+          1,
+          1
+        ]
+      },
+      "text": "공고일 기준 최근 3년 이내 완료한 유사 사업 실적 5억 원 이상(부가세 포함, 단일 실적). 공동실적은 해당 업체 지분만 인정한다. 또한 정보보호 관리체계 인증을 보유하여야 하며 두 요건을 모두 충족해야 한다.",
+      "textSha256": "afe48bcc71e6254cb4a4d0c60bd4a792d768021a1a0cbc89bcf48dd6ed4c90af",
+      "spanKey": "SYNA-p2-b3@1ddc94fe53ac"
+    },
+    {
+      "blockId": "SYNA-p2-b4",
+      "documentId": "SYNA",
+      "order": 8,
+      "kind": "TEXT",
+      "location": {
+        "page": 2,
+        "block": 4,
+        "bbox": [
+          0,
+          0,
+          1,
+          1
+        ]
+      },
+      "text": "다. 공동수급 시 구성원 모두 위 가목 자격을 갖추어야 함(공동이행방식, 2개사 이내 허용)",
+      "textSha256": "591d3a7221f73f34b5f044241b76c3128cd7a0cae4fb0a3b10abef87f1d74227",
+      "spanKey": "SYNA-p2-b4@1ddc94fe53ac"
+    },
+    {
+      "blockId": "SYNA-p2-b5",
+      "documentId": "SYNA",
+      "order": 9,
+      "kind": "TEXT",
+      "location": {
+        "page": 2,
+        "block": 5,
+        "bbox": [
+          0,
+          0,
+          1,
+          1
+        ]
+      },
+      "text": "라. 부정당업자 제재 기간 중인 자는 참가할 수 없음",
+      "textSha256": "28433957224e7b44835da8ef217e964bce540556395710b5bc9a4b0bf956d4a0",
+      "spanKey": "SYNA-p2-b5@1ddc94fe53ac"
+    },
+    {
+      "blockId": "SYNA-p2-b6",
+      "documentId": "SYNA",
+      "order": 10,
+      "kind": "TEXT",
+      "location": {
+        "page": 2,
+        "block": 6,
+        "bbox": [
+          0,
+          0,
+          1,
+          1
+        ]
+      },
+      "text": "- 2 -",
+      "textSha256": "63d72cdd11971ba939714f7b3ced015096b37d021fdf971c814e3765dbecb1b0",
+      "spanKey": "SYNA-p2-b6@1ddc94fe53ac"
+    },
+    {
+      "blockId": "SYNA-p3-b1",
+      "documentId": "SYNA",
+      "order": 11,
+      "kind": "TEXT",
+      "location": {
+        "page": 3,
+        "block": 1,
+        "bbox": [
+          0,
+          0,
+          1,
+          1
+        ]
+      },
+      "text": "3. 평가 방법",
+      "textSha256": "287035c9bd14fcb83b3278337c371f9fb60841a4ce2b7b9f8e83fe763906830d",
+      "spanKey": "SYNA-p3-b1@1ddc94fe53ac"
+    },
+    {
+      "blockId": "SYNA-p3-b2",
+      "documentId": "SYNA",
+      "order": 12,
+      "kind": "TEXT",
+      "location": {
+        "page": 3,
+        "block": 2,
+        "bbox": [
+          0,
+          0,
+          1,
+          1
+        ]
+      },
+      "text": "배점",
+      "textSha256": "ef728cf4934ffe66cae56a71a09e21f64cdadbcf086ff39de7bc1bfb2b48cab4",
+      "spanKey": "SYNA-p3-b2@1ddc94fe53ac"
+    },
+    {
+      "blockId": "SYNA-p3-b3",
+      "documentId": "SYNA",
+      "order": 13,
+      "kind": "TEXT",
+      "location": {
+        "page": 3,
+        "block": 3,
+        "bbox": [
+          0,
+          0,
+          1,
+          1
+        ]
+      },
+      "text": "기술평가",
+      "textSha256": "d142b9492e054f0d5f70f9545124d402ca2283fb84582051c32d7071264fb7a7",
+      "spanKey": "SYNA-p3-b3@1ddc94fe53ac"
+    },
+    {
+      "blockId": "SYNA-p3-b4",
+      "documentId": "SYNA",
+      "order": 14,
+      "kind": "TEXT",
+      "location": {
+        "page": 3,
+        "block": 4,
+        "bbox": [
+          0,
+          0,
+          1,
+          1
+        ]
+      },
+      "text": "(70)",
+      "textSha256": "f5bf081ac79551605398aa9a0190bd6aa20da8933fe1759c2365c63a9e72789a",
+      "spanKey": "SYNA-p3-b4@1ddc94fe53ac"
+    },
+    {
+      "blockId": "SYNA-p3-b5",
+      "documentId": "SYNA",
+      "order": 15,
+      "kind": "TEXT",
+      "location": {
+        "page": 3,
+        "block": 5,
+        "bbox": [
+          0,
+          0,
+          1,
+          1
+        ]
+      },
+      "text": "사업 이해도",
+      "textSha256": "01c04f941f50ae9b4beec9021fcc5dab56e4b7fa40ff580a2f4146041a046fa8",
+      "spanKey": "SYNA-p3-b5@1ddc94fe53ac"
+    },
+    {
+      "blockId": "SYNA-p3-b6",
+      "documentId": "SYNA",
+      "order": 16,
+      "kind": "TEXT",
+      "location": {
+        "page": 3,
+        "block": 6,
+        "bbox": [
+          0,
+          0,
+          1,
+          1
+        ]
+      },
+      "text": "30",
+      "textSha256": "624b60c58c9d8bfb6ff1886c2fd605d2adeb6ea4da576068201b6c6958ce93f4",
+      "spanKey": "SYNA-p3-b6@1ddc94fe53ac"
+    },
+    {
+      "blockId": "SYNA-p3-b7",
+      "documentId": "SYNA",
+      "order": 17,
+      "kind": "TEXT",
+      "location": {
+        "page": 3,
+        "block": 7,
+        "bbox": [
+          0,
+          0,
+          1,
+          1
+        ]
+      },
+      "text": "수행 방법론",
+      "textSha256": "08a03d3e11c0696ebb3866c2187387969be83bb266634b5cacba8dc5ad2df752",
+      "spanKey": "SYNA-p3-b7@1ddc94fe53ac"
+    },
+    {
+      "blockId": "SYNA-p3-b8",
+      "documentId": "SYNA",
+      "order": 18,
+      "kind": "TEXT",
+      "location": {
+        "page": 3,
+        "block": 8,
+        "bbox": [
+          0,
+          0,
+          1,
+          1
+        ]
+      },
+      "text": "40",
+      "textSha256": "d59eced1ded07f84c145592f65bdf854358e009c5cd705f5215bf18697fed103",
+      "spanKey": "SYNA-p3-b8@1ddc94fe53ac"
+    },
+    {
+      "blockId": "SYNA-p3-b9",
+      "documentId": "SYNA",
+      "order": 19,
+      "kind": "TEXT",
+      "location": {
+        "page": 3,
+        "block": 9,
+        "bbox": [
+          0,
+          0,
+          1,
+          1
+        ]
+      },
+      "text": "가격평가",
+      "textSha256": "cd4703218ae0dbf87cbf633d88e7f93494a7eb4980d27800faa99d73c9fbe35c",
+      "spanKey": "SYNA-p3-b9@1ddc94fe53ac"
+    },
+    {
+      "blockId": "SYNA-p3-b10",
+      "documentId": "SYNA",
+      "order": 20,
+      "kind": "TEXT",
+      "location": {
+        "page": 3,
+        "block": 10,
+        "bbox": [
+          0,
+          0,
+          1,
+          1
+        ]
+      },
+      "text": "(30)",
+      "textSha256": "84c1aca6e1ff2b5b5fec9f509733c047e532d68e7ba357305692a66ff3556e09",
+      "spanKey": "SYNA-p3-b10@1ddc94fe53ac"
+    },
+    {
+      "blockId": "SYNA-p3-b11",
+      "documentId": "SYNA",
+      "order": 21,
+      "kind": "TEXT",
+      "location": {
+        "page": 3,
+        "block": 11,
+        "bbox": [
+          0,
+          0,
+          1,
+          1
+        ]
+      },
+      "text": "입찰가격",
+      "textSha256": "d99f6c281fc908a9a9fbf2355b8844e2a914d6618244b5992895a52df384b5c6",
+      "spanKey": "SYNA-p3-b11@1ddc94fe53ac"
+    },
+    {
+      "blockId": "SYNA-p3-b12",
+      "documentId": "SYNA",
+      "order": 22,
+      "kind": "TEXT",
+      "location": {
+        "page": 3,
+        "block": 12,
+        "bbox": [
+          0,
+          0,
+          1,
+          1
+        ]
+      },
+      "text": "30",
+      "textSha256": "624b60c58c9d8bfb6ff1886c2fd605d2adeb6ea4da576068201b6c6958ce93f4",
+      "spanKey": "SYNA-p3-b12@1ddc94fe53ac"
+    },
+    {
+      "blockId": "SYNA-p3-b13",
+      "documentId": "SYNA",
+      "order": 23,
+      "kind": "TEXT",
+      "location": {
+        "page": 3,
+        "block": 13,
+        "bbox": [
+          0,
+          0,
+          1,
+          1
+        ]
+      },
+      "text": "합계",
+      "textSha256": "149df7a8bd3e6659b07cf3d93118f27be2585ec4639af3aecfcfe90303b3ccf7",
+      "spanKey": "SYNA-p3-b13@1ddc94fe53ac"
+    },
+    {
+      "blockId": "SYNA-p3-b14",
+      "documentId": "SYNA",
+      "order": 24,
+      "kind": "TEXT",
+      "location": {
+        "page": 3,
+        "block": 14,
+        "bbox": [
+          0,
+          0,
+          1,
+          1
+        ]
+      },
+      "text": "100",
+      "textSha256": "ad57366865126e55649ecb23ae1d48887544976efea46a48eb5d85a6eeb4d306",
+      "spanKey": "SYNA-p3-b14@1ddc94fe53ac"
+    },
+    {
+      "blockId": "SYNA-p3-b15",
+      "documentId": "SYNA",
+      "order": 25,
+      "kind": "TEXT",
+      "location": {
+        "page": 3,
+        "block": 15,
+        "bbox": [
+          0,
+          0,
+          1,
+          1
+        ]
+      },
+      "text": "- 3 -",
+      "textSha256": "261a44f5289c1fee9376ea5977cb78f89ac70cd2f170a895231dc242382d65cb",
+      "spanKey": "SYNA-p3-b15@1ddc94fe53ac"
+    },
+    {
+      "blockId": "SYNA-p4-b1",
+      "documentId": "SYNA",
+      "order": 26,
+      "kind": "TEXT",
+      "location": {
+        "page": 4,
+        "block": 1,
+        "bbox": [
+          0,
+          0,
+          1,
+          1
+        ]
+      },
+      "text": "4. 제출서류",
+      "textSha256": "ba6fe1a6888d9066d406d8f8d5dfb5528e48039f9a4d19a4700599783618af1f",
+      "spanKey": "SYNA-p4-b1@1ddc94fe53ac"
+    },
+    {
+      "blockId": "SYNA-p4-b2",
+      "documentId": "SYNA",
+      "order": 27,
+      "kind": "TEXT",
+      "location": {
+        "page": 4,
+        "block": 2,
+        "bbox": [
+          0,
+          0,
+          1,
+          1
+        ]
+      },
+      "text": "1) 입찰참가신청서 1부",
+      "textSha256": "e770e488c8f37bd5afbf90f786e876750f23a5fc37f8ca56783e636473dea847",
+      "spanKey": "SYNA-p4-b2@1ddc94fe53ac"
+    },
+    {
+      "blockId": "SYNA-p4-b3",
+      "documentId": "SYNA",
+      "order": 28,
+      "kind": "TEXT",
+      "location": {
+        "page": 4,
+        "block": 3,
+        "bbox": [
+          0,
+          0,
+          1,
+          1
+        ]
+      },
+      "text": "2) 공동수급협정서 1부(공동수급 시)",
+      "textSha256": "d73fc3bcfd17f0a90e672dc903b19966137e2a85eb5741077071c3b2c4622696",
+      "spanKey": "SYNA-p4-b3@1ddc94fe53ac"
+    },
+    {
+      "blockId": "SYNA-p4-b4",
+      "documentId": "SYNA",
+      "order": 29,
+      "kind": "TEXT",
+      "location": {
+        "page": 4,
+        "block": 4,
+        "bbox": [
+          0,
+          0,
+          1,
+          1
+        ]
+      },
+      "text": "5. 계약조건",
+      "textSha256": "fbb7492b1cf6c78649754c4e793bf56febb0f56f59266bd6ae8fa35d88b4648b",
+      "spanKey": "SYNA-p4-b4@1ddc94fe53ac"
+    },
+    {
+      "blockId": "SYNA-p4-b5",
+      "documentId": "SYNA",
+      "order": 30,
+      "kind": "TEXT",
+      "location": {
+        "page": 4,
+        "block": 5,
+        "bbox": [
+          0,
+          0,
+          1,
+          1
+        ]
+      },
+      "text": "가. 계약 체결 후 7일 이내 착수계를 제출하여야 함",
+      "textSha256": "08fc0a768862f812cae22c2e3a27918ae2e8f72d706b14fab9661a1c99f22c10",
+      "spanKey": "SYNA-p4-b5@1ddc94fe53ac"
+    },
+    {
+      "blockId": "SYNA-p4-b6",
+      "documentId": "SYNA",
+      "order": 31,
+      "kind": "TEXT",
+      "location": {
+        "page": 4,
+        "block": 6,
+        "bbox": [
+          0,
+          0,
+          1,
+          1
+        ]
+      },
+      "text": "나. 과업 완료 시 결과보고서를 제출하여야 함",
+      "textSha256": "f1cd561499843bab9171e5d808b90e440782442965391409022ab2088e3d2221",
+      "spanKey": "SYNA-p4-b6@1ddc94fe53ac"
+    },
+    {
+      "blockId": "SYNA-p4-b7",
+      "documentId": "SYNA",
+      "order": 32,
+      "kind": "TEXT",
+      "location": {
+        "page": 4,
+        "block": 7,
+        "bbox": [
+          0,
+          0,
+          1,
+          1
+        ]
+      },
+      "text": "- 4 -",
+      "textSha256": "1b283daf58041fc1411a40a45ee52a2512009248149d634ea9411ba952fb00df",
+      "spanKey": "SYNA-p4-b7@1ddc94fe53ac"
+    },
+    {
+      "blockId": "SYNB-section0-P0001",
+      "documentId": "SYNB",
+      "order": 1,
+      "kind": "TEXT",
+      "location": {
+        "section": "Contents/section0.xml",
+        "paragraph": 1,
+        "table": null,
+        "page": null
+      },
+      "text": "1. 과업 내용",
+      "textSha256": "8259b2f1f743973392bf54cbc14c4ce7572272b5e0f04ffc0ec9a28efb936fc2",
+      "spanKey": "SYNB-section0-P0001@853a996d1e78"
+    },
+    {
+      "blockId": "SYNB-section0-P0002",
+      "documentId": "SYNB",
+      "order": 2,
+      "kind": "TEXT",
+      "location": {
+        "section": "Contents/section0.xml",
+        "paragraph": 2,
+        "table": null,
+        "page": null
+      },
+      "text": "가. 공공 데이터 수집 기능 구축",
+      "textSha256": "385918db5f788ea9774a820d9d709beeaa7146d6efd5cd9ea6b488fa2d507348",
+      "spanKey": "SYNB-section0-P0002@853a996d1e78"
+    },
+    {
+      "blockId": "SYNB-section0-P0003",
+      "documentId": "SYNB",
+      "order": 3,
+      "kind": "TEXT",
+      "location": {
+        "section": "Contents/section0.xml",
+        "paragraph": 3,
+        "table": null,
+        "page": null
+      },
+      "text": "나. 의미 기반 검색 기능 구축",
+      "textSha256": "de436dd5c89481c7387cd331e0d65b3fc839d7ec6076172332e2c0c9e68bec1c",
+      "spanKey": "SYNB-section0-P0003@853a996d1e78"
+    },
+    {
+      "blockId": "SYNB-section0-P0004",
+      "documentId": "SYNB",
+      "order": 4,
+      "kind": "TEXT",
+      "location": {
+        "section": "Contents/section0.xml",
+        "paragraph": 4,
+        "table": null,
+        "page": null
+      },
+      "text": "2. 산출물",
+      "textSha256": "3a0058f3a297fa960f0c33a8a2cc16a48e48c9e2135d06e6511e730f2b907b4f",
+      "spanKey": "SYNB-section0-P0004@853a996d1e78"
+    },
+    {
+      "blockId": "SYNB-section0-P0005",
+      "documentId": "SYNB",
+      "order": 5,
+      "kind": "TEXT",
+      "location": {
+        "section": "Contents/section0.xml",
+        "paragraph": 5,
+        "table": null,
+        "page": null
+      },
+      "text": "가. 착수보고서",
+      "textSha256": "e1f6cbbd27006fea4265a30ef7834bc47a3b6341b200572b3d79dfa6c665fb2f",
+      "spanKey": "SYNB-section0-P0005@853a996d1e78"
+    },
+    {
+      "blockId": "SYNB-section0-P0006",
+      "documentId": "SYNB",
+      "order": 6,
+      "kind": "TEXT",
+      "location": {
+        "section": "Contents/section0.xml",
+        "paragraph": 6,
+        "table": null,
+        "page": null
+      },
+      "text": "나. 완료보고서",
+      "textSha256": "e389d4ecdfb0a18fc741b32253dbfbf2a84cac82b35b90f35a816fd101b5e4bc",
+      "spanKey": "SYNB-section0-P0006@853a996d1e78"
+    }
+  ],
+  "stages": {
+    "stage1": {
+      "status": "RESPONDED",
+      "requestSha256": "af5d583c2f6561bac9330bc33dc56bfc535dfe4009e10c68dc82455d1a8a6cd2",
+      "response": {
+        "id": "resp_synthetic",
+        "object": "response",
+        "status": "completed",
+        "model": "gpt-6.1-sol",
+        "output": [
+          {
+            "type": "message",
+            "content": [
+              {
+                "type": "output_text",
+                "text": "{\"items\": [[\"O\", 0, 0], [\"E\", 1, 1], [\"V\", 2, 2], [\"S\", 3, 3], [\"D\", 3, 3], [\"T\", 4, 4], [\"D\", 4, 4]], \"review\": [1]}"
+              }
+            ]
+          }
+        ],
+        "usage": {
+          "input_tokens": 0,
+          "output_tokens": 0,
+          "_synthetic": true
+        }
+      }
+    },
+    "stage2": {
+      "status": "NOT_EXECUTED",
+      "reason": "NOT_CALLED_YET"
+    }
+  },
+  "requestedInputs": [
+    {
+      "inputKey": "PARSE:prs-SYNA-1",
+      "inputKind": "DOCUMENT",
+      "documentId": "SYNA",
+      "contentVersion": 1,
+      "parseResultId": "prs-SYNA-1",
+      "contentFingerprint": "c7e6eff2e027a886912e2f5e4a1b601100de58bce4ab63ff304aafb399aba2af",
+      "requiredAreas": [
+        "O",
+        "E",
+        "T",
+        "V",
+        "S",
+        "D"
+      ],
+      "scopeVersion": "ALL_PARSED_BLOCKS/v1"
+    },
+    {
+      "inputKey": "PARSE:prs-SYNB-1",
+      "inputKind": "DOCUMENT",
+      "documentId": "SYNB",
+      "contentVersion": 1,
+      "parseResultId": "prs-SYNB-1",
+      "contentFingerprint": "6b29238219575a2c8f9f5b706cae056d49b73d977926bd69d852b3f9a5d854da",
+      "requiredAreas": [
+        "O",
+        "E",
+        "T",
+        "V",
+        "S",
+        "D"
+      ],
+      "scopeVersion": "ALL_PARSED_BLOCKS/v1"
+    }
+  ]
+}

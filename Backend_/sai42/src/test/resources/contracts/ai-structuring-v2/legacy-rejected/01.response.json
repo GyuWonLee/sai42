@@ -1,0 +1,14 @@
+{
+  "success": false,
+  "error": {
+    "code": "SECURE_CONTRACT_REQUIRED",
+    "message": "새 보안 요청 계약이 필요합니다. 기존 버전은 로컬 보관응답 재생 전용입니다.",
+    "stage": "VALIDATION",
+    "retryable": false,
+    "details": {}
+  },
+  "meta": {
+    "requestId": "pp-syn-1",
+    "apiVersion": "integration-api-0.1.0"
+  }
+}

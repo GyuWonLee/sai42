@@ -1,0 +1,24 @@
+{
+  "name": "11_push_backend_ai_only",
+  "description": "Merge push to protected backend, AI only: AI job, no Java, no deploy",
+  "variables": {
+    "CI_PIPELINE_SOURCE": "push",
+    "CI_COMMIT_BRANCH": "backend",
+    "CI_COMMIT_REF_PROTECTED": "true",
+    "SAI42_CD_ENABLED": "true"
+  },
+  "changedFilesFrom": "ai_runtime_only.txt",
+  "expected": {
+    "current": {
+      "pipeline": true,
+      "jobs": [
+        "ai_required_checks"
+      ]
+    },
+    "baseline": {
+      "pipeline": false,
+      "jobs": []
+    }
+  },
+  "source": "real git diff"
+}

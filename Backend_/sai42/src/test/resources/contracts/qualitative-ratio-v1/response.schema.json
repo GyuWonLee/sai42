@@ -1,0 +1,245 @@
+{
+  "type": "object",
+  "additionalProperties": false,
+  "properties": {
+    "schemaVersion": {
+      "const": "scoring-qualitative-ratio-response-v1"
+    },
+    "promptVersion": {
+      "const": "scoring-qualitative-ratio-v1"
+    },
+    "rubricVersion": {
+      "const": "assessment-qualitative-ratio-v1"
+    },
+    "scoringRequestId": {
+      "type": "string",
+      "format": "uuid"
+    },
+    "planHash": {
+      "type": "string",
+      "pattern": "^[0-9a-f]{64}$"
+    },
+    "officialScores": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "properties": {
+          "itemRef": {
+            "type": "string",
+            "format": "uuid"
+          },
+          "status": {
+            "enum": [
+              "EVALUATED",
+              "NOT_EVALUABLE"
+            ]
+          },
+          "ratioPercent": {
+            "type": [
+              "integer",
+              "null"
+            ],
+            "enum": [
+              0,
+              25,
+              50,
+              75,
+              100,
+              null
+            ]
+          },
+          "reasonCode": {
+            "enum": [
+              "RUBRIC_MATCH",
+              "COMPANY_EVIDENCE_INSUFFICIENT",
+              "NOTICE_CRITERION_AMBIGUOUS",
+              "EVIDENCE_AMBIGUOUS",
+              "EVIDENCE_CONFLICT"
+            ]
+          },
+          "reason": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 4000,
+            "pattern": "\\S"
+          },
+          "evidence": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "additionalProperties": false,
+              "properties": {
+                "domain": {
+                  "const": "COMPANY"
+                },
+                "evidenceId": {
+                  "type": "string",
+                  "format": "uuid"
+                },
+                "fragmentId": {
+                  "type": "string",
+                  "minLength": 1,
+                  "maxLength": 4000,
+                  "pattern": "\\S"
+                },
+                "textSha256": {
+                  "type": "string",
+                  "pattern": "^[0-9a-f]{64}$"
+                }
+              },
+              "required": [
+                "domain",
+                "evidenceId",
+                "fragmentId",
+                "textSha256"
+              ]
+            },
+            "maxItems": 100
+          }
+        },
+        "required": [
+          "itemRef",
+          "status",
+          "ratioPercent",
+          "reasonCode",
+          "reason",
+          "evidence"
+        ],
+        "allOf": [
+          {
+            "if": {
+              "properties": {
+                "status": {
+                  "const": "EVALUATED"
+                }
+              }
+            },
+            "then": {
+              "properties": {
+                "ratioPercent": {
+                  "type": "integer",
+                  "enum": [
+                    0,
+                    25,
+                    50,
+                    75,
+                    100
+                  ]
+                },
+                "reasonCode": {
+                  "const": "RUBRIC_MATCH"
+                },
+                "evidence": {
+                  "minItems": 1
+                }
+              }
+            },
+            "else": {
+              "properties": {
+                "ratioPercent": {
+                  "type": "null"
+                },
+                "reasonCode": {
+                  "enum": [
+                    "COMPANY_EVIDENCE_INSUFFICIENT",
+                    "NOTICE_CRITERION_AMBIGUOUS",
+                    "EVIDENCE_AMBIGUOUS",
+                    "EVIDENCE_CONFLICT"
+                  ]
+                }
+              }
+            }
+          }
+        ]
+      },
+      "minItems": 1,
+      "maxItems": 500
+    },
+    "bonusScores": {
+      "type": "array",
+      "items": {},
+      "maxItems": 0
+    },
+    "inputLimitations": {
+      "type": "array",
+      "items": {
+        "type": "string",
+        "minLength": 1,
+        "maxLength": 4000,
+        "pattern": "\\S"
+      },
+      "maxItems": 100
+    },
+    "recommendationSummary": {
+      "anyOf": [
+        {
+          "type": "null"
+        },
+        {
+          "type": "object",
+          "additionalProperties": false,
+          "properties": {
+            "text": {
+              "type": "string",
+              "minLength": 1,
+              "maxLength": 80,
+              "pattern": "\\S"
+            },
+            "evidence": {
+              "type": "array",
+              "items": {
+                "type": "object",
+                "additionalProperties": false,
+                "properties": {
+                  "domain": {
+                    "const": "COMPANY"
+                  },
+                  "evidenceId": {
+                    "type": "string",
+                    "format": "uuid"
+                  },
+                  "fragmentId": {
+                    "type": "string",
+                    "minLength": 1,
+                    "maxLength": 4000,
+                    "pattern": "\\S"
+                  },
+                  "textSha256": {
+                    "type": "string",
+                    "pattern": "^[0-9a-f]{64}$"
+                  }
+                },
+                "required": [
+                  "domain",
+                  "evidenceId",
+                  "fragmentId",
+                  "textSha256"
+                ]
+              },
+              "minItems": 1,
+              "maxItems": 3
+            }
+          },
+          "required": [
+            "text",
+            "evidence"
+          ]
+        }
+      ]
+    }
+  },
+  "required": [
+    "schemaVersion",
+    "promptVersion",
+    "rubricVersion",
+    "scoringRequestId",
+    "planHash",
+    "officialScores",
+    "bonusScores",
+    "inputLimitations",
+    "recommendationSummary"
+  ],
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "urn:sai42:scoring-qualitative-ratio-response-v1"
+}

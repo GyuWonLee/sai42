@@ -1,0 +1,21 @@
+{
+  "policyVersion": "task-match-http-policy-1.0",
+  "status": "HANDOFF_DEFAULTS_NOT_DEPLOYED",
+  "appliesTo": ["AI_PREPARE_HTTP", "AI_VALIDATE_STORED_RESPONSE_HTTP"],
+  "connectTimeoutMillis": 2000,
+  "attemptDeadlineMillis": 10000,
+  "maxAttempts": 3,
+  "maxRetries": 2,
+  "retryDelaysMillis": [1000, 3000],
+  "phaseDeadlineMillis": 35000,
+  "retryHttpStatuses": [408, 429, 500, 502, 503, 504],
+  "retryTransportErrors": ["CONNECT_FAILURE", "CONNECTION_RESET", "READ_TIMEOUT"],
+  "explicitRetryableFalseOverridesTransientStatus": true,
+  "neverRetryBusinessHttpStatuses": [400, 401, 403, 404, 409, 413, 422],
+  "honorRetryAfterWithoutExceedingPhaseDeadline": true,
+  "requestBodyMustStayIdentical": true,
+  "retryPaidGmsCall": false,
+  "phaseDeadlineIncludesConnectReadWriteAndBackoff": true,
+  "cancelWhenAnalysisCancelledOrFenceLost": true,
+  "basis": "INITIAL_ENGINEERING_DEFAULTS_NOT_P95_MEASURED"
+}

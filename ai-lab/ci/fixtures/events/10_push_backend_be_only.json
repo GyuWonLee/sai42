@@ -1,0 +1,32 @@
+{
+  "name": "10_push_backend_be_only",
+  "description": "Merge push to protected backend, BE only, CD enabled",
+  "variables": {
+    "CI_PIPELINE_SOURCE": "push",
+    "CI_COMMIT_BRANCH": "backend",
+    "CI_COMMIT_REF_PROTECTED": "true",
+    "SAI42_CD_ENABLED": "true"
+  },
+  "changedFilesFrom": "be_es_89aaad3.txt",
+  "expected": {
+    "current": {
+      "pipeline": true,
+      "jobs": [
+        "deploy_backend",
+        "package_backend",
+        "test_backend",
+        "validate_deploy_config"
+      ]
+    },
+    "baseline": {
+      "pipeline": true,
+      "jobs": [
+        "deploy_backend",
+        "package_backend",
+        "test_backend",
+        "validate_deploy_config"
+      ]
+    }
+  },
+  "source": "real git diff"
+}

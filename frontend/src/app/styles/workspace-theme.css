@@ -1,0 +1,29 @@
+/* Shared service layout. Color and type tokens live in global.css, including dialogs. */
+.workspace-shell:not(:has(.company-page)) {
+  --workspace-width: 1152px;
+  --workspace-gutter: 32px;
+  --workspace-top: 32px;
+  --workspace-bottom: 112px;
+  color: var(--color-ink);
+  background: #fff;
+}
+
+.workspace-shell:not(:has(.company-page)) .workspace-page.max-w-6xl { max-width: var(--workspace-width); }
+.workspace-shell:not(:has(.company-page)) .workspace-page:not(.prepare-calendar-page):not(.notice-card-page):not(.notice-detail-flow) {
+  padding: var(--workspace-top) var(--workspace-gutter) var(--workspace-bottom);
+}
+.workspace-shell:not(:has(.company-page)) .page-heading { min-height: 40px; align-items: center; gap: 16px 24px; }
+.workspace-shell:not(:has(.company-page)) .page-title { margin: 0; }
+.workspace-shell:not(:has(.company-page)) .workspace-panel { border-radius: 8px; box-shadow: none; }
+
+@media (max-width: 639px) {
+  .workspace-shell:not(:has(.company-page)) {
+    --workspace-gutter: 20px;
+    --workspace-top: 24px;
+    --workspace-bottom: 104px;
+  }
+  body:has(.dev-tools) .workspace-shell:not(:has(.company-page)) { --workspace-top: 56px; }
+  .workspace-shell:not(:has(.company-page)) .home-scene-deck { padding-top: var(--workspace-top); }
+  .workspace-shell:not(:has(.company-page)) .page-heading { gap: 12px; }
+  .workspace-shell:not(:has(.company-page)) .page-heading > div:first-child { flex-basis: 180px; }
+}

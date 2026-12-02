@@ -1,0 +1,32 @@
+{
+  "name": "15_web_backend",
+  "description": "Manual web run on backend, CD enabled (no path filter)",
+  "variables": {
+    "CI_PIPELINE_SOURCE": "web",
+    "CI_COMMIT_BRANCH": "backend",
+    "CI_COMMIT_REF_PROTECTED": "true",
+    "SAI42_CD_ENABLED": "true"
+  },
+  "expected": {
+    "current": {
+      "pipeline": true,
+      "jobs": [
+        "ai_required_checks",
+        "deploy_backend",
+        "package_backend",
+        "test_backend",
+        "validate_deploy_config"
+      ]
+    },
+    "baseline": {
+      "pipeline": true,
+      "jobs": [
+        "deploy_backend",
+        "package_backend",
+        "test_backend",
+        "validate_deploy_config"
+      ]
+    }
+  },
+  "source": "no push event"
+}

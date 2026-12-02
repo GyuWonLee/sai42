@@ -1,0 +1,220 @@
+{
+  "labels" : {
+    "task0" : "01a1bb36-4ba1-78e2-8231-389b25969085",
+    "task1" : "01a1bb36-4ba1-7ccd-8327-c81bb0ec992c"
+  },
+  "manifest" : {
+    "noticeVersionId" : "01a1bb36-4b9a-7768-af21-755e040acdc4",
+    "pointer" : [ {
+      "opportunity_revision_id" : "01a1bb36-4b9a-7768-af21-755e040acdc4",
+      "adoption_bundle_id" : "01a1bb36-4bd0-7012-bcf6-4c8e352bb457",
+      "pointer_seq" : 1
+    } ],
+    "bundle_B" : [ {
+      "id" : "01a1bb36-4bd0-7012-bcf6-4c8e352bb457",
+      "review_snapshot_id" : "01a1bb36-4bb6-7617-95a7-018100da9168",
+      "task_selection_id" : "01a1bb36-4bc4-707d-a9f0-cbac8700c73b",
+      "weight_package_id" : null,
+      "task_readiness" : "NO_CORE_TASKS",
+      "schema_version" : "notice-adoption/v1",
+      "content_hash" : "b48fee01bc0eb3617d21d42f3dcdb3c9553c3957e3d9fbefc4c466d327be146b",
+      "normalized_content" : {
+        "schemaVersion" : "notice-adoption/v1",
+        "taskReadiness" : "NO_CORE_TASKS",
+        "taskSelection" : {
+          "id" : "01a1bb36-4bc4-707d-a9f0-cbac8700c73b",
+          "contentHash" : "39741b5759b7bf2834ff10ac9d253b70365217a7d3c01974a590f2a657c76659"
+        },
+        "weightPackage" : null,
+        "reviewSnapshot" : {
+          "id" : "01a1bb36-4bb6-7617-95a7-018100da9168",
+          "contentHash" : "b4d8f5951e68dad3d27c57bc8c06a58f0f15430ca5048f8df25c90382aad9420"
+        },
+        "opportunityRevisionId" : "01a1bb36-4b9a-7768-af21-755e040acdc4"
+      }
+    } ],
+    "resultSets_R" : [ {
+      "id" : "01a1bb36-4b9d-7545-b75a-818ef26e6d1e",
+      "processor_kind" : "BE2_NORMALIZER",
+      "processor_version" : "be2-1",
+      "result_schema_version" : "structuring-result/v1",
+      "set_status" : "SEALED",
+      "result_content_sha256" : null,
+      "input_key" : "BODY",
+      "area" : "ELIGIBILITY"
+    }, {
+      "id" : "01a1bb36-4b9d-7545-b75a-818ef26e6d1e",
+      "processor_kind" : "BE2_NORMALIZER",
+      "processor_version" : "be2-1",
+      "result_schema_version" : "structuring-result/v1",
+      "set_status" : "SEALED",
+      "result_content_sha256" : null,
+      "input_key" : "BODY",
+      "area" : "EVALUATION"
+    }, {
+      "id" : "01a1bb36-4b9d-7545-b75a-818ef26e6d1e",
+      "processor_kind" : "BE2_NORMALIZER",
+      "processor_version" : "be2-1",
+      "result_schema_version" : "structuring-result/v1",
+      "set_status" : "SEALED",
+      "result_content_sha256" : null,
+      "input_key" : "BODY",
+      "area" : "TASK"
+    } ],
+    "inputSelection_S1" : [ {
+      "id" : "01a1bb36-4bad-7f5d-bc22-fdd1c4c0629a",
+      "created_at" : "2026-11-08T21:51:00.138143+09:00",
+      "opportunity_revision_id" : "01a1bb36-4b9a-7768-af21-755e040acdc4",
+      "selection_no" : 1,
+      "selection_policy_version" : "select/v1",
+      "required_document_count" : 1,
+      "undetermined_count" : 0,
+      "schema_version" : "notice-adoption/v1",
+      "content_hash" : "9c227defe07e940f012be13150e908782a4a6bccf3ed33a7b52aabfe87ec8309",
+      "normalized_content" : {
+        "items" : [ {
+          "reason" : null,
+          "inputKey" : "BODY",
+          "inputKind" : "BODY",
+          "evidenceRefs" : null,
+          "requiredness" : "REQUIRED",
+          "expectedAreas" : [ "TASK", "ELIGIBILITY", "EVALUATION" ],
+          "contentFingerprint" : "fp"
+        } ],
+        "policyVersion" : "select/v1",
+        "schemaVersion" : "notice-adoption/v1",
+        "opportunityRevisionId" : "01a1bb36-4b9a-7768-af21-755e040acdc4",
+        "requiredDocumentCount" : 1
+      }
+    } ],
+    "reviewSnapshot_S2" : [ {
+      "id" : "01a1bb36-4bb6-7617-95a7-018100da9168",
+      "created_at" : "2026-11-08T21:51:00.145936+09:00",
+      "opportunity_revision_id" : "01a1bb36-4b9a-7768-af21-755e040acdc4",
+      "review_no" : 1,
+      "input_selection_id" : "01a1bb36-4bad-7f5d-bc22-fdd1c4c0629a",
+      "aggregation_policy_version" : "agg/v1",
+      "eligibility_area_complete" : true,
+      "mandatory_root_rule_count" : 0,
+      "schema_version" : "notice-adoption/v1",
+      "content_hash" : "b4d8f5951e68dad3d27c57bc8c06a58f0f15430ca5048f8df25c90382aad9420",
+      "normalized_content" : {
+        "inputs" : [ {
+          "areas" : [ "TASK", "ELIGIBILITY", "EVALUATION" ],
+          "inputKey" : "BODY",
+          "resultSetId" : "01a1bb36-4b9d-7545-b75a-818ef26e6d1e"
+        } ],
+        "proofs" : [ {
+          "kind" : "REQUIRED_INPUTS_COMPLETE",
+          "detail" : {
+            "inputs" : 1
+          },
+          "status" : "PROVEN"
+        } ],
+        "unresolved" : { },
+        "schemaVersion" : "notice-adoption/v1",
+        "inputSelection" : {
+          "id" : "01a1bb36-4bad-7f5d-bc22-fdd1c4c0629a",
+          "contentHash" : "9c227defe07e940f012be13150e908782a4a6bccf3ed33a7b52aabfe87ec8309"
+        },
+        "opportunityRevisionId" : "01a1bb36-4b9a-7768-af21-755e040acdc4",
+        "mandatoryRootRuleCount" : 0,
+        "eligibilityAreaComplete" : true,
+        "aggregationPolicyVersion" : "agg/v1"
+      }
+    } ],
+    "coreTaskSelection_S3" : [ {
+      "id" : "01a1bb36-4bc4-707d-a9f0-cbac8700c73b",
+      "created_at" : "2026-11-08T21:51:00.159822+09:00",
+      "opportunity_revision_id" : "01a1bb36-4b9a-7768-af21-755e040acdc4",
+      "selection_no" : 1,
+      "review_snapshot_id" : "01a1bb36-4bb6-7617-95a7-018100da9168",
+      "task_selection_policy_version" : "task/v1",
+      "core_task_count" : 0,
+      "unresolved_count" : 0,
+      "completion_proof_json" : null,
+      "schema_version" : "notice-adoption/v1",
+      "content_hash" : "39741b5759b7bf2834ff10ac9d253b70365217a7d3c01974a590f2a657c76659",
+      "normalized_content" : {
+        "items" : [ {
+          "reason" : "운영 지원 업무",
+          "coreTaskKey" : null,
+          "disposition" : "EXCLUDED",
+          "resultSetId" : "01a1bb36-4b9d-7545-b75a-818ef26e6d1e",
+          "evidenceRefs" : [ ],
+          "mergedIntoKey" : null,
+          "requirementId" : "01a1bb36-4ba1-78e2-8231-389b25969085"
+        }, {
+          "reason" : "부대 업무",
+          "coreTaskKey" : null,
+          "disposition" : "EXCLUDED",
+          "resultSetId" : "01a1bb36-4b9d-7545-b75a-818ef26e6d1e",
+          "evidenceRefs" : [ ],
+          "mergedIntoKey" : null,
+          "requirementId" : "01a1bb36-4ba1-7ccd-8327-c81bb0ec992c"
+        } ],
+        "policyVersion" : "task/v1",
+        "schemaVersion" : "notice-adoption/v1",
+        "reviewSnapshot" : {
+          "id" : "01a1bb36-4bb6-7617-95a7-018100da9168",
+          "contentHash" : "b4d8f5951e68dad3d27c57bc8c06a58f0f15430ca5048f8df25c90382aad9420"
+        },
+        "completionProof" : null,
+        "unresolvedCount" : 0,
+        "opportunityRevisionId" : "01a1bb36-4b9a-7768-af21-755e040acdc4"
+      }
+    } ],
+    "coreTaskSelectionItems_S3" : [ {
+      "task_selection_id" : "01a1bb36-4bc4-707d-a9f0-cbac8700c73b",
+      "requirement_id" : "01a1bb36-4ba1-78e2-8231-389b25969085",
+      "result_set_id" : "01a1bb36-4b9d-7545-b75a-818ef26e6d1e",
+      "disposition" : "EXCLUDED",
+      "core_task_key" : null,
+      "merged_into_key" : null,
+      "reason" : "운영 지원 업무",
+      "evidence_refs_json" : [ ]
+    }, {
+      "task_selection_id" : "01a1bb36-4bc4-707d-a9f0-cbac8700c73b",
+      "requirement_id" : "01a1bb36-4ba1-7ccd-8327-c81bb0ec992c",
+      "result_set_id" : "01a1bb36-4b9d-7545-b75a-818ef26e6d1e",
+      "disposition" : "EXCLUDED",
+      "core_task_key" : null,
+      "merged_into_key" : null,
+      "reason" : "부대 업무",
+      "evidence_refs_json" : [ ]
+    } ],
+    "weightPackage_S4" : [ ],
+    "weightPackageItems_S4" : [ ],
+    "evidenceExpected_009" : [ ]
+  },
+  "be3Port" : {
+    "noticeVersionId" : "01a1bb36-4b9a-7768-af21-755e040acdc4",
+    "revisionNo" : 1,
+    "bundleId" : "01a1bb36-4bd0-7012-bcf6-4c8e352bb457",
+    "pointerSeq" : 1,
+    "contentHash" : "b48fee01bc0eb3617d21d42f3dcdb3c9553c3957e3d9fbefc4c466d327be146b",
+    "eligibilityArea" : {
+      "status" : "EMPTY_CONFIRMED",
+      "proofRef" : "01a1bb36-4bb6-7617-95a7-018100da9168",
+      "reason" : null,
+      "taskSelectionId" : null
+    },
+    "eligibilityRules" : [ ],
+    "criteriaArea" : {
+      "status" : "EMPTY_CONFIRMED",
+      "proofRef" : "01a1bb36-4bb6-7617-95a7-018100da9168",
+      "reason" : null,
+      "taskSelectionId" : null
+    },
+    "criteria" : [ ],
+    "stages" : [ ],
+    "tasksArea" : {
+      "status" : "EMPTY_CONFIRMED",
+      "proofRef" : "01a1bb36-4bb6-7617-95a7-018100da9168",
+      "reason" : "NO_CORE_TASKS_CONFIRMED",
+      "taskSelectionId" : "01a1bb36-4bc4-707d-a9f0-cbac8700c73b"
+    },
+    "tasks" : [ ],
+    "weights" : [ ]
+  }
+}

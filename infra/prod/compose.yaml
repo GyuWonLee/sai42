@@ -1,0 +1,103 @@
+name: sai42-prod
+services:
+  redis:
+    image: redis:7.4.11-alpine@sha256:57e4255cc971b1c8d6f8a6ca283ac01bc3ecdd914273ef6bfaede87aaecd6541
+    restart: unless-stopped
+    command: [redis-server, /usr/local/etc/redis/redis.conf]
+    env_file: /opt/sai42/shared/secrets/runtime067/redis.env
+    volumes:
+      - redis-data:/data
+      - /opt/sai42/shared/secrets/runtime067/redis.conf:/usr/local/etc/redis/redis.conf:ro
+    networks: [internal]
+    healthcheck:
+      test: [CMD-SHELL, 'REDISCLI_AUTH="$$REDIS_PASSWORD" redis-cli ping | grep -qx PONG']
+      interval: 5s
+      timeout: 3s
+      retries: 12
+    mem_limit: 512m
+    cpus: 0.5
+    security_opt: [no-new-privileges:true]
+  backend:
+    image: ${BACKEND_IMAGE:?Set BACKEND_IMAGE}
+    restart: unless-stopped
+    env_file: /opt/sai42/shared/secrets/runtime067/backend.env
+    environment:
+      SPRING_PROFILES_ACTIVE: prod
+      SPRING_FLYWAY_ENABLED: "false"
+      JAVA_TOOL_OPTIONS: -XX:MaxRAMPercentage=70
+      REDIS_HOST: redis
+      FILE_STORAGE_TYPE: s3
+      AWS_REGION: ap-northeast-2
+    ports: ["127.0.0.1:8080:8080"]
+    volumes:
+      - /opt/sai42/shared/certs/rds-067.pem:/run/certs/rds.pem:ro
+    networks: [internal, edge]
+    depends_on:
+      redis:
+        condition: service_healthy
+    read_only: true
+    tmpfs: ["/tmp:size=67108864,mode=1777"]
+    cap_drop: [ALL]
+    security_opt: [no-new-privileges:true]
+    mem_limit: 2g
+    cpus: 2
+  be3-configure:
+    image: ${BUILD_IMAGE:?Set BUILD_IMAGE}
+    profiles: [ops]
+    env_file: /opt/sai42/shared/secrets/runtime067/migration.env
+    volumes:
+      - ./Be3Configure.java:/ops/Be3Configure.java:ro
+      - ./be3-stage2-check.sql:/ops/be3-stage2-check.sql:ro
+      - ./be3-phase2-check.sql:/ops/be3-phase2-check.sql:ro
+      - ./be3-role-attribute-check.sql:/ops/be3-role-attribute-check.sql:ro
+      - ./be1-protection-check.sql:/ops/be1-protection-check.sql:ro
+      - ./be2-protection-check.sql:/ops/be2-protection-check.sql:ro
+      - ./be2-boundary-check.sql:/ops/be2-boundary-check.sql:ro
+      - /opt/sai42/shared/certs/rds-067.pem:/run/certs/rds.pem:ro
+    entrypoint: [sh, -ec]
+    command:
+      - 'mkdir -p /tmp/be3; cd /tmp/be3; jar -xf /workspace/build/libs/sai42-0.0.1-SNAPSHOT.jar BOOT-INF/lib; java -cp "/tmp/be3/BOOT-INF/lib/*" /ops/Be3Configure.java'
+    networks: [edge]
+    read_only: true
+    tmpfs: ["/tmp:size=268435456,mode=1777"]
+    cap_drop: [ALL]
+    security_opt: [no-new-privileges:true]
+    mem_limit: 1g
+  migrate:
+    image: ${BUILD_IMAGE:?Set BUILD_IMAGE}
+    profiles: [ops]
+    env_file: /opt/sai42/shared/secrets/runtime067/migration.env
+    volumes:
+      - ./Migrate.java:/ops/Migrate.java:ro
+      - ./after-migration-grants.sql:/ops/after-migration-grants.sql:ro
+      - /opt/sai42/shared/certs/rds-067.pem:/run/certs/rds.pem:ro
+    entrypoint: [sh, -ec]
+    command:
+      - 'mkdir -p /tmp/flyway; cd /tmp/flyway; jar -xf /workspace/build/libs/sai42-0.0.1-SNAPSHOT.jar BOOT-INF/lib; java -cp "/tmp/flyway/BOOT-INF/lib/*" /ops/Migrate.java'
+    networks: [edge]
+    read_only: true
+    tmpfs: ["/tmp:size=268435456,mode=1777"]
+    cap_drop: [ALL]
+    security_opt: [no-new-privileges:true]
+    mem_limit: 1g
+  s3-smoke:
+    image: ${BUILD_IMAGE:?Set BUILD_IMAGE}
+    profiles: [ops]
+    env_file: /opt/sai42/shared/secrets/runtime067/s3.env
+    volumes:
+      - ./S3Smoke.java:/ops/S3Smoke.java:ro
+    entrypoint: [sh, -ec]
+    command:
+      - 'mkdir -p /tmp/s3; cd /tmp/s3; jar -xf /workspace/build/libs/sai42-0.0.1-SNAPSHOT.jar BOOT-INF/lib BOOT-INF/classes; java -cp "/tmp/s3/BOOT-INF/classes:/tmp/s3/BOOT-INF/lib/*" /ops/S3Smoke.java'
+    networks: [edge]
+    read_only: true
+    tmpfs: ["/tmp:size=268435456,mode=1777"]
+    cap_drop: [ALL]
+    security_opt: [no-new-privileges:true]
+    mem_limit: 1g
+networks:
+  internal:
+    internal: true
+  edge: {}
+volumes:
+  redis-data: {}

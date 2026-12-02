@@ -1,0 +1,74 @@
+[
+  {
+    "name": "base",
+    "canonical": "{\"manifest\":\"m1\",\"revision\":1,\"status\":\"READY\"}",
+    "utf8Hex": "7b226d616e6966657374223a226d31222c227265766973696f6e223a312c22737461747573223a225245414459227d",
+    "sha256": "24cf296ae9e50d5d4fe0c46fd4d4d8ad494b9e9ea38adad8a2e143e2325ce01a"
+  },
+  {
+    "name": "revision",
+    "canonical": "{\"manifest\":\"m1\",\"revision\":2,\"status\":\"READY\"}",
+    "utf8Hex": "7b226d616e6966657374223a226d31222c227265766973696f6e223a322c22737461747573223a225245414459227d",
+    "sha256": "eb67c79d272233bbc2af36a088bd8d9ddd178e32f0000b73326fdee8c611756c"
+  },
+  {
+    "name": "manifest",
+    "canonical": "{\"manifest\":\"m2\",\"revision\":1,\"status\":\"READY\"}",
+    "utf8Hex": "7b226d616e6966657374223a226d32222c227265766973696f6e223a312c22737461747573223a225245414459227d",
+    "sha256": "6e3dae6c0cd99b65f1ff474c7e9faf871e7cfefd35794dd3c132c337362fe06c"
+  },
+  {
+    "name": "state",
+    "canonical": "{\"manifest\":\"m1\",\"revision\":1,\"status\":\"PARTIAL\"}",
+    "utf8Hex": "7b226d616e6966657374223a226d31222c227265766973696f6e223a312c22737461747573223a225041525449414c227d",
+    "sha256": "8af61fe5a445e6701fadabff8544f278501dcdb6cd6d45b5ace11411589c4cc6"
+  },
+  {
+    "name": "omitted",
+    "canonical": "{}",
+    "utf8Hex": "7b7d",
+    "sha256": "44136fa355b3678a1146ad16f7e8649e94fb4fc21fe77e8310c060f61caaff8a"
+  },
+  {
+    "name": "null",
+    "canonical": "{\"value\":null}",
+    "utf8Hex": "7b2276616c7565223a6e756c6c7d",
+    "sha256": "1c197daef20de3f47eec5e2f735ec6669869d3180cc29f35be4788511e0af0f8"
+  },
+  {
+    "name": "decimal",
+    "canonical": "{\"value\":1}",
+    "utf8Hex": "7b2276616c7565223a317d",
+    "sha256": "48208f9428d64634bd8e28ff345bf0eab60d53c18fa2fbdb0b9bc1e84df2b5f6"
+  },
+  {
+    "name": "integer",
+    "canonical": "{\"value\":1}",
+    "utf8Hex": "7b2276616c7565223a317d",
+    "sha256": "48208f9428d64634bd8e28ff345bf0eab60d53c18fa2fbdb0b9bc1e84df2b5f6"
+  },
+  {
+    "name": "nfc",
+    "canonical": "{\"value\":\"é\"}",
+    "utf8Hex": "7b2276616c7565223a22c3a9227d",
+    "sha256": "69e46f3f0688000ab7eeb9e40e6a516a254268cd644a24f4f69cf7ad063cf479"
+  },
+  {
+    "name": "nfd",
+    "canonical": "{\"value\":\"é\"}",
+    "utf8Hex": "7b2276616c7565223a2265cc81227d",
+    "sha256": "1b986c631da83257beca64c93ff3e5174908d558af7bb9dfb36b25a6198f7c38"
+  },
+  {
+    "name": "sequence",
+    "canonical": "{\"value\":[1,2]}",
+    "utf8Hex": "7b2276616c7565223a5b312c325d7d",
+    "sha256": "50a15f5305d210a1fe11e43d0f1b312bfc87d6d8fadeda9b516f550a113d3911"
+  },
+  {
+    "name": "reversed",
+    "canonical": "{\"value\":[2,1]}",
+    "utf8Hex": "7b2276616c7565223a5b322c315d7d",
+    "sha256": "ddfac26b0949f72dd17a53a7e3f856a87b6345c41933e158e943304aff0f7deb"
+  }
+]

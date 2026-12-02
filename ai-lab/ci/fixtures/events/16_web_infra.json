@@ -1,0 +1,30 @@
+{
+  "name": "16_web_infra",
+  "description": "Manual web run on infra",
+  "variables": {
+    "CI_PIPELINE_SOURCE": "web",
+    "CI_COMMIT_BRANCH": "infra",
+    "CI_COMMIT_REF_PROTECTED": "true",
+    "SAI42_CD_ENABLED": "true"
+  },
+  "expected": {
+    "current": {
+      "pipeline": true,
+      "jobs": [
+        "ai_required_checks",
+        "package_backend",
+        "test_backend",
+        "validate_deploy_config"
+      ]
+    },
+    "baseline": {
+      "pipeline": true,
+      "jobs": [
+        "package_backend",
+        "test_backend",
+        "validate_deploy_config"
+      ]
+    }
+  },
+  "source": "no push event"
+}

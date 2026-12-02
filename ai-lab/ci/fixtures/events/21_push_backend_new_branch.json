@@ -1,0 +1,33 @@
+{
+  "name": "21_push_backend_new_branch",
+  "description": "First push creating backend (changes always true per GitLab docs)",
+  "variables": {
+    "CI_PIPELINE_SOURCE": "push",
+    "CI_COMMIT_BRANCH": "backend",
+    "CI_COMMIT_REF_PROTECTED": "true",
+    "SAI42_CD_ENABLED": "true"
+  },
+  "newBranch": true,
+  "expected": {
+    "current": {
+      "pipeline": true,
+      "jobs": [
+        "ai_required_checks",
+        "deploy_backend",
+        "package_backend",
+        "test_backend",
+        "validate_deploy_config"
+      ]
+    },
+    "baseline": {
+      "pipeline": true,
+      "jobs": [
+        "deploy_backend",
+        "package_backend",
+        "test_backend",
+        "validate_deploy_config"
+      ]
+    }
+  },
+  "source": "no push event"
+}

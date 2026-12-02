@@ -1,0 +1,21 @@
+{
+  "name": "17_web_other_branch",
+  "description": "Manual web run on dev",
+  "variables": {
+    "CI_PIPELINE_SOURCE": "web",
+    "CI_COMMIT_BRANCH": "dev",
+    "CI_COMMIT_REF_PROTECTED": "true",
+    "SAI42_CD_ENABLED": "true"
+  },
+  "expected": {
+    "current": {
+      "pipeline": false,
+      "jobs": []
+    },
+    "baseline": {
+      "pipeline": false,
+      "jobs": []
+    }
+  },
+  "source": "no push event"
+}

@@ -1,0 +1,51 @@
+{
+  "schemaVersion": "task-match-1.2",
+  "requestId": "synthetic-evidence-323",
+  "inputSha256": "e07cc0c064f37b5effcc9f7d0657fd4b48410ced69a0f1ca6491985c377b9026",
+  "matches": [
+    {
+      "taskId": "00000000-0000-0000-0000-000000000004",
+      "comparable": true,
+      "relevance": "DIRECT",
+      "nonComparableReason": null,
+      "noticeEvidenceIds": [
+        "00000000-0000-0000-0000-000000000005"
+      ],
+      "companyEvidenceIds": [
+        "00000000-0000-0000-0000-000000000007"
+      ],
+      "projectIds": [
+        "00000000-0000-0000-0000-000000000006"
+      ],
+      "reason": "합성 비교 사유"
+    },
+    {
+      "taskId": "00000000-0000-0000-0000-000000000008",
+      "comparable": true,
+      "relevance": "DIRECT",
+      "nonComparableReason": null,
+      "noticeEvidenceIds": [
+        "00000000-0000-0000-0000-000000000009"
+      ],
+      "companyEvidenceIds": [
+        "00000000-0000-0000-0000-000000000007"
+      ],
+      "projectIds": [
+        "00000000-0000-0000-0000-000000000006"
+      ],
+      "reason": "합성 비교 사유"
+    }
+  ],
+  "modelVersion": "synthetic-model",
+  "promptVersion": "task-match-prompt-1.2-secure1",
+  "reasonVisibility": "INTERNAL_ONLY",
+  "humanReview": "PENDING",
+  "modelCalls": 0,
+  "aggregateOwner": "BE3",
+  "weightsUsed": false,
+  "resultId": "task-3125561ec811f5da557ecf00482134ddea57a267ceb6d086cd2241e7024a1e47",
+  "transmissionPolicyVersion": "transmission-ko-1.0",
+  "providerUsage": null,
+  "wireRequestSha256": "a765884fd054a54b2dd66e245321fea9c659d846ba0b1f9d1d83b923ec77eb8e",
+  "resultContentSha256": "da3b5b9cf04652588f07a3ed7a80993c7786800f56cf3c5dc5bbfc6a1f2d38be"
+}

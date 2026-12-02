@@ -1,0 +1,104 @@
+{
+  "schemaVersion": "scoring-qualitative-ratio-request-v1",
+  "promptVersion": "scoring-qualitative-ratio-v1",
+  "rubricVersion": "assessment-qualitative-ratio-v1",
+  "policy": "NO_NON_PRICE_QUANTITATIVE_LEAVES",
+  "scoringRequestId": "10000000-0000-4000-8000-000000000001",
+  "planId": "10000000-0000-4000-8000-000000000002",
+  "planHash": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+  "officialItems": [
+    {
+      "itemRef": "10000000-0000-4000-8000-00000000000a",
+      "maxScore": 20,
+      "method": "QUALITATIVE",
+      "rubricId": "official-qualitative-ratio-v1",
+      "title": "운영 대응 경험",
+      "unit": null,
+      "noticeEvidence": [
+        {
+          "ref": {
+            "domain": "NOTICE",
+            "evidenceId": "10000000-0000-4000-8000-00000000006e",
+            "fragmentId": "synthetic-110",
+            "textSha256": "b3717f034b6d1771d7c245a904d53a7c7313233fe9ea49b6b3b4b81ca86f5fbc"
+          },
+          "text": "장애 대응, 모니터링, 배포 및 복구 경험의 충실성을 평가한다.",
+          "sourceType": "SYNTHETIC_TEST_ONLY",
+          "scope": "criterion-110"
+        }
+      ],
+      "allowedEvidence": [
+        {
+          "ref": {
+            "domain": "COMPANY",
+            "evidenceId": "10000000-0000-4000-8000-00000000000a",
+            "fragmentId": "synthetic-10",
+            "textSha256": "83a83992a6a6c030e0b795ad491b98590f4a08d0ac540c38e6470e44d1c0132d"
+          },
+          "text": "합성 검수 기록: 장애 대응·모니터링·배포를 직접 수행했으며 복구 절차는 수행하지 않았다.",
+          "sourceType": "SYNTHETIC_TEST_ONLY",
+          "scope": "criterion-10",
+          "evidenceStatus": "USABLE"
+        }
+      ]
+    },
+    {
+      "itemRef": "10000000-0000-4000-8000-00000000000b",
+      "maxScore": 10,
+      "method": "QUALITATIVE",
+      "rubricId": "official-qualitative-ratio-v1",
+      "title": "접근성 대응 경험",
+      "unit": null,
+      "noticeEvidence": [
+        {
+          "ref": {
+            "domain": "NOTICE",
+            "evidenceId": "10000000-0000-4000-8000-00000000006f",
+            "fragmentId": "synthetic-111",
+            "textSha256": "7783395f7e4e72a229873decccef96ad29a6a642c1b4d3e8137a4e33bd3c5e75"
+          },
+          "text": "접근성 점검과 개선 경험의 충실성을 평가한다.",
+          "sourceType": "SYNTHETIC_TEST_ONLY",
+          "scope": "criterion-111"
+        }
+      ],
+      "allowedEvidence": []
+    },
+    {
+      "itemRef": "10000000-0000-4000-8000-00000000000c",
+      "maxScore": 10,
+      "method": "QUALITATIVE",
+      "rubricId": "official-qualitative-ratio-v1",
+      "title": "다국어 운영 경험",
+      "unit": null,
+      "noticeEvidence": [
+        {
+          "ref": {
+            "domain": "NOTICE",
+            "evidenceId": "10000000-0000-4000-8000-000000000070",
+            "fragmentId": "synthetic-112",
+            "textSha256": "13bff757235a52a5ad447047a31714a1543f0390d74b7950d0438124ef25fb06"
+          },
+          "text": "다국어 서비스를 직접 운영한 경험의 충실성을 평가한다.",
+          "sourceType": "SYNTHETIC_TEST_ONLY",
+          "scope": "criterion-112"
+        }
+      ],
+      "allowedEvidence": [
+        {
+          "ref": {
+            "domain": "COMPANY",
+            "evidenceId": "10000000-0000-4000-8000-00000000000c",
+            "fragmentId": "synthetic-12",
+            "textSha256": "5059aafb8590cb58177fbe53e3f7d5b2d82aec21e1a3095be0201e173f5e6929"
+          },
+          "text": "합성 검수 기록: 해당 회사는 국내 한국어 서비스만 운영했고 다국어 서비스 운영 경험은 없다.",
+          "sourceType": "SYNTHETIC_TEST_ONLY",
+          "scope": "criterion-12",
+          "evidenceStatus": "USABLE"
+        }
+      ]
+    }
+  ],
+  "bonusItems": []
+}

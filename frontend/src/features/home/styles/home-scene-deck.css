@@ -1,0 +1,357 @@
+.home-viewport { container: home-viewport / size; width: 100%; }
+.home-flow.home-deck { height: 100%; }
+.home-scene-deck { display: grid; width: 100%; min-height: 100%; grid-template-rows: auto minmax(min-content, 1fr) auto; gap: 20px; overflow: clip; padding-block: var(--workspace-top, 32px) 24px; }
+@container home-viewport (min-width: 640px) { .home-inner { padding-inline: 32px; } }
+.home-deck-heading { position: relative; z-index: 15; display: grid; width: 100%; min-height: 40px; grid-template-columns: minmax(0, 1fr) auto; align-items: center; gap: 12px 18px; }
+.home-deck-heading:has(.detail-filter-panel) { z-index: var(--z-page-pop); }
+.home-deck-heading.home-inner, .home-deck-footer.home-inner { padding-block: 0; }
+.home-deck-tools { display: flex; min-width: 0; align-items: center; justify-self: end; gap: 12px; }
+.home-deck-tools:empty { display: none; }
+.home-deck-tools .detail-filter-button { min-height: 36px; font-size: var(--text-caption); white-space: nowrap; }
+.home-deck-tools .detail-filter-panel { right: 0; left: auto; }
+.home-deck-tools .interest-picker-action { min-height: 36px; padding: 0 9px; color: var(--color-muted); font-size: var(--text-caption); font-weight: 550; white-space: nowrap; }
+.home-scene-filters.home-inner { position: relative; z-index: 2; width: 100%; flex-shrink: 0; padding-block: 0; }
+.home-deck-filter-row { display: flex; min-width: 0; align-items: center; justify-content: space-between; gap: 16px; padding-bottom: 12px; border-bottom: 1px solid var(--color-line); }
+.home-filter-actions { display: flex; flex-shrink: 0; align-items: center; gap: 20px; }
+.home-filter-actions .detail-filter-button { min-height: 36px; gap: 7px; padding: 0 9px; border: 0; border-radius: 7px; background: transparent; color: var(--color-muted); font-size: var(--text-caption); font-weight: 550; transition: color 160ms, background 160ms; }
+.home-filter-actions .detail-filter-button:hover, .home-filter-actions .detail-filter-button[aria-expanded='true'] { color: var(--color-ink); background: var(--color-mist); }
+.home-filter-actions .detail-filter-button:focus-visible { outline: 2px solid var(--color-indigo); outline-offset: 3px; }
+.home-filter-actions .detail-filter-panel { max-height: calc(100dvh - 180px); overflow-y: auto; overscroll-behavior: contain; touch-action: pan-y; }
+.home-filter-actions .detail-filter-rows { grid-template-columns: 56px minmax(0, 1fr); }
+.home-deck-tools > p { max-width: 280px; margin: 0; font-size: 12px; }
+.home-deck-tools > p > span:first-child { max-width: 120px; }
+.home-deck-tools > p > button { font-size: 12px; white-space: nowrap; }
+.home-deck-tools > div:not(.detail-filter) { margin: 0; padding: 0; border: 0; }
+.home-deck-tools > div:not(.detail-filter) > p { display: none; }
+.home-deck-tools > div:not(.detail-filter) > button { min-height: 32px; padding: 4px 10px; font-size: 12px; }
+.home-scene-tabs { position: relative; display: flex; width: 360px; max-width: 100%; height: 40px; min-width: 0; align-items: center; gap: 20px; }
+.home-scene-tabs .home-scene-tab { position: relative; display: flex; width: calc(100px * var(--tab-len, 1) * (.56 + .44 * var(--tab-emphasis)) + 2px); height: 40px; flex-shrink: 0; align-items: center; justify-content: flex-start; padding: 0; color: var(--color-ink); line-height: 1.25; letter-spacing: -.035em; white-space: nowrap; transform-origin: left center; }
+.home-scene-tab-label { display: inline-block; flex-shrink: 0; font-size: var(--text-page); transform-origin: left center; }
+.home-scene-tabs .home-scene-tab:focus-visible { outline: 2px solid var(--color-indigo); outline-offset: 2px; border-radius: 8px; }
+.home-scene-stage { position: relative; min-width: 0; min-height: 0; overflow: hidden; touch-action: pinch-zoom; overscroll-behavior: none; }
+.home-scene-stage:has(.detail-filter-panel) { touch-action: pan-y pinch-zoom; }
+.home-scene-panel { position: absolute; inset: 0; display: flex; min-height: 0; flex-direction: column; gap: 12px; overflow: hidden; will-change: transform; }
+.home-scene-stage[data-has-jump] .home-scene-panel { margin-inline-end: clamp(0px, calc(1224px - 100%), 36px); }
+.home-scene-content { position: relative; width: 100%; min-height: min-content; flex: 1; overflow: hidden; }
+.home-scene-card-page { position: absolute; inset: 0; display: flex; min-height: 0; align-items: center; will-change: transform; }
+.home-scene-panel:not([inert]), .home-scene-card-page:not([inert]) { position: relative; height: 100%; min-height: min-content; }
+.home-scene-panel:focus { outline: none; }
+.home-scene-panel:focus-visible { outline: 2px solid #b4b4b4; outline-offset: -2px; }
+.home-scene-panel[inert], .home-scene-card-page[inert] { pointer-events: none; }
+.home-flow.home-deck .home-card-grid.today-trio[data-count] { display: grid; width: 100%; max-width: 1152px; height: 100%; max-height: 570px; min-height: min-content; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 20px; padding-block: 4px; }
+.home-flow.home-deck .home-card-grid.today-trio[data-capacity='2'] { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+.home-flow.home-deck .today-trio-item { min-height: min-content; }
+.home-flow.home-deck .today-trio .today-card { height: 100%; min-height: min-content; border: 1px solid #939393; border-radius: 8px; box-shadow: 0 5px 14px rgb(49 49 49 / .055); }
+.home-flow.home-deck .today-trio .fv-project { --project-title-size: 25px; --project-budget-size: 32px; --project-rate-size: 29px; --project-reason-size: 20px; --project-fit-height: 42px; --project-overview-pad: 24px; --project-header-gap: 22px; }
+.home-flow.home-deck .today-trio .project-match { position: relative; justify-content: flex-start; }
+.home-flow.home-deck .today-trio .project-match::before { position: absolute; top: 0; right: var(--project-pad); left: var(--project-pad); height: 1px; background: var(--color-line); content: ''; }
+.home-flow.home-deck .today-trio .project-match-label::before { display: none; }
+.home-flow.home-deck .today-trio .project-records { margin-top: auto; padding-top: var(--project-record-gap); }
+.home-flow.home-deck .project-reason { display: -webkit-box; min-height: 2lh; overflow: hidden; -webkit-box-orient: vertical; -webkit-line-clamp: 2; }
+.home-flow.home-deck .project-fit[data-low] { position: relative; }
+.home-flow.home-deck .project-fit[data-low] > i > span { position: absolute; right: 16px; color: #555555; }
+.home-flow.home-deck .home-browse-grid { display: grid; width: 100%; height: 100%; max-height: 570px; min-height: min-content; grid-template-columns: repeat(var(--browse-columns), minmax(0, 1fr)); grid-template-rows: repeat(var(--browse-rows), minmax(min-content, 1fr)); gap: 16px; padding-block: 4px; }
+.home-flow.home-deck .home-browse-grid[data-capacity='1'] { max-height: 270px; }
+.home-flow.home-deck .home-browse-grid[data-capacity='6'] { max-height: none; }
+.home-flow.home-deck .home-browse-grid .today-card { --fit-border: #b6b6b6; --fit-ink: #767676; --fit-ring: 0px; position: relative; display: flex; min-width: 0; min-height: min-content; overflow: hidden; border: 1px solid var(--fit-border); border-radius: 10px; background: #fff; box-shadow: inset 0 0 0 var(--fit-ring) var(--fit-border); transition: border-color 180ms, box-shadow 180ms; }
+/* 11-12 테두리는 점수 구간(80 · 60점, FE가 나눈 기준)이 아니라 추천 그룹 색(사용자). 점수 구간 노랑 · 빨강이 그룹 ③ · ④ 색과 겹쳐 뜻이 섞였다. 색은 그룹 이름표와 같은 --band */
+.home-flow.home-deck .home-browse-grid .today-card[data-group]:not([data-pending]) { --fit-border: var(--band); --fit-ink: var(--tone); --fit-ring: 1px; }
+.home-flow.home-deck .home-browse-grid .today-card[data-fit='pending'] { border-style: dashed; }
+.home-flow.home-deck .home-browse-grid .today-card:hover, .home-flow.home-deck .home-browse-grid .today-card:focus-within { box-shadow: inset 0 0 0 var(--fit-ring) var(--fit-border), 0 4px 12px rgb(49 49 49 / .07); }
+.home-flow.home-deck .home-browse-grid .today-card:focus-within { outline: 2px solid var(--color-indigo); outline-offset: 3px; }
+.home-compact-body { position: relative; display: grid; width: 100%; min-width: 0; min-height: min-content; flex: 1; grid-template-columns: minmax(0, 1fr) 104px; grid-template-rows: 24px minmax(44px, 1fr) 44px; gap: 14px 20px; padding: 20px 22px; }
+.home-compact-head { display: flex; min-width: 0; grid-column: 1 / -1; align-items: center; justify-content: space-between; gap: 10px; }
+.home-compact-agency { display: flex; min-width: 0; align-items: center; gap: 7px; }
+.home-compact-agency .agency-identity { min-width: 0; max-width: 200px; }
+.home-compact-agency .agency-identity img { width: auto; max-width: 100%; height: 23px; object-fit: contain; object-position: left; }
+.home-compact-agency > span:not(.agency-identity) { flex-shrink: 0; color: var(--color-faint); font-size: 11px; }
+.home-compact-head .project-dday { flex-shrink: 0; font-size: var(--text-label); }
+.home-compact-title { display: flex; min-height: 0; grid-column: 1; grid-row: 2; align-items: center; }
+.home-flow .home-compact-title .fv-title { min-height: 0; padding: 0; color: var(--color-ink); font-size: var(--text-section); font-weight: 650; line-height: 1.4; letter-spacing: -.025em; word-break: keep-all; }
+.home-compact-title .today-link { display: -webkit-box; overflow: hidden; -webkit-box-orient: vertical; -webkit-line-clamp: 2; }
+.home-compact-facts { display: grid; min-width: 0; grid-column: 1; grid-row: 3; grid-template-columns: 1.15fr 1fr; align-items: end; gap: 14px; }
+.home-compact-facts > div { min-width: 0; }
+.home-compact-facts dt { flex-shrink: 0; color: var(--color-faint); font-size: 11px; }
+.home-compact-facts dd { margin-top: 3px; font-variant-numeric: tabular-nums; white-space: nowrap; }
+.home-compact-budget dd { color: var(--color-ink); font-size: 18px; font-weight: 700; letter-spacing: -.025em; }
+.home-compact-qualification .project-qual-graphic { width: auto; min-height: 25px; margin: 0; }
+.home-compact-qualification .project-qual-value { min-height: 25px; gap: 1px; }
+.home-compact-qualification .project-qual-value b { font-size: 18px; line-height: 25px; }
+.home-compact-qualification .project-qual-value small { font-size: 11px; line-height: 25px; }
+.home-compact-qualification .project-qual-note, .home-compact-unknown { color: var(--color-muted); font-size: 12px; font-weight: 550; }
+.home-compact-analysis { display: flex; min-width: 0; grid-column: 2; grid-row: 2 / 4; flex-direction: column; align-items: center; justify-content: center; gap: 14px; padding-left: 20px; border-left: 1px solid var(--color-line); }
+.home-compact-score { text-align: center; }
+.home-compact-score > span { color: var(--color-muted); font-size: 11px; }
+.home-compact-score > .fit-partial { display: block; margin-top: 6px; line-height: 1.3; }
+.home-compact-score > p { display: flex; align-items: baseline; justify-content: center; gap: 2px; margin-top: 4px; }
+.home-compact-score b { color: #111; font-size: 34px; font-weight: 650; line-height: 1; letter-spacing: -.04em; font-variant-numeric: tabular-nums; }
+.home-compact-score small { color: #111; font-size: 11px; }
+.home-compact-records { display: inline-flex; flex-shrink: 0; align-items: center; gap: 4px; color: var(--color-faint); font-size: 12px; white-space: nowrap; }
+.home-compact-records svg { width: 14px; height: 14px; }
+.home-compact-records b { color: var(--color-indigo); font-weight: 600; }
+.home-compact-pending { display: flex; flex-direction: column; align-items: center; gap: 10px; color: var(--color-faint); font-size: 12px; text-align: center; }
+.home-compact-pending button { color: var(--color-indigo); font-weight: 600; }
+.home-deck-empty { display: flex; min-height: 0; flex-direction: column; align-items: center; justify-content: center; gap: 20px; text-align: center; }
+.home-deck-empty h2 { color: var(--color-ink); font-size: 21px; font-weight: 650; letter-spacing: -.03em; }
+.home-deck-empty > a, .home-deck-empty > button { display: inline-flex; min-height: 40px; align-items: center; gap: 8px; color: var(--color-indigo); font-size: var(--text-label); font-weight: 600; }
+.home-deck-footer { position: relative; z-index: 20; display: flex; width: 100%; align-items: center; justify-content: center; }
+.home-deck-jump { position: absolute; z-index: 10; top: 50%; right: max(12px, calc((100% - 1152px) / 2 - 24px)); display: flex; width: 44px; flex-direction: column; align-items: center; transform: translateY(-50%); }
+.home-deck-jump button { display: grid; width: 44px; height: 44px; place-items: center; padding: 0; border: 0; border-radius: 50%; background: transparent; color: var(--color-muted); transition: color 160ms; }
+.home-deck-jump-divider { width: 16px; height: 1px; margin-block: 2px; background: #dfdfdf; }
+.home-deck-jump button svg { transition: transform 180ms ease; }
+.home-deck-jump button:hover:not(:disabled) { color: var(--color-ink); }
+.home-deck-jump button:first-child:hover:not(:disabled) svg { transform: translateY(-2px); }
+.home-deck-jump button:last-child:hover:not(:disabled) svg { transform: translateY(2px); }
+.home-deck-jump button:focus-visible { outline: 2px solid var(--color-indigo); outline-offset: -4px; }
+.home-deck-jump button:disabled { color: #cacaca; cursor: default; }
+@container home-viewport (min-width: 761px) {
+  .home-flow.home-deck .home-browse-grid[data-capacity='2'] { max-height: 270px; grid-template-columns: repeat(2, minmax(0, 1fr)); grid-template-rows: minmax(min-content, 1fr); }
+}
+@container home-viewport (min-width: 761px) and (max-width: 1100px) {
+  .home-scene-tabs { width: 360px; }
+  .home-scene-tab-label { font-size: 28px; }
+  .home-deck-tools .detail-filter-panel { right: 0; left: auto; }
+  .home-deck-tools > p > span:first-child { display: none; }
+  .home-flow.home-deck .home-card-grid.today-trio[data-count] { gap: 16px; }
+  .home-flow.home-deck .today-trio .fv-project { --project-title-size: 21px; --project-overview-pad: 20px; --project-header-gap: 18px; }
+  .home-compact-body { grid-template-columns: minmax(0, 1fr) 80px; column-gap: 14px; padding: 16px; }
+  .home-flow .home-compact-title .fv-title { font-size: 18px; }
+  .home-compact-analysis { padding-left: 14px; }
+  .home-compact-records svg { display: none; }
+}
+@container home-viewport (min-width: 761px) and (max-height: 590px) {
+  .home-scene-deck { gap: 10px; padding-block: 12px 14px; }
+  .home-deck-heading { min-height: 52px; }
+  .home-scene-panel { gap: 10px; }
+  .home-deck-filter-row { padding-bottom: 8px; }
+  .home-filter-actions .detail-filter-button { min-height: 30px; }
+  .home-scene-tabs { height: 48px; }
+  .home-scene-tab-label { font-size: 28px; }
+  .home-flow.home-deck .today-trio .fv-project { --project-overview-pad: 10px; --project-header-gap: 10px; --project-main-gap: 10px; --project-match-pad: 9px; --project-title-size: 19px; --project-reason-size: 16px; --project-logo-height: 20px; --project-record-gap: 8px; --project-fit-height: 34px; --project-budget-size: 26px; --project-rate-size: 23px; }
+  .home-flow.home-deck .today-trio .project-identity { line-height: 20px; }
+  .home-flow.home-deck .today-trio .project-offer dt { min-height: 14px; font-size: 10px; line-height: 14px; }
+  .home-flow.home-deck .today-trio .project-offer dd { margin-top: 5px; }
+  .home-flow.home-deck .today-trio .project-budget { height: 30px; line-height: 30px; }
+  .home-flow.home-deck .today-trio .project-qual-graphic { min-height: 38px; }
+  .home-flow.home-deck .today-trio .project-qual-value { min-height: 30px; }
+  .home-flow.home-deck .today-trio .project-qual-value b, .home-flow.home-deck .today-trio .project-qual-value small { line-height: 30px; }
+  .home-flow.home-deck .project-match-label { font-size: 11px; }
+  .home-flow.home-deck .project-reason { margin-top: 8px; line-height: 1.35; }
+  .home-compact-body { grid-template-rows: 20px minmax(40px, 1fr) 34px; row-gap: 6px; padding: 12px 16px; }
+  .home-compact-agency .agency-identity img { height: 20px; }
+  .home-flow .home-compact-title .fv-title { font-size: 17px; line-height: 1.35; }
+  .home-compact-facts dt { font-size: 10px; }
+  .home-compact-facts dd { margin-top: 0; }
+  .home-compact-budget dd { font-size: 17px; }
+  .home-compact-score b { font-size: 28px; }
+  .home-compact-fit-label { margin: 4px 0 7px; font-size: 10px; }
+}
+@container home-viewport (max-width: 760px) {
+  .home-scene-deck { gap: 12px; padding-block: 18px 12px; }
+  .home-deck-heading { grid-template-columns: minmax(0, 1fr) auto; min-height: 48px; gap: 8px; }
+  .home-deck-tools { gap: 8px; }
+  body:has(aside.fixed.right-3.top-3) .home-deck-heading.home-inner { padding-top: 30px; }
+  .home-scene-deck[data-view='interests'] .home-deck-tools { grid-column: 1 / -1; padding-left: 0; border-left: 0; }
+  .home-deck-tools > p > span:first-child { display: none; }
+  .home-deck-tools .detail-filter-button { width: 36px; min-width: 36px; justify-content: center; gap: 0; padding: 0; font-size: 0; }
+  .home-deck-tools .detail-filter-count { font-size: 10px; }
+  .home-deck-filter-row { flex-wrap: wrap; gap: 8px; padding-top: 4px; padding-bottom: 10px; }
+  .home-filter-actions { gap: 12px; }
+  .home-filter-actions > .detail-filter { position: static; margin-left: auto; }
+  .home-filter-actions .detail-filter-button { width: 36px; min-height: 36px; justify-content: center; gap: 0; padding: 0; font-size: 0; }
+  .home-filter-actions .detail-filter-count { position: absolute; top: -5px; right: -5px; min-width: 16px; height: 16px; padding: 0 3px; font-size: 10px; }
+  .home-filter-actions .detail-filter-rows { grid-template-columns: minmax(0, 1fr); gap: 6px; }
+  .home-filter-actions .detail-filter-rows > div { margin-bottom: 6px; }
+  .home-scene-tabs { width: min(300px, calc(100vw - 84px)); height: 48px; gap: 14px; }
+  .home-scene-tabs .home-scene-tab { width: calc(86px * var(--tab-len, 1) * (.56 + .44 * var(--tab-emphasis)) + 2px); height: 44px; }
+  .home-scene-tab-label { font-size: 24px; }
+  .home-flow.home-deck .home-card-grid.today-trio[data-count] { max-width: 540px; max-height: 540px; grid-template-columns: minmax(0, 1fr); gap: 0; overflow: visible; }
+  .home-flow.home-deck .home-browse-grid { max-width: 540px; max-height: 540px; gap: 12px; }
+  .home-compact-body { grid-template-columns: minmax(0, 1fr) 70px; grid-template-rows: 22px minmax(46px, 1fr) 42px; gap: 12px; padding: 18px; }
+  .home-flow .home-compact-title .fv-title { font-size: 17px; }
+  .home-compact-agency .agency-identity { max-width: 178px; }
+  .home-compact-analysis { padding-left: 12px; }
+  .home-compact-score b { font-size: 30px; }
+  .home-compact-records { font-size: 10px; }
+  .home-compact-records svg { display: none; }
+  .home-compact-facts { gap: 10px; }
+  .home-compact-facts dt { font-size: 10px; }
+  .home-compact-budget dd { font-size: 17px; }
+  .home-scene-stage[data-has-jump] .home-scene-panel { margin-inline-end: 48px; }
+  .home-deck-jump { right: max(12px, calc((100% - 564px) / 2)); }
+  .home-deck-tools .detail-filter-panel { position: fixed; top: 140px; right: 20px; left: 20px; width: auto; max-height: calc(100dvh - 230px); overflow-y: auto; }
+}
+@container home-viewport (max-width: 639px) {
+  .home-deck-heading { gap: 8px; }
+}
+@container home-viewport (max-width: 479px) {
+  .home-scene-stage[data-has-jump] .home-compact-body { grid-template-columns: minmax(0, 1fr) 56px; grid-template-rows: 22px minmax(46px, 1fr) 58px; gap: 10px; padding: 14px 12px; }
+  .home-scene-stage[data-has-jump] .home-compact-facts { grid-template-columns: minmax(0, 1fr); align-content: end; gap: 5px; }
+  .home-scene-stage[data-has-jump] .home-compact-facts > div { display: flex; align-items: baseline; justify-content: space-between; gap: 6px; }
+  .home-scene-stage[data-has-jump] .home-compact-facts dd { margin-top: 0; }
+  .home-scene-stage[data-has-jump] .home-compact-budget dd { font-size: var(--text-control); }
+  .home-scene-stage[data-has-jump] .home-compact-analysis { padding-left: 10px; }
+  .home-scene-stage[data-has-jump] .home-compact-records { flex-wrap: wrap; justify-content: center; gap: 2px 4px; white-space: normal; }
+}
+@container home-viewport (max-width: 760px) and (max-height: 800px) {
+  .home-scene-deck { gap: 8px; padding-block: 10px 6px; }
+  .home-flow.home-deck .today-trio .fv-project { --project-overview-pad: 12px; --project-header-gap: 10px; --project-main-gap: 12px; --project-match-pad: 10px; --project-title-size: 19px; --project-reason-size: 16px; --project-logo-height: 22px; --project-record-gap: 8px; --project-fit-height: 32px; }
+}
+@container home-viewport (max-width: 359px) {
+  .home-scene-tab-label { font-size: 22px; }
+}
+@media (prefers-reduced-motion: reduce) { .home-deck-jump button, .home-deck-jump button svg { transition: none; transform: none; } }
+/*
+ * 11-09 A안 카드 맞추기: 추천 공고(큰 카드) · 전체 맞춤 공고(두 줄 카드) · 관심 분야(긴 카드)는 크기 · 배치는 그대로 두고
+ * 겉모양(모서리 6px · 같은 회색 테두리 · 그림자 없음)과 글자 체계(28/24/18/16/13)를 맞춘다.
+ * 위 줄(기관 로고 22px · 공고 종류 13px · D-day 16px), 이름표 13px, 적합도는 세 카드 모두 아래 막대(36px)
+ * 맨 아래에 두어 위의 화면 폭 · 높이별 규칙보다 나중에 적용된다
+ */
+.home-flow.home-deck { --home-card-line: #c7c7c7; --home-card-line-hover: #828282; --home-card-radius: 6px; }
+.home-flow.home-deck .today-trio .today-card { border: 1px solid var(--home-card-line); border-radius: var(--home-card-radius); box-shadow: none; }
+.home-flow.home-deck .today-trio .today-card:hover, .home-flow.home-deck .today-trio .today-card:focus-within { border-color: var(--home-card-line-hover); box-shadow: none; }
+/* 추천 공고: 공고명 24 · 숫자 24 · 추천 이유 18 · 이름표 13, 아래 막대 36 */
+.home-flow.home-deck .today-trio .fv-project { --project-title-size: 24px; --project-budget-size: 24px; --project-rate-size: 24px; --project-reason-size: 18px; --project-fit-height: 36px; --project-logo-height: 22px; }
+.home-flow.home-deck .project-brand > span:not(.agency-identity) { font-size: 13px; }
+.home-flow.home-deck .project-offer dt, .home-flow.home-deck .project-match-label { font-size: 13px; }
+.home-flow.home-deck .project-budget { font-weight: 700; }
+.home-flow.home-deck .project-fit > i > span { font-size: 13px; }
+.home-flow.home-deck .project-fit b { font-size: 18px; font-weight: 700; }
+/* 전체 맞춤 공고: 위 줄 · 공고명 · 사업예산 · 참가자격 · 유사 실적 줄 · 아래 적합도 막대(추천 공고와 같은 막대) */
+/* 11-09: 아주 좁은 화면(479px 이하)의 옛 규칙이 이름표 · 값을 한 줄로 붙여 칸끼리 겹쳤다. 세 칸 모두 이름표 위 · 값 아래로 */
+/*
+ * 11-09 반쪽 창(본문 561~760px): 추천 공고 세 장 가로, 전체 맞춤 공고 두 장(위아래), 관심 분야 세 개(사용자 요청).
+ * 휴대폰(560 이하)은 위 규칙대로 한 장씩. 추천 카드 폭이 180px 안팎이라 글자는 한 단계씩 줄이고 예산 · 충족률은 위아래로 쌓는다
+ */
+@container home-viewport (min-width: 561px) and (max-width: 760px) {
+  .home-flow.home-deck .home-card-grid.today-trio[data-count] { max-width: none; max-height: 570px; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 12px; overflow: visible; }
+  .home-flow.home-deck .today-trio .fv-project { --project-pad: 14px; --project-overview-pad: 14px; --project-header-gap: 12px; --project-main-gap: 12px; --project-match-pad: 12px; --project-title-size: 16px; --project-budget-size: 18px; --project-rate-size: 18px; --project-reason-size: 16px; --project-logo-height: 18px; --project-record-gap: 8px; --project-fit-height: 32px; }
+  .home-flow.home-deck .today-trio .project-offer { grid-template-columns: minmax(0, 1fr); gap: 8px; }
+  .home-flow.home-deck .today-trio .project-identity .agency-identity { max-width: 96px; }
+  .home-flow.home-deck .today-trio .project-brand > span:not(.agency-identity) { display: none; }
+  .home-flow.home-deck .project-fit-partial { display: none; }
+}
+/* 11-09: 유사 실적은 예산 · 참가자격 줄 오른쪽 끝에 작은 보조 글자(13px · 옅은 색)로. 추천 공고 카드의 '유사 실적 n건'과 같은 모양 */
+/*
+ * 11-09 전체 맞춤 공고 적합도 B안: 아래 막대(36px) 대신 예산 줄 오른쪽 숫자 + 카드 맨 아래 4px 선(점수만큼 채움, 그룹 색)
+ * 줄: 위 줄 / 공고명 / 사업예산 · 참가자격 · 유사 실적(작게) · 적합도 숫자 / 4px 선
+ */
+/*
+ * 11-09 전체 맞춤 공고 A+D안
+ * A: 아래 색 띠 4px → 8px(그룹 색이 구분되게). D: 카드 안 빈 공간을 빼고 내용 높이만큼(약 112px) → 한 화면에 더 많이, 넘기는 횟수를 줄인다.
+ * 줄: 위 줄 / 공고명 한 줄 / 사업예산 · 참가자격 · 유사 실적(작게) · 적합도를 한 줄에 이름표 옆 값으로 / 8px 띠
+ */
+/* 위 '전체 13건 · 4쪽 중 1쪽' */
+.home-deck-count { flex-shrink: 0; color: #737373; font-size: 13px; white-space: nowrap; }
+.home-deck-count b { color: #292929; font-weight: 700; font-variant-numeric: tabular-nums; }
+@container home-viewport (max-width: 560px) {
+  .home-deck-count > span { display: none; }
+}
+/* 개수 줄은 위 '도구 안 p 숨김' 규칙(28줄)보다 우선해서 보인다. 휴대폰은 탭 옆에 자리가 없어 숨김 */
+.home-deck-tools > .home-filter-actions > p.home-deck-count { display: block; }
+@container home-viewport (max-width: 560px) {
+  .home-deck-tools > .home-filter-actions > p.home-deck-count { display: none; }
+}
+/* 11-09 쪽 표시: ↑↓ 사이 지금 쪽(크게 · 입력칸) / 전체 쪽(작게 · 옅게). 입력칸은 평소엔 숫자만 보이고, 올리면 가는 테두리 · 누르면 진한 테두리로 고칠 수 있다고 알린다 */
+.home-deck-jump-page { display: flex; flex-direction: column; align-items: center; gap: 1px; margin-block: 4px; cursor: text; font-variant-numeric: tabular-nums; }
+.home-deck-jump-page input { width: 36px; height: 30px; padding: 0; border: 1px solid transparent; border-radius: 6px; background: transparent; color: #292929; font: inherit; font-size: 20px; font-weight: 700; line-height: 1; text-align: center; font-variant-numeric: tabular-nums; transition: border-color 140ms, background-color 140ms; }
+.home-deck-jump-page:hover input { border-color: #c7c7c7; background: #fff; }
+.home-deck-jump-page input:focus { border-color: #545454; background: #fff; outline: none; }
+.home-deck-jump-page small { color: #707070; font-size: 11px; line-height: 1.2; white-space: nowrap; }
+/* 11-09 반쪽 창: 전체 맞춤 공고 카드가 칸 끝까지 넓어져(위 max-width 540 해제) ↑↓ · 쪽 번호 줄과 4px만 떨어져 입력칸 테두리가 카드에 닿았다 → 화살표 줄을 오른쪽 끝(12px)으로 */
+@container home-viewport (min-width: 561px) and (max-width: 760px) {
+  .home-deck-jump { right: 12px; }
+}
+/*
+ * 11-09 전체 맞춤 공고: 카드가 가운데에 몰려 위아래가 비고 답답해 보였다(사용자). 카드 칸 높이를 화면에 맞춰 늘려 줄마다 똑같이 나누고,
+ * 카드 안은 위 줄(기관 · D-day) · 가운데 공고명 · 아래 예산 · 적합도 · 띠로 벌린다. 줄 수는 그대로(homeViewport), 마지막 쪽도 같은 크기
+ */
+/* 11-09 반쪽 창: ↑↓ 줄이 있을 때 카드 칸 오른쪽 자리를 48 → 60px로(관심 분야 오른쪽 꺽쇠가 ↑↓와 겹치지 않고 왼쪽 꺽쇠와 같은 거리에 놓이게) */
+@container home-viewport (min-width: 561px) and (max-width: 760px) {
+  .home-scene-stage[data-has-jump] .home-scene-panel { margin-inline-end: 60px; }
+}
+/* 11-09 넓은 화면: ↑↓ 줄이 관심 분야 오른쪽 꺽쇠(카드 밖 26px)와 겹쳐, 줄을 20px 더 바깥으로 */
+@container home-viewport (min-width: 761px) {
+  .home-deck-jump { right: max(12px, calc((100% - 1152px) / 2 - 44px)); }
+}
+/* 11-09 761~1264px: ↑↓ 줄이 화면 오른쪽 끝(12px)에 붙는 폭에서 관심 분야 오른쪽 꺽쇠와 겹쳤다 → ↑↓ 줄이 있으면 카드 칸 오른쪽 자리를 36 → 56px까지 */
+@container home-viewport (min-width: 761px) {
+  .home-scene-stage[data-has-jump] .home-scene-panel { margin-inline-end: clamp(0px, calc(1264px - 100%), 56px); }
+}
+/* 11-09: 반쪽 창에서 관심 분야만 '관심 분야 수정'이 제목 아래 한 줄을 따로 차지해(위 규칙) 카드 칸이 44px 낮아지고,
+   그 가운데에 놓이는 ↑↓ · 쪽 번호가 전체 맞춤 공고보다 22px 아래에 있었다 → 561px 이상은 제목 줄 오른쪽에 둔다(전체 맞춤 공고의 '전체 n건'과 같은 자리) */
+@container home-viewport (min-width: 561px) {
+  .home-scene-deck[data-view='interests'] .home-deck-tools { grid-column: auto; }
+}
+/* 11-10: 전체 맞춤 공고 카드 위 줄도 같은 이유로 긴 로고가 D-day와 겹칠 수 있어 줄어들게 */
+/* 11-10 B안: 추천 공고에도 나온 카드는 왼쪽 위(기관 로고 앞)에 남색 바탕 흰 글자 '추천 공고'(저장 단추와 같은 남색 #23284a) */
+.home-compact-head { gap: 8px; }
+.home-flow .home-compact-agency > span.home-compact-featured { flex-shrink: 0; padding: 0 6px; border-radius: 4px; background: #292929; color: #fff; font-size: 12px; font-weight: 700; line-height: 20px; white-space: nowrap; }
+
+/* 11-10 맞춤 공고가 빈 이유(BE3 analysisState): 관심 분야 없음 · 추천 준비 중 · 맞는 공고 없음 */
+.reco-empty { gap: 16px; }
+.reco-empty > p { max-width: 560px; text-wrap: balance; color: #5f5f5f; font-size: 16px; line-height: 1.5; }
+.reco-empty-todo { width: min(100%, 420px); margin: 0; padding: 0; list-style: none; border-top: 1px solid #e5e5e5; text-align: left; }
+.reco-empty-todo li { display: flex; align-items: baseline; justify-content: space-between; gap: 16px; padding: 12px 4px; border-bottom: 1px solid #e5e5e5; color: #292929; font-size: 16px; font-weight: 600; }
+.reco-empty-todo small { flex-shrink: 0; color: #5f5f5f; font-size: 13px; font-weight: 500; }
+.reco-empty > .reco-empty-sub { min-height: 32px; color: #5f5f5f; font-size: 13px; font-weight: 500; text-decoration: underline; text-underline-offset: 3px; }
+
+/* 11-12 반쪽 창(561~760px) 전체 맞춤 공고: 세로 두 장이 칸 높이(540px)를 채우느라 카드 안 공고명 위아래가 비어 보였다(사용자)
+   → 카드를 조금씩 낮춰(한 장 약 260 → 210px) 빈 느낌을 줄임. 휴대폰 · 넓은 화면은 그대로 */
+@container home-viewport (min-width: 561px) and (max-width: 760px) {
+  .home-flow.home-deck .home-browse-grid[data-capacity='2'] { max-height: 440px; }
+}
+
+/* 11-12 D안: 반쪽 창 · 휴대폰(760px 이하)에서 추천 공고 카드가 세로로 늘면 공고명과 추정가격 사이만 크게 비었다(사용자)
+   → 순서는 넓은 화면과 같게 두고, 남는 높이를 공고명|가격 · 가격|추천 이유 · 추천 이유|유사 실적 세 틈에 똑같이 나눔.
+   위 칸(공고명 · 가격)은 틈이 둘이라 2, 아래 칸(추천 이유 · 유사 실적)은 틈이 하나라 1만큼 늘리고, 가격 줄은 위아래 여백을 반씩 */
+@container home-viewport (max-width: 760px) {
+  .home-flow.home-deck .today-trio .fv-project { display: flex; flex-direction: column; }
+  .home-flow.home-deck .today-trio .project-overview { flex: 2 1 auto; }
+  .home-flow.home-deck .today-trio .project-offer { margin-block: auto; }
+  .home-flow.home-deck .today-trio .project-match { flex: 1 1 auto; }
+  .home-flow.home-deck .today-trio .project-fit { flex: 0 0 var(--project-fit-height); }
+}
+
+/* 11-12 반쪽 창(561~760px) 추천 공고: 공고명이 16px로 작았다(사용자) → 18px(글씨 단계 소제목). 카드 폭 187px 안팎이라 두 줄이면 긴 공고명이 잘려 높이가 되면 세 줄까지 */
+@container home-viewport (min-width: 561px) and (max-width: 760px) {
+  .home-flow.home-deck .today-trio .fv-project { --project-title-size: 18px; }
+}
+/* 세 줄은 화면 높이가 넉넉할 때만. 낮은 창(600×700 등)에서 세 줄이면 카드 아래 적합도 띠가 잘렸다 */
+@media (min-height: 760px) {
+  @container home-viewport (min-width: 561px) and (max-width: 760px) {
+    .home-flow.home-deck .today-trio .fv-project .today-link { -webkit-line-clamp: 3; }
+  }
+}
+
+.home-compact-score > small.home-compact-group { display: inline-block; margin-top: 6px; color: var(--tone); font-size: 12px; font-weight: 700; line-height: 18px; word-break: keep-all; text-wrap: balance; }
+
+/* 11-12 반쪽 창 필터 창이 이상하게 나왔다(사용자): 화면 기준으로 왼쪽 20px부터 펼쳐 왼쪽 메뉴(64px · z-index rail 50) 밑에 깔려 잘리고,
+   창 폭 전체로 늘어나 단추는 왼쪽에 몰리고 오른쪽이 비었다.
+   → 561~760px은 넓은 화면처럼 필터 단추 아래 오른쪽 끝에 붙는 창(최대 420px). 휴대폰은 화면 폭 그대로 두되 왼쪽 메뉴 자리를 비운다 */
+@container home-viewport (max-width: 760px) {
+  .home-deck-tools .detail-filter-panel { left: calc(var(--sidebar-width, 0px) + 16px); right: 16px; }
+}
+@container home-viewport (min-width: 561px) and (max-width: 760px) {
+  .home-deck-tools .detail-filter-panel { position: absolute; top: calc(100% + 8px); right: 0; left: auto; width: min(420px, calc(100vw - var(--sidebar-width, 0px) - 52px)); max-height: calc(100dvh - 180px); }
+  /* 창의 기준이 제목 줄 전체(오른쪽 여백 포함)라 right: 0이면 화면 끝에 붙었다 → 필터 단추 오른쪽 끝(제목 줄 안쪽 여백 20 · 640px 이상 32px)에 맞춤 */
+  .home-deck-heading .home-deck-tools .detail-filter-panel { right: 20px; }
+}
+@media (min-width: 640px) {
+  @container home-viewport (min-width: 561px) and (max-width: 760px) {
+    .home-deck-heading .home-deck-tools .detail-filter-panel { right: 32px; }
+  }
+}
+
+/* 11-12 반쪽 창 필터 개수 배지가 단추 밖(제목 줄 오른쪽 위 끝)에 떴다(사용자): 배지는 absolute인데 단추에 기준(position)이 없었다 → 단추를 기준으로 */
+.home-deck-tools .detail-filter-button, .home-filter-actions .detail-filter-button { position: relative; }
+
+/* 11-12 반쪽 창: 오른쪽 적합도 칸(70px)이 좁아 그룹 이름표가 '과업 검토 / 필요'처럼 두 줄로 나뉘었다(사용자) → 칸을 104px(넓은 화면과 같게)로 넓히고 이름표는 한 줄 */
+@container home-viewport (min-width: 561px) and (max-width: 760px) {
+  .home-compact-body, .home-scene-stage[data-has-jump] .home-compact-body { grid-template-columns: minmax(0, 1fr) 104px; }
+  .home-compact-score > small.home-compact-group { white-space: nowrap; }
+}
+
+/* 11-12 상세 필터 칩 개수 A안(사용자): 숫자만 옅은 색 · 보통 굵기. 고른 칩(남색)에서는 흐린 흰색 */
+.detail-chip-count { color: #8f8f8f; font-weight: 400; font-variant-numeric: tabular-nums; }
+.detail-chip[aria-pressed="true"] .detail-chip-count { color: rgb(255 255 255 / .62); }

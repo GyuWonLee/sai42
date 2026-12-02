@@ -1,0 +1,789 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "postprocess/v3 response additions (source and decision checks separate)",
+  "type": "object",
+  "required": [
+    "postprocessSchemaVersion",
+    "responsePhase",
+    "inputOutcomes",
+    "items",
+    "resultContentSha256"
+  ],
+  "properties": {
+    "postprocessSchemaVersion": {
+      "const": "postprocess/v3"
+    },
+    "responsePhase": {
+      "enum": [
+        "PREPARING",
+        "FINAL"
+      ]
+    },
+    "resultId": {
+      "type": "string",
+      "format": "uuid"
+    },
+    "resultContentSha256": {
+      "type": "string",
+      "pattern": "^[0-9a-f]{64}$"
+    },
+    "inputOutcomes": {
+      "type": "array",
+      "minItems": 1,
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "inputKey",
+          "outcomeStatus",
+          "outcomeComplete",
+          "processedScope"
+        ],
+        "properties": {
+          "inputKey": {
+            "type": "string",
+            "minLength": 1
+          },
+          "outcomeStatus": {
+            "enum": [
+              "PROCESSED",
+              "PARTIAL",
+              "NOT_PROCESSED"
+            ]
+          },
+          "outcomeComplete": {
+            "type": "boolean"
+          },
+          "processedScope": {
+            "type": "object"
+          }
+        },
+        "allOf": [
+          {
+            "if": {
+              "properties": {
+                "outcomeStatus": {
+                  "const": "PROCESSED"
+                }
+              }
+            },
+            "then": {
+              "properties": {
+                "outcomeComplete": {
+                  "const": true
+                }
+              }
+            },
+            "else": {
+              "properties": {
+                "outcomeComplete": {
+                  "const": false
+                }
+              }
+            }
+          }
+        ]
+      }
+    },
+    "items": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": [
+          "requiredness",
+          "requiredCondition"
+        ],
+        "properties": {
+          "requiredness": {
+            "type": "string",
+            "enum": [
+              "MANDATORY",
+              "OPTIONAL",
+              "CONDITIONAL",
+              "UNKNOWN"
+            ]
+          },
+          "requiredCondition": {
+            "type": [
+              "string",
+              "null"
+            ]
+          }
+        },
+        "allOf": [
+          {
+            "if": {
+              "properties": {
+                "requiredness": {
+                  "const": "CONDITIONAL"
+                }
+              }
+            },
+            "then": {
+              "properties": {
+                "requiredCondition": {
+                  "type": "string",
+                  "minLength": 1
+                }
+              }
+            }
+          }
+        ]
+      }
+    },
+    "evaluationPoints": {
+      "type": [
+        "array",
+        "null"
+      ],
+      "items": {
+        "type": "object",
+        "properties": {
+          "candidates": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "required": [
+                "evaluationStage"
+              ],
+              "properties": {
+                "evaluationStage": {
+                  "enum": [
+                    "TECHNICAL",
+                    "PRICE",
+                    null
+                  ]
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "eligibilityTree": {
+      "type": [
+        "object",
+        "null"
+      ],
+      "properties": {
+        "tree": {
+          "type": [
+            "object",
+            "null"
+          ],
+          "properties": {
+            "nodes": {
+              "type": "array",
+              "items": {
+                "type": "object",
+                "allOf": [
+                  {
+                    "if": {
+                      "properties": {
+                        "kind": {
+                          "const": "CONDITION"
+                        }
+                      },
+                      "required": [
+                        "kind"
+                      ]
+                    },
+                    "then": {
+                      "anyOf": [
+                        {
+                          "$schema": "https://json-schema.org/draft/2020-12/schema",
+                          "title": "postprocess/v3 structured CONDITION",
+                          "description": "Structural projection. Source-bound validation is performed by contract_v3.",
+                          "type": "object",
+                          "required": [
+                            "kind",
+                            "comparison",
+                            "requiredValue",
+                            "evidenceKeys"
+                          ],
+                          "properties": {
+                            "kind": {
+                              "const": "CONDITION"
+                            },
+                            "comparison": {
+                              "type": "object",
+                              "additionalProperties": false,
+                              "properties": {
+                                "subject": {
+                                  "enum": [
+                                    "PERFORMANCE",
+                                    "CERTIFICATION",
+                                    "INDUSTRY_LICENSE",
+                                    "REGION",
+                                    "SANCTION",
+                                    "OTHER",
+                                    "COMPANY_SIZE"
+                                  ]
+                                },
+                                "operator": {
+                                  "enum": [
+                                    "GTE",
+                                    "LTE",
+                                    "EQ",
+                                    "IN",
+                                    "EXISTS",
+                                    "NOT_EXISTS",
+                                    "BETWEEN",
+                                    "GT",
+                                    "LT"
+                                  ]
+                                },
+                                "unit": {
+                                  "enum": [
+                                    null,
+                                    "KRW",
+                                    "COUNT",
+                                    "YEAR",
+                                    "PERSON"
+                                  ]
+                                },
+                                "target": {
+                                  "type": "string",
+                                  "minLength": 1
+                                },
+                                "sourceQuote": {
+                                  "type": "string",
+                                  "minLength": 1
+                                },
+                                "referenceTime": {
+                                  "type": [
+                                    "string",
+                                    "null"
+                                  ]
+                                },
+                                "targetCode": {
+                                  "type": [
+                                    "string",
+                                    "null"
+                                  ]
+                                },
+                                "dictionaryVersion": {
+                                  "enum": [
+                                    null,
+                                    "2026-11-05.v6"
+                                  ]
+                                },
+                                "referenceBasis": {
+                                  "enum": [
+                                    null,
+                                    "NOTICE_DATE",
+                                    "REGISTRATION_DEADLINE",
+                                    "BID_DEADLINE",
+                                    "EXPLICIT_DATE",
+                                    "NOT_SPECIFIED",
+                                    "OTHER"
+                                  ]
+                                },
+                                "referenceDate": {
+                                  "type": [
+                                    "string",
+                                    "null"
+                                  ],
+                                  "format": "date"
+                                },
+                                "lookback": {
+                                  "oneOf": [
+                                    {
+                                      "type": "null"
+                                    },
+                                    {
+                                      "type": "object",
+                                      "additionalProperties": false,
+                                      "required": [
+                                        "amount",
+                                        "unit"
+                                      ],
+                                      "properties": {
+                                        "amount": {
+                                          "type": "integer",
+                                          "minimum": 1
+                                        },
+                                        "unit": {
+                                          "enum": [
+                                            "YEAR",
+                                            "MONTH"
+                                          ]
+                                        }
+                                      }
+                                    }
+                                  ]
+                                },
+                                "performanceDateBasis": {
+                                  "enum": [
+                                    null,
+                                    "COMPLETION",
+                                    "CONTRACT",
+                                    "NOT_SPECIFIED",
+                                    "OTHER"
+                                  ]
+                                },
+                                "vatBasis": {
+                                  "enum": [
+                                    null,
+                                    "INCLUDED",
+                                    "EXCLUDED",
+                                    "NOT_SPECIFIED",
+                                    "OTHER"
+                                  ]
+                                },
+                                "jointPerformance": {
+                                  "enum": [
+                                    null,
+                                    "ALLOWED",
+                                    "NOT_ALLOWED",
+                                    "CONDITIONAL",
+                                    "NOT_SPECIFIED",
+                                    "OTHER"
+                                  ]
+                                },
+                                "performanceAggregation": {
+                                  "enum": [
+                                    null,
+                                    "SINGLE_RECORD",
+                                    "SUM",
+                                    "NOT_SPECIFIED",
+                                    "OTHER"
+                                  ]
+                                },
+                                "jointPerformanceCondition": {
+                                  "oneOf": [
+                                    {
+                                      "type": "null"
+                                    },
+                                    {
+                                      "type": "object",
+                                      "additionalProperties": false,
+                                      "required": [
+                                        "text",
+                                        "evidenceKeys"
+                                      ],
+                                      "properties": {
+                                        "text": {
+                                          "type": "string",
+                                          "minLength": 1
+                                        },
+                                        "evidenceKeys": {
+                                          "type": "array",
+                                          "minItems": 1,
+                                          "uniqueItems": true,
+                                          "items": {
+                                            "type": "string",
+                                            "minLength": 1
+                                          }
+                                        }
+                                      }
+                                    }
+                                  ]
+                                }
+                              },
+                              "allOf": [
+                                {
+                                  "if": {
+                                    "properties": {
+                                      "referenceBasis": {
+                                        "const": "EXPLICIT_DATE"
+                                      }
+                                    }
+                                  },
+                                  "then": {
+                                    "properties": {
+                                      "referenceDate": {
+                                        "type": "string",
+                                        "format": "date"
+                                      }
+                                    }
+                                  },
+                                  "else": {
+                                    "properties": {
+                                      "referenceDate": {
+                                        "type": "null"
+                                      }
+                                    }
+                                  }
+                                },
+                                {
+                                  "if": {
+                                    "properties": {
+                                      "jointPerformance": {
+                                        "const": "CONDITIONAL"
+                                      }
+                                    }
+                                  },
+                                  "then": {
+                                    "properties": {
+                                      "jointPerformanceCondition": {
+                                        "type": "object"
+                                      }
+                                    }
+                                  },
+                                  "else": {
+                                    "properties": {
+                                      "jointPerformanceCondition": {
+                                        "type": "null"
+                                      }
+                                    }
+                                  }
+                                },
+                                {
+                                  "if": {
+                                    "properties": {
+                                      "subject": {
+                                        "const": "COMPANY_SIZE"
+                                      }
+                                    }
+                                  },
+                                  "then": {
+                                    "properties": {
+                                      "operator": {
+                                        "const": "EXISTS"
+                                      },
+                                      "unit": {
+                                        "type": "null"
+                                      },
+                                      "targetCode": {
+                                        "enum": [
+                                          "SMALL_MEDIUM",
+                                          "SMALL",
+                                          "MICRO"
+                                        ]
+                                      },
+                                      "dictionaryVersion": {
+                                        "type": "null"
+                                      }
+                                    }
+                                  }
+                                },
+                                {
+                                  "if": {
+                                    "properties": {
+                                      "subject": {
+                                        "const": "CERTIFICATION"
+                                      }
+                                    }
+                                  },
+                                  "then": {
+                                    "properties": {
+                                      "targetCode": {
+                                        "enum": [
+                                          "SME_CONFIRMATION",
+                                          "DIRECT_PRODUCTION",
+                                          "VENTURE",
+                                          "INNOBIZ",
+                                          "MAINBIZ",
+                                          "WOMEN_OWNED",
+                                          "DISABLED_OWNED",
+                                          "SOCIAL_ENTERPRISE",
+                                          "RESEARCH_INSTITUTE",
+                                          "ISO_9001",
+                                          "ISO_27001",
+                                          "ISMS",
+                                          "ISMS_P",
+                                          "GS",
+                                          "CC",
+                                          "OTHER"
+                                        ]
+                                      },
+                                      "dictionaryVersion": {
+                                        "const": "2026-11-05.v6"
+                                      }
+                                    }
+                                  },
+                                  "else": {
+                                    "properties": {
+                                      "dictionaryVersion": {
+                                        "type": "null"
+                                      }
+                                    }
+                                  }
+                                },
+                                {
+                                  "if": {
+                                    "properties": {
+                                      "subject": {
+                                        "enum": [
+                                          "PERFORMANCE",
+                                          "INDUSTRY_LICENSE",
+                                          "REGION",
+                                          "SANCTION",
+                                          "OTHER"
+                                        ]
+                                      }
+                                    }
+                                  },
+                                  "then": {
+                                    "properties": {
+                                      "targetCode": {
+                                        "type": "null"
+                                      }
+                                    }
+                                  }
+                                },
+                                {
+                                  "if": {
+                                    "properties": {
+                                      "subject": {
+                                        "const": "PERFORMANCE"
+                                      }
+                                    }
+                                  },
+                                  "then": {
+                                    "properties": {
+                                      "referenceBasis": {
+                                        "type": "string"
+                                      },
+                                      "performanceDateBasis": {
+                                        "type": "string"
+                                      },
+                                      "jointPerformance": {
+                                        "type": "string"
+                                      }
+                                    }
+                                  }
+                                },
+                                {
+                                  "if": {
+                                    "properties": {
+                                      "subject": {
+                                        "const": "PERFORMANCE"
+                                      },
+                                      "unit": {
+                                        "const": "KRW"
+                                      }
+                                    }
+                                  },
+                                  "then": {
+                                    "properties": {
+                                      "vatBasis": {
+                                        "type": "string"
+                                      },
+                                      "performanceAggregation": {
+                                        "type": "string"
+                                      }
+                                    }
+                                  }
+                                },
+                                {
+                                  "if": {
+                                    "properties": {
+                                      "subject": {
+                                        "const": "PERFORMANCE"
+                                      },
+                                      "unit": {
+                                        "const": "COUNT"
+                                      }
+                                    }
+                                  },
+                                  "then": {
+                                    "properties": {
+                                      "vatBasis": {
+                                        "type": "null"
+                                      },
+                                      "performanceAggregation": {
+                                        "type": "null"
+                                      }
+                                    }
+                                  }
+                                }
+                              ],
+                              "required": [
+                                "subject",
+                                "operator",
+                                "unit",
+                                "target",
+                                "sourceQuote",
+                                "referenceTime",
+                                "targetCode",
+                                "dictionaryVersion",
+                                "referenceBasis",
+                                "referenceDate",
+                                "lookback",
+                                "performanceDateBasis",
+                                "vatBasis",
+                                "jointPerformance",
+                                "performanceAggregation",
+                                "jointPerformanceCondition"
+                              ]
+                            },
+                            "requiredValue": {
+                              "type": [
+                                "number",
+                                "string",
+                                "array",
+                                "object",
+                                "null"
+                              ]
+                            },
+                            "evidenceKeys": {
+                              "type": "array",
+                              "minItems": 1,
+                              "uniqueItems": true,
+                              "items": {
+                                "type": "string",
+                                "minLength": 1
+                              }
+                            }
+                          },
+                          "allOf": [
+                            {
+                              "if": {
+                                "properties": {
+                                  "comparison": {
+                                    "properties": {
+                                      "subject": {
+                                        "const": "COMPANY_SIZE"
+                                      }
+                                    }
+                                  }
+                                }
+                              },
+                              "then": {
+                                "properties": {
+                                  "requiredValue": {
+                                    "type": "null"
+                                  }
+                                }
+                              }
+                            },
+                            {
+                              "if": {
+                                "properties": {
+                                  "comparison": {
+                                    "properties": {
+                                      "subject": {
+                                        "const": "PERFORMANCE"
+                                      },
+                                      "unit": {
+                                        "const": "KRW"
+                                      }
+                                    }
+                                  }
+                                }
+                              },
+                              "then": {
+                                "properties": {
+                                  "requiredValue": {
+                                    "type": "integer",
+                                    "minimum": 0
+                                  }
+                                }
+                              }
+                            }
+                          ]
+                        },
+                        {
+                          "type": "object",
+                          "required": [
+                            "comparison",
+                            "requiredValue"
+                          ],
+                          "properties": {
+                            "comparison": {
+                              "type": "null"
+                            },
+                            "requiredValue": {
+                              "type": "null"
+                            }
+                          }
+                        }
+                      ]
+                    }
+                  }
+                ]
+              }
+            }
+          }
+        }
+      }
+    },
+    "submissionDocuments": {
+      "type": "object",
+      "properties": {
+        "lists": {
+          "type": [
+            "array",
+            "null"
+          ],
+          "items": {
+            "type": "object",
+            "properties": {
+              "items": {
+                "type": "array",
+                "items": {
+                  "type": "object",
+                  "required": [
+                    "requiredness",
+                    "requiredCondition"
+                  ],
+                  "properties": {
+                    "requiredness": {
+                      "type": "string",
+                      "enum": [
+                        "MANDATORY",
+                        "OPTIONAL",
+                        "CONDITIONAL",
+                        "UNKNOWN"
+                      ]
+                    },
+                    "requiredCondition": {
+                      "type": [
+                        "string",
+                        "null"
+                      ]
+                    }
+                  },
+                  "allOf": [
+                    {
+                      "if": {
+                        "properties": {
+                          "requiredness": {
+                            "const": "CONDITIONAL"
+                          }
+                        }
+                      },
+                      "then": {
+                        "properties": {
+                          "requiredCondition": {
+                            "type": "string",
+                            "minLength": 1
+                          }
+                        }
+                      }
+                    }
+                  ]
+                }
+              }
+            }
+          }
+        }
+      }
+    }
+  },
+  "allOf": [
+    {
+      "if": {
+        "properties": {
+          "responsePhase": {
+            "const": "FINAL"
+          }
+        }
+      },
+      "then": {
+        "required": [
+          "resultId"
+        ]
+      },
+      "else": {
+        "not": {
+          "required": [
+            "resultId"
+          ]
+        }
+      }
+    }
+  ]
+}

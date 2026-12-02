@@ -1,0 +1,22 @@
+{
+  "name": "22_push_infra_branch",
+  "description": "Push to infra branch (no push pipeline, as before)",
+  "variables": {
+    "CI_PIPELINE_SOURCE": "push",
+    "CI_COMMIT_BRANCH": "infra",
+    "CI_COMMIT_REF_PROTECTED": "true",
+    "SAI42_CD_ENABLED": "true"
+  },
+  "changedFilesFrom": "infra_deploy_810c567.txt",
+  "expected": {
+    "current": {
+      "pipeline": false,
+      "jobs": []
+    },
+    "baseline": {
+      "pipeline": false,
+      "jobs": []
+    }
+  },
+  "source": "real git diff"
+}

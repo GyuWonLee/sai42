@@ -1,0 +1,39 @@
+/* 11-12 날짜 고르기(DatePicker.tsx): 브라우저 기본 달력 대신.
+   칸은 다른 입력칸처럼 회색 테두리 · 모서리 6px, 펼친 달력은 고르기 메뉴(Dropdown)처럼 흰 바탕 · 가는 테두리 · 창 순서(90).
+   높이 · 글씨 크기는 쓰는 곳에서 덮어쓴다(전체 공고 필터 40px · 회사 정보 34px · 참여 준비 38px) */
+@layer components {
+  .date-field { display: inline-flex; align-items: center; justify-content: space-between; gap: 8px; width: 100%; min-width: 0; height: 40px; padding: 0 10px; border: 1px solid var(--color-line-strong); border-radius: 6px; background: var(--color-paper); color: var(--color-ink); font-size: var(--text-caption); text-align: left; cursor: pointer; transition: border-color .2s; }
+  .date-field:hover:enabled, .date-field[aria-expanded='true'] { border-color: var(--color-ink); }
+  .date-field:disabled { cursor: not-allowed; opacity: .45; }
+  .date-field > span { min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; font-variant-numeric: tabular-nums; }
+  .date-field.is-empty > span { color: var(--color-faint); }
+  .date-field > svg { flex: none; color: var(--color-muted); }
+
+  .date-panel { position: fixed; z-index: var(--z-modal); width: 280px; padding: 14px 14px 10px; border: 1px solid var(--color-line); border-radius: 6px; background: var(--color-paper); color: var(--color-ink); box-shadow: 0 12px 32px -12px color-mix(in srgb, var(--color-shadow) 22%, transparent); }
+  /* 11-13 dialog 모달 안에서 popover로 띄울 때 브라우저 기본 popover 자리(가운데 · 꽉 채움)를 끈다 */
+  /* 11-13: 낮은 화면(800×360 등)에서도 시각 · 지우기 단추까지 닿게, 화면보다 크면 달력 안에서 스크롤 */
+  .date-panel { max-height: calc(100dvh - 24px); overflow-y: auto; overscroll-behavior: contain; }
+  .date-panel[popover] { inset: auto; margin: 0; }
+  .date-panel-head { display: flex; align-items: center; justify-content: space-between; margin-bottom: 10px; }
+  .date-panel-head strong { font-size: 15px; font-weight: 700; font-variant-numeric: tabular-nums; }
+  .date-panel-nav { display: flex; gap: 4px; }
+  .date-panel-nav button { display: grid; place-items: center; width: 28px; height: 28px; border-radius: 4px; color: var(--color-muted); }
+  .date-panel-nav button:hover { color: var(--color-ink); }
+  .date-panel-week, .date-panel-days { display: grid; grid-template-columns: repeat(7, minmax(0, 1fr)); text-align: center; }
+  .date-panel-week { margin-bottom: 4px; color: var(--color-faint); font-size: 12px; }
+  .date-panel-days { row-gap: 2px; }
+  .date-panel-days button { height: 34px; border-radius: 4px; color: var(--color-ink); font-size: 14px; font-variant-numeric: tabular-nums; }
+  .date-panel-days button:not([aria-disabled]):hover { background: var(--color-mist); }
+  .date-panel-days button.is-today { font-weight: 700; box-shadow: inset 0 0 0 1px var(--color-line-strong); }
+  .date-panel-days button[aria-pressed='true'] { background: var(--color-ink); color: var(--color-paper); font-weight: 700; box-shadow: none; }
+  /* 범위 밖 날짜는 초점은 받되(방향키로 지나갈 수 있게) 고를 수 없다 */
+  .date-panel-days button[aria-disabled] { color: var(--color-line-strong); cursor: not-allowed; }
+  /* 방향키로 옮길 때도 어디 있는지 보이게(전역 규칙은 Tab 키일 때만 테두리를 그린다) */
+  .date-panel-days button:focus-visible { outline: none; box-shadow: inset 0 0 0 2px var(--color-indigo); }
+  .date-panel-time { display: flex; align-items: center; gap: 8px; margin-top: 10px; padding-top: 10px; border-top: 1px solid var(--color-line); color: var(--color-muted); font-size: 13px; }
+  .date-panel-time .themed-dropdown { flex: none; }
+  .date-panel-foot { display: flex; justify-content: space-between; margin-top: 8px; padding-top: 8px; border-top: 1px solid var(--color-line); }
+  .date-panel-foot button { min-height: 28px; padding: 0 4px; color: var(--color-muted); font-size: 13px; }
+  .date-panel-foot button:hover:enabled { color: var(--color-ink); text-decoration: underline; text-underline-offset: 3px; }
+  .date-panel-foot button:disabled { cursor: not-allowed; opacity: .45; }
+}

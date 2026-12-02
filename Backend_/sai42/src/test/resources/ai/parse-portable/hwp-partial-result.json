@@ -1,0 +1,177 @@
+{
+  "resultEnvelopeVersion": "parse-api-result-0.1",
+  "serviceJobId": "47ea3b9b-7aa7-5540-b696-25a2284334fa",
+  "attemptNo": 1,
+  "aiJobId": "apj-ee363f867df04456",
+  "documentDomain": "NOTICE",
+  "documentId": "2e7e7ce2-947b-4edd-93ae-265d0d79265a",
+  "contentVersion": 1,
+  "noticeVersionId": "cc851b83-b884-429c-8e2f-6aca16331d76",
+  "accessScope": {
+    "noticeVersionId": "cc851b83-b884-429c-8e2f-6aca16331d76"
+  },
+  "file": {
+    "sha256": "c26b0cf0b3ef6bd4a439d2ac21cb8bc4ffd8054564ff5a079dbde7696962f93d",
+    "sizeBytes": 3,
+    "declaredFormat": "PDF",
+    "detectedFormat": "PDF"
+  },
+  "parseIdentitySha256": "c424e51b811c446dc06952545ac03738617fb9992a4430c7ea0c8b0f1deac89c",
+  "parsedDocument": {
+    "parseSchemaVersion": "parse-local-0.1",
+    "parseResultId": "prs-9955f74de15d19c1e3fd257d4f6df09e",
+    "documentId": "2e7e7ce2-947b-4edd-93ae-265d0d79265a",
+    "contentVersion": 1,
+    "documentDomain": "NOTICE",
+    "fileSha256": "c26b0cf0b3ef6bd4a439d2ac21cb8bc4ffd8054564ff5a079dbde7696962f93d",
+    "documentStatus": "PARTIAL",
+    "versions": {
+      "pipelineVersion": "integrated-parse-0.1.0",
+      "parserVersion": "synthetic-contract-partial",
+      "segmentationVersion": "seg-v2",
+      "ocrEngineVersion": null
+    },
+    "coverage": {
+      "state": "PARTIAL",
+      "processedUnits": [
+        "page:1"
+      ],
+      "missingUnits": [
+        "page:1"
+      ],
+      "reasons": [
+        {
+          "code": "SYNTHETIC_PARTIAL",
+          "units": [
+            "page:1"
+          ]
+        }
+      ]
+    },
+    "blocks": [
+      {
+        "blockId": "2e7e7ce2-947b-4edd-93ae-265d0d79265a-b1",
+        "documentId": "2e7e7ce2-947b-4edd-93ae-265d0d79265a",
+        "order": 1,
+        "kind": "TEXT",
+        "locationKind": "HWPX_PARAGRAPH",
+        "location": {
+          "section": "Contents/section0.xml",
+          "paragraph": 1,
+          "page": null
+        },
+        "text": "synthetic contract paragraph",
+        "textSha256": "f7b2c32e3a512f09a479fdfc6c6da383347048ccdc897beb303bcc337f978e19",
+        "spanKey": "2e7e7ce2-947b-4edd-93ae-265d0d79265a-b1@bd636a529bb5",
+        "normalizedText": "synthetic contract paragraph"
+      }
+    ],
+    "units": [
+      {
+        "unitId": "seg-v2:bd636a529bb5:0",
+        "n": 0,
+        "page": null,
+        "blockIds": [
+          "2e7e7ce2-947b-4edd-93ae-265d0d79265a-b1"
+        ],
+        "charCount": 28,
+        "text": "synthetic contract paragraph"
+      }
+    ],
+    "blocksSha256": "bd636a529bb56f9acb0ab4f52f1d09324836fd00e2ae38dfda9f3ba4e3e9ff94",
+    "warnings": [
+      {
+        "code": "HWP_DERIVED_COORDINATES",
+        "units": [
+          "file"
+        ],
+        "message": "derived coordinates"
+      },
+      {
+        "code": "SYNTHETIC_PARTIAL",
+        "units": [
+          "page:1"
+        ],
+        "message": "Synthetic partial fixture, not an SDK quality result"
+      }
+    ],
+    "extensions": {
+      "parseApi": {
+        "format": {
+          "declared": "PDF",
+          "declaredNormalized": "PDF",
+          "detected": "PDF"
+        },
+        "parserLibraries": {},
+        "normalizationVersion": "norm-nfc-ws-ctl-2",
+        "ocr": {
+          "status": "NOT_ATTEMPTED",
+          "reason": "OCR_NOT_ENABLED",
+          "mode": "OFF",
+          "unitsThatMayNeedOcr": []
+        },
+        "requestedOutputs": [
+          "BLOCKS",
+          "UNITS"
+        ],
+        "processingUnits": [],
+        "segmentation": {
+          "state": "DONE",
+          "duplicatePages": [],
+          "excludedBlocks": [],
+          "blockAliases": {},
+          "allSourceBlocksAccountedFor": true
+        },
+        "scan": {
+          "status": "NOT_CHECKED"
+        },
+        "error": null,
+        "textStats": {
+          "blockCount": 1,
+          "charCount": 28
+        },
+        "locationSpec": {
+          "HWPX_PARAGRAPH": "Derived HWPX coordinates, not original HWP pages"
+        },
+        "conversion": {
+          "converted": true,
+          "inputSha256": "c26b0cf0b3ef6bd4a439d2ac21cb8bc4ffd8054564ff5a079dbde7696962f93d",
+          "derivedSha256": "dddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddd",
+          "locationBasis": "DERIVED_HWPX",
+          "engine": "synthetic replay"
+        },
+        "sourceFile": {
+          "fileName": "hwp.pdf",
+          "sha256": "c26b0cf0b3ef6bd4a439d2ac21cb8bc4ffd8054564ff5a079dbde7696962f93d",
+          "format": "HWP",
+          "documentId": "2e7e7ce2-947b-4edd-93ae-265d0d79265a"
+        }
+      },
+      "integration": {
+        "version": "integration-ext-0.1",
+        "textSource": "HWPX_XML",
+        "normalization": {
+          "normalizedText": "norm-nfc-ws-ctl-2",
+          "projectionText": "control-to-space-1"
+        },
+        "coverageDetail": {
+          "unread": [],
+          "partial": [],
+          "criteria": {
+            "imageAreaRatioPartial": 0.3,
+            "replacementCharsPartial": 1,
+            "note": "그림 면적 비율과 U+FFFD 기준만 사용했다. 작은 그림 속 글자·벡터 도형 속 글자는 확인하지 않았다."
+          }
+        },
+        "characters": {
+          "totals": {},
+          "byUnit": {}
+        },
+        "blocks": {}
+      }
+    }
+  },
+  "createdAt": "2026-11-05T01:50:27Z",
+  "humanReview": "PENDING",
+  "resultContentSha256": "d970b5606fe5fdf853721cc21d240770976513b9f79414ab76486b950c2db9ba"
+}

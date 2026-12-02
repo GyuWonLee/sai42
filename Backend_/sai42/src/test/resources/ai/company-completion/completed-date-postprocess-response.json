@@ -1,0 +1,369 @@
+{
+  "extractionSchemaVersion": "company-extraction/v1",
+  "requestId": "ce-syn-c1",
+  "inputSha256": "5e9b28e19e6f186f671864788ab6dabf4cb6d48f95337aaccf461614a8b6ecb1",
+  "target": {
+    "companyId": "company-synthetic-001",
+    "documentId": "doc-secure-synthetic",
+    "contentVersion": 1,
+    "parseResultId": "prs-307efe5ae3180e30cad792d4c83646ab",
+    "fileSha256": "9b2211129cb84037690fd1a764215cd85a019c3542a270c58a567264cdda636f",
+    "documentType": "PROJECT_EVIDENCE",
+    "blocksSha256": "20763a3d23b962afa7ef7cb23bae02740e69edbbf6241faa12baa4bbe39955b8"
+  },
+  "versions": {
+    "companyExtractionApiVersion": "company-extraction-api-0.1.0",
+    "extractionSchemaVersion": "company-extraction/v1",
+    "fieldSetVersion": "company-fields-local-0.2",
+    "promptVersion": "company-extract-ko-0.4-completion-validity1",
+    "checksVersion": "company-checks-completion-validity1",
+    "profileFieldsVersion": "2026-11-05.v6",
+    "model": "gpt-6.1-sol",
+    "instructionsSha256": "2c4ac9c02fd32902effb931a5794dd715fdfd9fef61837911431df9f7602e254",
+    "be1Mapping": "LOCAL_DRAFT_NOT_TEAM_AGREED",
+    "transmissionPolicyVersion": "company-structured-ko-1.1",
+    "modelContractVersion": "company-model-request-v1"
+  },
+  "requestedCandidateTypes": [
+    "PROJECT"
+  ],
+  "input": {
+    "documentStatus": "PARSED",
+    "parseCoverageState": "COMPLETE",
+    "parseMissingUnits": [],
+    "blocksSkippedEmpty": 0,
+    "blocksTotal": 4,
+    "blocksSent": 4,
+    "inputChars": 115,
+    "maxInputChars": 30000,
+    "onOverflow": "REJECT",
+    "truncated": false,
+    "truncatedBlockIds": [],
+    "truncatedBlockCount": 0,
+    "inputCoverage": "COMPLETE",
+    "coverageReasons": []
+  },
+  "stage": {
+    "inputStatus": "RESPONDED",
+    "inputReason": null,
+    "requestIdentity": "VERIFIED",
+    "requestSha256": "1ee9edd3537b4fdbcec1c23db7c552f9de5afeeffaa7198637a355581fe4d705",
+    "responseId": "resp_synthetic_company",
+    "responseStatus": "completed",
+    "status": "COMPLETED",
+    "source": "BE_STORED_RESPONSE"
+  },
+  "overallStatus": "COMPLETE",
+  "overallReason": null,
+  "contentCheck": {
+    "status": "NO_REJECTIONS",
+    "rejectedCandidates": 0,
+    "rejectedOutputs": 0,
+    "rejectedFields": 0,
+    "rejectedFieldReasons": {},
+    "unresolvedFields": 0,
+    "reviewReasonCounts": {}
+  },
+  "typeStatuses": {
+    "PROJECT": {
+      "status": "SUCCEEDED",
+      "reason": null,
+      "candidateCount": 1,
+      "rejectedCount": 0
+    },
+    "CERTIFICATION": {
+      "status": "NOT_REQUESTED",
+      "reason": null,
+      "candidateCount": null,
+      "rejectedCount": null
+    }
+  },
+  "fieldCoverage": {
+    "PROJECT": {
+      "projectName": {
+        "EXTRACTED": 1
+      },
+      "client": {
+        "NOT_IN_RESPONSE": 1
+      },
+      "contractorName": {
+        "NOT_IN_RESPONSE": 1
+      },
+      "contractDate": {
+        "NOT_IN_RESPONSE": 1
+      },
+      "periodStart": {
+        "NOT_IN_RESPONSE": 1
+      },
+      "periodEnd": {
+        "NOT_IN_RESPONSE": 1
+      },
+      "totalAmount": {
+        "NOT_IN_RESPONSE": 1
+      },
+      "shareAmount": {
+        "NOT_IN_RESPONSE": 1
+      },
+      "shareRate": {
+        "NOT_IN_RESPONSE": 1
+      },
+      "partyRole": {
+        "NOT_IN_RESPONSE": 1
+      },
+      "performanceStatus": {
+        "EXTRACTED": 1
+      }
+    }
+  },
+  "documentKind": null,
+  "candidates": [
+    {
+      "type": "PROJECT",
+      "status": "AI_DRAFT",
+      "proposalStatus": "PROPOSED",
+      "reviewRequired": true,
+      "userConfirmation": "PENDING",
+      "confidence": null,
+      "fields": {
+        "projectName": {
+          "status": "EXTRACTED",
+          "value": "가상 구축",
+          "sourceText": "가상 구축",
+          "evidence": {
+            "spanKey": "SYN-b1@20763a3d23b9",
+            "blockId": "SYN-b1",
+            "blockIndex": 1,
+            "locationKind": "PDF_BLOCK",
+            "location": {
+              "page": 1,
+              "block": 1,
+              "bbox": [
+                0.0,
+                0.0,
+                1.0,
+                1.0
+              ]
+            },
+            "kind": "TEXT",
+            "quote": "사업명: 가상 구축",
+            "quoteSha256": "5e859cd34a4cfa63260000237e25e52c4e8870d50a557c4fc5cbfcadd6cd8761",
+            "match": {
+              "start": 5,
+              "end": 10,
+              "text": "가상 구축",
+              "in": "PROJECTED_TEXT",
+              "projectedEqualsRaw": true
+            }
+          },
+          "labelContext": "LABEL_FOUND",
+          "reviewReasons": [],
+          "rejectedReason": null,
+          "modelOutput": {
+            "text": "[PII:TEXT_1]",
+            "src": 1
+          },
+          "fieldCandidateId": "cand-82bd6ca2978d20a7.projectName"
+        },
+        "client": {
+          "status": "NOT_IN_RESPONSE",
+          "value": null,
+          "sourceText": null,
+          "evidence": null,
+          "labelContext": null,
+          "reviewReasons": [],
+          "rejectedReason": null,
+          "modelOutput": null,
+          "fieldCandidateId": "cand-82bd6ca2978d20a7.client"
+        },
+        "contractorName": {
+          "status": "NOT_IN_RESPONSE",
+          "value": null,
+          "sourceText": null,
+          "evidence": null,
+          "labelContext": null,
+          "reviewReasons": [],
+          "rejectedReason": null,
+          "modelOutput": null,
+          "fieldCandidateId": "cand-82bd6ca2978d20a7.contractorName"
+        },
+        "contractDate": {
+          "status": "NOT_IN_RESPONSE",
+          "value": null,
+          "sourceText": null,
+          "evidence": null,
+          "labelContext": null,
+          "reviewReasons": [],
+          "rejectedReason": null,
+          "modelOutput": null,
+          "fieldCandidateId": "cand-82bd6ca2978d20a7.contractDate"
+        },
+        "periodStart": {
+          "status": "NOT_IN_RESPONSE",
+          "value": null,
+          "sourceText": null,
+          "evidence": null,
+          "labelContext": null,
+          "reviewReasons": [],
+          "rejectedReason": null,
+          "modelOutput": null,
+          "fieldCandidateId": "cand-82bd6ca2978d20a7.periodStart"
+        },
+        "periodEnd": {
+          "status": "NOT_IN_RESPONSE",
+          "value": null,
+          "sourceText": null,
+          "evidence": null,
+          "labelContext": null,
+          "reviewReasons": [],
+          "rejectedReason": null,
+          "modelOutput": null,
+          "fieldCandidateId": "cand-82bd6ca2978d20a7.periodEnd"
+        },
+        "totalAmount": {
+          "status": "NOT_IN_RESPONSE",
+          "value": null,
+          "sourceText": null,
+          "evidence": null,
+          "labelContext": null,
+          "reviewReasons": [],
+          "rejectedReason": null,
+          "modelOutput": null,
+          "fieldCandidateId": "cand-82bd6ca2978d20a7.totalAmount"
+        },
+        "shareAmount": {
+          "status": "NOT_IN_RESPONSE",
+          "value": null,
+          "sourceText": null,
+          "evidence": null,
+          "labelContext": null,
+          "reviewReasons": [],
+          "rejectedReason": null,
+          "modelOutput": null,
+          "fieldCandidateId": "cand-82bd6ca2978d20a7.shareAmount"
+        },
+        "shareRate": {
+          "status": "NOT_IN_RESPONSE",
+          "value": null,
+          "sourceText": null,
+          "evidence": null,
+          "labelContext": null,
+          "reviewReasons": [],
+          "rejectedReason": null,
+          "modelOutput": null,
+          "fieldCandidateId": "cand-82bd6ca2978d20a7.shareRate"
+        },
+        "partyRole": {
+          "status": "NOT_IN_RESPONSE",
+          "value": null,
+          "sourceText": null,
+          "evidence": null,
+          "labelContext": null,
+          "reviewReasons": [],
+          "rejectedReason": null,
+          "modelOutput": null,
+          "fieldCandidateId": "cand-82bd6ca2978d20a7.partyRole"
+        },
+        "performanceStatus": {
+          "status": "EXTRACTED",
+          "value": "COMPLETED",
+          "sourceText": "준공",
+          "evidence": {
+            "spanKey": "SYN-b2@20763a3d23b9",
+            "blockId": "SYN-b2",
+            "blockIndex": 2,
+            "locationKind": "PDF_BLOCK",
+            "location": {
+              "page": 1,
+              "block": 2,
+              "bbox": [
+                0.0,
+                0.0,
+                1.0,
+                1.0
+              ]
+            },
+            "kind": "TEXT",
+            "quote": "수행상태: 준공",
+            "quoteSha256": "fa8110684a4139671ab97ae9849694e9b8ad4aaebcfbf8bbadb2dcaf6e99e793",
+            "match": {
+              "start": 6,
+              "end": 8,
+              "text": "준공",
+              "in": "PROJECTED_TEXT",
+              "projectedEqualsRaw": true
+            }
+          },
+          "labelContext": "NOT_CHECKED",
+          "reviewReasons": [],
+          "rejectedReason": null,
+          "modelOutput": {
+            "value": "COMPLETED",
+            "text": "준공",
+            "src": 2
+          },
+          "fieldCandidateId": "cand-82bd6ca2978d20a7.performanceStatus"
+        },
+        "completedDate": {
+          "status": "EXTRACTED",
+          "value": "2025-08-31",
+          "sourceText": "2025. 8. 31.",
+          "evidence": {
+            "spanKey": "SYN-b3@20763a3d23b9",
+            "blockId": "SYN-b3",
+            "blockIndex": 3,
+            "locationKind": "PDF_BLOCK",
+            "location": {
+              "page": 1,
+              "block": 3,
+              "bbox": [
+                0.0,
+                0.0,
+                1.0,
+                1.0
+              ]
+            },
+            "kind": "TEXT",
+            "quote": "완료일: 2025. 8. 31.",
+            "quoteSha256": "8bc846446eead3df01b02d79ef20090a8f075593b143ec3eea1bf06456b54a73",
+            "match": {
+              "start": 5,
+              "end": 17,
+              "text": "2025. 8. 31.",
+              "in": "PROJECTED_TEXT",
+              "projectedEqualsRaw": true
+            }
+          },
+          "labelContext": "LABEL_FOUND",
+          "reviewReasons": [],
+          "rejectedReason": null,
+          "modelOutput": {
+            "text": "2025. 8. 31.",
+            "src": 3
+          },
+          "fieldCandidateId": "cand-82bd6ca2978d20a7.completedDate"
+        }
+      },
+      "reviewReasons": [],
+      "modelReview": [],
+      "unknownFields": [],
+      "candidateId": "cand-82bd6ca2978d20a7"
+    }
+  ],
+  "rejectedOutputs": [],
+  "modelNotFound": [],
+  "modelReview": [],
+  "nextModelRequest": null,
+  "humanReview": "PENDING",
+  "automaticProfileAdoptionAllowed": false,
+  "notes": [
+    "인용문(quote)은 저장된 파싱 결과 블록 원문이며 모델 출력 문장이 아니다. 값은 복원한 원문 부분 문자열에서 읽었다.",
+    "모든 후보는 AI_DRAFT이며 사용자 확인(6.13) 전에는 프로필에 반영하지 않는다.",
+    "confidence는 만들지 않는다. 검증 규칙은 원문 위치·라벨 문맥·형식만 확인하며 의미상 사실을 증명하지 않는다.",
+    "candidateCount 0은 처리한 입력에서 찾지 못했다는 뜻이며 문서에 없다는 증명이 아니다.",
+    "overallStatus는 처리 완전성이다. 거절된 값이 있는지는 contentCheck로 본다."
+  ],
+  "timing": {
+    "totalMs": 2.0
+  },
+  "resultContentSha256": "071ba3304fd7096337c6dbfe84a7f5d362e09c04a50be52bfa5026311ea65a93"
+}

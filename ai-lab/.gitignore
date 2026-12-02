@@ -1,0 +1,32 @@
+# Only service source, tests, dependency specifications and documentation are shared.
+/*
+!/.gitignore
+!/README.md
+!/requirements/
+!/notice_ai/
+/notice_ai/*
+!/notice_ai/*.py
+!/notice_ai/api/
+!/notice_ai/parse_api/
+!/notice_ai/evidence_api/
+!/notice_ai/integration_api/
+**/__pycache__/
+**/*.py[cod]
+**/*.log
+**/.env
+**/.env.*
+**/*.sqlite*
+**/server-data/
+**/runs/
+**/cache/
+**/*.safetensors
+**/*.pth
+**/*.pem
+**/*.key
+
+# Company structured transmission policy and offline contract tests.
+!/notice_ai/company_extraction/
+!/notice_ai/transmission_security/
+
+!/notice_ai/chat/
+!/notice_ai/be3_contract/

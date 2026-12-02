@@ -1,0 +1,245 @@
+@import 'pretendard/dist/web/variable/pretendardvariable-dynamic-subset.css';
+@import 'tailwindcss';
+@import '../../shared/ui/button.css';
+@import '../../shared/ui/date-picker.css';
+
+@theme {
+  --color-green: #00883a;
+  --color-yellow: #f1cf59;
+  --color-orange: #bf591e;
+  --color-red: #ba2623;
+
+  --font-sans: 'Pretendard Variable', Pretendard, system-ui, sans-serif;
+
+  /* Shared by service pages, authentication and portalled dialogs. */
+  --color-navy: #242424;
+  --color-navy-deep: #181818;
+  --color-navy-soft: #f4f4f4;
+  --color-night: #242424;
+  --color-night-2: #333333;
+  --color-ink: #242424;
+  --color-indigo: #424242;
+  --color-indigo-deep: #252525;
+  --color-indigo-soft: #f4f4f4;
+  --color-action: #323232;
+  --color-action-deep: #191919;
+  --color-sky: #696969;
+  --color-sky-deep: #494949;
+  --color-mint: #e8e8e8;
+  --color-mint-soft: #f6f6f6;
+  --color-teal: var(--color-green);
+
+  /* 흰 상자가 바탕에서 또렷이 떠 보이게: 테두리 · 보조 글자는 진하게.
+     바탕은 흰색(10-28). 카드 · 상자는 가는 테두리로 바탕과 나눈다 */
+  --color-paper: #ffffff;
+  --color-canvas: #ffffff;
+  --color-mist: #f6f6f6;
+  --color-line: #e6e6e6;
+  --color-line-strong: #bfbfbf;
+  --color-border-emphasis: #a2a2a2;
+  --color-muted: #636363;
+  --color-faint: #767676;
+
+  --text-page: 1.75rem;
+  --text-section: 1.125rem;
+  --text-body: 1rem;
+  --text-control: .9375rem;
+  --text-label: .875rem;
+  --text-caption: .8125rem;
+
+  /* 모서리: 직각은 아니되 각지게. 이름 붙은 둥글기(rounded-md ~ rounded-3xl)를 한꺼번에 줄인다 */
+  --radius-md: 4px;
+  --radius-lg: 5px;
+  --radius-xl: 6px;
+  --radius-2xl: 8px;
+  --radius-3xl: 10px;
+  --color-amber: var(--color-orange);
+  --color-amber-soft: #f6f6f6;
+  --color-hot: var(--color-red);
+  --color-hot-soft: #f6f6f6;
+  --color-shadow: #1d1d1d;
+
+  --animate-rise: rise 0.6s cubic-bezier(0.2, 0.7, 0.2, 1) both;
+  --animate-fade: fade 0.35s ease both;
+
+  @keyframes rise {
+    from {
+      opacity: 0;
+      transform: translateY(10px);
+    }
+    to {
+      opacity: 1;
+      transform: none;
+    }
+  }
+  @keyframes fade {
+    from {
+      opacity: 0;
+    }
+    to {
+      opacity: 1;
+    }
+  }
+}
+
+/* 11-12 겹치는 순서(z-index): 화면 전체에 걸치는 층만 여기서 정한다. 한 덩어리 안에서만 쓰는 1~20은 그 자리에서 정한다.
+   새로 겹치는 요소를 넣을 때는 숫자를 직접 쓰지 말고 아래 이름 중에서 고른다 */
+:root {
+  --z-menu: 30;       /* 휴대폰 아래 메뉴 · 시연 표시 */
+  --z-ask: 40;        /* 묻기 · 비교 막대, 프로필 메뉴 */
+  --z-page-pop: 44;   /* 화면 안에서 펼치는 작은 창(회사 특허 상세 · 홈 필터). 대화 패널 아래 */
+  --z-panel: 45;      /* 대화 패널 */
+  --z-rail: 50;       /* 왼쪽 메뉴 막대 */
+  --z-toast: 55;      /* 되돌리기 알림 */
+  --z-chat-full: 75;  /* 대화 전체 화면 */
+  --z-modal: 90;      /* 창 · 고르기 메뉴 · 달력 · 입력 오류 안내 */
+  --z-over-modal: 95; /* 창 위에서도 여는 검토 팝업 · 근거 미리보기(+1) */
+}
+
+@media (max-width: 639px) {
+  :root { --text-page: 1.5rem; }
+}
+
+@layer base {
+  html {
+    font-family: var(--font-sans);
+    font-synthesis: none;
+    -webkit-font-smoothing: antialiased;
+    word-break: keep-all;
+  }
+  body {
+    background: var(--color-paper);
+    color: var(--color-ink);
+    line-height: 1.6;
+    letter-spacing: -.015em;
+  }
+  button, input, select, textarea {
+    font-family: inherit;
+    letter-spacing: inherit;
+  }
+  /* 11-11: 예시 글자는 입력한 값과 헷갈리지 않게 더 옅은 중립 회색으로(사용자 요청: 너무 진함). 예전엔 --color-faint(#68788a) */
+  input::placeholder, textarea::placeholder {
+    color: #a6a6a6;
+    opacity: 1;
+  }
+  ::selection {
+    background: var(--color-mint);
+    color: var(--color-ink);
+  }
+  /* 11-12 기본 모양 남기지 않기: 체크 · 선택은 남색, 날짜 칸 달력 아이콘은 옅게(전체 공고 필터와 같게).
+     base 층이라 따로 정한 곳(필터 체크박스 · accent-ink 등)이 이긴다 */
+  input:is([type='checkbox'], [type='radio']) { accent-color: var(--color-indigo); }
+  input:is([type='date'], [type='datetime-local'], [type='time'])::-webkit-calendar-picker-indicator { opacity: .55; cursor: pointer; }
+  /* 11-12 자동 완성(저장된 이메일 · 비밀번호)으로 채운 칸의 하늘색 바탕을 막는다: 바탕 · 글자색 바뀜을 아주 느리게 미뤄 원래 색을 지킨다 */
+  input:-webkit-autofill { -webkit-text-fill-color: var(--color-ink); caret-color: var(--color-ink); transition: background-color 600000s 0s, color 600000s 0s; }
+  input:autofill { transition: background-color 600000s 0s, color 600000s 0s; }
+}
+
+/* 11-12 입력 오류 안내(shared/lib/formValidation.ts): 브라우저 기본 말풍선('이 입력란을 작성하세요') 대신 칸 바로 아래에 뜬다 */
+.field-error-tip { position: absolute; z-index: var(--z-modal); max-width: min(320px, calc(100vw - 24px)); padding: 6px 10px; border: 1px solid var(--color-line); border-radius: 6px; background: var(--color-paper); color: var(--color-hot); font-size: 13px; font-weight: 600; line-height: 1.5; box-shadow: 0 8px 24px -12px color-mix(in srgb, var(--color-shadow) 22%, transparent); pointer-events: none; animation: fade .15s ease both; }
+:is(input, textarea, select)[data-field-error] { border-color: var(--color-hot) !important; }
+
+@layer components {
+  /* 접기 줄(11-12): 기본 ▶ 대신 오른쪽 꺽쇠. 열면 꺽쇠가 뒤집힌다(motion.css의 details[open] > summary > svg) */
+  .fold-summary { display: flex; align-items: center; justify-content: space-between; gap: 12px; cursor: pointer; list-style: none; }
+  .fold-summary::-webkit-details-marker { display: none; }
+  .fold-summary > svg { flex: none; color: var(--color-muted); }
+  .section-title {
+    color: var(--color-ink);
+    font-size: var(--text-section);
+    font-weight: 700;
+    line-height: 1.4;
+    letter-spacing: -.025em;
+  }
+}
+
+/* 확인에 사용한 낱말에는 옅은 민트색을 적용한다. */
+.marker {
+  background-image: linear-gradient(var(--color-mint), var(--color-mint));
+  background-repeat: no-repeat;
+  background-position: 0 90%;
+  background-size: 0% 45%;
+  transition: background-size 0.7s cubic-bezier(0.2, 0.7, 0.2, 1);
+  box-decoration-break: clone;
+  -webkit-box-decoration-break: clone;
+}
+.marker.on {
+  background-size: 100% 45%;
+}
+
+.workspace-modal {
+  width: min(672px, calc(100vw - 24px));
+  max-height: calc(100svh - 32px);
+  overflow: hidden;
+  border-radius: 8px;
+}
+.workspace-modal .modal-scroll {
+  max-height: calc(100svh - 200px);
+  overflow-y: auto;
+  overscroll-behavior: contain;
+}
+/* 11-13 창 안에 띄운 달력(.date-panel)의 날짜 · 시각 단추는 제 크기 그대로 */
+.workspace-modal button:not(.ui-btn, .date-panel *) { min-height: 36px; }
+.workspace-modal :focus-visible {
+  outline: 2px solid var(--color-indigo);
+  outline-offset: 3px;
+}
+
+/* Shared surfaces from onboarding to the workspace. */
+.workspace-shell, .auth-shell { background: var(--color-canvas); }
+.workspace-page { min-height: 100svh; }
+.workspace-panel, .company-page .content-section {
+  border: 1px solid var(--color-line);
+  border-radius: 10px;
+  background: white;
+  box-shadow: 0 4px 18px -16px color-mix(in srgb, var(--color-shadow) 18%, transparent);
+}
+/* .auth-form 그림자는 뺐다(11-12, 카드는 그림자 없음) */
+.auth-aside { animation: fade .35s ease both; }
+.company-page .content-section { margin-top: 28px; padding: 24px; }
+.form-textarea {
+  display: block;
+  width: 100%;
+  resize: vertical;
+  border: 1px solid var(--color-line);
+  border-radius: 8px;
+  background: white;
+  padding: 12px 16px;
+  font-size: 16px;
+  line-height: 1.65;
+  outline: none;
+  transition: border-color .2s, box-shadow .2s;
+}
+.form-textarea:focus { border-color: var(--color-indigo); box-shadow: 0 0 0 4px color-mix(in srgb, var(--color-indigo) 8%, transparent); }
+.form-textarea::placeholder { color: var(--color-faint); }
+.workspace-page input[readonly], .workspace-page textarea[readonly] { background: var(--color-mist); color: var(--color-muted); }
+/* 11-10 초점 테두리: Tab 키로 옮겨 다닐 때만(html[data-focus-key='tab'], shared/lib/focusMode.ts).
+   마우스로 누른 뒤 방향키 · 글자 키를 눌렀을 때는 안 보인다. 입력칸은 바깥 테두리 없이 칸 자기 테두리가 진해진다.
+   테두리는 요소에 2px 띄워 그리고, 스크롤 줄 안처럼 잘리는 곳은 아래 'is-inset' 규칙으로 안쪽에 그린다 */
+html:not([data-focus-key='tab']) :focus-visible,
+:is(input:not([type='checkbox'], [type='radio']), select, textarea, [contenteditable='true']):focus-visible { outline: none !important; }
+/* 우선순위를 낮게(:where) 둬서 어두운 바탕처럼 따로 색을 정한 곳(.ask-panel 등)의 규칙이 이긴다 */
+:where(html[data-focus-key='tab']) :where(button, a, summary, [tabindex]:not([tabindex='-1']), input[type='checkbox'], input[type='radio']):focus-visible { outline: 2px solid var(--color-indigo); outline-offset: 2px; }
+/* 잘리는 곳(11-10): 스크롤되는 탭 줄 · 왼쪽 메뉴 · 홈 카드 무대는 바깥 테두리가 잘려 안쪽(-2px)에 그린다 */
+.home-scene-panel:focus-visible { outline-offset: -2px; }
+.flow-tabs > button:focus-visible { outline-offset: -3px; } /* 탭은 밑줄과 겹치게 1px 내려와(-mb-px) 한 칸 더 안쪽 */
+.workspace-page h1:focus, .auth-shell h1:focus { outline: none; }
+.document-requirement:active { background: var(--color-indigo-soft); }
+.documents-page select { cursor: pointer; }
+.search-page aside { border-radius: 10px; }
+.workspace-page .search-composer textarea:focus-visible { outline: none; }
+@media (max-width: 639px) {
+  .auth-shell > main { padding-top: 0; }
+  .auth-form { border-radius: 10px; padding: 24px 20px; }
+  .company-page .content-section { padding: 20px; }
+  .workspace-panel { border-radius: 8px; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    transition-duration: 0.01ms !important;
+  }
+}

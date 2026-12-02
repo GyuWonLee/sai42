@@ -1,0 +1,96 @@
+.company-page .document-page-header .company-head-actions { margin-left: auto; }
+.company-page .document-tab-count { white-space: nowrap; }
+.company-page .document-deck-root { flex-direction: column; gap: 8px; }
+.company-page .document-deck-root .notice-card-nav,
+.company-page .notice-card-nav [role="tab"] { flex: none; }
+.company-tab-stage {
+  position: relative;
+  flex: 1;
+  min-height: 0;
+  overflow: clip;
+}
+.company-page .company-tab-panel {
+  position: absolute;
+  inset: 0;
+  overflow-y: auto;
+  overscroll-behavior-y: contain;
+  scrollbar-gutter: stable;
+  touch-action: pan-y pinch-zoom;
+}
+
+@media (max-height: 480px) {
+  .workspace-shell .company-page.workspace-page { padding-block: 8px; }
+  .company-page .document-page-header { margin-bottom: 4px; }
+}
+
+.company-page .document-page-header { justify-content: flex-start; gap: 8px 16px; }
+.company-page .company-tab-body,
+.company-page .company-tab-panel .ask-panel {
+  margin-top: 0;
+  border: 0;
+  border-radius: 0;
+  box-shadow: none;
+  padding-inline: 0;
+}
+.company-page #company-todo .ask-group:first-child { margin-top: 0; padding-top: 0; border-top: 0; }
+.company-page #company-todo .ask-box .ask-panel {
+  border: 0;
+  padding: 12px 0;
+}
+.company-page #company-todo .ask-panel .ask-item,
+.company-page #company-todo .ask-panel .ask-item.is-done {
+  box-shadow: none;
+  border: 0;
+  border-radius: 0;
+  padding-inline: 0;
+}
+.company-page #company-todo .ask-panel .ask-item + .ask-item { border-top: 1px solid var(--color-line); }
+.company-page .company-tab-body { padding-block: 10px 0; }
+.company-page .company-tab-body > .company-groups > .company-group { padding-block: 10px; }
+.company-page .company-tab-body > .company-groups > .company-group:first-child { padding-top: 0; }
+.company-page .company-tab-body > .company-groups > .company-group:last-child { padding-bottom: 0; }
+.company-page .company-tab-body .company-group dl { row-gap: 3px; }
+.company-page .company-tab-body .company-group dl > div { padding-block: 5px; }
+.company-page .ask-group + .ask-group { margin-top: 12px; padding-top: 12px; }
+.company-page .ask-group-name { align-self: start; }
+.company-page .company-fin-fields {
+  row-gap: 8px;
+  max-width: none;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 9rem), 1fr));
+}
+.company-page .company-fin-fields label { gap: 3px; }
+.company-page .company-fin-fields label > span { line-height: 1.4; }
+@container notice-cards (max-width: 640px) {
+  .company-page .company-tab-body .company-group { row-gap: 4px; }
+  .company-page .company-group:has(.company-fin-years) {
+    grid-template-columns: auto minmax(0, 1fr);
+    column-gap: 8px;
+    align-items: center;
+  }
+  .company-page .company-fin-years { gap: 4px; }
+  .company-page .company-fin-years .company-fin-year { min-width: 44px; padding-inline: 6px; }
+}
+.company-page .company-fin-fields label > small:empty { display: none; }
+.company-check-empty { padding-block: 24px; color: var(--color-muted); }
+
+.company-page :is(.document-page-header, .document-deck-root) :is(button:enabled, a[href], summary):not([aria-disabled="true"], [aria-selected="true"]),
+.company-page .company-multi-item > span:first-child:not(.company-hover-list, .line-through),
+.company-page .ask-q:has(.ask-q-sub) > .ask-q-title {
+  text-underline-offset: 0.2em;
+  text-decoration-thickness: 1px;
+}
+
+.company-page :is(.document-page-header, .document-deck-root) :is(button:enabled, a[href], summary):not([aria-disabled="true"], [aria-selected="true"]):focus-visible,
+.company-page .company-multi-item:has(:focus-visible) > span:first-child:not(.company-hover-list, .line-through),
+.company-page .ask-item:has(:focus-visible) .ask-q:has(.ask-q-sub) > .ask-q-title {
+  text-decoration-line: underline;
+}
+
+@media (hover: hover) {
+  .company-page :is(.document-page-header, .document-deck-root) :is(button:enabled, a[href], summary):not([aria-disabled="true"], [aria-selected="true"]):hover,
+  .company-page .company-group dl > div:hover > dd > .company-multi-item > span:first-child:not(.company-hover-list, .line-through),
+  .company-page .company-multi-item:hover > span:first-child:not(.company-hover-list, .line-through),
+  .company-page .ask-item:hover .ask-q:has(.ask-q-sub) > .ask-q-title {
+    text-decoration-line: underline;
+  }
+}

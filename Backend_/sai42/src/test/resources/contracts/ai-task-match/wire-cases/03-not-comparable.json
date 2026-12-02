@@ -1,0 +1,77 @@
+{
+  "synthetic": true,
+  "httpStatus": 200,
+  "request": {
+    "requestId": "synthetic-286",
+    "schemaVersion": "task-match-1.0",
+    "model": "synthetic-model",
+    "fixedInput": {
+      "companyId": "00000000-0000-0000-0000-000000000001",
+      "dataBasis": "COMPANY_SHARED",
+      "profileRevisionId": "00000000-0000-0000-0000-000000000002",
+      "companyProfileVersion": 1,
+      "noticeVersionId": "00000000-0000-0000-0000-000000000003",
+      "companyComparisonCompleted": true,
+      "tasks": [
+        {
+          "id": "00000000-0000-0000-0000-000000000004",
+          "text": "합성 데이터 수집 과업",
+          "noticeEvidenceIds": [
+            "00000000-0000-0000-0000-000000000005"
+          ]
+        }
+      ],
+      "projects": [
+        {
+          "id": "00000000-0000-0000-0000-000000000006",
+          "title": "합성 사업",
+          "description": "합성 데이터 수집 수행",
+          "sourceType": "SYNTHETIC",
+          "companyEvidenceIds": [
+            "00000000-0000-0000-0000-000000000007"
+          ]
+        }
+      ]
+    },
+    "modelRequestSha256": "3054549907ec9d4d910a2e519e281ed184512774fa3be66e5761cf78f0df08a0",
+    "modelResponse": {
+      "model": "synthetic-model",
+      "choices": [
+        {
+          "finish_reason": "stop",
+          "message": {
+            "content": "{\"matches\": [{\"taskId\": \"00000000-0000-0000-0000-000000000004\", \"comparable\": false, \"relevance\": null, \"nonComparableReason\": \"COMPANY_INFORMATION_INSUFFICIENT\", \"noticeEvidenceIds\": [\"00000000-0000-0000-0000-000000000005\"], \"companyEvidenceIds\": [], \"projectIds\": [], \"reason\": \"\\ud569\\uc131 \\ube44\\uad50 \\uc0ac\\uc720\"}]}"
+          }
+        }
+      ]
+    }
+  },
+  "response": {
+    "schemaVersion": "task-match-1.0",
+    "requestId": "synthetic-286",
+    "inputSha256": "196c5c9ede4567329ed4fefb1753a48a190d0c883416985ca88c4943b971d135",
+    "matches": [
+      {
+        "taskId": "00000000-0000-0000-0000-000000000004",
+        "comparable": false,
+        "relevance": null,
+        "nonComparableReason": "COMPANY_INFORMATION_INSUFFICIENT",
+        "noticeEvidenceIds": [
+          "00000000-0000-0000-0000-000000000005"
+        ],
+        "companyEvidenceIds": [],
+        "projectIds": [],
+        "reason": "합성 비교 사유"
+      }
+    ],
+    "modelVersion": "synthetic-model",
+    "promptVersion": "task-match-prompt-1.0.1",
+    "reasonVisibility": "INTERNAL_ONLY",
+    "humanReview": "PENDING",
+    "modelCalls": 0,
+    "aggregateOwner": "BE3",
+    "weightsUsed": false,
+    "resultId": "task-24ed924361a5f91dc161c1efd5424243ea0dd35135e4833a08c10110e10be1fa",
+    "resultContentSha256": "54bb038fc587a895ee6b02f7cd3a165450ed7043dfa4096ea0f5614a4c4f6f79"
+  }
+}

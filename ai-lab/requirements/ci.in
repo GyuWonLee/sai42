@@ -1,0 +1,14 @@
+# AI CI mandatory suite only (no torch/transformers/Docling/OCR/models). Lock: ci.lock.txt
+# Versions match requirements/api.lock.txt and api-tests.in so CI tests the same API stack.
+fastapi==0.162.0
+pydantic==2.14.2
+starlette==1.10.0
+uvicorn==0.54.0
+httpx==0.28.1
+httpx2==2.16.0
+psutil==7.2.2
+# synthetic PDF/HWPX fixtures and the in-process parse API (api-tests.in)
+pymupdf==1.28.2
+lxml==6.1.3
+# GitLab rules checker (ci/gitlab_rules.py)
+PyYAML==6.0.3

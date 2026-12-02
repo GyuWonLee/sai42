@@ -1,0 +1,414 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "postprocess/v1 response additions",
+  "type": "object",
+  "required": [
+    "postprocessSchemaVersion",
+    "responsePhase",
+    "inputOutcomes",
+    "items",
+    "resultContentSha256"
+  ],
+  "properties": {
+    "postprocessSchemaVersion": {
+      "const": "postprocess/v2"
+    },
+    "responsePhase": {
+      "enum": [
+        "PREPARING",
+        "FINAL"
+      ]
+    },
+    "resultId": {
+      "type": "string",
+      "format": "uuid"
+    },
+    "resultContentSha256": {
+      "type": "string",
+      "pattern": "^[0-9a-f]{64}$"
+    },
+    "inputOutcomes": {
+      "type": "array",
+      "minItems": 1,
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "inputKey",
+          "outcomeStatus",
+          "outcomeComplete",
+          "processedScope"
+        ],
+        "properties": {
+          "inputKey": {
+            "type": "string",
+            "minLength": 1
+          },
+          "outcomeStatus": {
+            "enum": [
+              "PROCESSED",
+              "PARTIAL",
+              "NOT_PROCESSED"
+            ]
+          },
+          "outcomeComplete": {
+            "type": "boolean"
+          },
+          "processedScope": {
+            "type": "object"
+          }
+        },
+        "allOf": [
+          {
+            "if": {
+              "properties": {
+                "outcomeStatus": {
+                  "const": "PROCESSED"
+                }
+              }
+            },
+            "then": {
+              "properties": {
+                "outcomeComplete": {
+                  "const": true
+                }
+              }
+            },
+            "else": {
+              "properties": {
+                "outcomeComplete": {
+                  "const": false
+                }
+              }
+            }
+          }
+        ]
+      }
+    },
+    "items": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": [
+          "requiredness",
+          "requiredCondition"
+        ],
+        "properties": {
+          "requiredness": {
+            "type": "string",
+            "enum": [
+              "MANDATORY",
+              "OPTIONAL",
+              "CONDITIONAL",
+              "UNKNOWN"
+            ]
+          },
+          "requiredCondition": {
+            "type": [
+              "string",
+              "null"
+            ]
+          }
+        },
+        "allOf": [
+          {
+            "if": {
+              "properties": {
+                "requiredness": {
+                  "const": "CONDITIONAL"
+                }
+              }
+            },
+            "then": {
+              "properties": {
+                "requiredCondition": {
+                  "type": "string",
+                  "minLength": 1
+                }
+              }
+            }
+          }
+        ]
+      }
+    },
+    "evaluationPoints": {
+      "type": [
+        "array",
+        "null"
+      ],
+      "items": {
+        "type": "object",
+        "properties": {
+          "candidates": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "required": [
+                "evaluationStage"
+              ],
+              "properties": {
+                "evaluationStage": {
+                  "enum": [
+                    "TECHNICAL",
+                    "PRICE",
+                    null
+                  ]
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "eligibilityTree": {
+      "type": [
+        "object",
+        "null"
+      ],
+      "properties": {
+        "tree": {
+          "type": [
+            "object",
+            "null"
+          ],
+          "properties": {
+            "nodes": {
+              "type": "array",
+              "items": {
+                "type": "object",
+                "properties": {
+                  "kind": {
+                    "enum": [
+                      "LOGICAL",
+                      "CONDITION"
+                    ]
+                  }
+                },
+                "allOf": [
+                  {
+                    "if": {
+                      "properties": {
+                        "kind": {
+                          "const": "CONDITION"
+                        }
+                      },
+                      "required": [
+                        "kind"
+                      ]
+                    },
+                    "then": {
+                      "required": [
+                        "comparison",
+                        "requiredValue"
+                      ],
+                      "properties": {
+                        "comparison": {
+                          "type": [
+                            "object",
+                            "null"
+                          ],
+                          "additionalProperties": false,
+                          "required": [
+                            "subject",
+                            "operator",
+                            "target",
+                            "sourceQuote"
+                          ],
+                          "properties": {
+                            "subject": {
+                              "enum": [
+                                "PERFORMANCE",
+                                "CERTIFICATION",
+                                "INDUSTRY_LICENSE",
+                                "REGION",
+                                "SANCTION",
+                                "OTHER"
+                              ]
+                            },
+                            "operator": {
+                              "enum": [
+                                "GTE",
+                                "LTE",
+                                "EQ",
+                                "IN",
+                                "EXISTS",
+                                "NOT_EXISTS",
+                                "BETWEEN",
+                                "GT",
+                                "LT"
+                              ]
+                            },
+                            "unit": {
+                              "enum": [
+                                null,
+                                "KRW",
+                                "COUNT",
+                                "YEAR",
+                                "PERSON"
+                              ]
+                            },
+                            "referenceTime": {
+                              "type": [
+                                "string",
+                                "null"
+                              ]
+                            },
+                            "target": {
+                              "type": "string",
+                              "minLength": 1
+                            },
+                            "sourceQuote": {
+                              "type": "string",
+                              "minLength": 1
+                            }
+                          }
+                        },
+                        "requiredValue": {
+                          "type": [
+                            "number",
+                            "string",
+                            "array",
+                            "object",
+                            "null"
+                          ]
+                        }
+                      }
+                    }
+                  }
+                ]
+              }
+            }
+          }
+        }
+      }
+    },
+    "submissionDocuments": {
+      "type": "object",
+      "properties": {
+        "lists": {
+          "type": [
+            "array",
+            "null"
+          ],
+          "items": {
+            "type": "object",
+            "properties": {
+              "items": {
+                "type": "array",
+                "items": {
+                  "type": "object",
+                  "required": [
+                    "requiredness",
+                    "requiredCondition"
+                  ],
+                  "properties": {
+                    "requiredness": {
+                      "type": "string",
+                      "enum": [
+                        "MANDATORY",
+                        "OPTIONAL",
+                        "CONDITIONAL",
+                        "UNKNOWN"
+                      ]
+                    },
+                    "requiredCondition": {
+                      "type": [
+                        "string",
+                        "null"
+                      ]
+                    }
+                  },
+                  "allOf": [
+                    {
+                      "if": {
+                        "properties": {
+                          "requiredness": {
+                            "const": "CONDITIONAL"
+                          }
+                        }
+                      },
+                      "then": {
+                        "properties": {
+                          "requiredCondition": {
+                            "type": "string",
+                            "minLength": 1
+                          }
+                        }
+                      }
+                    }
+                  ]
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "evidence": {
+      "type": "object",
+      "additionalProperties": {
+        "type": "object",
+        "required": [
+          "documentId",
+          "parseResultId",
+          "blockId",
+          "quoteSha256",
+          "displayQuote",
+          "displayQuoteSha256"
+        ],
+        "properties": {
+          "quoteSha256": {
+            "type": "string",
+            "pattern": "^[0-9a-f]{64}$"
+          },
+          "displayQuote": {
+            "type": "string"
+          },
+          "displayQuoteSha256": {
+            "type": "string",
+            "pattern": "^[0-9a-f]{64}$"
+          }
+        },
+        "not": {
+          "required": [
+            "quote"
+          ]
+        }
+      }
+    },
+    "versions": {
+      "properties": {
+        "evidenceEligibilityVersion": {
+          "type": "string",
+          "const": "be2-009-btrim-1"
+        }
+      },
+      "required": [
+        "evidenceEligibilityVersion"
+      ]
+    }
+  },
+  "allOf": [
+    {
+      "if": {
+        "properties": {
+          "responsePhase": {
+            "const": "FINAL"
+          }
+        }
+      },
+      "then": {
+        "required": [
+          "resultId"
+        ]
+      },
+      "else": {
+        "not": {
+          "required": [
+            "resultId"
+          ]
+        }
+      }
+    }
+  ]
+}

@@ -1,0 +1,12 @@
+{
+  "profile": "linux-base",
+  "host": "127.0.0.1",
+  "port": 8768,
+  "dataDir": "/var/lib/sai42-ai/jobs",
+  "parserPython": "/opt/sai42-ai/current/.venv-parser/bin/python",
+  "parserTempDir": "/var/cache/sai42-ai/parser",
+  "modelDir": null,
+  "requireModel": false,
+  "threads": 4,
+  "sdk": null
+}

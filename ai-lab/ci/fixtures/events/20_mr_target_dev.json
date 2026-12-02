@@ -1,0 +1,24 @@
+{
+  "name": "20_mr_target_dev",
+  "description": "MR targeting dev with AI + BE changes (not backend)",
+  "variables": {
+    "CI_PIPELINE_SOURCE": "merge_request_event",
+    "CI_MERGE_REQUEST_TARGET_BRANCH_NAME": "dev",
+    "CI_MERGE_REQUEST_SOURCE_BRANCH_NAME": "feature/x"
+  },
+  "changedFilesFrom": [
+    "ai_runtime_only.txt",
+    "be_es_89aaad3.txt"
+  ],
+  "expected": {
+    "current": {
+      "pipeline": false,
+      "jobs": []
+    },
+    "baseline": {
+      "pipeline": false,
+      "jobs": []
+    }
+  },
+  "source": "real git diff"
+}

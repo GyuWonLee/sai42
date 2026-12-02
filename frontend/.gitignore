@@ -1,0 +1,18 @@
+node_modules
+dist
+dist-share
+
+# Local configuration and generated files
+.env
+.env.*
+!.env.example
+*.local
+*.log
+*.tsbuildinfo
+
+# Temporary QA captures and upload samples; reviewed screenshots are tracked.
+docs/screenshots/journey/before-*
+docs/screenshots/journey/*.txt
+
+Claude outputs/
+docs/screenshots/

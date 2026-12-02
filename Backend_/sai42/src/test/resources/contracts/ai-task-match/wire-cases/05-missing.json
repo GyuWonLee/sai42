@@ -1,0 +1,63 @@
+{
+  "synthetic": true,
+  "httpStatus": 422,
+  "request": {
+    "requestId": "synthetic-286",
+    "schemaVersion": "task-match-1.0",
+    "model": "synthetic-model",
+    "fixedInput": {
+      "companyId": "00000000-0000-0000-0000-000000000001",
+      "dataBasis": "COMPANY_SHARED",
+      "profileRevisionId": "00000000-0000-0000-0000-000000000002",
+      "companyProfileVersion": 1,
+      "noticeVersionId": "00000000-0000-0000-0000-000000000003",
+      "companyComparisonCompleted": true,
+      "tasks": [
+        {
+          "id": "00000000-0000-0000-0000-000000000004",
+          "text": "합성 데이터 수집 과업",
+          "noticeEvidenceIds": [
+            "00000000-0000-0000-0000-000000000005"
+          ]
+        }
+      ],
+      "projects": [
+        {
+          "id": "00000000-0000-0000-0000-000000000006",
+          "title": "합성 사업",
+          "description": "합성 데이터 수집 수행",
+          "sourceType": "SYNTHETIC",
+          "companyEvidenceIds": [
+            "00000000-0000-0000-0000-000000000007"
+          ]
+        }
+      ]
+    },
+    "modelRequestSha256": "3054549907ec9d4d910a2e519e281ed184512774fa3be66e5761cf78f0df08a0",
+    "modelResponse": {
+      "model": "synthetic-model",
+      "choices": [
+        {
+          "finish_reason": "stop",
+          "message": {
+            "content": "{\"matches\": []}"
+          }
+        }
+      ]
+    }
+  },
+  "response": {
+    "success": false,
+    "error": {
+      "code": "TASK_SET_MISMATCH",
+      "message": "과업 비교 계약을 확인해야 합니다.",
+      "stage": "TASK_MATCH",
+      "retryable": false,
+      "details": {}
+    },
+    "meta": {
+      "requestId": "synthetic-286",
+      "apiVersion": "integration-api-0.1.0"
+    }
+  }
+}

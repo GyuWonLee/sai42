@@ -1,0 +1,26 @@
+{
+  "name": "08_mr_ai_ci_runner_and_lock",
+  "description": "AI CI runner + CI lock",
+  "variables": {
+    "CI_PIPELINE_SOURCE": "merge_request_event",
+    "CI_MERGE_REQUEST_TARGET_BRANCH_NAME": "backend",
+    "CI_MERGE_REQUEST_SOURCE_BRANCH_NAME": "feature/x"
+  },
+  "changedFiles": [
+    "ai-lab/ci/run_required.py",
+    "ai-lab/requirements/ci.lock.txt"
+  ],
+  "expected": {
+    "current": {
+      "pipeline": true,
+      "jobs": [
+        "ai_required_checks"
+      ]
+    },
+    "baseline": {
+      "pipeline": false,
+      "jobs": []
+    }
+  },
+  "source": "hand-written path list"
+}

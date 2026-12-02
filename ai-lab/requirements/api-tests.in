@@ -1,0 +1,4 @@
+-r api.lock.txt
+# Used by the synthetic parse API tests, not by the API process in production.
+pymupdf==1.28.2
+lxml==6.1.3

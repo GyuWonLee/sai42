@@ -1,0 +1,16 @@
+{
+  "success": false,
+  "error": {
+    "code": "MODEL_REQUEST_MISMATCH",
+    "message": "1단계 응답의 요청 본문이 이 원문·프롬프트로 만든 요청과 다릅니다.",
+    "stage": "STAGE1",
+    "retryable": false,
+    "details": {
+      "expectedRequestSha256": "81b19847e8adc18c5d0e29ab5ff70b3bf1534f197a176ddb5ee348eab7a2dd49"
+    }
+  },
+  "meta": {
+    "requestId": "pp-syn-1",
+    "apiVersion": "integration-api-0.1.0"
+  }
+}

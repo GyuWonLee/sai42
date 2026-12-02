@@ -1,0 +1,26 @@
+{
+  "name": "18_mr_unrelated_paths",
+  "description": "Unrelated paths (frontend, READMEs)",
+  "variables": {
+    "CI_PIPELINE_SOURCE": "merge_request_event",
+    "CI_MERGE_REQUEST_TARGET_BRANCH_NAME": "backend",
+    "CI_MERGE_REQUEST_SOURCE_BRANCH_NAME": "feature/x"
+  },
+  "changedFiles": [
+    "frontend/src/App.tsx",
+    "README.md",
+    "Backend_/README.md",
+    "infra/ci/README.md"
+  ],
+  "expected": {
+    "current": {
+      "pipeline": false,
+      "jobs": []
+    },
+    "baseline": {
+      "pipeline": false,
+      "jobs": []
+    }
+  },
+  "source": "hand-written path list"
+}

@@ -1,0 +1,151 @@
+{
+  "noticeVersionId" : "01a1b5b5-8ac6-77cf-869e-85441d45e174",
+  "be2FixedInput" : {
+    "noticeId" : "01a1b5b5-8aba-7e19-a3eb-af92f39d8a90",
+    "noticeVersionId" : "01a1b5b5-8ac6-77cf-869e-85441d45e174",
+    "noticeVersionNo" : 1,
+    "requirementVersionId" : "01a1b5b5-8ac6-77cf-869e-85441d45e174",
+    "requirementVersionNo" : 1,
+    "inputHash" : "in-01a1b5b5-8ac6-77cf-869e-85441d45e174",
+    "structureVersion" : "test",
+    "canonicalHash" : "cn-01a1b5b5-8ac6-77cf-869e-85441d45e174",
+    "adoption" : {
+      "bundleId" : "01a1b5b5-8b79-7d95-9aec-9ca34448e223",
+      "pointerSeq" : 1,
+      "contentHash" : "6d48b1f4fedbb24ac451615fd75187fc24ad04efafb2b8d829d86fe704358b38",
+      "taskReadiness" : "READY",
+      "taskSelectionId" : "01a1b5b5-8b58-7adb-91db-6c4769ff6686",
+      "weightPackageId" : "01a1b5b5-8b6a-79a5-9521-2a55048cfe9c",
+      "weightMode" : "EQUAL"
+    },
+    "eligibility" : {
+      "name" : "ELIGIBILITY",
+      "status" : "EMPTY_CONFIRMED",
+      "sourceStatus" : "NOT_FOUND_IN_PROCESSED_INPUT",
+      "reason" : "NONE_FOUND"
+    },
+    "evaluation" : {
+      "name" : "EVALUATION",
+      "status" : "EMPTY_CONFIRMED",
+      "sourceStatus" : "NOT_FOUND_IN_PROCESSED_INPUT",
+      "reason" : "NONE_FOUND"
+    },
+    "tasks" : {
+      "name" : "TASK",
+      "status" : "READY_DATA",
+      "sourceStatus" : "SUCCEEDED",
+      "reason" : null
+    },
+    "submissions" : {
+      "name" : "BID_SUBMISSION",
+      "status" : "EMPTY_CONFIRMED",
+      "sourceStatus" : "NOT_FOUND_IN_PROCESSED_INPUT",
+      "reason" : "NONE_FOUND"
+    },
+    "eligibilityRules" : [ ],
+    "evaluationCriteria" : [ ],
+    "evaluationGroups" : [ ],
+    "coreTasks" : [ {
+      "requirementId" : "01a1b5b5-8af4-7725-97dc-494dc7de2227",
+      "coreTaskKey" : "core-1",
+      "disposition" : "ADOPTED",
+      "mergedIntoKey" : null,
+      "reason" : null,
+      "requirementType" : "TASK",
+      "title" : "플랫폼 구축",
+      "description" : "통합 플랫폼 구축·운영",
+      "mandatory" : true,
+      "requiredness" : "MANDATORY",
+      "requiredCondition" : null,
+      "evidenceRefsJson" : "[]"
+    }, {
+      "requirementId" : "01a1b5b5-8af5-79eb-9f6b-906e6c62dc45",
+      "coreTaskKey" : null,
+      "disposition" : "MERGED",
+      "mergedIntoKey" : "core-1",
+      "reason" : "같은 과업",
+      "requirementType" : "TASK",
+      "title" : "플랫폼 고도화",
+      "description" : "기존 플랫폼 기능 개선(구축에 병합)",
+      "mandatory" : true,
+      "requiredness" : "MANDATORY",
+      "requiredCondition" : null,
+      "evidenceRefsJson" : "[]"
+    }, {
+      "requirementId" : "01a1b5b5-8af5-7a7a-9b47-5fdbcdd6aef7",
+      "coreTaskKey" : "core-2",
+      "disposition" : "ADOPTED",
+      "mergedIntoKey" : null,
+      "reason" : null,
+      "requirementType" : "TASK",
+      "title" : "데이터 이관",
+      "description" : "기존 시스템 데이터 이관",
+      "mandatory" : false,
+      "requiredness" : "CONDITIONAL",
+      "requiredCondition" : "기존 시스템이 있는 경우",
+      "evidenceRefsJson" : "[]"
+    } ],
+    "weights" : [ {
+      "coreTaskKey" : "core-1",
+      "weightText" : "1",
+      "weight" : 1.0000,
+      "sourceValue" : null,
+      "sourceUnit" : null
+    }, {
+      "coreTaskKey" : "core-2",
+      "weightText" : "1",
+      "weight" : 1.0000,
+      "sourceValue" : null,
+      "sourceUnit" : null
+    } ]
+  },
+  "be3Port" : {
+    "noticeVersionId" : "01a1b5b5-8ac6-77cf-869e-85441d45e174",
+    "revisionNo" : 1,
+    "bundleId" : "01a1b5b5-8b79-7d95-9aec-9ca34448e223",
+    "pointerSeq" : 1,
+    "contentHash" : "6d48b1f4fedbb24ac451615fd75187fc24ad04efafb2b8d829d86fe704358b38",
+    "eligibilityArea" : {
+      "status" : "EMPTY_CONFIRMED",
+      "proofRef" : "01a1b5b5-8b3f-71ff-b96f-9dcc9015815e"
+    },
+    "eligibilityRules" : [ ],
+    "criteriaArea" : {
+      "status" : "EMPTY_CONFIRMED",
+      "proofRef" : "01a1b5b5-8b3f-71ff-b96f-9dcc9015815e"
+    },
+    "criteria" : [ ],
+    "stages" : [ ],
+    "tasksArea" : {
+      "status" : "READY_DATA",
+      "proofRef" : null,
+      "reason" : null,
+      "taskSelectionId" : null,
+      "taskEvidenceState" : "ADOPTION_HAS_NO_013"
+    },
+    "tasks" : [ {
+      "taskId" : "01a1b5b5-8af4-7725-97dc-494dc7de2227",
+      "purpose" : "플랫폼 구축",
+      "technology" : null,
+      "deliverables" : null,
+      "scope" : "통합 플랫폼 구축·운영"
+    }, {
+      "taskId" : "01a1b5b5-8af5-7a7a-9b47-5fdbcdd6aef7",
+      "purpose" : "데이터 이관",
+      "technology" : null,
+      "deliverables" : null,
+      "scope" : "기존 시스템 데이터 이관"
+    } ],
+    "weights" : [ {
+      "taskId" : "01a1b5b5-8af4-7725-97dc-494dc7de2227",
+      "weight" : 1.0000,
+      "weightVersion" : "equal-weight/v1",
+      "basis" : "EQUAL"
+    }, {
+      "taskId" : "01a1b5b5-8af5-7a7a-9b47-5fdbcdd6aef7",
+      "weight" : 1.0000,
+      "weightVersion" : "equal-weight/v1",
+      "basis" : "EQUAL"
+    } ]
+  }
+}

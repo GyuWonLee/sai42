@@ -1,0 +1,30 @@
+# 러너 관리자 설정 템플릿. 실제 등록된 설정이 아니다.
+# 실제 설정과 토큰은 GitLab 등록 절차로 생성한다.
+concurrent = 1
+check_interval = 3
+shutdown_timeout = 30
+
+[[runners]]
+  name = "sai42-build"
+  url = "https://lab.ssafy.com/"
+  token = ""
+  executor = "docker"
+  limit = 1
+  request_concurrency = 1
+  output_limit = 4096
+  environment = ["FF_NETWORK_PER_BUILD=1"]
+
+  [runners.docker]
+    image = "eclipse-temurin:21-jdk-jammy@sha256:742daacb9316be4b6fc60258f6e4ac2a11882f6c597373c92290a57bfad0d2e0"
+    privileged = false
+    services_privileged = true
+    allowed_services = ["docker:29.9.2-dind-rootless@sha256:ae083cc7de51e7a8e5a597f8fb774ca7914c408a95fc0f1477826a913479518a"]
+    allowed_privileged_services = ["docker:29.9.2-dind-rootless@sha256:ae083cc7de51e7a8e5a597f8fb774ca7914c408a95fc0f1477826a913479518a"]
+    service_memory = "3g"
+    service_cpus = "2"
+    memory = "3g"
+    cpus = "2"
+    volumes = ["/cache", "/certs/client"]
+    pull_policy = "always"
+    allowed_images = ["eclipse-temurin:21-jdk-jammy@sha256:742daacb9316be4b6fc60258f6e4ac2a11882f6c597373c92290a57bfad0d2e0"]
+

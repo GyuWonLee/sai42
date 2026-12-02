@@ -1,0 +1,1756 @@
+{
+  "openapi": "3.1.0",
+  "info": {
+    "title": "notice-ai document parsing API (local)",
+    "description": "parse-local-0.1. 로컬 구현이며 BE·팀 합의 전. OCR·의미 추출·LLM 호출 없음.",
+    "version": "parse-api-0.1.0"
+  },
+  "paths": {
+    "/internal/v1/document-processes": {
+      "post": {
+        "tags": [
+          "document-processes"
+        ],
+        "summary": "문서 파싱 요청(비동기)",
+        "operationId": "create_internal_v1_document_processes_post",
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/DocumentProcessRequest"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "202": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Accepted"
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "Unauthorized",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            }
+          },
+          "404": {
+            "description": "Not Found",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            }
+          },
+          "409": {
+            "description": "Conflict",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            }
+          },
+          "410": {
+            "description": "Gone",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            }
+          },
+          "413": {
+            "description": "Request Entity Too Large",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            }
+          },
+          "422": {
+            "description": "Unprocessable Entity",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/internal/v1/document-processes/preview-capability": {
+      "get": {
+        "tags": [
+          "document-processes"
+        ],
+        "summary": "SDK 원본 PDF 워커 가동 확인",
+        "operationId": "preview_capability_internal_v1_document_processes_preview_capability_get",
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {}
+              }
+            }
+          },
+          "401": {
+            "description": "Unauthorized",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            }
+          },
+          "404": {
+            "description": "Not Found",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            }
+          },
+          "409": {
+            "description": "Conflict",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            }
+          },
+          "410": {
+            "description": "Gone",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            }
+          },
+          "413": {
+            "description": "Request Entity Too Large",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            }
+          },
+          "422": {
+            "description": "Unprocessable Entity",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/internal/v1/document-processes/{ai_job_id}": {
+      "get": {
+        "tags": [
+          "document-processes"
+        ],
+        "summary": "작업 상태(polling)",
+        "operationId": "status_internal_v1_document_processes__ai_job_id__get",
+        "parameters": [
+          {
+            "name": "ai_job_id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "title": "Ai Job Id"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/JobStatusBody"
+                }
+              }
+            }
+          },
+          "401": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            },
+            "description": "Unauthorized"
+          },
+          "404": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            },
+            "description": "Not Found"
+          },
+          "409": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            },
+            "description": "Conflict"
+          },
+          "410": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            },
+            "description": "Gone"
+          },
+          "413": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            },
+            "description": "Request Entity Too Large"
+          },
+          "422": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            },
+            "description": "Unprocessable Entity"
+          }
+        }
+      }
+    },
+    "/internal/v1/document-processes/{ai_job_id}/result": {
+      "get": {
+        "tags": [
+          "document-processes"
+        ],
+        "summary": "불변 파싱 결과(SUCCEEDED 뒤)",
+        "operationId": "result_internal_v1_document_processes__ai_job_id__result_get",
+        "parameters": [
+          {
+            "name": "ai_job_id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "title": "Ai Job Id"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ParseResultEnvelope"
+                }
+              }
+            }
+          },
+          "401": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            },
+            "description": "Unauthorized"
+          },
+          "404": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            },
+            "description": "Not Found"
+          },
+          "409": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            },
+            "description": "Conflict"
+          },
+          "410": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            },
+            "description": "Gone"
+          },
+          "413": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            },
+            "description": "Request Entity Too Large"
+          },
+          "422": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            },
+            "description": "Unprocessable Entity"
+          }
+        }
+      }
+    },
+    "/internal/v1/document-processes/{ai_job_id}/preview": {
+      "get": {
+        "tags": [
+          "document-processes"
+        ],
+        "summary": "HWP SDK 원본 페이지 PDF(동일 결과 보관기간)",
+        "operationId": "sdk_preview_internal_v1_document_processes__ai_job_id__preview_get",
+        "parameters": [
+          {
+            "name": "ai_job_id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "title": "Ai Job Id"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {}
+              },
+              "application/pdf": {}
+            }
+          },
+          "401": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            },
+            "description": "Unauthorized"
+          },
+          "404": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            },
+            "description": "Not Found"
+          },
+          "409": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            },
+            "description": "Conflict"
+          },
+          "410": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            },
+            "description": "Gone"
+          },
+          "413": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            },
+            "description": "Request Entity Too Large"
+          },
+          "422": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            },
+            "description": "Unprocessable Entity"
+          }
+        }
+      }
+    },
+    "/internal/v1/document-processes/{ai_job_id}/derived-hwpx": {
+      "get": {
+        "tags": [
+          "document-processes"
+        ],
+        "summary": "HWP5를 이 서버에서 변환한 HWPX(동일 결과 보관기간). BE가 원본 미리보기 PDF를 직접 만든다",
+        "operationId": "derived_hwpx_internal_v1_document_processes__ai_job_id__derived_hwpx_get",
+        "parameters": [
+          {
+            "name": "ai_job_id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "title": "Ai Job Id"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {}
+              },
+              "application/hwp+zip": {}
+            }
+          },
+          "401": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            },
+            "description": "Unauthorized"
+          },
+          "404": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            },
+            "description": "Not Found"
+          },
+          "409": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            },
+            "description": "Conflict"
+          },
+          "410": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            },
+            "description": "Gone"
+          },
+          "413": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            },
+            "description": "Request Entity Too Large"
+          },
+          "422": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            },
+            "description": "Unprocessable Entity"
+          }
+        }
+      }
+    },
+    "/internal/v1/document-processes/{ai_job_id}/cancel": {
+      "post": {
+        "tags": [
+          "document-processes"
+        ],
+        "summary": "취소(협조적: 쪽·단계 경계에서 중단)",
+        "operationId": "cancel_internal_v1_document_processes__ai_job_id__cancel_post",
+        "parameters": [
+          {
+            "name": "ai_job_id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "title": "Ai Job Id"
+            }
+          }
+        ],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/CancelRequest"
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/JobStatusBody"
+                }
+              }
+            }
+          },
+          "401": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            },
+            "description": "Unauthorized"
+          },
+          "404": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            },
+            "description": "Not Found"
+          },
+          "409": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            },
+            "description": "Conflict"
+          },
+          "410": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            },
+            "description": "Gone"
+          },
+          "413": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            },
+            "description": "Request Entity Too Large"
+          },
+          "422": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            },
+            "description": "Unprocessable Entity"
+          }
+        }
+      }
+    },
+    "/health/live": {
+      "get": {
+        "tags": [
+          "health"
+        ],
+        "summary": "Live",
+        "operationId": "live_health_live_get",
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {}
+              }
+            }
+          }
+        }
+      }
+    },
+    "/health/ready": {
+      "get": {
+        "tags": [
+          "health"
+        ],
+        "summary": "Ready",
+        "operationId": "ready_health_ready_get",
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {}
+              }
+            }
+          }
+        }
+      }
+    }
+  },
+  "components": {
+    "schemas": {
+      "Accepted": {
+        "properties": {
+          "serviceJobId": {
+            "type": "string",
+            "title": "Servicejobid"
+          },
+          "aiJobId": {
+            "type": "string",
+            "title": "Aijobid"
+          },
+          "attemptNo": {
+            "type": "integer",
+            "title": "Attemptno"
+          },
+          "documentId": {
+            "type": "string",
+            "title": "Documentid"
+          },
+          "contentVersion": {
+            "type": "integer",
+            "title": "Contentversion"
+          },
+          "fileHash": {
+            "type": "string",
+            "title": "Filehash"
+          },
+          "noticeVersionId": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Noticeversionid"
+          },
+          "status": {
+            "type": "string",
+            "enum": [
+              "QUEUED",
+              "PROCESSING",
+              "SUCCEEDED",
+              "FAILED",
+              "CANCELLED"
+            ],
+            "title": "Status"
+          },
+          "requestDisposition": {
+            "type": "string",
+            "enum": [
+              "CREATED",
+              "EXISTING_JOB"
+            ],
+            "title": "Requestdisposition"
+          },
+          "requestHash": {
+            "type": "string",
+            "title": "Requesthash"
+          },
+          "pipelineVersion": {
+            "type": "string",
+            "title": "Pipelineversion"
+          }
+        },
+        "additionalProperties": false,
+        "type": "object",
+        "required": [
+          "serviceJobId",
+          "aiJobId",
+          "attemptNo",
+          "documentId",
+          "contentVersion",
+          "fileHash",
+          "noticeVersionId",
+          "status",
+          "requestDisposition",
+          "requestHash",
+          "pipelineVersion"
+        ],
+        "title": "Accepted"
+      },
+      "AccessScope": {
+        "properties": {
+          "companyId": {
+            "anyOf": [
+              {
+                "type": "string",
+                "pattern": "^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Companyid"
+          },
+          "noticeVersionId": {
+            "anyOf": [
+              {
+                "type": "string",
+                "pattern": "^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Noticeversionid"
+          }
+        },
+        "additionalProperties": false,
+        "type": "object",
+        "title": "AccessScope"
+      },
+      "Block": {
+        "properties": {
+          "blockId": {
+            "type": "string",
+            "title": "Blockid"
+          },
+          "documentId": {
+            "type": "string",
+            "title": "Documentid"
+          },
+          "order": {
+            "type": "integer",
+            "minimum": 1.0,
+            "title": "Order"
+          },
+          "kind": {
+            "type": "string",
+            "enum": [
+              "TEXT",
+              "HEADING",
+              "TABLE_CELL",
+              "OTHER"
+            ],
+            "title": "Kind"
+          },
+          "locationKind": {
+            "type": "string",
+            "title": "Locationkind"
+          },
+          "location": {
+            "additionalProperties": true,
+            "type": "object",
+            "title": "Location"
+          },
+          "text": {
+            "type": "string",
+            "minLength": 1,
+            "title": "Text"
+          },
+          "textSha256": {
+            "type": "string",
+            "pattern": "^[0-9a-f]{64}$",
+            "title": "Textsha256"
+          },
+          "spanKey": {
+            "type": "string",
+            "title": "Spankey"
+          },
+          "normalizedText": {
+            "type": "string",
+            "title": "Normalizedtext"
+          }
+        },
+        "additionalProperties": false,
+        "type": "object",
+        "required": [
+          "blockId",
+          "documentId",
+          "order",
+          "kind",
+          "locationKind",
+          "location",
+          "text",
+          "textSha256",
+          "spanKey",
+          "normalizedText"
+        ],
+        "title": "Block"
+      },
+      "CancelRequest": {
+        "properties": {
+          "serviceJobId": {
+            "type": "string",
+            "pattern": "^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$",
+            "title": "Servicejobid"
+          },
+          "attemptNo": {
+            "type": "integer",
+            "minimum": 1.0,
+            "title": "Attemptno"
+          },
+          "reasonCode": {
+            "type": "string",
+            "pattern": "^[A-Z][A-Z0-9_]{1,63}$",
+            "title": "Reasoncode"
+          }
+        },
+        "additionalProperties": false,
+        "type": "object",
+        "required": [
+          "serviceJobId",
+          "attemptNo",
+          "reasonCode"
+        ],
+        "title": "CancelRequest"
+      },
+      "Coverage": {
+        "properties": {
+          "state": {
+            "type": "string",
+            "enum": [
+              "COMPLETE",
+              "PARTIAL",
+              "NOT_PROCESSED"
+            ],
+            "title": "State"
+          },
+          "processedUnits": {
+            "items": {
+              "type": "string"
+            },
+            "type": "array",
+            "title": "Processedunits"
+          },
+          "missingUnits": {
+            "items": {
+              "type": "string"
+            },
+            "type": "array",
+            "title": "Missingunits"
+          },
+          "reasons": {
+            "items": {
+              "$ref": "#/components/schemas/CoverageReason"
+            },
+            "type": "array",
+            "title": "Reasons"
+          }
+        },
+        "additionalProperties": false,
+        "type": "object",
+        "required": [
+          "state",
+          "processedUnits",
+          "missingUnits",
+          "reasons"
+        ],
+        "title": "Coverage"
+      },
+      "CoverageReason": {
+        "properties": {
+          "code": {
+            "type": "string",
+            "title": "Code"
+          },
+          "units": {
+            "items": {
+              "type": "string"
+            },
+            "type": "array",
+            "title": "Units"
+          }
+        },
+        "additionalProperties": false,
+        "type": "object",
+        "required": [
+          "code",
+          "units"
+        ],
+        "title": "CoverageReason"
+      },
+      "DocumentProcessRequest": {
+        "properties": {
+          "serviceJobId": {
+            "type": "string",
+            "pattern": "^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$",
+            "title": "Servicejobid"
+          },
+          "attemptNo": {
+            "type": "integer",
+            "minimum": 1.0,
+            "title": "Attemptno"
+          },
+          "documentDomain": {
+            "type": "string",
+            "enum": [
+              "NOTICE",
+              "COMPANY"
+            ],
+            "title": "Documentdomain"
+          },
+          "documentId": {
+            "type": "string",
+            "pattern": "^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$",
+            "title": "Documentid"
+          },
+          "contentVersion": {
+            "type": "integer",
+            "minimum": 1.0,
+            "title": "Contentversion"
+          },
+          "noticeVersionId": {
+            "anyOf": [
+              {
+                "type": "string",
+                "pattern": "^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Noticeversionid"
+          },
+          "accessScope": {
+            "$ref": "#/components/schemas/AccessScope"
+          },
+          "file": {
+            "$ref": "#/components/schemas/FileRef"
+          },
+          "requestedOutputs": {
+            "items": {
+              "type": "string",
+              "enum": [
+                "BLOCKS",
+                "UNITS"
+              ]
+            },
+            "type": "array",
+            "minItems": 1,
+            "title": "Requestedoutputs"
+          },
+          "parseSchemaMajor": {
+            "type": "integer",
+            "minimum": 0.0,
+            "title": "Parseschemamajor",
+            "description": "parse-local-0.1의 주 버전 0만 지원. 그 밖은 422 PARSE_SCHEMA_UNSUPPORTED"
+          },
+          "resultDelivery": {
+            "type": "string",
+            "const": "POLLING",
+            "title": "Resultdelivery"
+          }
+        },
+        "additionalProperties": false,
+        "type": "object",
+        "required": [
+          "serviceJobId",
+          "attemptNo",
+          "documentDomain",
+          "documentId",
+          "contentVersion",
+          "noticeVersionId",
+          "accessScope",
+          "file",
+          "requestedOutputs",
+          "parseSchemaMajor",
+          "resultDelivery"
+        ],
+        "title": "DocumentProcessRequest"
+      },
+      "ErrorResponse": {
+        "properties": {
+          "success": {
+            "type": "boolean",
+            "const": false,
+            "title": "Success"
+          },
+          "error": {
+            "$ref": "#/components/schemas/JobError"
+          },
+          "meta": {
+            "additionalProperties": true,
+            "type": "object",
+            "title": "Meta"
+          }
+        },
+        "type": "object",
+        "required": [
+          "success",
+          "error",
+          "meta"
+        ],
+        "title": "ErrorResponse"
+      },
+      "FileRef": {
+        "properties": {
+          "downloadUrl": {
+            "type": "string",
+            "pattern": "^https?://",
+            "title": "Downloadurl",
+            "description": "짧은 만료 읽기 전용 URL. 저장·로그·응답에 남기지 않는다"
+          },
+          "expiresAt": {
+            "type": "string",
+            "format": "date-time",
+            "title": "Expiresat"
+          },
+          "fileFormat": {
+            "type": "string",
+            "enum": [
+              "PDF",
+              "HWP",
+              "HWPX",
+              "DOCX",
+              "PNG",
+              "JPG",
+              "JPEG",
+              "OTHER"
+            ],
+            "title": "Fileformat",
+            "description": "BE 신고 형식. JPG는 JPEG로 정규화해 내용 시그니처와 대조"
+          },
+          "fileName": {
+            "type": "string",
+            "maxLength": 255,
+            "minLength": 1,
+            "title": "Filename"
+          },
+          "sizeBytes": {
+            "type": "integer",
+            "minimum": 1.0,
+            "title": "Sizebytes"
+          },
+          "sha256": {
+            "type": "string",
+            "pattern": "^[0-9a-f]{64}$",
+            "title": "Sha256"
+          }
+        },
+        "additionalProperties": false,
+        "type": "object",
+        "required": [
+          "downloadUrl",
+          "expiresAt",
+          "fileFormat",
+          "fileName",
+          "sizeBytes",
+          "sha256"
+        ],
+        "title": "FileRef"
+      },
+      "JobError": {
+        "properties": {
+          "code": {
+            "type": "string",
+            "title": "Code"
+          },
+          "message": {
+            "type": "string",
+            "title": "Message"
+          },
+          "stage": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Stage"
+          },
+          "retryable": {
+            "type": "boolean",
+            "title": "Retryable"
+          },
+          "details": {
+            "additionalProperties": true,
+            "type": "object",
+            "title": "Details"
+          }
+        },
+        "type": "object",
+        "required": [
+          "code",
+          "message",
+          "stage",
+          "retryable",
+          "details"
+        ],
+        "title": "JobError"
+      },
+      "JobStatusBody": {
+        "properties": {
+          "serviceJobId": {
+            "type": "string",
+            "title": "Servicejobid"
+          },
+          "aiJobId": {
+            "type": "string",
+            "title": "Aijobid"
+          },
+          "attemptNo": {
+            "type": "integer",
+            "title": "Attemptno"
+          },
+          "documentDomain": {
+            "type": "string",
+            "enum": [
+              "NOTICE",
+              "COMPANY"
+            ],
+            "title": "Documentdomain"
+          },
+          "documentId": {
+            "type": "string",
+            "title": "Documentid"
+          },
+          "contentVersion": {
+            "type": "integer",
+            "title": "Contentversion"
+          },
+          "noticeVersionId": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Noticeversionid"
+          },
+          "status": {
+            "type": "string",
+            "enum": [
+              "QUEUED",
+              "PROCESSING",
+              "SUCCEEDED",
+              "FAILED",
+              "CANCELLED"
+            ],
+            "title": "Status"
+          },
+          "stage": {
+            "anyOf": [
+              {
+                "type": "string",
+                "enum": [
+                  "DOWNLOADING",
+                  "VALIDATING",
+                  "PARSING",
+                  "SEGMENTING",
+                  "WRITING_RESULT"
+                ]
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Stage"
+          },
+          "progress": {
+            "anyOf": [
+              {
+                "additionalProperties": true,
+                "type": "object"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Progress",
+            "description": "참고값. 완료 예측 아님"
+          },
+          "resultAvailable": {
+            "type": "boolean",
+            "title": "Resultavailable"
+          },
+          "parseResultId": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Parseresultid"
+          },
+          "resultContentSha256": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Resultcontentsha256"
+          },
+          "documentStatus": {
+            "anyOf": [
+              {
+                "type": "string",
+                "enum": [
+                  "PARSED",
+                  "PARTIAL",
+                  "NO_TEXT",
+                  "UNSUPPORTED_FORMAT",
+                  "PARSE_FAILED"
+                ]
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Documentstatus"
+          },
+          "resultExpiresAt": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Resultexpiresat"
+          },
+          "resultExpired": {
+            "type": "boolean",
+            "title": "Resultexpired"
+          },
+          "latestAttemptNo": {
+            "type": "integer",
+            "title": "Latestattemptno",
+            "description": "이 문서·내용 버전에 AI가 받은 가장 큰 attemptNo"
+          },
+          "cancelRequested": {
+            "type": "boolean",
+            "title": "Cancelrequested"
+          },
+          "error": {
+            "anyOf": [
+              {
+                "$ref": "#/components/schemas/JobError"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "pipelineVersion": {
+            "type": "string",
+            "title": "Pipelineversion"
+          },
+          "updatedAt": {
+            "type": "string",
+            "title": "Updatedat"
+          }
+        },
+        "additionalProperties": false,
+        "type": "object",
+        "required": [
+          "serviceJobId",
+          "aiJobId",
+          "attemptNo",
+          "documentDomain",
+          "documentId",
+          "contentVersion",
+          "noticeVersionId",
+          "status",
+          "stage",
+          "progress",
+          "resultAvailable",
+          "parseResultId",
+          "resultContentSha256",
+          "documentStatus",
+          "resultExpiresAt",
+          "resultExpired",
+          "latestAttemptNo",
+          "cancelRequested",
+          "error",
+          "pipelineVersion",
+          "updatedAt"
+        ],
+        "title": "JobStatusBody"
+      },
+      "ParseResultEnvelope": {
+        "properties": {
+          "resultEnvelopeVersion": {
+            "type": "string",
+            "const": "parse-api-result-0.1",
+            "title": "Resultenvelopeversion"
+          },
+          "serviceJobId": {
+            "type": "string",
+            "title": "Servicejobid"
+          },
+          "attemptNo": {
+            "type": "integer",
+            "title": "Attemptno"
+          },
+          "aiJobId": {
+            "type": "string",
+            "title": "Aijobid"
+          },
+          "documentDomain": {
+            "type": "string",
+            "enum": [
+              "NOTICE",
+              "COMPANY"
+            ],
+            "title": "Documentdomain"
+          },
+          "documentId": {
+            "type": "string",
+            "title": "Documentid"
+          },
+          "contentVersion": {
+            "type": "integer",
+            "title": "Contentversion"
+          },
+          "noticeVersionId": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Noticeversionid"
+          },
+          "accessScope": {
+            "$ref": "#/components/schemas/AccessScope"
+          },
+          "file": {
+            "$ref": "#/components/schemas/ResultFile"
+          },
+          "parseIdentitySha256": {
+            "type": "string",
+            "pattern": "^[0-9a-f]{64}$",
+            "title": "Parseidentitysha256",
+            "description": "파일 해시·파서·라이브러리·구간화·요청 출력의 지문. 같으면 같은 입력·설정"
+          },
+          "parsedDocument": {
+            "$ref": "#/components/schemas/ParsedDocument"
+          },
+          "createdAt": {
+            "type": "string",
+            "title": "Createdat"
+          },
+          "humanReview": {
+            "type": "string",
+            "const": "PENDING",
+            "title": "Humanreview"
+          },
+          "resultContentSha256": {
+            "type": "string",
+            "pattern": "^[0-9a-f]{64}$",
+            "title": "Resultcontentsha256",
+            "description": "이 필드를 뺀 봉투의 JCS SHA-256"
+          }
+        },
+        "additionalProperties": false,
+        "type": "object",
+        "required": [
+          "resultEnvelopeVersion",
+          "serviceJobId",
+          "attemptNo",
+          "aiJobId",
+          "documentDomain",
+          "documentId",
+          "contentVersion",
+          "noticeVersionId",
+          "accessScope",
+          "file",
+          "parseIdentitySha256",
+          "parsedDocument",
+          "createdAt",
+          "humanReview",
+          "resultContentSha256"
+        ],
+        "title": "ParseResultEnvelope"
+      },
+      "ParsedDocument": {
+        "properties": {
+          "parseSchemaVersion": {
+            "type": "string",
+            "const": "parse-local-0.1",
+            "title": "Parseschemaversion"
+          },
+          "parseResultId": {
+            "type": "string",
+            "pattern": "^prs-[0-9a-f]{32}$",
+            "title": "Parseresultid"
+          },
+          "documentId": {
+            "type": "string",
+            "title": "Documentid"
+          },
+          "contentVersion": {
+            "type": "integer",
+            "minimum": 1.0,
+            "title": "Contentversion"
+          },
+          "documentDomain": {
+            "type": "string",
+            "enum": [
+              "NOTICE",
+              "COMPANY"
+            ],
+            "title": "Documentdomain"
+          },
+          "fileSha256": {
+            "type": "string",
+            "pattern": "^[0-9a-f]{64}$",
+            "title": "Filesha256"
+          },
+          "documentStatus": {
+            "type": "string",
+            "enum": [
+              "PARSED",
+              "PARTIAL",
+              "NO_TEXT",
+              "UNSUPPORTED_FORMAT",
+              "PARSE_FAILED"
+            ],
+            "title": "Documentstatus"
+          },
+          "versions": {
+            "$ref": "#/components/schemas/Versions"
+          },
+          "coverage": {
+            "$ref": "#/components/schemas/Coverage"
+          },
+          "blocks": {
+            "items": {
+              "$ref": "#/components/schemas/Block"
+            },
+            "type": "array",
+            "title": "Blocks"
+          },
+          "units": {
+            "items": {
+              "$ref": "#/components/schemas/Unit"
+            },
+            "type": "array",
+            "title": "Units"
+          },
+          "blocksSha256": {
+            "anyOf": [
+              {
+                "type": "string",
+                "pattern": "^[0-9a-f]{64}$"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Blockssha256"
+          },
+          "warnings": {
+            "items": {
+              "$ref": "#/components/schemas/Warning_"
+            },
+            "type": "array",
+            "title": "Warnings"
+          },
+          "extensions": {
+            "additionalProperties": true,
+            "type": "object",
+            "title": "Extensions",
+            "description": "parseApi namespace: format·processingUnits·segmentation·scan·ocr·error"
+          }
+        },
+        "additionalProperties": false,
+        "type": "object",
+        "required": [
+          "parseSchemaVersion",
+          "parseResultId",
+          "documentId",
+          "contentVersion",
+          "documentDomain",
+          "fileSha256",
+          "documentStatus",
+          "versions",
+          "coverage",
+          "blocks",
+          "units",
+          "blocksSha256",
+          "warnings",
+          "extensions"
+        ],
+        "title": "ParsedDocument"
+      },
+      "ResultFile": {
+        "properties": {
+          "sha256": {
+            "type": "string",
+            "title": "Sha256"
+          },
+          "sizeBytes": {
+            "type": "integer",
+            "title": "Sizebytes"
+          },
+          "declaredFormat": {
+            "type": "string",
+            "enum": [
+              "PDF",
+              "HWP",
+              "HWPX",
+              "DOCX",
+              "PNG",
+              "JPG",
+              "JPEG",
+              "OTHER"
+            ],
+            "title": "Declaredformat"
+          },
+          "detectedFormat": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Detectedformat"
+          }
+        },
+        "additionalProperties": false,
+        "type": "object",
+        "required": [
+          "sha256",
+          "sizeBytes",
+          "declaredFormat",
+          "detectedFormat"
+        ],
+        "title": "ResultFile"
+      },
+      "Unit": {
+        "properties": {
+          "unitId": {
+            "type": "string",
+            "title": "Unitid"
+          },
+          "n": {
+            "type": "integer",
+            "minimum": 0.0,
+            "title": "N"
+          },
+          "page": {
+            "anyOf": [
+              {
+                "type": "integer"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Page"
+          },
+          "blockIds": {
+            "items": {
+              "type": "string"
+            },
+            "type": "array",
+            "minItems": 1,
+            "title": "Blockids"
+          },
+          "charCount": {
+            "type": "integer",
+            "minimum": 0.0,
+            "title": "Charcount"
+          },
+          "text": {
+            "type": "string",
+            "title": "Text"
+          }
+        },
+        "additionalProperties": false,
+        "type": "object",
+        "required": [
+          "unitId",
+          "n",
+          "page",
+          "blockIds",
+          "charCount",
+          "text"
+        ],
+        "title": "Unit"
+      },
+      "Versions": {
+        "properties": {
+          "pipelineVersion": {
+            "type": "string",
+            "title": "Pipelineversion"
+          },
+          "parserVersion": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Parserversion"
+          },
+          "segmentationVersion": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Segmentationversion"
+          },
+          "ocrEngineVersion": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Ocrengineversion"
+          }
+        },
+        "additionalProperties": false,
+        "type": "object",
+        "required": [
+          "pipelineVersion",
+          "parserVersion",
+          "segmentationVersion",
+          "ocrEngineVersion"
+        ],
+        "title": "Versions"
+      },
+      "Warning_": {
+        "properties": {
+          "code": {
+            "type": "string",
+            "title": "Code"
+          },
+          "units": {
+            "items": {
+              "type": "string"
+            },
+            "type": "array",
+            "title": "Units"
+          },
+          "message": {
+            "type": "string",
+            "title": "Message"
+          }
+        },
+        "additionalProperties": false,
+        "type": "object",
+        "required": [
+          "code",
+          "units",
+          "message"
+        ],
+        "title": "Warning_"
+      }
+    }
+  }
+}

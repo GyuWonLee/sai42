@@ -1,0 +1,53 @@
+# 테스트용. DB는 Testcontainers(@ServiceConnection)가 주입하므로 .env 없이 실행된다.
+spring:
+  # 시험 DB는 모든 Spring 컨텍스트가 함께 쓴다. 쓰지 않는 컨텍스트의 풀이 연결을 놓게 한다(최대 풀 크기 10은 그대로).
+  # 그대로 두면 보관된 컨텍스트마다 10개씩 쥐어 "too many clients already"가 난다(2026-11-12).
+  datasource:
+    hikari:
+      minimum-idle: 0
+      idle-timeout: 10000 # 밀리초(HikariCP는 "10s" 표기를 받지 않는다)
+  flyway:
+    out-of-order: true
+    # 테스트 전용 테이블(db/testmigration)을 함께 적용한다.
+    locations: classpath:db/migration,classpath:db/testmigration
+  data:
+    redis:
+      host: localhost
+
+sai42:
+  # 분석 무효화 구현이 없는 테스트는 건너뛴다(구현이 있는 경우는 가짜 빈으로 확인)
+  analysis:
+    invalidation-required: false
+  # @Scheduled 작업은 테스트에서 직접 호출한다.
+  scheduling:
+    enabled: false
+  profile-refresh:
+    enabled: false
+  jwt:
+    secret: test-only-jwt-secret-0123456789-abcdefghij
+  auth:
+    email-verification:
+      secret: test-only-email-verification-secret-0123456789
+      expose-dev-code: true
+      # 비밀번호 재설정 메일을 요청 스레드에서 바로 보낸다(시험이 결과를 바로 확인)
+      async-mail: false
+    session:
+      cookie-secure: false
+  file-storage:
+    local-root: build/test-storage
+    signing-secret: test-only-file-signing-secret-0123456789
+  # 값 추출은 운영 기본값이 꺼짐이라 테스트에서 켠다(GMS·AI 클라이언트는 가짜 빈)
+  document:
+    processing:
+      extraction-enabled: true
+    # GMS 예산: 테스트 모델 단가(과거 기록 Sol 값)
+    gms-budget:
+      # 테스트 DB는 여러 테스트가 같은 날짜 행을 쓰므로 한도를 넉넉히 둔다(한도 동작은 GmsBudgetTest가 따로 본다)
+      daily-credit-limit: 100000000
+      total-credit-limit: 1000000000
+      price-version: test-sol-1
+      prices:
+        - { model: gpt-6.1-sol, input: 0.02, output: 0.1 }
+  # 시험용 역할·프로필 덮어쓰기(TemporaryMembershipQueryService·TemporaryCompanyProfileQueryService)가 쓰는 개발용 기업
+  dev-stub:
+    company-id: 00000000-0000-4000-8000-000000000042

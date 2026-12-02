@@ -1,0 +1,2 @@
+# Preserve downloaded SVG bytes and the checksums recorded in sources.json.
+*.svg -text -whitespace

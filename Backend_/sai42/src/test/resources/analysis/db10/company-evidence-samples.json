@@ -1,0 +1,859 @@
+{
+  "01": {
+    "call": {
+      "method": "findProfile",
+      "companyId": "company-1",
+      "dataBasis": "COMPANY_SHARED",
+      "revisionId": "revision-1"
+    },
+    "response": {
+      "companyId": "company-1",
+      "dataBasis": "COMPANY_SHARED",
+      "revisionId": "revision-1",
+      "profileVersion": 8,
+      "profileHash": "3d6c4e048b1d77922263c7d7310b91cd76ec83c5e6e2d4cfa574aa046f891318",
+      "basisAt": "2026-11-06T14:29:26.310065Z",
+      "items": [
+        {
+          "itemId": "item-3",
+          "field": "employeeCount",
+          "scope": {},
+          "value": {
+            "basis": "NPS_SUBSCRIBER",
+            "count": 68
+          },
+          "sourceType": "NPS_WORKPLACE",
+          "effectiveDate": "2026-09-30",
+          "verificationStatus": "PUBLIC_SOURCE_CONFIRMED",
+          "evidenceIds": [
+            "evidence-3"
+          ],
+          "resolutionStatus": "RESOLVED"
+        },
+        {
+          "itemId": "item-4",
+          "field": "npsSubscriberCount",
+          "scope": {
+            "month": "2026-08"
+          },
+          "value": 60,
+          "sourceType": "NPS_WORKPLACE",
+          "effectiveDate": "2026-08-01",
+          "verificationStatus": "PUBLIC_SOURCE_CONFIRMED",
+          "evidenceIds": [
+            "evidence-4"
+          ],
+          "resolutionStatus": "RESOLVED"
+        },
+        {
+          "itemId": "item-5",
+          "field": "npsSubscriberCount",
+          "scope": {
+            "month": "2026-09"
+          },
+          "value": 68,
+          "sourceType": "NPS_WORKPLACE",
+          "effectiveDate": "2026-09-01",
+          "verificationStatus": "PUBLIC_SOURCE_CONFIRMED",
+          "evidenceIds": [
+            "evidence-3"
+          ],
+          "resolutionStatus": "RESOLVED"
+        },
+        {
+          "itemId": "item-6",
+          "field": "creditRating",
+          "scope": {
+            "agency": "NICE"
+          },
+          "value": {
+            "grade": "BB+"
+          },
+          "sourceType": "USER_SUPPLEMENT",
+          "effectiveDate": null,
+          "verificationStatus": "UNVERIFIED",
+          "evidenceIds": [
+            "evidence-5"
+          ],
+          "resolutionStatus": "RESOLVED"
+        }
+      ],
+      "missingInformation": [],
+      "profileFieldsVersion": "2026-11-05.v6",
+      "missingFields": []
+    }
+  },
+  "02": {
+    "call": {
+      "method": "findPerformanceSnapshot",
+      "companyId": "company-1",
+      "dataBasis": "COMPANY_SHARED",
+      "revisionId": "revision-1"
+    },
+    "response": {
+      "companyId": "company-1",
+      "dataBasis": "COMPANY_SHARED",
+      "revisionId": "revision-1",
+      "profileVersion": 8,
+      "basisAt": "2026-11-06T14:29:26.310065Z",
+      "records": [
+        {
+          "recordId": "record-1",
+          "type": "PROCUREMENT_CONTRACT",
+          "title": "Synthetic contract fixture",
+          "agencyName": "Fixture agency",
+          "amount": 360000000,
+          "currency": "KRW",
+          "startDate": "2023-04-01",
+          "endDate": null,
+          "sourceType": "G2B_AWARD",
+          "verificationStatus": "PUBLIC_SOURCE_CONFIRMED",
+          "partyRole": "SOLE",
+          "shareRate": null,
+          "amountScope": "COMPANY_SHARE",
+          "amountBasis": "SOURCE_STATED",
+          "amountSourceType": "G2B_AWARD",
+          "amountBasisAt": "2026-11-06T14:29:25.541512Z",
+          "evidenceIds": [
+            "evidence-9"
+          ],
+          "linkStatus": null,
+          "completeness": null,
+          "periodStatus": null,
+          "amountComposition": null
+        },
+        {
+          "recordId": "record-2",
+          "type": "PROCUREMENT_CONTRACT",
+          "title": "Synthetic contract fixture",
+          "agencyName": "Fixture agency",
+          "amount": 100000000,
+          "currency": "KRW",
+          "startDate": "2022-03-01",
+          "endDate": null,
+          "sourceType": "G2B_AWARD",
+          "verificationStatus": "PUBLIC_SOURCE_CONFIRMED",
+          "partyRole": "SOLE",
+          "shareRate": null,
+          "amountScope": "COMPANY_SHARE",
+          "amountBasis": "SOURCE_STATED",
+          "amountSourceType": "G2B_AWARD",
+          "amountBasisAt": "2026-11-06T14:29:25.543075Z",
+          "evidenceIds": [
+            "evidence-10"
+          ],
+          "linkStatus": null,
+          "completeness": null,
+          "periodStatus": null,
+          "amountComposition": null
+        },
+        {
+          "recordId": "record-3",
+          "type": "OTHER_PROJECT",
+          "title": "Synthetic contract fixture",
+          "agencyName": "Fixture agency",
+          "amount": 300000000,
+          "currency": "KRW",
+          "startDate": "2024-03-01",
+          "endDate": "2024-12-31",
+          "sourceType": "USER_SUPPLEMENT",
+          "verificationStatus": "UNVERIFIED",
+          "partyRole": null,
+          "shareRate": null,
+          "amountScope": "UNKNOWN",
+          "amountBasis": "SOURCE_STATED",
+          "amountSourceType": "USER_SUPPLEMENT",
+          "amountBasisAt": "2026-11-06T14:29:26.307968Z",
+          "evidenceIds": [
+            "evidence-11"
+          ],
+          "linkStatus": null,
+          "completeness": null,
+          "periodStatus": null,
+          "amountComposition": null
+        }
+      ],
+      "sourceCoverage": [
+        {
+          "source": "NTS_BUSINESS_STATUS",
+          "state": "SUCCEEDED",
+          "collectedAt": "2026-11-06T14:29:25.480204Z",
+          "reason": null,
+          "incompleteScopes": [],
+          "documentStage": null,
+          "latestAttempt": null
+        },
+        {
+          "source": "FSC_CORP_OUTLINE",
+          "state": "SUCCEEDED",
+          "collectedAt": "2026-11-06T14:29:25.457476Z",
+          "reason": null,
+          "incompleteScopes": [],
+          "documentStage": null,
+          "latestAttempt": null
+        },
+        {
+          "source": "G2B_VENDOR",
+          "state": "SUCCEEDED",
+          "collectedAt": "2026-11-06T14:29:25.486586Z",
+          "reason": null,
+          "incompleteScopes": [],
+          "documentStage": null,
+          "latestAttempt": null
+        },
+        {
+          "source": "G2B_SANCTION",
+          "state": "SUCCEEDED",
+          "collectedAt": "2026-11-06T14:29:25.491979Z",
+          "reason": null,
+          "incompleteScopes": [],
+          "documentStage": null,
+          "latestAttempt": null
+        },
+        {
+          "source": "G2B_AWARD",
+          "state": "SUCCEEDED",
+          "collectedAt": "2026-11-06T14:29:25.498112Z",
+          "reason": "WINNER_ONLY",
+          "incompleteScopes": [],
+          "documentStage": null,
+          "latestAttempt": null
+        },
+        {
+          "source": "NPS_WORKPLACE",
+          "state": "SUCCEEDED",
+          "collectedAt": "2026-11-06T14:29:25.502836Z",
+          "reason": null,
+          "incompleteScopes": [],
+          "documentStage": null,
+          "latestAttempt": null
+        },
+        {
+          "source": "NTIS_PROJECT",
+          "state": "NOT_COLLECTED",
+          "collectedAt": null,
+          "reason": "SOURCE_DISABLED",
+          "incompleteScopes": [],
+          "documentStage": null,
+          "latestAttempt": null
+        },
+        {
+          "source": "KIPRIS_PATENT",
+          "state": "SUCCEEDED",
+          "collectedAt": "2026-11-06T14:29:25.534909Z",
+          "reason": null,
+          "incompleteScopes": [],
+          "documentStage": null,
+          "latestAttempt": null
+        },
+        {
+          "source": "USER_SUPPLEMENT",
+          "state": "SUCCEEDED",
+          "collectedAt": "2026-11-06T14:29:26.307968Z",
+          "reason": null,
+          "incompleteScopes": [],
+          "documentStage": null,
+          "latestAttempt": null
+        }
+      ]
+    }
+  },
+  "03": {
+    "call": {
+      "method": "findProfile",
+      "companyId": "company-1",
+      "dataBasis": "PUBLIC_ONLY",
+      "revisionId": "revision-2"
+    },
+    "response": {
+      "companyId": "company-1",
+      "dataBasis": "PUBLIC_ONLY",
+      "revisionId": "revision-2",
+      "profileVersion": 7,
+      "profileHash": "b25e698a1a5f5ad10a5af49b38da027c82be719616e807c5267e84046d412f65",
+      "basisAt": "2026-11-06T14:29:26.310065Z",
+      "items": [
+        {
+          "itemId": "item-12",
+          "field": "employeeCount",
+          "scope": {},
+          "value": {
+            "basis": "NPS_SUBSCRIBER",
+            "count": 68
+          },
+          "sourceType": "NPS_WORKPLACE",
+          "effectiveDate": "2026-09-30",
+          "verificationStatus": "PUBLIC_SOURCE_CONFIRMED",
+          "evidenceIds": [
+            "evidence-14"
+          ],
+          "resolutionStatus": "RESOLVED"
+        },
+        {
+          "itemId": "item-13",
+          "field": "npsSubscriberCount",
+          "scope": {
+            "month": "2026-08"
+          },
+          "value": 60,
+          "sourceType": "NPS_WORKPLACE",
+          "effectiveDate": "2026-08-01",
+          "verificationStatus": "PUBLIC_SOURCE_CONFIRMED",
+          "evidenceIds": [
+            "evidence-15"
+          ],
+          "resolutionStatus": "RESOLVED"
+        },
+        {
+          "itemId": "item-14",
+          "field": "npsSubscriberCount",
+          "scope": {
+            "month": "2026-09"
+          },
+          "value": 68,
+          "sourceType": "NPS_WORKPLACE",
+          "effectiveDate": "2026-09-01",
+          "verificationStatus": "PUBLIC_SOURCE_CONFIRMED",
+          "evidenceIds": [
+            "evidence-14"
+          ],
+          "resolutionStatus": "RESOLVED"
+        }
+      ],
+      "missingInformation": [],
+      "profileFieldsVersion": "2026-11-05.v6",
+      "missingFields": []
+    }
+  },
+  "04": {
+    "call": {
+      "method": "findPerformanceSnapshot",
+      "companyId": "company-1",
+      "dataBasis": "PUBLIC_ONLY",
+      "revisionId": "revision-2"
+    },
+    "response": {
+      "companyId": "company-1",
+      "dataBasis": "PUBLIC_ONLY",
+      "revisionId": "revision-2",
+      "profileVersion": 7,
+      "basisAt": "2026-11-06T14:29:26.310065Z",
+      "records": [
+        {
+          "recordId": "record-1",
+          "type": "PROCUREMENT_CONTRACT",
+          "title": "Synthetic contract fixture",
+          "agencyName": "Fixture agency",
+          "amount": 360000000,
+          "currency": "KRW",
+          "startDate": "2023-04-01",
+          "endDate": null,
+          "sourceType": "G2B_AWARD",
+          "verificationStatus": "PUBLIC_SOURCE_CONFIRMED",
+          "partyRole": "SOLE",
+          "shareRate": null,
+          "amountScope": "COMPANY_SHARE",
+          "amountBasis": "SOURCE_STATED",
+          "amountSourceType": "G2B_AWARD",
+          "amountBasisAt": "2026-11-06T14:29:25.541512Z",
+          "evidenceIds": [
+            "evidence-18"
+          ],
+          "linkStatus": null,
+          "completeness": null,
+          "periodStatus": null,
+          "amountComposition": null
+        },
+        {
+          "recordId": "record-2",
+          "type": "PROCUREMENT_CONTRACT",
+          "title": "Synthetic contract fixture",
+          "agencyName": "Fixture agency",
+          "amount": 100000000,
+          "currency": "KRW",
+          "startDate": "2022-03-01",
+          "endDate": null,
+          "sourceType": "G2B_AWARD",
+          "verificationStatus": "PUBLIC_SOURCE_CONFIRMED",
+          "partyRole": "SOLE",
+          "shareRate": null,
+          "amountScope": "COMPANY_SHARE",
+          "amountBasis": "SOURCE_STATED",
+          "amountSourceType": "G2B_AWARD",
+          "amountBasisAt": "2026-11-06T14:29:25.543075Z",
+          "evidenceIds": [
+            "evidence-19"
+          ],
+          "linkStatus": null,
+          "completeness": null,
+          "periodStatus": null,
+          "amountComposition": null
+        }
+      ],
+      "sourceCoverage": [
+        {
+          "source": "NTS_BUSINESS_STATUS",
+          "state": "SUCCEEDED",
+          "collectedAt": "2026-11-06T14:29:25.480204Z",
+          "reason": null,
+          "incompleteScopes": [],
+          "documentStage": null,
+          "latestAttempt": null
+        },
+        {
+          "source": "FSC_CORP_OUTLINE",
+          "state": "SUCCEEDED",
+          "collectedAt": "2026-11-06T14:29:25.457476Z",
+          "reason": null,
+          "incompleteScopes": [],
+          "documentStage": null,
+          "latestAttempt": null
+        },
+        {
+          "source": "G2B_VENDOR",
+          "state": "SUCCEEDED",
+          "collectedAt": "2026-11-06T14:29:25.486586Z",
+          "reason": null,
+          "incompleteScopes": [],
+          "documentStage": null,
+          "latestAttempt": null
+        },
+        {
+          "source": "G2B_SANCTION",
+          "state": "SUCCEEDED",
+          "collectedAt": "2026-11-06T14:29:25.491979Z",
+          "reason": null,
+          "incompleteScopes": [],
+          "documentStage": null,
+          "latestAttempt": null
+        },
+        {
+          "source": "G2B_AWARD",
+          "state": "SUCCEEDED",
+          "collectedAt": "2026-11-06T14:29:25.498112Z",
+          "reason": "WINNER_ONLY",
+          "incompleteScopes": [],
+          "documentStage": null,
+          "latestAttempt": null
+        },
+        {
+          "source": "NPS_WORKPLACE",
+          "state": "SUCCEEDED",
+          "collectedAt": "2026-11-06T14:29:25.502836Z",
+          "reason": null,
+          "incompleteScopes": [],
+          "documentStage": null,
+          "latestAttempt": null
+        },
+        {
+          "source": "NTIS_PROJECT",
+          "state": "NOT_COLLECTED",
+          "collectedAt": null,
+          "reason": "SOURCE_DISABLED",
+          "incompleteScopes": [],
+          "documentStage": null,
+          "latestAttempt": null
+        },
+        {
+          "source": "KIPRIS_PATENT",
+          "state": "SUCCEEDED",
+          "collectedAt": "2026-11-06T14:29:25.534909Z",
+          "reason": null,
+          "incompleteScopes": [],
+          "documentStage": null,
+          "latestAttempt": null
+        }
+      ]
+    }
+  },
+  "05": {
+    "call": {
+      "method": "findEvidenceAvailability",
+      "companyId": "company-1",
+      "dataBasis": "COMPANY_SHARED",
+      "revisionId": "revision-1",
+      "requestedEvidenceIds": [
+        "evidence-1",
+        "evidence-5",
+        "evidence-7",
+        "evidence-9",
+        "evidence-10"
+      ]
+    },
+    "response": [
+      {
+        "revisionEvidenceId": "evidence-1",
+        "status": "AVAILABLE",
+        "sourceStatus": "AVAILABLE",
+        "reason": null
+      },
+      {
+        "revisionEvidenceId": "evidence-5",
+        "status": "AVAILABLE",
+        "sourceStatus": "AVAILABLE",
+        "reason": null
+      },
+      {
+        "revisionEvidenceId": "evidence-7",
+        "status": "AVAILABLE",
+        "sourceStatus": "AVAILABLE",
+        "reason": null
+      },
+      {
+        "revisionEvidenceId": "evidence-9",
+        "status": "AVAILABLE",
+        "sourceStatus": "AVAILABLE",
+        "reason": null
+      },
+      {
+        "revisionEvidenceId": "evidence-10",
+        "status": "AVAILABLE",
+        "sourceStatus": "AVAILABLE",
+        "reason": null
+      }
+    ]
+  },
+  "06": {
+    "call": {
+      "method": "findEvidenceAvailability",
+      "companyId": "company-1",
+      "dataBasis": "COMPANY_SHARED",
+      "revisionId": "revision-1",
+      "requestedEvidenceIds": [
+        "evidence-1",
+        "evidence-5",
+        "evidence-7",
+        "evidence-9",
+        "evidence-10"
+      ]
+    },
+    "response": [
+      {
+        "revisionEvidenceId": "evidence-1",
+        "status": "AVAILABLE",
+        "sourceStatus": "AVAILABLE",
+        "reason": null
+      },
+      {
+        "revisionEvidenceId": "evidence-5",
+        "status": "AVAILABLE",
+        "sourceStatus": "AVAILABLE",
+        "reason": null
+      },
+      {
+        "revisionEvidenceId": "evidence-7",
+        "status": "BLOCKED",
+        "sourceStatus": "AVAILABLE",
+        "reason": "Fixture evidence blocked"
+      },
+      {
+        "revisionEvidenceId": "evidence-9",
+        "status": "AVAILABLE",
+        "sourceStatus": "AVAILABLE",
+        "reason": null
+      },
+      {
+        "revisionEvidenceId": "evidence-10",
+        "status": "BLOCKED",
+        "sourceStatus": "AVAILABLE",
+        "reason": "Fixture evidence blocked"
+      }
+    ]
+  },
+  "07": {
+    "call": {
+      "method": "findEvidenceAvailability",
+      "companyId": "company-1",
+      "dataBasis": "PUBLIC_ONLY",
+      "revisionId": "revision-2",
+      "requestedEvidenceIds": [
+        "evidence-12",
+        "evidence-18",
+        "evidence-19"
+      ]
+    },
+    "response": [
+      {
+        "revisionEvidenceId": "evidence-12",
+        "status": "AVAILABLE",
+        "sourceStatus": "AVAILABLE",
+        "reason": null
+      },
+      {
+        "revisionEvidenceId": "evidence-18",
+        "status": "AVAILABLE",
+        "sourceStatus": "AVAILABLE",
+        "reason": null
+      },
+      {
+        "revisionEvidenceId": "evidence-19",
+        "status": "BLOCKED",
+        "sourceStatus": "AVAILABLE",
+        "reason": "Fixture evidence blocked"
+      }
+    ]
+  },
+  "08": {
+    "call": {
+      "method": "findEvidenceAvailability",
+      "companyId": "company-1",
+      "dataBasis": "PUBLIC_ONLY",
+      "revisionId": "revision-2",
+      "requestedEvidenceIds": [
+        "evidence-12",
+        "evidence-7",
+        "evidence-5",
+        "evidence-20"
+      ]
+    },
+    "response": [
+      {
+        "revisionEvidenceId": "evidence-12",
+        "status": "AVAILABLE",
+        "sourceStatus": "AVAILABLE",
+        "reason": null
+      },
+      {
+        "revisionEvidenceId": "evidence-7",
+        "status": "NOT_FOUND",
+        "sourceStatus": null,
+        "reason": null
+      },
+      {
+        "revisionEvidenceId": "evidence-5",
+        "status": "NOT_FOUND",
+        "sourceStatus": null,
+        "reason": null
+      },
+      {
+        "revisionEvidenceId": "evidence-20",
+        "status": "NOT_FOUND",
+        "sourceStatus": null,
+        "reason": null
+      }
+    ]
+  },
+  "09": {
+    "call": {
+      "method": "findEvidenceAvailability",
+      "companyId": "company-1",
+      "dataBasis": "COMPANY_SHARED",
+      "revisionId": "revision-2",
+      "requestedEvidenceIds": [
+        "evidence-12"
+      ]
+    },
+    "response": [
+      {
+        "revisionEvidenceId": "evidence-12",
+        "status": "NOT_FOUND",
+        "sourceStatus": null,
+        "reason": null
+      }
+    ]
+  },
+  "16": {
+    "call": {
+      "method": "findProfile",
+      "companyId": "company-1",
+      "dataBasis": "PUBLIC_ONLY",
+      "revisionId": "revision-1"
+    },
+    "response": {
+      "companyId": "company-1",
+      "dataBasis": "PUBLIC_ONLY",
+      "revisionId": "revision-1",
+      "profileVersion": 1,
+      "profileHash": "0f99fd2c49608d2b96b3b4581823a2a4af7d758fba06d0b3aeb3531c68a3ee0a",
+      "basisAt": "2026-11-06T14:29:27.196818Z",
+      "items": [
+        {
+          "itemId": "item-2",
+          "field": "employeeCount",
+          "scope": {},
+          "value": {
+            "basis": "NPS_SUBSCRIBER",
+            "count": 0
+          },
+          "sourceType": "NPS_WORKPLACE",
+          "effectiveDate": "2026-09-30",
+          "verificationStatus": "PUBLIC_SOURCE_CONFIRMED",
+          "evidenceIds": [
+            "evidence-2"
+          ],
+          "resolutionStatus": "RESOLVED"
+        },
+        {
+          "itemId": "item-3",
+          "field": "npsSubscriberCount",
+          "scope": {
+            "month": "2026-09"
+          },
+          "value": 0,
+          "sourceType": "NPS_WORKPLACE",
+          "effectiveDate": "2026-09-01",
+          "verificationStatus": "PUBLIC_SOURCE_CONFIRMED",
+          "evidenceIds": [
+            "evidence-2"
+          ],
+          "resolutionStatus": "RESOLVED"
+        }
+      ],
+      "missingInformation": [],
+      "profileFieldsVersion": "2026-11-05.v6",
+      "missingFields": []
+    }
+  },
+  "17": {
+    "call": {
+      "method": "findProfile",
+      "companyId": "company-1",
+      "dataBasis": "PUBLIC_ONLY",
+      "revisionId": "revision-1"
+    },
+    "response": {
+      "companyId": "company-1",
+      "dataBasis": "PUBLIC_ONLY",
+      "revisionId": "revision-1",
+      "profileVersion": 1,
+      "profileHash": "bcaa61f9487385942233b1586e870c90872d78bc886fbd423fa8c94c18cb531d",
+      "basisAt": "2026-11-06T14:29:27.280385Z",
+      "items": [
+        {
+          "itemId": "item-2",
+          "field": "employeeCount",
+          "scope": {},
+          "value": {
+            "basis": "G2B_REGISTERED",
+            "count": 38
+          },
+          "sourceType": "G2B_VENDOR",
+          "effectiveDate": "2026-08-01",
+          "verificationStatus": "PUBLIC_SOURCE_CONFIRMED",
+          "evidenceIds": [
+            "evidence-2"
+          ],
+          "resolutionStatus": "RESOLVED"
+        }
+      ],
+      "missingInformation": [
+        "npsSubscriberCount"
+      ],
+      "profileFieldsVersion": "2026-11-05.v6",
+      "missingFields": [
+        {
+          "field": "npsSubscriberCount",
+          "reason": "COLLECTION_FAILED",
+          "sources": [
+            "NPS_WORKPLACE"
+          ]
+        }
+      ]
+    }
+  },
+  "18": {
+    "call": {
+      "method": "findProfile",
+      "companyId": "company-1",
+      "dataBasis": "PUBLIC_ONLY",
+      "revisionId": "revision-1"
+    },
+    "response": {
+      "companyId": "company-1",
+      "dataBasis": "PUBLIC_ONLY",
+      "revisionId": "revision-1",
+      "profileVersion": 1,
+      "profileHash": "1136446a7bfca233dce28f0208dbedf84600e2533847f16921aa8347a0c1100e",
+      "basisAt": "2026-11-06T14:29:27.350195Z",
+      "items": [],
+      "missingInformation": [
+        "employeeCount",
+        "npsSubscriberCount"
+      ],
+      "profileFieldsVersion": "2026-11-05.v6",
+      "missingFields": [
+        {
+          "field": "employeeCount",
+          "reason": "NOT_COLLECTED",
+          "sources": [
+            "G2B_VENDOR"
+          ]
+        },
+        {
+          "field": "npsSubscriberCount",
+          "reason": "COLLECTION_FAILED",
+          "sources": [
+            "NPS_WORKPLACE"
+          ]
+        }
+      ]
+    }
+  },
+  "19": {
+    "call": {
+      "method": "findProfile",
+      "companyId": "company-1",
+      "dataBasis": "PUBLIC_ONLY",
+      "revisionId": "revision-1"
+    },
+    "response": {
+      "companyId": "company-1",
+      "dataBasis": "PUBLIC_ONLY",
+      "revisionId": "revision-1",
+      "profileVersion": 1,
+      "profileHash": "e8d318c9601e0ce8fd8cd4cfba933aed2342d5d55f2b06fdd0676f01bb9b474a",
+      "basisAt": "2026-11-06T14:29:27.417168Z",
+      "items": [
+        {
+          "itemId": "item-2",
+          "field": "employeeCount",
+          "scope": {},
+          "value": {
+            "basis": "NPS_SUBSCRIBER",
+            "count": 68
+          },
+          "sourceType": "NPS_WORKPLACE",
+          "effectiveDate": "2026-09-30",
+          "verificationStatus": "PUBLIC_SOURCE_CONFIRMED",
+          "evidenceIds": [
+            "evidence-2"
+          ],
+          "resolutionStatus": "RESOLVED"
+        },
+        {
+          "itemId": "item-3",
+          "field": "npsSubscriberCount",
+          "scope": {
+            "month": "2026-08"
+          },
+          "value": 60,
+          "sourceType": "NPS_WORKPLACE",
+          "effectiveDate": "2026-08-01",
+          "verificationStatus": "PUBLIC_SOURCE_CONFIRMED",
+          "evidenceIds": [
+            "evidence-3"
+          ],
+          "resolutionStatus": "RESOLVED"
+        },
+        {
+          "itemId": "item-4",
+          "field": "npsSubscriberCount",
+          "scope": {
+            "month": "2026-09"
+          },
+          "value": 68,
+          "sourceType": "NPS_WORKPLACE",
+          "effectiveDate": "2026-09-01",
+          "verificationStatus": "PUBLIC_SOURCE_CONFIRMED",
+          "evidenceIds": [
+            "evidence-2"
+          ],
+          "resolutionStatus": "RESOLVED"
+        }
+      ],
+      "missingInformation": [],
+      "profileFieldsVersion": "2026-11-05.v6",
+      "missingFields": []
+    }
+  }
+}

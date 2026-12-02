@@ -1,0 +1,52 @@
+{
+  "schemaVersion": "scoring-qualitative-ratio-response-v1",
+  "promptVersion": "scoring-qualitative-ratio-v1",
+  "rubricVersion": "assessment-qualitative-ratio-v1",
+  "scoringRequestId": "10000000-0000-4000-8000-000000000001",
+  "planHash": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+  "officialScores": [
+    {
+      "itemRef": "10000000-0000-4000-8000-00000000000a",
+      "status": "EVALUATED",
+      "ratioPercent": 75,
+      "reasonCode": "RUBRIC_MATCH",
+      "reason": "핵심 운영 경험 대부분을 충족하지만 복구 경험은 미충족입니다.",
+      "evidence": [
+        {
+          "domain": "COMPANY",
+          "evidenceId": "10000000-0000-4000-8000-00000000000a",
+          "fragmentId": "synthetic-10",
+          "textSha256": "83a83992a6a6c030e0b795ad491b98590f4a08d0ac540c38e6470e44d1c0132d"
+        }
+      ]
+    },
+    {
+      "itemRef": "10000000-0000-4000-8000-00000000000b",
+      "status": "NOT_EVALUABLE",
+      "ratioPercent": null,
+      "reasonCode": "COMPANY_EVIDENCE_INSUFFICIENT",
+      "reason": "접근성 점검·개선에 관한 회사 근거가 없어 평가할 수 없습니다.",
+      "evidence": []
+    },
+    {
+      "itemRef": "10000000-0000-4000-8000-00000000000c",
+      "status": "EVALUATED",
+      "ratioPercent": 0,
+      "reasonCode": "RUBRIC_MATCH",
+      "reason": "평가 가능한 근거에서 다국어 운영 경험의 미충족이 명시돼 있습니다.",
+      "evidence": [
+        {
+          "domain": "COMPANY",
+          "evidenceId": "10000000-0000-4000-8000-00000000000c",
+          "fragmentId": "synthetic-12",
+          "textSha256": "5059aafb8590cb58177fbe53e3f7d5b2d82aec21e1a3095be0201e173f5e6929"
+        }
+      ]
+    }
+  ],
+  "bonusScores": [],
+  "inputLimitations": [
+    "합성 자료이며 실제 모델 응답이나 사람 검수 정답이 아닙니다."
+  ],
+  "recommendationSummary": null
+}

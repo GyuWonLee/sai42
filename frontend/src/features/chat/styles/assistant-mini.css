@@ -1,0 +1,95 @@
+/* 입력 전에는 미니 입력창, 전송 후에는 본문 옆 대화 패널. */
+.assistant-workspace { --assistant-panel-width: min(420px, max(300px, 32vw)); min-width: 0; }
+.assistant-workspace-content { box-sizing: border-box; width: 100%; min-width: 0; padding-right: 0; transition: padding-right 420ms cubic-bezier(.22, 1, .36, 1); }
+.assistant-workspace[data-chat-open] .assistant-workspace-content { padding-right: var(--assistant-panel-width); }
+.assistant-surface { --assistant-clearance: 140px; container: assistant-dock / inline-size; position: fixed; bottom: 24px; left: calc(50% + var(--sidebar-width, 0px) / 2); z-index: 40; display: flex; width: min(1152px, calc(100vw - var(--sidebar-width, 0px) - 64px)); min-height: 76px; flex-direction: column; align-items: center; justify-content: center; transform: translateX(-50%); outline: none; pointer-events: none; }
+:root .assistant-surface[hidden] { display: none; }
+.assistant-surface > * { pointer-events: auto; }
+body:has(dialog[open], [role='dialog'][aria-modal='true']) .assistant-surface { visibility: hidden; }
+/* The prompt uses the right-hand margin, never the reading area above the composer. */
+.assistant-surface.is-anchored { position: relative; inset: auto; width: 100%; height: 76px; min-height: 76px; transform: none; outline: none; }
+.assistant-bubble-dock { position: relative; width: 100%; max-width: 600px; min-width: 0; flex-shrink: 0; max-height: calc(100dvh - var(--assistant-clearance)); }
+.assistant-bubble-dock[hidden], .assistant-messages[hidden] { display: none; }
+.assistant-mini-compose { display: flex; min-height: 56px; align-items: flex-end; gap: 10px; padding: 10px 14px; border: 1px solid var(--color-line-strong); border-radius: 8px; background: #fff; box-shadow: 0 3px 12px -7px rgb(47 47 47 / .16); transition: border-color 160ms, box-shadow 160ms; }
+.assistant-mini-compose:hover { border-color: var(--color-border-emphasis); box-shadow: 0 5px 18px -8px rgb(47 47 47 / .2); }
+.assistant-mini-compose:focus-within { border-color: var(--color-indigo); box-shadow: 0 0 0 3px rgb(102 102 102 / .07); }
+/* 카드 화면은 본문 안에, 긴 페이지는 같은 크기의 입력창을 하단 중앙에 둔다. */
+.is-anchored .assistant-bubble-dock { align-self: center; }
+.assistant-workspace:has(> .assistant-surface:not(.is-anchored)) :is(.workspace-page:not(.prepare-calendar-page), .prep-calendar-container) { padding-bottom: max(var(--workspace-bottom, 112px), 152px); }
+.assistant-mini-mark { display: grid; width: 26px; height: 34px; flex-shrink: 0; place-items: center; }
+.assistant-mini-compose textarea { display: block; width: 0; min-width: 0; min-height: 24px; max-height: 104px; flex: 1; align-self: center; margin: 0; padding: 0; resize: none; border: 0; background: transparent; color: var(--color-ink); font-family: inherit; font-size: var(--text-control); line-height: 24px; outline: none; }
+.assistant-mini-compose textarea::placeholder { color: var(--color-faint); }
+.assistant-mini-compose textarea:disabled { color: var(--color-muted); }
+.assistant-mini-history, .assistant-mini-send { display: grid; width: 34px; height: 34px; flex-shrink: 0; place-items: center; border-radius: 9px; }
+.assistant-mini-history { color: var(--color-muted); }
+.assistant-mini-history:hover:not(:disabled) { background: var(--color-mist); color: var(--color-ink); }
+.assistant-mini-history:disabled { color: #ababab; cursor: not-allowed; }
+.assistant-mini-send { background: var(--color-indigo); color: white; transition: background-color 160ms; }
+.assistant-mini-send:hover:not(:disabled) { background: var(--color-action-deep); }
+.assistant-mini-send:disabled { background: #ededed; color: #ababab; }
+.assistant-surface button:focus-visible, .assistant-surface a:focus-visible { outline: 2px solid var(--color-indigo); outline-offset: 3px; }
+
+/* 입력창을 열지 않고도 읽을 수 있는 독립된 말풍선. */
+.assistant-bubble { display: none; position: absolute; right: 0; top: 50%; padding: 11px 30px 11px 14px; border: 1px solid var(--color-line); border-radius: 8px; background: #fff; color: var(--color-muted); box-shadow: 0 4px 14px -6px rgb(47 47 47 / .16); transform: translateY(-50%); animation: assistant-prompt-in 220ms ease-out; }
+.assistant-bubble::after { position: absolute; top: calc(50% - 4px); left: -5px; width: 9px; height: 9px; border-left: 1px solid var(--color-line); border-bottom: 1px solid var(--color-line); background: white; transform: rotate(45deg); content: ''; }
+.assistant-bubble-close { position: absolute; top: 4px; right: 4px; display: grid; width: 26px; height: 26px; place-items: center; border-radius: 6px; color: var(--color-faint); }
+.assistant-bubble-close:hover { background: #e9e9e9; color: var(--color-ink); }
+.assistant-bubble-prompt { display: flex; width: 100%; min-height: 24px; align-items: center; gap: 9px; text-align: left; color: inherit; font-size: var(--text-caption); font-weight: 500; line-height: 1.6; word-break: keep-all; }
+.assistant-bubble-prompt > span { min-width: 0; flex: 1; }
+.assistant-bubble:not([data-expanded]) .assistant-bubble-prompt > span { display: -webkit-box; -webkit-box-orient: vertical; -webkit-line-clamp: 2; overflow: hidden; }
+.assistant-bubble-prompt > svg { flex-shrink: 0; color: var(--color-faint); transition: transform 160ms; }
+.assistant-bubble-prompt[aria-expanded='true'] > svg { transform: rotate(90deg); }
+.assistant-bubble-details { margin-top: 10px; padding-top: 9px; border-top: 1px solid #f0f0f0; }
+.assistant-bubble-lead { color: var(--color-muted); font-size: 11px; line-height: 1.5; }
+.assistant-bubble-lead b { font-weight: 650; }
+.assistant-bubble[data-kind='done'] { font-size: var(--text-caption); line-height: 1.65; }
+.assistant-bubble-actions { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 10px; }
+.assistant-bubble-actions > .is-quiet { display: inline-flex; min-height: 30px; align-items: center; margin-left: auto; color: var(--color-muted); font-size: var(--text-caption); }
+
+/* 전송 후에는 본문을 줄이고 우측에 독립된 대화 공간을 연다. */
+:root .assistant-panel { position: fixed; z-index: var(--z-panel); inset: 0 0 0 auto; width: var(--assistant-panel-width); max-width: 100vw; height: 100dvh; max-height: none; margin: 0; overflow: hidden; border: 0; border-left: 1px solid var(--color-line); border-radius: 0; background: #fff; box-shadow: -12px 0 28px -24px rgb(47 47 47 / .2); }
+.assistant-panel-heading { min-height: 0; padding: 20px 18px 16px; border: 0; border-bottom: 1px solid var(--color-line); background: transparent; }
+.assistant-panel-brand { display: inline-flex; flex-shrink: 0; align-items: center; gap: 7px; margin-right: 4px; color: var(--color-ink); }
+.assistant-panel-brand b { font-size: var(--text-control); font-weight: 700; }
+.assistant-panel-heading > p { margin-top: 10px; font-size: var(--text-control); }
+.assistant-panel-heading > div:first-child { gap: 6px; }
+.assistant-panel-heading > div:first-child > span { font-size: 12px; }
+.assistant-panel-heading > div:first-child > button { width: 32px; height: 32px; border-radius: 8px; }
+.assistant-panel-heading > div:first-child > button:hover { background: var(--color-mist); }
+.assistant-panel .assistant-messages { max-height: none; flex: 1; overflow-y: auto; padding: 20px 18px; }
+.assistant-messages > p { padding: 12px 0; color: var(--color-muted); font-size: var(--text-caption); line-height: 1.7; }
+.assistant-ai-message { padding: 13px 0; border: 0; font-size: var(--text-label); line-height: 1.7; box-shadow: none; }
+.assistant-user-message { border: 0; background: var(--color-indigo-soft); font-size: var(--text-caption); line-height: 1.65; }
+.assistant-ai-message, .assistant-user-message { overflow-wrap: anywhere; }
+.assistant-panel .assistant-panel-compose { padding: 14px 14px max(18px, env(safe-area-inset-bottom)); border-top: 1px solid var(--color-line); background: white; }
+.assistant-conversation-list { position: relative; min-height: 0; flex: 1; margin: 12px 16px; }
+@keyframes assistant-prompt-in { from { opacity: 0; translate: 0 4px; } to { opacity: 1; translate: 0 0; } }
+@container assistant-dock (min-width: 760px) {
+  .assistant-bubble-dock { width: min(520px, calc(100cqw - 420px)); }
+  .assistant-bubble { display: block; width: calc((100cqw - min(520px, calc(100cqw - 420px))) / 2 - 16px); max-width: 300px; }
+  .assistant-bubble-prompt { gap: 6px; font-size: var(--text-caption); }
+  .assistant-bubble-actions { gap: 5px; }
+}
+/* 11-16: 입력창 자리는 모든 화면에서 하나. 본문 아래에 붙고, 긴 화면에서는 스크롤해도 화면 아래에 머문다(sticky).
+   흰 바탕이라 내용이 입력창 밑으로 비쳐 지나가지 않는다 */
+#workspace-assistant-anchor { position: sticky; bottom: 0; z-index: var(--z-ask); flex: none; padding: 8px 20px 20px; background: var(--color-paper); }
+#workspace-assistant-anchor .assistant-surface.is-anchored { height: auto; min-height: 56px; }
+#workspace-assistant-anchor:empty, #workspace-assistant-anchor:has(> [hidden]) { display: none; }
+@media (max-width: 639px) {
+  #workspace-assistant-anchor { bottom: calc(64px + env(safe-area-inset-bottom)); padding: 8px 16px 12px; }
+  .assistant-surface { --assistant-clearance: 210px; bottom: calc(80px + env(safe-area-inset-bottom)); width: calc(100% - 40px); }
+  .assistant-mini-compose { gap: 10px; padding: 10px 14px; }
+  .assistant-mini-compose textarea { font-size: var(--text-body); }
+  .assistant-mini-mark { width: 22px; }
+  .assistant-panel-heading > div:first-child > span:nth-child(2) { display: none; }
+}
+@media (max-width: 599px) and (min-width: 500px) {
+  .assistant-workspace { --assistant-panel-width: 52vw; }
+}
+@media (max-width: 499px) {
+  .assistant-workspace { --assistant-panel-width: 100vw; }
+  .assistant-workspace[data-chat-open] .assistant-workspace-content { padding-right: 0; }
+  .workspace-shell:has(.assistant-workspace[data-chat-open]) > .mobile-navigation { visibility: hidden; }
+}
+@media (prefers-reduced-motion: reduce) { .assistant-workspace-content { transition: none; } }
+@media (prefers-reduced-motion: reduce) { .assistant-bubble { animation: none; } .assistant-mini-compose, .assistant-bubble-prompt > svg { transition: none; } }
