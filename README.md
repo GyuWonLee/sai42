@@ -66,7 +66,21 @@
 
 ## 화면 자료
 
-운영 데이터가 포함된 화면 캡처는 개인정보 보호를 위해 제외했습니다. 프론트엔드의 `npm run dev:demo`로 예시 화면을 확인할 수 있습니다. 원본 시연 PDF도 제외되어 첨부 미리보기는 일부 제한됩니다.
+아래 화면은 프론트엔드 데모 모드(`npm run dev:demo`)의 **예시 데이터**로 캡처했습니다. 운영 데이터가 포함된 화면 캡처와 원본 시연 PDF는 개인정보 보호를 위해 제외했습니다.
+
+<p align="center">
+  <img src="docs/images/demo/landing.jpg" width="800" alt="서비스 소개 화면" />
+</p>
+
+<div align="center">
+
+| 맞춤 공고 | 공고 목록 |
+| :---: | :---: |
+| <img src="docs/images/demo/home.jpg" width="400" alt="적합도와 추천 이유를 보여주는 맞춤 공고 화면" /> | <img src="docs/images/demo/notices.jpg" width="400" alt="적합 분석 결과가 표시된 전체 공고 목록" /> |
+| **공고 상세** | **참여 준비** |
+| <img src="docs/images/demo/detail.jpg" width="400" alt="참가 자격과 과업 적합성을 요약한 공고 상세" /> | <img src="docs/images/demo/prepare.jpg" width="400" alt="공고별 마감 일정을 보여주는 참여 준비 화면" /> |
+
+</div>
 
 <a id="journey"></a>
 
